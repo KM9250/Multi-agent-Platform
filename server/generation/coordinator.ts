@@ -1081,15 +1081,16 @@ export class GenerationCoordinator {
     this.active(run, actor, start);
     return { context, binding, model };
   }
-  /** The optional summary reservation and this mandatory floor are checked in one
-   * transaction. Preparation precedes all decisions, so none of these future calls
-   * is charged twice as a search/answer hold. No separate cost ledger is introduced. */
+  /** Match the existing recipient and mention rules before any decision call. */
   private requiresDecision(run: any, request: any, persona: any): boolean {
     return !(run.target_message_id ||
       (request.recipient?.type !== "auto" && request.recipient?.agentIds?.includes(persona.id)) ||
       (request.recipient?.type === "auto" && String(request.content).toLowerCase().replace(/\s/g, "")
         .includes("@" + persona.name.toLowerCase().replace(/\s/g, ""))));
   }
+  /** The optional summary reservation and this conservative floor are checked in
+   * one transaction. Estimating a possible worker does not make it mandatory;
+   * worker settings and limits are validated only once its Persona must respond. */
   private summaryMandatoryBudget(run: any, personas: any[]) {
     const request = JSON.parse(run.request_json);
     const pricing = this.pricing();
@@ -1106,13 +1107,13 @@ export class GenerationCoordinator {
       reserve();
       const workers = persona.subAgentPolicy?.mode === "fixed_serial"
         ? (persona.subAgents ?? []).filter((worker: any) => worker.isEnabled !== false) : [];
-      if (workers.length > this.limits.maxSubAgents) throw new GenerationError("SUBAGENT_LIMIT");
       for (const worker of workers) reserve(worker.maxOutputTokens);
       if (this.requiresDecision(run, request, persona)) reserve();
     }
     return { calls, tokens, costMicros };
   }
-  private validateSummaryMandatorySettings(personas: any[]): void {
+  private validateSummaryMandatorySettings(run: any, personas: any[]): void {
+    const request = JSON.parse(run.request_json);
     const check = (model: string, budget: number | undefined) => {
       if (!this.options.provider.supports(model)) throw new GenerationError("MODEL_NOT_ALLOWED");
       try {
@@ -1122,11 +1123,22 @@ export class GenerationCoordinator {
     };
     for (const persona of personas) {
       check(persona.model || this.options.defaultModel, persona.thinkingBudget);
-      if (persona.subAgentPolicy?.mode === "fixed_serial") for (const worker of persona.subAgents ?? []) {
-        if (worker.isEnabled === false) continue;
+      // An undecided Persona may IGNORE or STAMP. Its unused workers must not
+      // reject the turn; actual responders still pass the normal worker preflight.
+      if (this.requiresDecision(run, request, persona)) continue;
+      const workers = persona.subAgentPolicy?.mode === "fixed_serial"
+        ? (persona.subAgents ?? []).filter((worker: any) => worker.isEnabled !== false) : [];
+      if (workers.length > this.limits.maxSubAgents) throw new GenerationError("SUBAGENT_LIMIT");
+      for (const worker of workers) {
         if (worker.provider !== this.options.provider.name &&
             !(worker.provider === "google" && this.options.provider.name === "synthetic"))
           throw new GenerationError("PROVIDER_NOT_ALLOWED");
+        const maxOutputTokens = Math.min(this.limits.maxOutputTokens,
+          worker.maxOutputTokens ?? this.limits.maxOutputTokens);
+        if (worker.thinkingBudget !== undefined &&
+            (!Number.isSafeInteger(worker.thinkingBudget) || worker.thinkingBudget < 0 ||
+             worker.thinkingBudget > maxOutputTokens))
+          throw new GenerationError("THINKING_BUDGET_LIMIT", 409);
         check(worker.model || persona.model || this.options.defaultModel, worker.thinkingBudget);
       }
     }
@@ -1136,7 +1148,7 @@ export class GenerationCoordinator {
     const fixed = new Map<string, RollingSummaryPlan>();
     this.summaryPlans.set(run.run_id, fixed);
     const enabled = personas.some((persona) => request.summaryModes?.[persona.id] === "auto");
-    if (enabled) this.validateSummaryMandatorySettings(personas);
+    if (enabled) this.validateSummaryMandatorySettings(run, personas);
     const mandatory = enabled ? this.summaryMandatoryBudget(run, personas) : { calls: 0, tokens: 0, costMicros: 0 };
     for (const persona of personas) {
       this.active(run, actor, start);

@@ -179,7 +179,9 @@ export class ContextCompiler {
     const omissions={omit:new Set(eligible.keys())};
     await this.compile(actor,roomId,personaId,"answer",provider,model,undefined,binding,omissions);
     if(binding?.requiresDecision)await this.compile(actor,roomId,personaId,"decision",provider,model,undefined,binding,omissions);
-    const workers=env.persona.subAgentPolicy?.mode==="fixed_serial"?(env.persona.subAgents??[]).filter((worker:any)=>worker.isEnabled!==false):[];
+    // Undecided workers are compiled only if their Persona later RESPONDs, using
+    // this same frozen public Summary plan and the ordinary preflight limits.
+    const workers=!binding?.requiresDecision && env.persona.subAgentPolicy?.mode==="fixed_serial"?(env.persona.subAgents??[]).filter((worker:any)=>worker.isEnabled!==false):[];
     for(const worker of workers)await this.compile(actor,roomId,personaId,"subagent",provider,worker.model||model,worker,binding,omissions);
     const settingsDigest=summarySettingsDigest(Math.min(this.limits.maxOutputTokens,SUMMARY_LIMITS.outputTokens),provider,model);
     const used=new Set<string>();
