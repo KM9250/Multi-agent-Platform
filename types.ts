@@ -91,6 +91,7 @@ export interface Agent {
   thinkingBudget: number; // 0 to disable
   historyWindow?: number; // Max recent messages sent to the API; 0/undefined = unlimited
   contextMode?: ContextMode;
+  summaryMode?: "off" | "auto";
   pinFirstMessage?: boolean; // Keep the first user message even when the window cuts it off
   subAgents?: SubAgentDefinition[]; // Private workers; not members of Room.agents
   subAgentPolicy?: SubAgentExecutionPolicy; // undefined is backward-compatible "off"
@@ -167,6 +168,7 @@ export type RoomTag = 'Sandbox' | 'Recreation' | 'Hard';
 
 export interface Room {
   contextMode?: ContextMode;
+  summaryMode?: "off" | "auto";
   id: string;
   title: string;
   description: string;

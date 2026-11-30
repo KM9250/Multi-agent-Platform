@@ -18,6 +18,7 @@ import {
   SEARCH_CONTRACT,
   MEMORY_CONTRACT,
   CONTEXT_CONTRACT,
+  ROLLING_SUMMARY_CONTRACT,
   AppError,
 } from "../../shared/app-contracts/index.ts";
 import { id } from "./validation.ts";
@@ -35,6 +36,7 @@ import { SEARCH_PROFILE_SCHEMA } from "../search/profile-schema.ts";
 import { CONTEXT_MIGRATION_SCHEMA } from "./context-schema.ts";
 import { CONTEXT_BUDGET_SCHEMA } from "../generation/context-budget-schema.ts";
 import { CONTEXT_LINEAGE_SCHEMA } from "../memory/context-lineage-schema.ts";
+import { ROLLING_SUMMARY_SCHEMA } from "../generation/summary-schema.ts";
 
 const METADATA_SCHEMA = `CREATE TABLE app_metadata(singleton INTEGER PRIMARY KEY CHECK(singleton=1),contract TEXT NOT NULL,schema_version INTEGER NOT NULL,cursor_key TEXT NOT NULL) STRICT; CREATE TABLE app_migrations(version INTEGER PRIMARY KEY,name TEXT NOT NULL,applied_at INTEGER NOT NULL) STRICT;`;
 const FEATURE_SCHEMA = `CREATE TABLE app_feature_contracts(contract TEXT PRIMARY KEY) STRICT;`;
@@ -46,6 +48,7 @@ const migrations = [
   "app_005_search_control",
   "app_006_scoped_archive_changes",
   "app_007_answer_context",
+  "app_008_rolling_summary",
 ] as const;
 const definitions = [
   [
@@ -82,6 +85,7 @@ const definitions = [
    CREATE INDEX search_persona_deletions ON app_changes(workspace_id,target_id,change_id)
      WHERE target_type='PERSONA' AND action='DELETE';`,
   [CONTEXT_MIGRATION_SCHEMA, CONTEXT_BUDGET_SCHEMA, CONTEXT_LINEAGE_SCHEMA].join("\n"),
+  ROLLING_SUMMARY_SCHEMA,
 ];
 function schemaObjects(db: DatabaseSync): string {
   return JSON.stringify(
@@ -109,7 +113,7 @@ function expectedCatalogue(version: number): string {
   }
   return catalogue;
 }
-export function identifyAppSchema(db: DatabaseSync): 1 | 2 | 3 | 4 | 5 | 6 | 7 {
+export function identifyAppSchema(db: DatabaseSync): 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 {
   try {
     const meta = db
       .prepare(
@@ -125,7 +129,8 @@ export function identifyAppSchema(db: DatabaseSync): 1 | 2 | 3 | 4 | 5 | 6 | 7 {
         version !== 4 &&
         version !== 5 &&
         version !== 6 &&
-        version !== 7)
+        version !== 7 &&
+        version !== 8)
     )
       throw new AppError("WRONG_DATABASE");
     const ledger = db
@@ -143,8 +148,9 @@ export function identifyAppSchema(db: DatabaseSync): 1 | 2 | 3 | 4 | 5 | 6 | 7 {
       const contracts = db
         .prepare("SELECT contract FROM app_feature_contracts")
         .all();
-      const expected = version >= 7
-        ? [MEMORY_CONTRACT, SEARCH_CONTRACT, CONTEXT_CONTRACT]
+      const expected = version >= 8
+        ? [MEMORY_CONTRACT, SEARCH_CONTRACT, CONTEXT_CONTRACT, ROLLING_SUMMARY_CONTRACT]
+        : version >= 7 ? [MEMORY_CONTRACT, SEARCH_CONTRACT, CONTEXT_CONTRACT]
         : version >= 5 ? [MEMORY_CONTRACT, SEARCH_CONTRACT] : [MEMORY_CONTRACT];
       if (
         contracts.length !== expected.length ||
@@ -360,7 +366,7 @@ export class AppDatabase {
             this.db.exec("COMMIT");
             break;
           }
-          const record = (next: 2 | 3 | 4 | 5 | 6 | 7) => {
+          const record = (next: 2 | 3 | 4 | 5 | 6 | 7 | 8) => {
             this.db
               .prepare("INSERT INTO app_migrations VALUES(?,?,?)")
               .run(next, migrations[next - 1], Date.now());
@@ -371,6 +377,31 @@ export class AppDatabase {
               .run(next);
             this.hooks?.beforeCommit?.(migrations[next - 1]);
           };
+          if (version === 7) {
+            // SQLite requires foreign_keys OFF outside a transaction when rebuilding
+            // a referenced table. Reacquire the lock and identify again to fence
+            // another startup process migrating during this short unlocked interval.
+            this.db.exec("COMMIT; PRAGMA foreign_keys=OFF; BEGIN IMMEDIATE");
+            try {
+              if (identifyAppSchema(this.db) !== 7) {
+                this.db.exec("COMMIT");
+                continue;
+              }
+              this.db.exec(definitions[7]);
+              this.db.prepare("INSERT INTO app_feature_contracts VALUES(?)").run(ROLLING_SUMMARY_CONTRACT);
+              if (this.db.prepare("PRAGMA foreign_key_check").all().length)
+                throw new AppError("DATABASE_INTEGRITY");
+              record(8);
+              this.db.exec("COMMIT");
+              this.hooks?.afterCommit?.(migrations[7]);
+            } catch (error) {
+              if (this.db.isTransaction) this.db.exec("ROLLBACK");
+              throw error;
+            } finally {
+              this.db.exec("PRAGMA legacy_alter_table=OFF; PRAGMA foreign_keys=ON");
+            }
+            continue;
+          }
           if (version === 1) {
             this.db.exec(definitions[1]);
             this.db

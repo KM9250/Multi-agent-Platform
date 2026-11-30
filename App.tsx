@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import MemoryPanel from "./components/MemoryPanel";
 import AnswerSources from "./components/AnswerSources";
+import SummaryDetails from "./components/SummaryDetails";
 import { ContextModeOptions } from "./components/ContextModeSelect";
 import type { ContextMode } from "./shared/context-contracts";
 import SearchPanel from "./components/SearchPanel";
@@ -88,6 +89,7 @@ function displayAgent(persona: PersonaDTO, roomId: string): Agent {
     historyWindow: Number(persona.historyWindow ?? 0),
     pinFirstMessage: persona.pinFirstMessage !== false,
     contextMode: persona.contextMode,
+    summaryMode: persona.summaryMode,
     groups: (persona.groups as string[]) ?? [],
     participationProfile: (persona.participationProfile as string) ?? "",
     subAgents: (persona.subAgents as Agent["subAgents"]) ?? [],
@@ -408,6 +410,7 @@ export default function App() {
     systemInstruction: string,
     internalStateSettings: InternalStateSettings,
     contextMode: ContextMode,
+    summaryMode: "off" | "auto",
   ) {
     const ticket = epoch.current;
     try {
@@ -421,6 +424,7 @@ export default function App() {
           systemInstruction,
           internalStateSettings,
           contextMode,
+          summaryMode,
           ...(roomEditor === "edit"
             ? { expectedRevision: roomEditSnapshot?.revision }
             : {}),
@@ -495,6 +499,7 @@ export default function App() {
       const body = {
         ...settings,
         contextMode: agent.contextMode ?? null,
+        summaryMode: agent.summaryMode ?? null,
         avatar: agent.avatarType === "image" ? "" : agent.avatar,
         ...(avatarAttachmentId ? { avatarAttachmentId } : {}),
         contextAttachmentIds,
@@ -998,6 +1003,9 @@ export default function App() {
                     >
                       Read authorized internal result
                     </button>
+                    <React.Fragment key={`${scopeVersion}:${room.id}:${run.runId ?? run.id}`}>
+                      <SummaryDetails roomId={room.id} run={run} onError={fail} />
+                    </React.Fragment>
                     <pre className="mt-2 whitespace-pre-wrap break-words">
                       {JSON.stringify(
                         {

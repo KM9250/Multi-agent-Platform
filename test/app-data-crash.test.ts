@@ -77,6 +77,7 @@ for (const migration of [
   "app_005_search_control",
   "app_006_scoped_archive_changes",
   "app_007_answer_context",
+  "app_008_rolling_summary",
 ])
   for (const when of ["before", "after"])
     test(`C1-08: real SIGKILL ${when} ${migration} COMMIT recovers schema exactly once`, async (t) => {
@@ -97,6 +98,7 @@ for (const migration of [
             app_005_search_control: [4, 5],
             app_006_scoped_archive_changes: [5, 6],
             app_007_answer_context: [6, 7],
+            app_008_rolling_summary: [7, 8],
           };
           const expectedVersion =
             versions[migration][when === "before" ? 0 : 1];
@@ -161,6 +163,10 @@ for (const migration of [
             beforeRestart.prepare("SELECT count(*) AS n FROM pragma_table_info('memory_lineage_work') WHERE name='notes_done'").get()!.n,
             Number(expectedVersion >= 7),
           );
+          assert.equal(
+            beforeRestart.prepare("SELECT count(*) AS n FROM sqlite_schema WHERE type='table' AND name IN ('app_rolling_summaries','app_rolling_summary_sources','app_rolling_summary_uses')").get()!.n,
+            expectedVersion >= 8 ? 3 : 0,
+          );
         } finally {
           beforeRestart.close();
         }
@@ -180,6 +186,7 @@ for (const migration of [
           "app_005_search_control",
           "app_006_scoped_archive_changes",
           "app_007_answer_context",
+          "app_008_rolling_summary",
         ],
       );
       assert.deepEqual(app.db.prepare("PRAGMA foreign_key_check").all(), []);

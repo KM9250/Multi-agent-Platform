@@ -1,11 +1,12 @@
 import type { DatabaseSync } from "node:sqlite";
+import type { SummaryRef, SummarySource } from "../../shared/summary-contracts.ts";
 import type { AppDatabase } from "../app-data/db.ts";
 import { createHistoricalGrantCheck } from "../auth/revocations.ts";
 import { requiresExactScope } from "../auth/operations.ts";
 import { AuthorizationPolicy } from "../auth/authorization.ts";
 import { recoverHeldCandidate } from "./lineage-recovery.ts";
 import { APP_LIMITS } from "../../shared/app-contracts/index.ts";
-import { DEFAULT_GENERATION_LIMITS } from "../generation/types.ts";
+import { DEFAULT_GENERATION_LIMITS, stable } from "../generation/types.ts";
 import { digest } from "../app-data/validation.ts";
 import type { ContextManifest } from "../generation/context.ts";
 import { readContextManifest } from "../generation/context-manifest.ts";
@@ -13,26 +14,26 @@ import { parseMemoryMarkdown } from "./markdown.ts";
 import { readVaultFile } from "./vault.ts";
 import { inventoryNotePath, NoteVerificationPending } from "./verification-state.ts";
 
-interface Dependency {
+export interface Dependency {
   type: "MESSAGE" | "ATTACHMENT" | "NOTE";
   id: string;
   revision: number;
   digest: string;
 }
-interface SourceGrant {
+export interface SourceGrant {
   actorId: string;
   operation: string;
   personaId: string;
   visibility: string;
 }
-interface Lineage {
+export interface Lineage {
   dependencies: Map<string, Dependency>;
   grants: Map<string, SourceGrant>;
   parents: Set<string>;
   refs: number;
   notes: NoteDependency[];
 }
-interface NoteDependency {
+export interface NoteDependency {
   noteId: string;
   version: number;
   fileDigest: string;
@@ -50,36 +51,89 @@ export const LINEAGE_AUTHORITIES_PER_NOTE_SLICE = 32;
 const maxManifestMessages =
   DEFAULT_GENERATION_LIMITS.maxHistory + DEFAULT_GENERATION_LIMITS.maxSubAgents;
 const maxPersonaContextAttachments = 16; // DATA-1 persona configuration limit.
-class Unverifiable extends Error {}
+export class Unverifiable extends Error {}
 function requireFact(proven: unknown): asserts proven {
   if (!proven) throw new Unverifiable();
 }
 
+/** Bind an immutable Summary version to its complete producing input and NULL-message receipt. */
+export function readSummaryLineageRecord(db: DatabaseSync, workspaceId: string, roomId: string, ref: SummaryRef) {
+  const row = db.prepare(`SELECT s.*,p.manifest_json,p.manifest_digest,p.response_digest,
+    p.state AS call_state,p.purpose AS call_purpose,t.status AS receipt_status,t.message_id,t.revision,t.rowid AS receipt_order
+    FROM app_rolling_summaries s JOIN app_provider_calls p
+      ON p.workspace_id=s.workspace_id AND p.room_id=s.room_id AND p.call_id=s.producer_call_id
+    JOIN app_generation_receipts t ON t.workspace_id=p.workspace_id AND t.room_id=p.room_id AND t.run_id=p.run_id AND t.call_id=p.call_id
+    WHERE s.workspace_id=? AND s.room_id=? AND s.summary_id=? AND s.version=?`).get(
+      workspaceId, roomId, ref.summaryId, ref.version);
+  requireFact(row && row.state === "AVAILABLE" && row.visibility === "public" && row.call_purpose === "summary" &&
+    row.call_state === "COMPLETED" && row.receipt_status === "COMPLETED" && row.message_id === null && row.revision === null &&
+    row.producer_call_id === ref.producerCallId && row.body_digest === ref.digest && row.source_digest === ref.sourceDigest &&
+    typeof row.body_json === "string" && Buffer.byteLength(row.body_json, "utf8") <= 32768 &&
+    digest(row.body_json) === ref.digest && row.response_digest === ref.digest &&
+    typeof row.manifest_json === "string" && digest(row.manifest_json) === row.manifest_digest);
+  let manifest: ContextManifest;
+  try { manifest = readContextManifest(row.manifest_json); } catch { throw new Unverifiable(); }
+  const generation = manifest.summaryGeneration;
+  requireFact(manifest.purpose === "summary" && generation && manifest.roomId === roomId &&
+    manifest.personaId === row.persona_id && manifest.provider === row.provider && manifest.model === row.model &&
+    generation.sourceDigest === ref.sourceDigest && generation.settingsDigest === row.settings_digest &&
+    generation.promptVersion === row.prompt_version && generation.policyVersion === row.policy_version &&
+    generation.formatVersion === row.format_version && generation.estimatorVersion === row.estimator_version &&
+    stable(generation.sources) === stable(ref.sources) && digest(stable(ref.sources)) === ref.sourceDigest);
+  const records = db.prepare(`SELECT * FROM app_rolling_summary_sources WHERE workspace_id=? AND room_id=?
+    AND summary_id=? AND version=? ORDER BY ordinal`).all(workspaceId, roomId, ref.summaryId, ref.version);
+  requireFact(records.length === ref.sources.length && records.length > 0 && records.length <= 16);
+  let sources: SummarySource[];
+  try {
+    sources = records.map((source, ordinal) => {
+      requireFact(source.ordinal === ordinal);
+      return { id: String(source.message_id), revision: Number(source.revision), revisionId: String(source.revision_id),
+        seq: Number(source.seq), recordedAt: Number(source.recorded_at), segments: JSON.parse(String(source.segments_json)),
+        ...(source.speaker_json === null ? {} : { speaker: JSON.parse(String(source.speaker_json)) }) };
+    });
+  } catch { throw new Unverifiable(); }
+  requireFact(stable(sources) === stable(ref.sources));
+  let body: any;
+  try { body = JSON.parse(row.body_json); } catch { throw new Unverifiable(); }
+  requireFact(body && Object.keys(body).length === 1 && Array.isArray(body.items) && body.items.length > 0 && body.items.length <= 32);
+  for (const item of body.items) requireFact(item && Object.keys(item).length === 3 &&
+    ["decision", "constraint", "open_issue", "hypothesis", "revision", "context"].includes(item.kind) &&
+    typeof item.text === "string" && item.text.trim().length > 0 && item.text.length <= 2048 &&
+    Array.isArray(item.sourceAliases) && item.sourceAliases.length > 0 && item.sourceAliases.length <= 16 &&
+    new Set(item.sourceAliases).size === item.sourceAliases.length &&
+    item.sourceAliases.every((alias: unknown) => typeof alias === "string" && /^H[1-9][0-9]*$/.test(alias) &&
+      Number(alias.slice(1)) <= sources.length));
+  requireFact(stable(body) === row.body_json);
+  return row;
+}
+
 /** Validate one receipt and its bounded manifest. Causal parents are separate durable work items. */
-function inspector(
+export function inspectCallLineage(
   db: DatabaseSync,
   workspaceId: string,
   roomId: string,
-  rootCallId: string,
+  rootCallId?: string,
 ) {
   const callStatement =
     db.prepare(`SELECT p.purpose,p.persona_id,p.manifest_digest,p.manifest_json,p.run_id,run.request_json,t.rowid AS receipt_order,t.message_id,t.revision,run.actor_id,w.acl_revision
     FROM app_generation_receipts t JOIN app_provider_calls p USING(workspace_id,room_id,run_id,call_id)
     JOIN app_generation_runs run USING(workspace_id,room_id,run_id)
     JOIN workspaces w USING(workspace_id)
-    JOIN messages output ON output.workspace_id=t.workspace_id AND output.room_id=t.room_id AND output.message_id=t.message_id
+    LEFT JOIN messages output ON output.workspace_id=t.workspace_id AND output.room_id=t.room_id AND output.message_id=t.message_id
       AND output.role='model' AND output.persona_id=p.persona_id AND output.current_revision=t.revision AND output.deleted_at IS NULL
-    JOIN message_revisions v ON v.workspace_id=output.workspace_id AND v.room_id=output.room_id AND v.message_id=output.message_id
+    LEFT JOIN message_revisions v ON v.workspace_id=output.workspace_id AND v.room_id=output.room_id AND v.message_id=output.message_id
       AND v.revision=t.revision AND (v.reason=p.purpose OR v.reason='regeneration')
     WHERE t.workspace_id=? AND t.room_id=? AND t.call_id=? AND t.status='COMPLETED' AND p.state='COMPLETED'
-      AND t.message_id IS NOT NULL AND length(p.manifest_json)<=1048576`);
+      AND ((p.purpose='summary' AND t.message_id IS NULL AND t.revision IS NULL)
+        OR (p.purpose<>'summary' AND output.message_id IS NOT NULL AND v.revision_id IS NOT NULL))
+      AND length(p.manifest_json)<=1048576`);
   const messageStatement =
     db.prepare(`SELECT r.content_digest,r.reason,m.role,m.deleted_at,m.current_revision,m.persona_id,p.deleted_at AS persona_deleted
     FROM message_revisions r JOIN messages m USING(workspace_id,room_id,message_id)
     LEFT JOIN personas p ON p.workspace_id=m.workspace_id AND p.persona_id=m.persona_id
     WHERE r.workspace_id=? AND r.room_id=? AND r.message_id=? AND r.revision=? AND r.revision_id=?`);
   const segmentStatement =
-    db.prepare(`SELECT segment_id,digest,visibility,owner_persona_id FROM message_segments
+    db.prepare(`SELECT segment_id,digest,visibility,owner_persona_id,channel FROM message_segments
     WHERE workspace_id=? AND room_id=? AND message_id=? AND revision=?`);
   const producerStatement =
     db.prepare(`SELECT call_id,rowid AS receipt_order FROM app_generation_receipts
@@ -151,7 +205,7 @@ function inspector(
     }
     requireFact(
       m &&
-        ["MAP-DATA-1:SERVER_CONVERSATION:1", "MAP-MEM-3:CONTEXT:1"].includes(m.contract) &&
+        ["MAP-DATA-1:SERVER_CONVERSATION:1", "MAP-MEM-3:CONTEXT:1", "MAP-MEM-3:CONTEXT:2", "MAP-MEM-3:ROLLING_SUMMARY:1"].includes(m.contract) &&
         m.roomId === roomId &&
         m.personaId === row.persona_id &&
         Number.isSafeInteger(m.personaRevision) &&
@@ -167,7 +221,7 @@ function inspector(
         m.aclRevision <= row.acl_revision,
     );
     const retrieved = (m as any).retrieval;
-    if (m.contract === "MAP-MEM-3:CONTEXT:1") {
+    if (retrieved) {
       const accepted = JSON.parse(String(row.request_json)).inputBinding;
       requireFact(retrieved && retrieved.actorId === row.actor_id && retrieved.workspaceId === workspaceId &&
         retrieved.runId === row.run_id && accepted && retrieved.inputBinding.messageId === accepted.messageId &&
@@ -208,6 +262,32 @@ function inspector(
         } else throw new Unverifiable();
       }
     } else requireFact(retrieved === undefined);
+    // A Summary is an explicit derived source, never a fabricated raw Message.
+    // Its producing Call is queued as another bounded durable item. The complete
+    // input block lives on that Call, including messages omitted by the prose.
+    for (const summary of m.summaries ?? []) {
+      const saved = readSummaryLineageRecord(db, workspaceId, roomId, summary);
+      const use = db.prepare(`SELECT 1 FROM app_rolling_summary_uses WHERE workspace_id=? AND room_id=?
+        AND call_id=? AND summary_id=? AND version=? AND body_digest=? AND source_digest=?`).get(
+          workspaceId, roomId, callId, summary.summaryId, summary.version, summary.digest, summary.sourceDigest);
+      requireFact(use && Number(saved.receipt_order) < Number(row.receipt_order));
+      parents.add(summary.producerCallId);
+      refs++;
+    }
+    if (m.purpose === "summary") {
+      requireFact(m.contract === "MAP-MEM-3:ROLLING_SUMMARY:1" && m.summaryGeneration &&
+        m.attachments.length === 0 && !m.summaries?.length && !retrieved);
+      const saved = db.prepare(`SELECT * FROM app_rolling_summaries
+        WHERE workspace_id=? AND room_id=? AND producer_call_id=?`).get(workspaceId, roomId, callId);
+      requireFact(saved);
+      readSummaryLineageRecord(db, workspaceId, roomId, {
+        summaryId: String(saved.summary_id), version: Number(saved.version), digest: String(saved.body_digest),
+        sourceDigest: String(saved.source_digest), producerCallId: callId, sources: m.summaryGeneration.sources,
+      });
+      requireFact(stable(m.messages) === stable(m.summaryGeneration.sources.map(({ id, revision, revisionId, segments, speaker }) => ({
+        id, revision, revisionId, segments: segments.map(({ id, digest }) => ({ id, digest })), ...(speaker ? { speaker } : {}),
+      }))));
+    }
     const actor = String(row.actor_id);
     grant(actor, "READ_ROOM");
     grant(actor, "READ_CONVERSATION");
@@ -215,7 +295,7 @@ function inspector(
     // The DATA-1 compiler captures at most 100 history messages (+3 fixed workers),
     // eight attachments per message and separately configured persona context files.
     requireFact(
-      m.messages.length <= maxManifestMessages + (m.contract === "MAP-MEM-3:CONTEXT:1" ? 5 : 0) &&
+      m.messages.length <= maxManifestMessages + (retrieved ? 5 : 0) &&
         m.attachments.length <=
           m.messages.length * APP_LIMITS.attachmentsPerMessage +
             maxPersonaContextAttachments,
@@ -265,6 +345,7 @@ function inspector(
         );
         const saved = segments.get(segment.id);
         requireFact(saved && saved.digest === segment.digest);
+        if (m.purpose === "summary") requireFact(saved.visibility === "public" && ["public_message", "shared_summary"].includes(String(saved.channel)));
         if (saved.visibility !== "public") {
           // Fixed subagent reports are admitted by the run's internal generation capability.
           if (m.purpose === "subagent") grant(actor, "GENERATE", m.personaId);
@@ -559,7 +640,7 @@ function workSlice(
         (job.state === "LINEAGE_PENDING" ||
           (job.mode === "LEGACY" && job.state === "NEEDS_REVIEW")),
     );
-    const inspect = inspector(db, workspaceId, roomId, rootCallId);
+    const inspect = inspectCallLineage(db, workspaceId, roomId, rootCallId);
     for (; processed < limit; processed++) {
       const item = next.get(candidateId);
       if (!item) {

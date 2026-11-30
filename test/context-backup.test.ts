@@ -65,7 +65,7 @@ test("MEM-3A backup keeps answer manifests and search parents while restore rele
   const parents = rows(f.app, "SELECT * FROM search_operation_bindings");
   const backup = join(temp, "backup"), restored = join(temp, "restored");
   const manifest = await new BackupService(f.app).backup(backup);
-  assert.equal(manifest.appSchema, 7);
+  assert.equal(manifest.appSchema, 8);
   await restoreBackup(backup, restored);
   const app = new AppDatabase({ root: restored });
   try {
@@ -76,7 +76,7 @@ test("MEM-3A backup keeps answer manifests and search parents while restore rele
     assert.equal(app.db.prepare("SELECT state FROM app_generation_runs WHERE run_id=?").get(request.runId)!.state, "NEEDS_REVIEW");
     assert.equal(app.db.prepare("SELECT active FROM search_profiles").get()!.active, 0);
     const report = JSON.parse(readFileSync(join(restored, "restore-report.json"), "utf8"));
-    assert.equal(report.schema, "MAP-MEM-3:RESTORE:7");
+    assert.equal(report.schema, "MAP-MEM-3:RESTORE:8");
     assert.match(report.contextControlDigest, /^[a-f0-9]{64}$/);
     await new SessionService(app).resetPassword(f.actor.actorId, "synthetic-context-backup-reset");
     await resumeRestore(restored);

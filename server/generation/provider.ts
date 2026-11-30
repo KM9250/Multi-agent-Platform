@@ -1,7 +1,7 @@
 /** Server-only provider port. No SDK, scheduler or transparent HTTP retries. */
 export interface ProviderRequest {
   model: string;
-  purpose: "decision" | "subagent" | "answer" | "memory";
+  purpose: "decision" | "subagent" | "answer" | "memory" | "summary";
   systemInstruction: string;
   contents: Array<{
     role: "user" | "model";
@@ -67,7 +67,7 @@ export class GeminiProvider implements ProviderAdapter {
     this.models = new Set(options.allowedModels);
     this.fetcher = options.fetch ?? fetch;
   }
-  supports(model: string) {
+  supports(model: string): boolean {
     return this.models.has(model);
   }
   validateThinkingBudget(model: string, budget: number | undefined) {
@@ -233,7 +233,7 @@ export class FakeProvider implements ProviderAdapter {
       index: number,
     ) => Promise<ProviderResult> | ProviderResult,
   ) {}
-  supports(model: string) {
+  supports(model: string): boolean {
     return model === "synthetic";
   }
   validateThinkingBudget(_model: string, _budget: number | undefined) {}
@@ -245,6 +245,8 @@ export class FakeProvider implements ProviderAdapter {
     const text =
       request.purpose === "decision"
         ? "RESPOND"
+        : request.purpose === "summary"
+          ? JSON.stringify({ items: [{ kind: "context", text: "Synthetic conversation summary.", sourceAliases: ["H1"] }] })
         : request.purpose === "memory"
           ? JSON.stringify({
               memory_export: [
