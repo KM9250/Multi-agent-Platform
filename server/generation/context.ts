@@ -70,6 +70,26 @@ export interface CompiledContext {
   persona: any;
   fingerprint: string;
 }
+interface ContextBinding {
+  messageId: string;
+  revision: number;
+  seq: number;
+  excludeMessageId?: string;
+  privateReports?: PrivateReportRef[];
+  runId?: string;
+  recipient?: {
+    type: "auto" | "agent" | "group" | "all";
+    agentIds?: string[];
+    groupId?: string;
+  };
+  contextPlan?: ContextPlan;
+  summaryPlan?: RollingSummaryPlan;
+  signal?: AbortSignal;
+}
+interface ContextPlanning {
+  omit: ReadonlySet<string>;
+  allowOverLimit?: boolean;
+}
 export class ContextCompiler {
   private readonly searchPolicy: AuthorizationPolicy;
   constructor(
@@ -177,8 +197,8 @@ export class ContextCompiler {
     if(!eligible.size)return {plan:{...plan,reason:"NO_ELIGIBLE_HISTORY"}};
     // Reject oversized mandatory material before any summary Provider call or attachment-body allocation.
     const omissions={omit:new Set(eligible.keys())};
-    await this.compile(actor,roomId,personaId,"answer",provider,model,undefined,binding,omissions);
     if(binding?.requiresDecision)await this.compile(actor,roomId,personaId,"decision",provider,model,undefined,binding,omissions);
+    await this.estimateSummaryAnswer(actor,roomId,personaId,provider,model,binding,omissions);
     // Undecided workers are compiled only if their Persona later RESPONDs, using
     // this same frozen public Summary plan and the ordinary preflight limits.
     const workers=!binding?.requiresDecision && env.persona.subAgentPolicy?.mode==="fixed_serial"?(env.persona.subAgents??[]).filter((worker:any)=>worker.isEnabled!==false):[];
@@ -230,14 +250,14 @@ export class ContextCompiler {
       add();
     }
     const remainingRawTokens=candidates.reduce((sum,sources)=>sum+rawSourceTokens(this.app,actor,roomId,sources),0);
-    const ordinary=await this.compile(actor,roomId,personaId,"answer",provider,model,undefined,{...binding,summaryPlan:plan},{omit:new Set(),allowOverLimit:true});
-    if(remainingRawTokens<SUMMARY_LIMITS.threshold && ordinary.manifest.estimatedInputTokens<=this.limits.maxInputTokens*0.75)
+    const ordinary=await this.estimateSummaryAnswer(actor,roomId,personaId,provider,model,{...binding,summaryPlan:plan},{omit:new Set(),allowOverLimit:true});
+    if(remainingRawTokens<SUMMARY_LIMITS.threshold && ordinary.estimatedInputTokens<=this.limits.maxInputTokens*0.75)
       return {plan:{...plan,reason:plan.refs.length?"SUMMARY_REUSED":"BELOW_THRESHOLD"}};
     for(const sources of candidates){
       const sourceDigest=digest(stable(sources)),partial={sources,sourceDigest,settingsDigest};
-      const remainingContext=await this.compile(actor,roomId,personaId,"answer",provider,model,undefined,{...binding,summaryPlan:plan},{omit:new Set(sources.map(source=>source.id)),allowOverLimit:true});
+      const remainingContext=await this.estimateSummaryAnswer(actor,roomId,personaId,provider,model,{...binding,summaryPlan:plan},{omit:new Set(sources.map(source=>source.id)),allowOverLimit:true});
       // Even a zero-length replacement cannot repair this Context; do not spend a call.
-      if(remainingContext.manifest.estimatedInputTokens>=this.limits.maxInputTokens)continue;
+      if(remainingContext.estimatedInputTokens>=this.limits.maxInputTokens)continue;
       const remainingContexts:CompiledContext[]=[];
       const candidateOmissions={omit:new Set(sources.map(source=>source.id)),allowOverLimit:true};
       if(binding?.requiresDecision)remainingContexts.push(await this.compile(actor,roomId,personaId,"decision",provider,model,undefined,{...binding,summaryPlan:plan},candidateOmissions));
@@ -250,6 +270,24 @@ export class ContextCompiler {
     return {plan:{...plan,reason:plan.refs.length?"SUMMARY_REUSED":"SUMMARY_PREVIOUSLY_ATTEMPTED"}};
   }
 
+  /** Capacity planning keeps authorization, sources and input limits, but an
+   * undecided answer's Thinking is not yet mandatory. No sendable manifest or
+   * fingerprint escapes this estimate; real calls always compile again. */
+  private async estimateSummaryAnswer(
+    actor: Actor,
+    roomId: string,
+    personaId: string,
+    provider: string,
+    model: string,
+    binding: (ContextBinding & { requiresDecision?: boolean }) | undefined,
+    planning: ContextPlanning,
+  ): Promise<Pick<CompiledContext, "systemInstruction" | "contents"> & { estimatedInputTokens: number }> {
+    const context = await this.compileContext(actor, roomId, personaId, "answer",
+      provider, model, undefined, binding, planning, binding?.requiresDecision === true);
+    return { systemInstruction: context.systemInstruction, contents: context.contents,
+      estimatedInputTokens: context.manifest.estimatedInputTokens };
+  }
+
   async compile(
     actor: Actor,
     roomId: string,
@@ -258,23 +296,24 @@ export class ContextCompiler {
     provider: string,
     model: string,
     worker?: any,
-    binding?: {
-      messageId: string;
-      revision: number;
-      seq: number;
-      excludeMessageId?: string;
-      privateReports?: PrivateReportRef[];
-      runId?: string;
-      recipient?: {
-        type: "auto" | "agent" | "group" | "all";
-        agentIds?: string[];
-        groupId?: string;
-      };
-      contextPlan?: ContextPlan;
-      summaryPlan?: RollingSummaryPlan;
-      signal?: AbortSignal;
-    },
-    planning?: { omit: ReadonlySet<string>; allowOverLimit?: boolean },
+    binding?: ContextBinding,
+    planning?: ContextPlanning,
+  ): Promise<CompiledContext> {
+    return this.compileContext(actor, roomId, personaId, purpose, provider, model,
+      worker, binding, planning);
+  }
+
+  private async compileContext(
+    actor: Actor,
+    roomId: string,
+    personaId: string,
+    purpose: ProviderRequest["purpose"],
+    provider: string,
+    model: string,
+    worker?: any,
+    binding?: ContextBinding,
+    planning?: ContextPlanning,
+    estimateAnswer = false,
   ): Promise<CompiledContext> {
     const target = Object.freeze({
       workspaceId: actor.workspaceId,
@@ -327,7 +366,7 @@ export class ContextCompiler {
     const structuredAnswer =
       !!settings.internalStateSettings?.enabled || framework !== "standard";
     const thinkingBudget =
-      purpose === "decision"
+      purpose === "decision" || (purpose === "answer" && estimateAnswer)
         ? undefined
         : purpose === "subagent"
           ? worker?.thinkingBudget

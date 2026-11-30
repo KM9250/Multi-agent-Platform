@@ -242,3 +242,234 @@ for (const dimension of ["maxCalls", "maxTotalTokens", "maxCostMicros"] as const
     assert.equal(f.app.db.prepare("SELECT count(*) n FROM app_rolling_summaries").get()!.n, 1);
   });
 }
+
+function thinkingFixture(t: any, options: {
+  aMode?: "auto" | "off"; bMode?: "auto" | "off"; messages?: number;
+  decision?: "IGNORE" | "RESPOND" | "STAMP:ACK"; thinkingBudget?: number;
+  rejectThinking?: boolean; limits?: NonNullable<Parameters<typeof summaryFixture>[0]>["limits"];
+} = {}) {
+  const f = fixture(t, { ...options, workers: [], rejectThinking: options.rejectThinking ?? true });
+  const b = f.repository.getPersona(f.actor, f.room.id, f.b.id);
+  f.repository.updatePersona(f.actor, f.room.id, b.id, {
+    expectedRevision: b.revision, thinkingBudget: options.thinkingBudget ?? 128,
+  });
+  return f;
+}
+
+function assertThinkingDecision(f: ReturnType<typeof fixture>, result: Awaited<ReturnType<ReturnType<typeof fixture>["execute"]>>, outcome: string) {
+  assert.equal(result.receipt.decisions.find((entry: any) => entry.agentId === f.b.id)?.outcome, outcome);
+  const index = result.calls.findIndex(call => call.persona_id === f.b.id && call.purpose === "decision");
+  assert(index >= 0);
+  assert.equal(f.provider.calls[index].thinkingBudget, undefined, "decision never sends the Persona's answer-only Thinking setting");
+  assert.equal(JSON.parse(String(result.calls[index].manifest_json)).thinkingBudget, undefined);
+  assert.equal(result.calls.filter(call => call.persona_id === f.b.id && call.purpose === "subagent").length, 0);
+}
+
+function assertThinkingPlan(f: ReturnType<typeof fixture>, result: Awaited<ReturnType<ReturnType<typeof fixture>["execute"]>>, expected: "off" | "reused" | "generated") {
+  const plan = JSON.parse(String(f.app.db.prepare("SELECT plan_json FROM app_summary_plans WHERE run_id=? AND persona_id=?")
+    .get(result.accepted.runId, f.b.id)!.plan_json));
+  assert.equal(plan.mode, expected === "off" ? "off" : "auto");
+  assert.equal(result.receipt.summaries.find((entry: any) => entry.personaId === f.b.id)?.status, expected);
+  if (expected !== "off") assert.equal(plan.refs.length, 1);
+  for (const call of result.calls.filter(call => call.persona_id === f.b.id && ["decision", "answer"].includes(String(call.purpose))))
+    assert.deepEqual(JSON.parse(String(call.manifest_json)).summaries ?? [], plan.refs,
+      "B consumes its fixed plan without replacing or regenerating the summary after decision");
+}
+
+for (const bMode of ["off", "auto"] as const) for (const decision of ["IGNORE", "STAMP:ACK", "RESPOND"] as const) {
+  test(`MEM-3B F-02 unsupported answer Thinking is conditional on B ${decision} with summary ${bMode}`, async t => {
+    const f = thinkingFixture(t, { bMode, decision });
+    const result = await f.execute();
+    assertThinkingDecision(f, result, decision === "STAMP:ACK" ? "STAMP" : decision);
+    assertThinkingPlan(f, result, bMode === "auto" ? "reused" : "off");
+    assert.equal(result.calls.filter(call => call.persona_id === f.b.id && call.purpose === "answer").length, 0);
+    if (decision === "RESPOND") {
+      // Existing Generation validates every responding answer before sending any.
+      assert.equal(result.receipt.status, "FAILED");
+      assert.equal(result.receipt.errorCode, "THINKING_BUDGET_UNSUPPORTED");
+      assert.equal(result.receipt.results.length, 0);
+      assertUsage(f, result, ["summary", "decision"]);
+    } else {
+      assert.equal(result.receipt.status, "COMPLETED", JSON.stringify(result.receipt));
+      assert.equal(result.receipt.errorCode, undefined);
+      assert.deepEqual(result.receipt.results.map((message: any) => message.agentId), [f.persona.id]);
+      if (decision === "STAMP:ACK") assert.equal(result.receipt.reactions.find((entry: any) => entry.agentId === f.b.id)?.semantic, "ACK");
+      assertUsage(f, result, ["summary", "decision", "answer"]);
+    }
+    const sent = f.provider.calls.length;
+    await f.generation.execute(result.accepted.runId);
+    assert.equal(f.provider.calls.length, sent, "completed and failed runs never replay their paid calls");
+  });
+}
+
+for (const bMode of ["off", "auto"] as const) {
+  test(`MEM-3B F-02 short history ignores unused answer Thinking with B summary ${bMode}`, async t => {
+    const f = thinkingFixture(t, { bMode, messages: 4 });
+    const result = await f.execute();
+    assertCompletedIgnore(f, result);
+    assertThinkingDecision(f, result, "IGNORE");
+    assertUsage(f, result, ["decision", "answer"]);
+    if (bMode === "auto") assert.equal(result.receipt.summaries.find((entry: any) => entry.personaId === f.b.id)?.reason, "NO_ELIGIBLE_HISTORY");
+  });
+}
+
+for (const bMode of ["off", "auto"] as const) for (const decision of ["IGNORE", "STAMP:ACK", "RESPOND"] as const) {
+  test(`MEM-3B F-02 supported Thinking above answer output limit is conditional on B ${decision} with summary ${bMode}`, async t => {
+    const f = thinkingFixture(t, { bMode, decision, rejectThinking: false, limits: { maxOutputTokens: 64 } });
+    const result = await f.execute();
+    assertThinkingDecision(f, result, decision === "STAMP:ACK" ? "STAMP" : decision);
+    assertThinkingPlan(f, result, bMode === "auto" ? "reused" : "off");
+    assert.equal(result.calls.filter(call => call.persona_id === f.b.id && call.purpose === "answer").length, 0);
+    if (decision === "RESPOND") {
+      assert.equal(result.receipt.status, "FAILED");
+      assert.equal(result.receipt.errorCode, "THINKING_BUDGET_LIMIT");
+      assert.equal(result.receipt.results.length, 0);
+      assertUsage(f, result, ["summary", "decision"]);
+    } else {
+      assert.equal(result.receipt.status, "COMPLETED", JSON.stringify(result.receipt));
+      assert.equal(result.receipt.errorCode, undefined);
+      assert.deepEqual(result.receipt.results.map((message: any) => message.agentId), [f.persona.id]);
+      if (decision === "STAMP:ACK") assert.equal(result.receipt.reactions.find((entry: any) => entry.agentId === f.b.id)?.semantic, "ACK");
+      assertUsage(f, result, ["summary", "decision", "answer"]);
+    }
+  });
+}
+
+for (const bMode of ["off", "auto"] as const) for (const invalid of ["capability", "output limit"] as const) {
+  test(`MEM-3B F-02 explicit B rejects answer Thinking ${invalid} before optional spending with summary ${bMode}`, async t => {
+    const f = thinkingFixture(t, { bMode, rejectThinking: invalid === "capability",
+      limits: invalid === "output limit" ? { maxOutputTokens: 64 } : undefined });
+    const result = await f.execute({ type: "agent", agentIds: [f.persona.id, f.b.id] });
+    assert.equal(result.receipt.status, "FAILED");
+    assert.equal(result.receipt.errorCode, invalid === "capability" ? "THINKING_BUDGET_UNSUPPORTED" : "THINKING_BUDGET_LIMIT");
+    assert.equal(result.receipt.results.length, 0);
+    assert.equal(result.receipt.decisions.length, 0);
+    assertUsage(f, result, []);
+    assert.equal(f.app.db.prepare("SELECT count(*) n FROM app_rolling_summaries").get()!.n, 0);
+  });
+}
+
+for (const recipientKind of ["all", "group", "mention"] as const) {
+  test(`MEM-3B F-02 ${recipientKind} recipient keeps mandatory answer Thinking validation before summary`, async t => {
+    const f = thinkingFixture(t, { bMode: "auto" });
+    if (recipientKind === "group") {
+      const b = f.repository.getPersona(f.actor, f.room.id, f.b.id);
+      f.repository.updatePersona(f.actor, f.room.id, b.id, { expectedRevision: b.revision, groups: ["reviewers"] });
+    }
+    const recipient = recipientKind === "mention" ? { type: "auto" }
+      : recipientKind === "group" ? { type: "group", groupId: "reviewers" } : { type: "all" };
+    const accepted = f.accept(recipientKind === "mention" ? "@Persona B continue the public plan." : "Continue the public plan.", { recipient });
+    await f.generation.execute(accepted.runId);
+    const result = { accepted, receipt: f.generation.get(f.actor, f.room.id, accepted.runId), calls: f.calls(accepted.runId), manifest: f.manifest(accepted.runId) };
+    assert.equal(result.receipt.status, "FAILED");
+    assert.equal(result.receipt.errorCode, "THINKING_BUDGET_UNSUPPORTED");
+    assertUsage(f, result, []);
+  });
+}
+
+for (const aMode of ["off", "auto"] as const) for (const decision of ["IGNORE", "RESPOND"] as const) {
+  test(`MEM-3B F-02 valid positive Thinking survives B ${decision} with summaries ${aMode}`, async t => {
+    const f = thinkingFixture(t, { aMode, bMode: aMode, decision, rejectThinking: false });
+    const result = await f.execute();
+    assert.equal(result.receipt.status, "COMPLETED", JSON.stringify(result.receipt));
+    assertThinkingDecision(f, result, decision);
+    assertThinkingPlan(f, result, aMode === "auto" ? "reused" : "off");
+    const purposes = [...(aMode === "auto" ? ["summary"] : []), "decision", "answer", ...(decision === "RESPOND" ? ["answer"] : [])];
+    assertUsage(f, result, purposes);
+    const bAnswers = result.calls.map((call, index) => ({ call, index })).filter(({ call }) => call.persona_id === f.b.id && call.purpose === "answer");
+    assert.equal(bAnswers.length, decision === "RESPOND" ? 1 : 0);
+    for (const { call, index } of bAnswers) {
+      assert.equal(f.provider.calls[index].thinkingBudget, 128);
+      assert.equal(JSON.parse(String(call.manifest_json)).thinkingBudget, 128);
+    }
+    assert.equal(f.repository.getPersona(f.actor, f.room.id, f.b.id).thinkingBudget, 128);
+  });
+}
+
+test("MEM-3B F-02 undecided B can generate its own summary while answer Thinking exceeds its output limit", async t => {
+  const f = thinkingFixture(t, { aMode: "off", bMode: "auto", rejectThinking: false, limits: { maxOutputTokens: 64 } });
+  const result = await f.execute();
+  assertCompletedIgnore(f, result);
+  assertThinkingDecision(f, result, "IGNORE");
+  assertThinkingPlan(f, result, "generated");
+  assertUsage(f, result, ["summary", "decision", "answer"]);
+  assert.equal(result.calls.find(call => call.purpose === "summary")!.persona_id, f.b.id);
+  assert.equal(f.provider.calls[0].thinkingBudget, undefined, "summary does not send the unused answer Thinking setting");
+});
+
+test("MEM-3B F-02 insufficient summary budget falls back to raw decision without validating unused answer Thinking", async t => {
+  const f = thinkingFixture(t, { bMode: "auto", rejectThinking: false, limits: { maxOutputTokens: 64, maxCalls: 3 } });
+  const result = await f.execute();
+  assertCompletedIgnore(f, result);
+  assertThinkingDecision(f, result, "IGNORE");
+  assertUsage(f, result, ["decision", "answer"]);
+  assert(result.receipt.summaries.every((entry: any) => entry.reason === "SUMMARY_BUDGET_INSUFFICIENT"));
+  for (const call of f.provider.calls) assert(JSON.stringify(call.contents).includes("Public history 2."));
+});
+
+test("MEM-3B F-02 summary planning still rejects mandatory decision input above capacity", async t => {
+  const f = thinkingFixture(t, { aMode: "off", bMode: "auto", rejectThinking: false,
+    limits: { maxOutputTokens: 64, maxInputTokens: 1024 } });
+  const result = await f.execute();
+  assert.equal(result.receipt.status, "FAILED");
+  assert.equal(result.receipt.errorCode, "CONTEXT_LIMIT");
+  assertUsage(f, result, []);
+});
+
+test("MEM-3B F-02 late answer Thinking rejection preserves an already completed A answer and paid usage", async t => {
+  const f = thinkingFixture(t, { bMode: "auto", decision: "RESPOND", rejectThinking: false });
+  f.provider.validateThinkingBudget = (_model, budget) => {
+    if (budget && f.provider.calls.some(call => call.purpose === "answer")) throw new Error("Synthetic capability withdrawn after A answer");
+  };
+  const result = await f.execute();
+  assert.equal(result.receipt.status, "PARTIAL");
+  assert.equal(result.receipt.errorCode, "THINKING_BUDGET_UNSUPPORTED");
+  assert.deepEqual(result.receipt.results.map((entry: any) => entry.agentId), [f.persona.id]);
+  assertThinkingDecision(f, result, "RESPOND");
+  assertThinkingPlan(f, result, "reused");
+  assertUsage(f, result, ["summary", "decision", "answer"]);
+  assert.equal(result.calls.filter(call => call.persona_id === f.b.id && call.purpose === "answer").length, 0);
+  await f.generation.execute(result.accepted.runId);
+  assert.equal(f.provider.calls.length, 3);
+});
+
+test("MEM-3B F-02 size-only summary planning never authorizes an actual answer with invalid Thinking", async t => {
+  const f = thinkingFixture(t, { aMode: "off", bMode: "auto", rejectThinking: false, limits: { maxOutputTokens: 64 } });
+  const accepted = f.accept("Continue the public project plan.", { recipient: { type: "agent", agentIds: [f.persona.id] } });
+  const request = JSON.parse(String(f.app.db.prepare("SELECT request_json FROM app_generation_runs WHERE run_id=?").get(accepted.runId)!.request_json));
+  const binding = { ...request.inputBinding, recipient: request.recipient, runId: accepted.runId, requiresDecision: true };
+  const compiler = f.generation.compiler;
+  const prepared = await compiler.prepareSummary(f.actor, f.room.id, f.b.id, "synthetic", "synthetic", binding, "auto");
+  assert(prepared.candidate, "undecided B can estimate its answer size and prepare a decision summary");
+  assert.equal(prepared.candidate.context.manifest.purpose, "summary");
+  assert.equal(prepared.candidate.context.manifest.thinkingBudget, undefined);
+  assert.equal(f.provider.calls.length, 0, "planning grants no dispatch authority");
+  await assert.rejects(compiler.compile(f.actor, f.room.id, f.b.id, "answer", "synthetic", "synthetic", undefined,
+    binding, { omit: new Set(), allowOverLimit: true }), { code: "THINKING_BUDGET_LIMIT" });
+  await assert.rejects(compiler.prepareSummary(f.actor, f.room.id, f.b.id, "synthetic", "synthetic",
+    { ...binding, requiresDecision: false }, "auto"), { code: "THINKING_BUDGET_LIMIT" });
+  assert.equal(f.provider.calls.length, 0);
+});
+
+test("MEM-3B F-02 regeneration validates mandatory answer Thinking before optional summary", async t => {
+  const f = thinkingFixture(t, { aMode: "off", bMode: "off", decision: "RESPOND", rejectThinking: false });
+  const first = await f.execute({ type: "all" });
+  assert.equal(first.receipt.status, "COMPLETED");
+  assertUsage(f, first, ["answer", "answer"]);
+  const original = first.receipt.results.find((entry: any) => entry.agentId === f.b.id)!;
+  const b = f.repository.getPersona(f.actor, f.room.id, f.b.id);
+  f.repository.updatePersona(f.actor, f.room.id, b.id, { expectedRevision: b.revision, summaryMode: "auto" });
+  f.provider.validateThinkingBudget = (_model, budget) => { if (budget) throw new Error("unsupported"); };
+  const accepted = f.generation.regenerate(f.actor, f.room.id, original.id, { requestId: "f02-regenerate", expectedRevision: original.revision });
+  await f.generation.execute(accepted.runId);
+  const result = f.generation.get(f.actor, f.room.id, accepted.runId);
+  assert.equal(result.status, "FAILED");
+  assert.equal(result.errorCode, "THINKING_BUDGET_UNSUPPORTED");
+  assert.equal(result.callCount, 0);
+  assert.equal(result.usage.length, 0);
+  assert.equal(result.results.length, 0);
+  assert.equal(f.calls(accepted.runId).length, 0);
+  assert.equal(f.app.db.prepare("SELECT count(*) n FROM app_generation_receipts WHERE run_id=?").get(accepted.runId)!.n, 0);
+  assert.equal(f.provider.calls.length, 2, "regeneration does not add any summary or answer dispatch");
+  assert.equal(f.repository.getMessage(f.actor, f.room.id, original.id, original.revision).content, original.content);
+});

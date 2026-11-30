@@ -1114,18 +1114,26 @@ export class GenerationCoordinator {
   }
   private validateSummaryMandatorySettings(run: any, personas: any[]): void {
     const request = JSON.parse(run.request_json);
-    const check = (model: string, budget: number | undefined) => {
+    const check = (model: string, budget: number | undefined,
+      maxOutputTokens = this.limits.maxOutputTokens) => {
       if (!this.options.provider.supports(model)) throw new GenerationError("MODEL_NOT_ALLOWED");
+      if (budget !== undefined &&
+          (!Number.isSafeInteger(budget) || budget < 0 || budget > maxOutputTokens))
+        throw new GenerationError("THINKING_BUDGET_LIMIT", 409);
       try {
         if (this.options.provider.validateThinkingBudget) this.options.provider.validateThinkingBudget(model, budget);
         else if (budget !== undefined && budget > 0) throw new Error("unsupported");
       } catch { throw new GenerationError("THINKING_BUDGET_UNSUPPORTED", 409); }
     };
     for (const persona of personas) {
-      check(persona.model || this.options.defaultModel, persona.thinkingBudget);
+      const requiresDecision = this.requiresDecision(run, request, persona);
+      // Decision calls do not use answer Thinking. Validate it only when the
+      // answer is already mandatory; undecided answers still pass preflight later.
+      check(persona.model || this.options.defaultModel,
+        requiresDecision ? undefined : persona.thinkingBudget);
       // An undecided Persona may IGNORE or STAMP. Its unused workers must not
       // reject the turn; actual responders still pass the normal worker preflight.
-      if (this.requiresDecision(run, request, persona)) continue;
+      if (requiresDecision) continue;
       const workers = persona.subAgentPolicy?.mode === "fixed_serial"
         ? (persona.subAgents ?? []).filter((worker: any) => worker.isEnabled !== false) : [];
       if (workers.length > this.limits.maxSubAgents) throw new GenerationError("SUBAGENT_LIMIT");
@@ -1135,11 +1143,8 @@ export class GenerationCoordinator {
           throw new GenerationError("PROVIDER_NOT_ALLOWED");
         const maxOutputTokens = Math.min(this.limits.maxOutputTokens,
           worker.maxOutputTokens ?? this.limits.maxOutputTokens);
-        if (worker.thinkingBudget !== undefined &&
-            (!Number.isSafeInteger(worker.thinkingBudget) || worker.thinkingBudget < 0 ||
-             worker.thinkingBudget > maxOutputTokens))
-          throw new GenerationError("THINKING_BUDGET_LIMIT", 409);
-        check(worker.model || persona.model || this.options.defaultModel, worker.thinkingBudget);
+        check(worker.model || persona.model || this.options.defaultModel,
+          worker.thinkingBudget, maxOutputTokens);
       }
     }
   }
