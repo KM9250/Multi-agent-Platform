@@ -63,6 +63,8 @@ Summaryの祖先は、通常回答へ原文として送ったMessageとして記
 
 Hostは既存のGeneration入力・出力・総token・費用・期限上限を設定する。既定は圧縮offであるため、まず合成fixtureとBackup／Restoreを確認してから、対象RoomまたはPersonaでautoを有効にできる。利用不能理由や結果不明は生成詳細と既存台帳で確認する。問題のあるSummaryを直接DB編集で利用可能へ戻さず、原文・権限・Provider状態を修復する。同じSourceと生成設定の不明・不採用Callは、次ターンや通常の回答再生成だけではSummary再送しない。容量不足で応答保存も失敗した場合は、容量を回復してから既存の復旧処理を実行し、残存Intentを `OUTCOME_UNKNOWN` として整理する。復旧は再送許可ではない。
 
+標準 `app:serve` は `DEFAULT_GENERATION_LIMITS` を使用する。組込みHostは `GenerationCoordinator` の `limits` 引数でその内側の上限を指定できる。Summary専用の環境変数や別のProviderキーは追加しない。モデル許可は既存の `MAP_MODELS / MAP_DEFAULT_MODEL`、単価は `MAP_PRICING_VERSION / MAP_INPUT_MICROS_PER_MILLION / MAP_OUTPUT_MICROS_PER_MILLION` に従う。環境設定とTLS・秘密情報の配置は [既存運用手順](map-data-1-runbook.md#real-provider-and-tls-configuration) を引き継ぐ。
+
 ## SchemaとBackup／Restore
 
 App Schema 8は新規 `app_008_rolling_summary` migrationで導入し、migration 1〜7を変更しない。Provider用途CHECKを正規移行し、既存の外部キー・INDEX・Trigger・Receipt参照を保全する。Summary本体、全Source対応、使用Call対応、固定計画、状態を保存する。
@@ -70,6 +72,15 @@ App Schema 8は新規 `app_008_rolling_summary` migrationで導入し、migratio
 Backupはこれらとproducer Usage／Receipt、既存lineage進捗を含む。旧BackupはSummaryがないだけで不正とはしない。復元後に原文・Call・Receiptの整合を検査し、失効済み状態と使用済み本文を保持する。検索Index dumpは必須にしない。
 
 復元は既存の停止状態と明示resume手順に従う。資格情報・Vaultの設定とRestore reportを確認してから再開する。保存済みIntentからSummaryや回答の送信権限を再構成しない。元のBackupを保持し、移行済みDBを旧実装へ戻して開く運用はしない。
+
+Hostでアプリを停止し、`MAP_DATA_ROOT` を確認してから次を実行する。復元先は空の保護ディレクトリにする。
+
+```bash
+npm run app:admin -- backup --destination /absolute/protected/map-backup
+npm run app:admin -- restore --source /absolute/protected/map-backup --destination /absolute/protected/map-restored
+```
+
+復元先の `restore-report.json` とSummary証跡を確認し、既存の [password-resetとresume手順](map-data-1-runbook.md#backup-and-restore) に従って資格情報を再設定する。`npm run app:admin -- resume --root /absolute/protected/map-restored` 後も、旧Callの再送は行われない。Vaultの停止状態は既存のVault運用手順で別途確認する。
 
 ## 検証と後続工程
 

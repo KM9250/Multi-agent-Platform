@@ -152,3 +152,20 @@ for (const boundary of ["beforeIntentCommit", "afterProviderResponse"] as const)
     assert.equal(f.provider.calls.length, sent ? 2 : 1);
   });
 }
+
+test("MEM-3B B-09 deleting an original excludes the whole old Summary while preserving its evidence", async t => {
+  const f = summaryFixture({ messages: 30 }); t.after(f.close);
+  const first = await f.execute();
+  assert.equal(first.receipt.status, "COMPLETED", JSON.stringify(first.receipt));
+  const ref = first.manifest.summaries[0];
+  const original = ref.sources[1];
+  const body = f.app.db.prepare("SELECT body_json,body_digest FROM app_rolling_summaries WHERE summary_id=?").get(ref.summaryId)!;
+  f.repository.deleteMessage(f.actor, f.room.id, original.id, { expectedRevision: original.revision });
+  const next = await f.execute();
+  assert.equal(next.receipt.status, "COMPLETED", JSON.stringify(next.receipt));
+  assert(!next.manifest.summaries?.some((candidate: any) => candidate.summaryId === ref.summaryId));
+  assert(!next.manifest.messages.some((message: any) => message.id === original.id));
+  assert(next.manifest.summaries?.every((candidate: any) => candidate.sources.every((source: any) => source.id !== original.id)) ?? true);
+  assert.deepEqual(f.app.db.prepare("SELECT body_json,body_digest FROM app_rolling_summaries WHERE summary_id=?").get(ref.summaryId), body);
+  assert.equal(f.app.db.prepare("SELECT COUNT(*) n FROM app_rolling_summary_uses WHERE summary_id=?").get(ref.summaryId)!.n, 1);
+});
