@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { SUMMARY_CONTRACT, SUMMARY_CONTEXT_CONTRACT, SUMMARY_POLICY_VERSION, SUMMARY_PROMPT_VERSION, SUMMARY_FORMAT_VERSION, SUMMARY_ESTIMATOR_VERSION, type SummarySource, type SummaryRef, type SummaryGeneration } from "../../shared/summary-contracts.ts";
 import type { ContextPlan, ContextSource } from "../../shared/context-contracts.ts";
 import { parseCitation } from "../search/citation.ts";
 import { dateRange } from "../search/date.ts";
@@ -93,6 +95,51 @@ export function validateContextPlan(value: unknown): ContextPlan {
   return plan;
 }
 
+/** Validate every input dependency, including sources omitted from generated items. */
+export function validateSummarySources(value: unknown): SummarySource[] {
+  requireFact(Array.isArray(value) && value.length > 0 && value.length <= 16);
+  const messages = new Set<string>(), segments = new Set<string>();
+  let seq = 0;
+  for (const source of value) {
+    object(source, ["id", "revision", "revisionId", "seq", "recordedAt", "segments", "speaker"]);
+    requireFact(isText(source.id) && !messages.has(source.id) && integer(source.revision, 1) &&
+      isText(source.revisionId) && integer(source.seq, seq + 1) && Number.isSafeInteger(source.recordedAt));
+    messages.add(source.id); seq = source.seq;
+    requireFact(Array.isArray(source.segments) && source.segments.length > 0 && source.segments.length <= 16);
+    for (const segment of source.segments) {
+      object(segment, ["id", "digest", "channel"]);
+      requireFact(isText(segment.id) && !segments.has(segment.id) && digest(segment.digest) &&
+        ["public_message", "shared_summary"].includes(segment.channel));
+      segments.add(segment.id);
+    }
+    if (source.speaker !== undefined) {
+      object(source.speaker, ["kind", "personaId", "name", "revision"]);
+      requireFact(["human", "persona"].includes(source.speaker.kind) &&
+        (source.speaker.personaId === undefined || isText(source.speaker.personaId)) &&
+        (source.speaker.name === undefined || typeof source.speaker.name === "string" && source.speaker.name.length <= 1024) &&
+        (source.speaker.revision === undefined || integer(source.speaker.revision, 1)));
+    }
+  }
+  return value as SummarySource[];
+}
+const sourcesDigest = (sources: SummarySource[]) => createHash("sha256").update(stable(sources)).digest("hex");
+export function validateSummaryRef(value: unknown): SummaryRef {
+  const ref = value as SummaryRef;
+  object(ref, ["summaryId", "version", "digest", "sourceDigest", "producerCallId", "sources"]);
+  requireFact(isText(ref.summaryId) && integer(ref.version, 1) && digest(ref.digest) && digest(ref.sourceDigest) && isText(ref.producerCallId));
+  requireFact(sourcesDigest(validateSummarySources(ref.sources)) === ref.sourceDigest);
+  return ref;
+}
+export function validateSummaryGeneration(value: unknown): SummaryGeneration {
+  const generation = value as SummaryGeneration;
+  object(generation, ["sources", "sourceDigest", "settingsDigest", "policyVersion", "promptVersion", "formatVersion", "estimatorVersion"]);
+  requireFact(generation.policyVersion === SUMMARY_POLICY_VERSION && generation.promptVersion === SUMMARY_PROMPT_VERSION &&
+    generation.formatVersion === SUMMARY_FORMAT_VERSION && generation.estimatorVersion === SUMMARY_ESTIMATOR_VERSION &&
+    digest(generation.sourceDigest) && digest(generation.settingsDigest));
+  requireFact(sourcesDigest(validateSummarySources(generation.sources)) === generation.sourceDigest);
+  return generation;
+}
+
 /** Read released DATA-1 manifests unchanged; an unknown contract is never an empty dependency set. */
 export function readContextManifest(value: unknown): ContextManifest {
   try {
@@ -102,11 +149,11 @@ export function readContextManifest(value: unknown): ContextManifest {
     }
     safeInput(value);
     const manifest = value as ContextManifest;
-    object(manifest, ["contract", "roomId", "roomRevision", "personaId", "personaRevision", "messages", "attachments", "purpose", "audience", "provider", "model", "aclRevision", "estimatedInputTokens", "maxOutputTokens", "thinkingBudget", "retrieval", "payloadDigest"]);
-    requireFact(["MAP-DATA-1:SERVER_CONVERSATION:1", "MAP-MEM-3:CONTEXT:1"].includes(manifest.contract));
+    object(manifest, ["contract", "roomId", "roomRevision", "personaId", "personaRevision", "messages", "attachments", "purpose", "audience", "provider", "model", "aclRevision", "estimatedInputTokens", "maxOutputTokens", "thinkingBudget", "retrieval", "payloadDigest", "summaries", "summaryGeneration"]);
+    requireFact(["MAP-DATA-1:SERVER_CONVERSATION:1", "MAP-MEM-3:CONTEXT:1", SUMMARY_CONTEXT_CONTRACT, SUMMARY_CONTRACT].includes(manifest.contract));
     requireFact([manifest.roomId, manifest.personaId, manifest.provider, manifest.model].every(item => isText(item)));
     requireFact(integer(manifest.roomRevision, 1) && integer(manifest.personaRevision, 1) && integer(manifest.aclRevision, 1) && integer(manifest.estimatedInputTokens) && integer(manifest.maxOutputTokens, 1));
-    requireFact(["decision", "answer", "memory", "subagent"].includes(manifest.purpose) && ["room", "private"].includes(manifest.audience));
+    requireFact(["decision", "answer", "memory", "subagent", "summary"].includes(manifest.purpose) && ["room", "private"].includes(manifest.audience));
     requireFact(manifest.thinkingBudget === undefined || integer(manifest.thinkingBudget, 0, manifest.maxOutputTokens));
     requireFact(Array.isArray(manifest.messages) && manifest.messages.length <= 103 && Array.isArray(manifest.attachments) && manifest.attachments.length <= 1616);
     for (const message of manifest.messages) {
@@ -120,12 +167,51 @@ export function readContextManifest(value: unknown): ContextManifest {
       }
     }
     for (const attachment of manifest.attachments) { object(attachment, ["id", "digest"]); requireFact(isText(attachment.id) && digest(attachment.digest)); }
-    if (manifest.contract === "MAP-DATA-1:SERVER_CONVERSATION:1") requireFact(manifest.retrieval === undefined && manifest.payloadDigest === undefined);
-    else {
+    const validateRetrieval = () => {
       const plan = validateContextPlan(manifest.retrieval);
       requireFact(manifest.purpose === "answer" && manifest.audience === "room" && digest(manifest.payloadDigest) &&
         plan.roomId === manifest.roomId && plan.consumerPersonaId === manifest.personaId && plan.roomRevision === manifest.roomRevision &&
         plan.personaRevision === manifest.personaRevision && plan.provider === manifest.provider && plan.model === manifest.model && plan.aclRevision === manifest.aclRevision);
+    };
+    if (manifest.contract === "MAP-DATA-1:SERVER_CONVERSATION:1") {
+      requireFact(manifest.retrieval === undefined && manifest.payloadDigest === undefined &&
+        manifest.summaries === undefined && manifest.summaryGeneration === undefined && manifest.purpose !== "summary");
+    } else if (manifest.contract === "MAP-MEM-3:CONTEXT:1") {
+      requireFact(manifest.summaries === undefined && manifest.summaryGeneration === undefined);
+      validateRetrieval();
+    } else if (manifest.contract === SUMMARY_CONTEXT_CONTRACT) {
+      requireFact(["decision", "subagent", "answer"].includes(manifest.purpose) && manifest.summaryGeneration === undefined &&
+        digest(manifest.payloadDigest) && Array.isArray(manifest.summaries) && manifest.summaries.length > 0 && manifest.summaries.length <= 4);
+      const summaryIds = new Set<string>(), sourceIds = new Set<string>(), segmentIds = new Set<string>(), sourceSequences = new Set<number>();
+      for (const message of manifest.messages) {
+        requireFact(!sourceIds.has(message.id)); sourceIds.add(message.id);
+        for (const segment of message.segments) { requireFact(!segmentIds.has(segment.id)); segmentIds.add(segment.id); }
+      }
+      for (const ref of manifest.summaries) {
+        validateSummaryRef(ref);
+        requireFact(!summaryIds.has(ref.summaryId)); summaryIds.add(ref.summaryId);
+        for (const source of ref.sources) {
+          requireFact(!sourceIds.has(source.id) && !sourceSequences.has(source.seq));
+          sourceIds.add(source.id); sourceSequences.add(source.seq);
+          for (const segment of source.segments) { requireFact(!segmentIds.has(segment.id)); segmentIds.add(segment.id); }
+        }
+      }
+      if (manifest.retrieval !== undefined) validateRetrieval();
+    } else {
+      requireFact(manifest.purpose === "summary" && manifest.audience === "room" && manifest.retrieval === undefined &&
+        manifest.summaries === undefined && manifest.attachments.length === 0 && digest(manifest.payloadDigest) &&
+        manifest.maxOutputTokens <= 1024 && manifest.estimatedInputTokens <= 8192 && manifest.thinkingBudget === undefined);
+      const generation = validateSummaryGeneration(manifest.summaryGeneration);
+      requireFact(generation.settingsDigest === createHash("sha256").update(stable({
+        policyVersion: generation.policyVersion, promptVersion: generation.promptVersion,
+        formatVersion: generation.formatVersion, estimatorVersion: generation.estimatorVersion,
+        maxOutputTokens: manifest.maxOutputTokens, provider: manifest.provider, model: manifest.model,
+      })).digest("hex"));
+      requireFact(stable(manifest.messages) === stable(generation.sources.map(source => ({
+        id: source.id, revision: source.revision, revisionId: source.revisionId,
+        segments: source.segments.map(({ id, digest }) => ({ id, digest })),
+        ...(source.speaker ? { speaker: source.speaker } : {}),
+      }))));
     }
     return manifest;
   } catch (error) {

@@ -23,6 +23,7 @@ interface RoomModalProps {
     systemInstruction: string,
     internalStateSettings: InternalStateSettings,
     contextMode: ContextMode,
+    summaryMode: "off" | "auto",
   ) => void | boolean | Promise<void | boolean>;
   editingRoom?: Room | null;
 }
@@ -34,6 +35,7 @@ const RoomModal: React.FC<RoomModalProps> = ({
   editingRoom,
 }) => {
   const [contextMode, setContextMode] = useState<ContextMode>("auto");
+  const [summaryMode, setSummaryMode] = useState<"off" | "auto">("off");
   const [title, setTitle] = useState("");
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState(false);
@@ -47,6 +49,7 @@ const RoomModal: React.FC<RoomModalProps> = ({
     if (isOpen) {
       if (editingRoom) {
         setContextMode(editingRoom.contextMode ?? "auto");
+        setSummaryMode(editingRoom.summaryMode ?? "off");
         setTitle(editingRoom.title);
         setDescription(editingRoom.description);
         setSystemInstruction(editingRoom.systemInstruction || "");
@@ -57,6 +60,7 @@ const RoomModal: React.FC<RoomModalProps> = ({
         });
       } else {
         setContextMode("auto");
+        setSummaryMode("off");
         setTitle("");
         setDescription("");
         setSystemInstruction("");
@@ -80,6 +84,7 @@ const RoomModal: React.FC<RoomModalProps> = ({
             systemInstruction,
             internalStateSettings,
             contextMode,
+            summaryMode,
           )) !== false
         )
           onClose();
@@ -208,6 +213,16 @@ const RoomModal: React.FC<RoomModalProps> = ({
                 className="mt-2 block w-full bg-zinc-800 rounded p-2">
                 <ContextModeOptions />
               </select>
+            </label>
+            <label className="block text-sm text-zinc-300">
+              会話履歴の圧縮
+              <select aria-label="Room summary mode" value={summaryMode}
+                onChange={event => setSummaryMode(event.target.value as "off" | "auto")}
+                className="mt-2 block w-full bg-zinc-800 rounded p-2">
+                <option value="off">OFF — 原文を使用</option>
+                <option value="auto">自動 — 長い履歴を要約</option>
+              </select>
+              <span className="mt-1 block text-xs text-zinc-500">原文を保存したまま履歴を圧縮します。要約生成には追加の費用が発生する場合があります。</span>
             </label>
             <div>
               <label className="block text-sm font-medium text-zinc-300 mb-3 flex items-center gap-2">

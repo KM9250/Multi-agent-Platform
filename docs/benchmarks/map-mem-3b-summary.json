@@ -1,0 +1,524 @@
+{
+  "kind": "MEM-3B synthetic summary generation/reuse/invalidation with authenticated loopback HTTP",
+  "node": "v24.19.0",
+  "platform": "linux",
+  "seededMessages": 30,
+  "messageBodyCharacters": 1050,
+  "phases": [
+    {
+      "phase": "generate",
+      "durationMs": 490.1005190000001,
+      "additionalProviderCalls": 2,
+      "summaryCalls": 1,
+      "inputTokens": {
+        "uncompressedEstimate": 13401,
+        "compressedEstimate": 7093,
+        "estimatedReduction": 6308
+      },
+      "calls": [
+        {
+          "purpose": "summary",
+          "state": "COMPLETED",
+          "reservedInputTokens": 6768,
+          "reservedOutputTokens": 1024,
+          "usage": {
+            "completeness": "COMPLETE",
+            "inputTokens": 6768,
+            "outputTokens": 46,
+            "semantics": "synthetic UTF-8 bytes / 3; not provider tokenization or billing",
+            "totalTokens": 6814
+          },
+          "reservedCostMicros": 8816,
+          "syntheticActualCostMicros": 6860
+        },
+        {
+          "purpose": "answer",
+          "state": "COMPLETED",
+          "reservedInputTokens": 7093,
+          "reservedOutputTokens": 2048,
+          "usage": {
+            "completeness": "COMPLETE",
+            "inputTokens": 7093,
+            "outputTokens": 8,
+            "semantics": "synthetic UTF-8 bytes / 3; not provider tokenization or billing",
+            "totalTokens": 7101
+          },
+          "reservedCostMicros": 11189,
+          "syntheticActualCostMicros": 7109
+        }
+      ],
+      "budget": {
+        "calls": 2,
+        "providerCalls": 2,
+        "searchCalls": 0,
+        "answerHolds": 0,
+        "tokens": 13915,
+        "costMicros": 13969
+      },
+      "summaryDiagnostics": [
+        {
+          "personaId": "9ed29287-74f8-4eb7-b9ee-0a586f67230e",
+          "mode": "auto",
+          "status": "generated",
+          "sources": [
+            {
+              "summaryId": "857157c3-6844-4a14-8e7b-5483a969bae6",
+              "version": 1,
+              "producerCallId": "e7a69b28-5099-4fdf-87b4-70954acbeb71",
+              "firstSeq": 2,
+              "lastSeq": 17,
+              "messages": [
+                {
+                  "id": "fbbab681-75cd-4382-aec5-8fcaa1597e0c",
+                  "revision": 1
+                },
+                {
+                  "id": "741664db-52bc-483c-8251-5a6cca088fe4",
+                  "revision": 1
+                },
+                {
+                  "id": "f187c598-cb0a-4283-84d2-a5e91fd3dbd0",
+                  "revision": 1
+                },
+                {
+                  "id": "00532c1a-b11d-4041-9e5e-05aa45222f4f",
+                  "revision": 1
+                },
+                {
+                  "id": "c3ef93d2-eee3-4e45-ac1e-dfbcd286dcbc",
+                  "revision": 1
+                },
+                {
+                  "id": "8edc7e72-a6bb-46ed-ad0a-e2625e9588c6",
+                  "revision": 1
+                },
+                {
+                  "id": "a60c3b22-5142-4e38-9e97-5ee1ebc7385d",
+                  "revision": 1
+                },
+                {
+                  "id": "7a928bf3-ca83-4f9e-bc04-f4b800224289",
+                  "revision": 1
+                },
+                {
+                  "id": "1b740b0f-fc61-4f4c-abf1-c4de3b7ebb66",
+                  "revision": 1
+                },
+                {
+                  "id": "e22931f1-8f76-487b-80ec-b45746472059",
+                  "revision": 1
+                },
+                {
+                  "id": "bcdb5fe2-3c61-45f2-8ca2-09e506adcdc9",
+                  "revision": 1
+                },
+                {
+                  "id": "2b96b878-082b-423d-8881-e3a5bca00535",
+                  "revision": 1
+                },
+                {
+                  "id": "6ab54ec7-19b3-429b-83c4-ca484d3a95f4",
+                  "revision": 1
+                },
+                {
+                  "id": "4c788863-3eb0-43d5-94fb-532a204c073a",
+                  "revision": 1
+                },
+                {
+                  "id": "05dd974f-c606-4fc5-981a-ec61be76fbb9",
+                  "revision": 1
+                },
+                {
+                  "id": "c0531d2b-5fe3-45ce-b011-dfdf16795a75",
+                  "revision": 1
+                }
+              ],
+              "messageIds": [
+                "fbbab681-75cd-4382-aec5-8fcaa1597e0c",
+                "741664db-52bc-483c-8251-5a6cca088fe4",
+                "f187c598-cb0a-4283-84d2-a5e91fd3dbd0",
+                "00532c1a-b11d-4041-9e5e-05aa45222f4f",
+                "c3ef93d2-eee3-4e45-ac1e-dfbcd286dcbc",
+                "8edc7e72-a6bb-46ed-ad0a-e2625e9588c6",
+                "a60c3b22-5142-4e38-9e97-5ee1ebc7385d",
+                "7a928bf3-ca83-4f9e-bc04-f4b800224289",
+                "1b740b0f-fc61-4f4c-abf1-c4de3b7ebb66",
+                "e22931f1-8f76-487b-80ec-b45746472059",
+                "bcdb5fe2-3c61-45f2-8ca2-09e506adcdc9",
+                "2b96b878-082b-423d-8881-e3a5bca00535",
+                "6ab54ec7-19b3-429b-83c4-ca484d3a95f4",
+                "4c788863-3eb0-43d5-94fb-532a204c073a",
+                "05dd974f-c606-4fc5-981a-ec61be76fbb9",
+                "c0531d2b-5fe3-45ce-b011-dfdf16795a75"
+              ],
+              "producerUsage": {
+                "state": "COMPLETED",
+                "completeness": "COMPLETE",
+                "usage": {
+                  "completeness": "COMPLETE",
+                  "inputTokens": 6768,
+                  "outputTokens": 46,
+                  "semantics": "synthetic UTF-8 bytes / 3; not provider tokenization or billing",
+                  "totalTokens": 6814
+                },
+                "reservedInputTokens": 6768,
+                "reservedOutputTokens": 1024,
+                "reservedCostMicros": 8816,
+                "actualCostMicros": 6860
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "reuse",
+      "durationMs": 316.29898200000025,
+      "additionalProviderCalls": 1,
+      "summaryCalls": 0,
+      "inputTokens": {
+        "uncompressedEstimate": 13622,
+        "compressedEstimate": 7314,
+        "estimatedReduction": 6308
+      },
+      "calls": [
+        {
+          "purpose": "answer",
+          "state": "COMPLETED",
+          "reservedInputTokens": 7314,
+          "reservedOutputTokens": 2048,
+          "usage": {
+            "completeness": "COMPLETE",
+            "inputTokens": 7314,
+            "outputTokens": 8,
+            "semantics": "synthetic UTF-8 bytes / 3; not provider tokenization or billing",
+            "totalTokens": 7322
+          },
+          "reservedCostMicros": 11410,
+          "syntheticActualCostMicros": 7330
+        }
+      ],
+      "budget": {
+        "calls": 1,
+        "providerCalls": 1,
+        "searchCalls": 0,
+        "answerHolds": 0,
+        "tokens": 7322,
+        "costMicros": 7330
+      },
+      "summaryDiagnostics": [
+        {
+          "personaId": "9ed29287-74f8-4eb7-b9ee-0a586f67230e",
+          "mode": "auto",
+          "status": "reused",
+          "reason": "SUMMARY_REUSED",
+          "sources": [
+            {
+              "summaryId": "857157c3-6844-4a14-8e7b-5483a969bae6",
+              "version": 1,
+              "producerCallId": "e7a69b28-5099-4fdf-87b4-70954acbeb71",
+              "firstSeq": 2,
+              "lastSeq": 17,
+              "messages": [
+                {
+                  "id": "fbbab681-75cd-4382-aec5-8fcaa1597e0c",
+                  "revision": 1
+                },
+                {
+                  "id": "741664db-52bc-483c-8251-5a6cca088fe4",
+                  "revision": 1
+                },
+                {
+                  "id": "f187c598-cb0a-4283-84d2-a5e91fd3dbd0",
+                  "revision": 1
+                },
+                {
+                  "id": "00532c1a-b11d-4041-9e5e-05aa45222f4f",
+                  "revision": 1
+                },
+                {
+                  "id": "c3ef93d2-eee3-4e45-ac1e-dfbcd286dcbc",
+                  "revision": 1
+                },
+                {
+                  "id": "8edc7e72-a6bb-46ed-ad0a-e2625e9588c6",
+                  "revision": 1
+                },
+                {
+                  "id": "a60c3b22-5142-4e38-9e97-5ee1ebc7385d",
+                  "revision": 1
+                },
+                {
+                  "id": "7a928bf3-ca83-4f9e-bc04-f4b800224289",
+                  "revision": 1
+                },
+                {
+                  "id": "1b740b0f-fc61-4f4c-abf1-c4de3b7ebb66",
+                  "revision": 1
+                },
+                {
+                  "id": "e22931f1-8f76-487b-80ec-b45746472059",
+                  "revision": 1
+                },
+                {
+                  "id": "bcdb5fe2-3c61-45f2-8ca2-09e506adcdc9",
+                  "revision": 1
+                },
+                {
+                  "id": "2b96b878-082b-423d-8881-e3a5bca00535",
+                  "revision": 1
+                },
+                {
+                  "id": "6ab54ec7-19b3-429b-83c4-ca484d3a95f4",
+                  "revision": 1
+                },
+                {
+                  "id": "4c788863-3eb0-43d5-94fb-532a204c073a",
+                  "revision": 1
+                },
+                {
+                  "id": "05dd974f-c606-4fc5-981a-ec61be76fbb9",
+                  "revision": 1
+                },
+                {
+                  "id": "c0531d2b-5fe3-45ce-b011-dfdf16795a75",
+                  "revision": 1
+                }
+              ],
+              "messageIds": [
+                "fbbab681-75cd-4382-aec5-8fcaa1597e0c",
+                "741664db-52bc-483c-8251-5a6cca088fe4",
+                "f187c598-cb0a-4283-84d2-a5e91fd3dbd0",
+                "00532c1a-b11d-4041-9e5e-05aa45222f4f",
+                "c3ef93d2-eee3-4e45-ac1e-dfbcd286dcbc",
+                "8edc7e72-a6bb-46ed-ad0a-e2625e9588c6",
+                "a60c3b22-5142-4e38-9e97-5ee1ebc7385d",
+                "7a928bf3-ca83-4f9e-bc04-f4b800224289",
+                "1b740b0f-fc61-4f4c-abf1-c4de3b7ebb66",
+                "e22931f1-8f76-487b-80ec-b45746472059",
+                "bcdb5fe2-3c61-45f2-8ca2-09e506adcdc9",
+                "2b96b878-082b-423d-8881-e3a5bca00535",
+                "6ab54ec7-19b3-429b-83c4-ca484d3a95f4",
+                "4c788863-3eb0-43d5-94fb-532a204c073a",
+                "05dd974f-c606-4fc5-981a-ec61be76fbb9",
+                "c0531d2b-5fe3-45ce-b011-dfdf16795a75"
+              ],
+              "producerUsage": {
+                "state": "COMPLETED",
+                "completeness": "COMPLETE",
+                "usage": {
+                  "completeness": "COMPLETE",
+                  "inputTokens": 6768,
+                  "outputTokens": 46,
+                  "semantics": "synthetic UTF-8 bytes / 3; not provider tokenization or billing",
+                  "totalTokens": 6814
+                },
+                "reservedInputTokens": 6768,
+                "reservedOutputTokens": 1024,
+                "reservedCostMicros": 8816,
+                "actualCostMicros": 6860
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "invalidate-and-replan",
+      "durationMs": 454.65132200000016,
+      "additionalProviderCalls": 2,
+      "summaryCalls": 1,
+      "inputTokens": {
+        "uncompressedEstimate": 13868,
+        "compressedEstimate": 7535,
+        "estimatedReduction": 6333
+      },
+      "calls": [
+        {
+          "purpose": "summary",
+          "state": "COMPLETED",
+          "reservedInputTokens": 6794,
+          "reservedOutputTokens": 1024,
+          "usage": {
+            "completeness": "COMPLETE",
+            "inputTokens": 6794,
+            "outputTokens": 46,
+            "semantics": "synthetic UTF-8 bytes / 3; not provider tokenization or billing",
+            "totalTokens": 6840
+          },
+          "reservedCostMicros": 8842,
+          "syntheticActualCostMicros": 6886
+        },
+        {
+          "purpose": "answer",
+          "state": "COMPLETED",
+          "reservedInputTokens": 7535,
+          "reservedOutputTokens": 2048,
+          "usage": {
+            "completeness": "COMPLETE",
+            "inputTokens": 7535,
+            "outputTokens": 8,
+            "semantics": "synthetic UTF-8 bytes / 3; not provider tokenization or billing",
+            "totalTokens": 7543
+          },
+          "reservedCostMicros": 11631,
+          "syntheticActualCostMicros": 7551
+        }
+      ],
+      "budget": {
+        "calls": 2,
+        "providerCalls": 2,
+        "searchCalls": 0,
+        "answerHolds": 0,
+        "tokens": 14383,
+        "costMicros": 14437
+      },
+      "summaryDiagnostics": [
+        {
+          "personaId": "9ed29287-74f8-4eb7-b9ee-0a586f67230e",
+          "mode": "auto",
+          "status": "generated",
+          "sources": [
+            {
+              "summaryId": "76b75ea9-2182-4cab-b5b7-4122b6abe029",
+              "version": 1,
+              "producerCallId": "919967be-8ee6-4422-aee9-ee7b6bfa6ef7",
+              "firstSeq": 2,
+              "lastSeq": 17,
+              "messages": [
+                {
+                  "id": "fbbab681-75cd-4382-aec5-8fcaa1597e0c",
+                  "revision": 1
+                },
+                {
+                  "id": "741664db-52bc-483c-8251-5a6cca088fe4",
+                  "revision": 2
+                },
+                {
+                  "id": "f187c598-cb0a-4283-84d2-a5e91fd3dbd0",
+                  "revision": 1
+                },
+                {
+                  "id": "00532c1a-b11d-4041-9e5e-05aa45222f4f",
+                  "revision": 1
+                },
+                {
+                  "id": "c3ef93d2-eee3-4e45-ac1e-dfbcd286dcbc",
+                  "revision": 1
+                },
+                {
+                  "id": "8edc7e72-a6bb-46ed-ad0a-e2625e9588c6",
+                  "revision": 1
+                },
+                {
+                  "id": "a60c3b22-5142-4e38-9e97-5ee1ebc7385d",
+                  "revision": 1
+                },
+                {
+                  "id": "7a928bf3-ca83-4f9e-bc04-f4b800224289",
+                  "revision": 1
+                },
+                {
+                  "id": "1b740b0f-fc61-4f4c-abf1-c4de3b7ebb66",
+                  "revision": 1
+                },
+                {
+                  "id": "e22931f1-8f76-487b-80ec-b45746472059",
+                  "revision": 1
+                },
+                {
+                  "id": "bcdb5fe2-3c61-45f2-8ca2-09e506adcdc9",
+                  "revision": 1
+                },
+                {
+                  "id": "2b96b878-082b-423d-8881-e3a5bca00535",
+                  "revision": 1
+                },
+                {
+                  "id": "6ab54ec7-19b3-429b-83c4-ca484d3a95f4",
+                  "revision": 1
+                },
+                {
+                  "id": "4c788863-3eb0-43d5-94fb-532a204c073a",
+                  "revision": 1
+                },
+                {
+                  "id": "05dd974f-c606-4fc5-981a-ec61be76fbb9",
+                  "revision": 1
+                },
+                {
+                  "id": "c0531d2b-5fe3-45ce-b011-dfdf16795a75",
+                  "revision": 1
+                }
+              ],
+              "messageIds": [
+                "fbbab681-75cd-4382-aec5-8fcaa1597e0c",
+                "741664db-52bc-483c-8251-5a6cca088fe4",
+                "f187c598-cb0a-4283-84d2-a5e91fd3dbd0",
+                "00532c1a-b11d-4041-9e5e-05aa45222f4f",
+                "c3ef93d2-eee3-4e45-ac1e-dfbcd286dcbc",
+                "8edc7e72-a6bb-46ed-ad0a-e2625e9588c6",
+                "a60c3b22-5142-4e38-9e97-5ee1ebc7385d",
+                "7a928bf3-ca83-4f9e-bc04-f4b800224289",
+                "1b740b0f-fc61-4f4c-abf1-c4de3b7ebb66",
+                "e22931f1-8f76-487b-80ec-b45746472059",
+                "bcdb5fe2-3c61-45f2-8ca2-09e506adcdc9",
+                "2b96b878-082b-423d-8881-e3a5bca00535",
+                "6ab54ec7-19b3-429b-83c4-ca484d3a95f4",
+                "4c788863-3eb0-43d5-94fb-532a204c073a",
+                "05dd974f-c606-4fc5-981a-ec61be76fbb9",
+                "c0531d2b-5fe3-45ce-b011-dfdf16795a75"
+              ],
+              "producerUsage": {
+                "state": "COMPLETED",
+                "completeness": "COMPLETE",
+                "usage": {
+                  "completeness": "COMPLETE",
+                  "inputTokens": 6794,
+                  "outputTokens": 46,
+                  "semantics": "synthetic UTF-8 bytes / 3; not provider tokenization or billing",
+                  "totalTokens": 6840
+                },
+                "reservedInputTokens": 6794,
+                "reservedOutputTokens": 1024,
+                "reservedCostMicros": 8842,
+                "actualCostMicros": 6886
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceCorrectionMs": 1.9199250000001484,
+  "sourceInvalidationAndNextRunMs": 454.65132200000016,
+  "synchronousStatementCalls": {
+    "count": 37800,
+    "p50Ms": 0.008964000000105443,
+    "p95Ms": 0.05788700000039171,
+    "maxMs": 4.131800999999996
+  },
+  "synchronousTransactions": {
+    "count": 135,
+    "p50Ms": 0.6279840000001968,
+    "p95Ms": 7.661335999999665,
+    "maxMs": 21.517942999999832
+  },
+  "httpReads": {
+    "count": 13,
+    "p50Ms": 68.62404199999992,
+    "p95Ms": 220.1204630000002,
+    "maxMs": 220.1204630000002
+  },
+  "eventLoop": {
+    "p95Ms": 57.245695,
+    "maxMs": 147.455999
+  },
+  "realExternalProviderCalls": 0,
+  "realProviderUsage": null,
+  "actualProviderBill": null,
+  "limitations": "One local synthetic sample; statement/transaction durations include instrumentation overhead. Usage and cost are deterministic synthetic counters and tariffs. No semantic-quality, actual-tokenizer, invoice, or target-device latency claim.",
+  "implementationHead": "ad3a765d1aac80f24b855dfdce4a4283207eb677",
+  "measuredDate": "2026-11-30",
+  "conditions": "Sequential benchmark execution; full unit and browser suites were idle during measurement."
+}

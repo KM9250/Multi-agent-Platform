@@ -34,6 +34,7 @@ import {
 } from "../memory/vault.ts";
 import { memoryRecordsDigest, summarizeRows } from "./memory-ledger.ts";
 import { parseMemoryMarkdown } from "../memory/markdown.ts";
+import { verifySummaryIntegrity } from "./summary-integrity.ts";
 import { readContextManifest } from "../generation/context-manifest.ts";
 
 type BackupAttachment = {
@@ -82,7 +83,7 @@ type ManifestHeader = {
 };
 type SnapshotManifest = ManifestHeader & {
   schema: "MAP-MEM-1:BACKUP:3";
-  appSchema: 2 | 3 | 4 | 5 | 6 | 7;
+  appSchema: 2 | 3 | 4 | 5 | 6 | 7 | 8;
   attachments: Inventory;
   memory: MemoryInventory;
 };
@@ -332,7 +333,7 @@ async function semanticIntegrity(db: DatabaseSync): Promise<void> {
       if (manifest.roomId !== call.room_id || manifest.personaId !== call.persona_id
         || manifest.purpose !== call.purpose || manifest.provider !== call.provider || manifest.model !== call.model)
         throw new OperationError("BACKUP_CONTEXT_MANIFEST_INVALID", 409);
-      if (manifest.contract === CONTEXT_CONTRACT) {
+      if (manifest.retrieval) {
         const plan = manifest.retrieval!;
         let accepted: any;
         try { accepted = JSON.parse(String(call.request_json)); } catch {
@@ -396,6 +397,7 @@ async function semanticIntegrity(db: DatabaseSync): Promise<void> {
       if (++checked % 256 === 0) await pause();
     }
   }
+  await verifySummaryIntegrity(db);
 }
 async function readProtectedJson(path: string): Promise<any> {
   assertSafePath(path, "file");
@@ -505,6 +507,23 @@ async function contextControlDigest(db: DatabaseSync): Promise<string> {
     ["app_turns", "workspace_id,room_id,turn_id"],
   ]) parts.push(await orderedDigest(db, `SELECT * FROM ${table} ORDER BY ${order}`));
   return hash(json(parts));
+}
+// Keep this independent of released context/Memory digests for paused pre-Schema-8 restores.
+async function summaryControlDigest(db: DatabaseSync): Promise<string> {
+  const parts: string[] = [];
+  for (const [table, order] of [
+    ["app_rolling_summaries", "workspace_id,room_id,summary_id,version"],
+    ["app_rolling_summary_sources", "workspace_id,room_id,summary_id,version,ordinal"],
+    ["app_rolling_summary_uses", "workspace_id,room_id,call_id,summary_id,version"],
+    ["app_summary_plans", "workspace_id,room_id,run_id,persona_id"],
+    ["app_summary_lineage_work", "proof_id"],
+    ["app_summary_lineage_items", "proof_id,kind,item_id"],
+  ]) parts.push(await orderedDigest(db, `SELECT * FROM ${table} ORDER BY ${order}`));
+  return hash(json(parts));
+}
+function hasSummaryRecords(db: DatabaseSync): boolean {
+  return ["app_rolling_summaries", "app_rolling_summary_sources", "app_rolling_summary_uses", "app_summary_plans",
+    "app_summary_lineage_work", "app_summary_lineage_items"].some(table => !!db.prepare(`SELECT 1 FROM ${table} LIMIT 1`).get());
 }
 function versionPath(root: string, digest: string): string {
   if (!/^[a-f0-9]{64}$/.test(digest))
@@ -1022,7 +1041,7 @@ async function verifyBackup(
       break;
     case "MAP-MEM-1:BACKUP:3":
       if (
-        ![2, 3, 4, 5, 6, 7].includes(manifest.appSchema) ||
+        ![2, 3, 4, 5, 6, 7, 8].includes(manifest.appSchema) ||
         manifest.memory?.contract !== MEMORY_CONTRACT ||
         !validInventory(manifest.attachments) ||
         !validInventory(manifest.memory.versions) ||
@@ -1235,7 +1254,9 @@ export async function restoreBackup(
       await writeDurableJson(
         join(destination, "restore-report.json"),
         {
-          schema: "MAP-MEM-3:RESTORE:7",
+          schema: "MAP-MEM-3:RESTORE:8",
+          summaryControlDigest: await summaryControlDigest(app.db),
+          summaryGenerationPaused: true,
           searchControlDigest: await searchControlDigest(app.db),
           contextControlDigest: await contextControlDigest(app.db),
           externalSearchPaused: true,
@@ -1305,7 +1326,13 @@ export async function resumeRestore(root: string): Promise<void> {
         )
         .get();
       let verifiedDigest = memory.recordsDigest;
-      if (report.schema === "MAP-MEM-3:RESTORE:7") {
+      if (report.schema === "MAP-MEM-3:RESTORE:8") {
+        if (report.summaryControlDigest !== (await summaryControlDigest(app.db)))
+          throw new OperationError("RESTORE_REFERENCE_MISMATCH", 409);
+      } else if (hasSummaryRecords(app.db)) {
+        throw new OperationError("RESTORE_REFERENCE_MISMATCH", 409);
+      }
+      if (["MAP-MEM-3:RESTORE:7", "MAP-MEM-3:RESTORE:8"].includes(report.schema)) {
         if (report.contextControlDigest !== (await contextControlDigest(app.db)))
           throw new OperationError("RESTORE_REFERENCE_MISMATCH", 409);
       } else {
@@ -1323,7 +1350,7 @@ export async function resumeRestore(root: string): Promise<void> {
           || app.db.prepare("SELECT 1 FROM search_operation_bindings LIMIT 1").get())
           throw new OperationError("RESTORE_REFERENCE_MISMATCH", 409);
       }
-      if (report.schema === "MAP-MEM-2:RESTORE:5" || report.schema === "MAP-MEM-3:RESTORE:7") {
+      if (["MAP-MEM-2:RESTORE:5", "MAP-MEM-3:RESTORE:7", "MAP-MEM-3:RESTORE:8"].includes(report.schema)) {
         if (report.searchControlDigest !== (await searchControlDigest(app.db)))
           throw new OperationError("RESTORE_REFERENCE_MISMATCH", 409);
       } else if (
@@ -1336,7 +1363,8 @@ export async function resumeRestore(root: string): Promise<void> {
         migration &&
         report.schema !== "MAP-MEM-1:RESTORE:4" &&
         report.schema !== "MAP-MEM-2:RESTORE:5" &&
-        report.schema !== "MAP-MEM-3:RESTORE:7"
+        report.schema !== "MAP-MEM-3:RESTORE:7" &&
+        report.schema !== "MAP-MEM-3:RESTORE:8"
       ) {
         if (verifiedDigest !== migration.after_digest)
           throw new OperationError("RESTORE_REFERENCE_MISMATCH", 409);

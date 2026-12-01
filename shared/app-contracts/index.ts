@@ -2,7 +2,8 @@ import type { ContextMode } from "../context-contracts.ts";
 import type { AnswerContextDTO } from "../context-citations.ts";
 /** Browser-safe DATA-1 wire contracts. No server dependencies or credentials. */
 export const APP_CONTRACT = "MAP-DATA-1:SERVER_CONVERSATION:1" as const;
-export const APP_SCHEMA = 7;
+export const APP_SCHEMA = 8;
+export const ROLLING_SUMMARY_CONTRACT = "MAP-MEM-3:ROLLING_SUMMARY:1" as const;
 export const CONTEXT_CONTRACT = "MAP-MEM-3:CONTEXT:1" as const;
 export const SEARCH_CONTRACT = "MAP-MEM-2:SEARCH:1" as const;
 export const MEMORY_CONTRACT = "MAP-MEM-1:MEMORY_VAULT:1" as const;
@@ -88,6 +89,7 @@ export interface PersonaDTO {
   historyWindow?: number;
   pinFirstMessage?: boolean;
   contextMode?: ContextMode;
+  summaryMode?: "off" | "auto";
   groups?: string[];
   participationProfile?: string;
   subAgents?: any[];
@@ -104,6 +106,7 @@ export interface RoomDTO {
   systemInstruction?: string;
   revision: number;
   contextMode?: ContextMode;
+  summaryMode?: "off" | "auto";
   internalStateSettings: {
     enabled: boolean;
     showPrivateState: boolean;

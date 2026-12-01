@@ -12,7 +12,7 @@ import { SessionService } from "../server/auth/sessions.ts";
 
 const release = "b21e6760f04ce42b2135619e8524188f887b5fc6";
 
-test("MEM-3A released schema 6, old backup and paused restore preserve their receipts through schema 7", async (t) => {
+test("MEM-3A released schema 6, old backup and paused restore preserve their receipts through schema 8", async (t) => {
   const temp = mkdtempSync(join(tmpdir(), "map-context-migration-"));
   t.after(() => rmSync(temp, { recursive: true, force: true }));
   const old = join(temp, "release");
@@ -101,15 +101,15 @@ test("MEM-3A released schema 6, old backup and paused restore preserve their rec
     } finally { app.close(); }
   });
 
-  await t.test("old backup restores to schema 7 without changing its source bytes", async () => {
+  await t.test("old backup restores to schema 8 without changing its source bytes", async () => {
     const restored = join(temp, "new-restored");
     assert.equal((await restoreBackup(backup, restored)).appSchema, 6);
     assert.deepEqual(readFileSync(join(backup, "app-data.sqlite")), oldBackupBytes);
     const app = new AppDatabase({ root: restored });
     try {
-      assert.equal(identifyAppSchema(app.db), 7);
+      assert.equal(identifyAppSchema(app.db), APP_SCHEMA);
       assert.deepEqual(rawRows(app.db, "SELECT * FROM app_provider_calls ORDER BY call_id"), source.receipt);
-      assert.equal(JSON.parse(readFileSync(join(restored, "restore-report.json"), "utf8")).schema, "MAP-MEM-3:RESTORE:7");
+      assert.equal(JSON.parse(readFileSync(join(restored, "restore-report.json"), "utf8")).schema, "MAP-MEM-3:RESTORE:8");
       await new SessionService(app).resetPassword(source.actor.actorId, "synthetic-context-reset");
       await resumeRestore(restored);
     } finally { app.close(); }

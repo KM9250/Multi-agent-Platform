@@ -29,6 +29,30 @@ export interface RunDTO {
   decisions: Record<string, unknown>[];
   reactions: Record<string, unknown>[];
   results: unknown[];
+  summaries?: Array<{
+    personaId: string;
+    mode: "off" | "auto";
+    status: "off" | "unused" | "generated" | "reused";
+    reason?: string;
+    sources: Array<{
+      summaryId: string;
+      version: number;
+      producerCallId: string;
+      producerUsage?: {
+        state: string;
+        completeness: string;
+        usage?: unknown;
+        reservedInputTokens: number;
+        reservedOutputTokens: number;
+        reservedCostMicros: number;
+        actualCostMicros: number | null;
+      };
+      messageIds: string[];
+      messages?: Array<{ id: string; revision: number }>;
+      firstSeq: number;
+      lastSeq: number;
+    }>;
+  }>;
 }
 export class AppAPIError extends Error {
   constructor(

@@ -1,0 +1,48 @@
+{
+  "kind": "MEM-3B synthetic mixed SUMMARY/CALL/NOTE frontier with authenticated loopback HTTP",
+  "node": "v24.19.0",
+  "summaryDepth": 120,
+  "noteDepth": 6,
+  "realExternalProviderCalls": 0,
+  "memoryDurationMs": 867.7923300000002,
+  "memoryFinal": {
+    "calls_done": 265,
+    "notes_done": 6,
+    "status": "DONE"
+  },
+  "memoryWriterSlices": {
+    "count": 67,
+    "p50Ms": 6.609536999996635,
+    "p95Ms": 8.649562999999034,
+    "maxMs": 10.329859000001306
+  },
+  "maxCallsPerSlice": 4,
+  "summaryValidationMs": 660.1369369999993,
+  "summaryFinal": {
+    "status": "DONE",
+    "last_step": 270
+  },
+  "synchronousLiveFileFenceMs": 0.5036570000011125,
+  "ancestorNoteFiles": 6,
+  "invalidationMs": 608.0427849999978,
+  "synchronousTransactions": {
+    "count": 203,
+    "p50Ms": 4.182347000001755,
+    "p95Ms": 7.757430999998178,
+    "maxMs": 18.52442599999995
+  },
+  "httpReads": {
+    "count": 67,
+    "p50Ms": 25.36460000000079,
+    "p95Ms": 38.308068000002095,
+    "maxMs": 48.56972399999722
+  },
+  "eventLoop": {
+    "p95Ms": 29.212671,
+    "maxMs": 46.628863
+  },
+  "limitations": "Summary receipts are constructed by an explicit synthetic lineage fixture; ordinary generation is measured separately. Final synchronous file-identity validation is linear in unique ancestor Note files, not constant IO. One local sample, not real provider quality, billing, or target-device performance.",
+  "implementationHead": "ad3a765d1aac80f24b855dfdce4a4283207eb677",
+  "measuredDate": "2026-11-30",
+  "conditions": "Sequential benchmark execution; full unit and browser suites were idle during measurement."
+}

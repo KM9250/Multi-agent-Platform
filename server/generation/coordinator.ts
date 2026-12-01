@@ -35,6 +35,12 @@ import {
   contextSearchPolicy,
 } from "./context-plan.ts";
 import type { ContextPlan } from "../../shared/context-contracts.ts";
+import type { RollingSummaryPlan, SummaryRef } from "../../shared/summary-contracts.ts";
+import {
+  type SummaryCandidate,
+  validateSummaryOutput,
+  persistSummary,
+} from "./rolling-summary.ts";
 import { createAiSearchBinding } from "../search/ai-binding.ts";
 import { getSearchProfile, OP_TOKEN_RESERVATION } from "../search/profile.ts";
 import {
@@ -164,6 +170,8 @@ export class GenerationCoordinator {
   private readonly pending = new Set<string>();
   private pendingTimer?: ReturnType<typeof setTimeout>;
   private readonly running = new Map<string, AbortController>();
+  /** Fixed once before any participation decision; never selected anew by compile. */
+  private readonly summaryPlans = new Map<string, Map<string, RollingSummaryPlan>>();
   private readonly wall: () => number;
   private readonly mono: () => number;
   private readonly searchPolicy: ReturnType<typeof contextSearchPolicy>;
@@ -400,6 +408,9 @@ export class GenerationCoordinator {
             personaRevisions: Object.fromEntries(
               active.map((p) => [p.id, p.revision]),
             ),
+            summaryModes: Object.fromEntries(
+              active.map((p) => [p.id, p.summaryMode ?? room.summaryMode ?? "off"]),
+            ),
             inputBinding: {
               messageId: message.id,
               revision: Number(source.current_revision),
@@ -518,6 +529,37 @@ export class GenerationCoordinator {
         timestamp: r.created_at,
         turnId: run.turn_id,
       }));
+    const summaries = this.app.db.prepare(`SELECT persona_id,mode,plan_json,reason FROM app_summary_plans
+      WHERE workspace_id=? AND room_id=? AND run_id=? ORDER BY persona_id`)
+      .all(actor.workspaceId, roomId, runId).filter((row) => canSeePersona(String(row.persona_id)))
+      .map((row) => {
+        const plan = JSON.parse(String(row.plan_json)) as RollingSummaryPlan;
+        return {
+          personaId: String(row.persona_id), mode: plan.mode,
+          status: plan.mode === "off" ? "off" : !plan.refs.length ? "unused" : plan.generated ? "generated" : "reused",
+          ...(plan.reason ? { reason: plan.reason } : {}),
+          sources: plan.refs.map((ref) => {
+            const messages = ref.sources.filter((source) => {
+              try { this.repository.getMessage(actor, roomId, source.id, source.revision); return true; }
+              catch (error) {
+                if (["NOT_FOUND", "FORBIDDEN"].includes((error as any).code) || (error as any).status === 404) return false;
+                throw error;
+              }
+            }).map((source) => ({ id: source.id, revision: source.revision }));
+            const producer = this.app.db.prepare(`SELECT state,usage_state,usage_json,reserved_input_tokens,
+              reserved_output_tokens,reserved_cost_micros,actual_cost_micros FROM app_provider_calls
+              WHERE workspace_id=? AND room_id=? AND call_id=?`).get(actor.workspaceId, roomId, ref.producerCallId);
+            return { summaryId: ref.summaryId, version: ref.version, producerCallId: ref.producerCallId,
+              firstSeq: ref.sources[0]?.seq, lastSeq: ref.sources.at(-1)?.seq, messages,
+              messageIds: messages.map((source) => source.id),
+              ...(producer ? { producerUsage: { state: producer.state, completeness: producer.usage_state,
+                usage: producer.usage_json ? JSON.parse(String(producer.usage_json)) : null,
+                reservedInputTokens: producer.reserved_input_tokens, reservedOutputTokens: producer.reserved_output_tokens,
+                reservedCostMicros: producer.reserved_cost_micros, actualCostMicros: producer.actual_cost_micros } } : {}),
+            };
+          }),
+        };
+      });
     this.assert(actor, "READ_CONVERSATION", roomId);
     if (this.policy.revision(actor) !== outputAcl)
       throw new GenerationError("AUTHORIZATION_CHANGED", 409);
@@ -531,6 +573,7 @@ export class GenerationCoordinator {
       newlyAccepted: false,
       errorCode: run.error_code ?? undefined,
       callCount: calls.length,
+      summaries,
       searchUsage: getRunSearchUsage(this.app, actor, runId).filter((entry) =>
         canSeePersona(entry.consumerPersonaId),
       ),
@@ -783,6 +826,10 @@ export class GenerationCoordinator {
             },
             inputBinding: { ...inputBinding, excludeMessageId: messageId },
             personaIds: [row.persona_id],
+            summaryModes: {
+              [row.persona_id]: this.repository.getPersona(actor, roomId, row.persona_id).summaryMode ??
+                this.repository.getRoom(actor, roomId).summaryMode ?? "off",
+            },
             recipient: { type: "agent", agentIds: [row.persona_id] },
           }),
           messageId,
@@ -864,6 +911,9 @@ export class GenerationCoordinator {
   }
   private verifyManifest(actor: Actor, context: CompiledContext): void {
     const m = context.manifest;
+    // Async provenance/Vault checks may yield. Recheck the local immutable
+    // references inside the final dispatch/collection transaction as well.
+    this.compiler.verifySummaryManifest(actor, m);
     if (m.retrieval)
       revalidateContextPlan(this.app, this.searchPolicy, actor, m.retrieval);
     const room = this.app.db
@@ -935,8 +985,8 @@ export class GenerationCoordinator {
     callback: () => T,
     signal?: AbortSignal,
   ): Promise<T> {
-    if (context.manifest.retrieval)
-      return withRevalidatedContextPlan(
+    return this.compiler.withRevalidatedSummary(actor, context.manifest, async () => {
+      if (context.manifest.retrieval) return withRevalidatedContextPlan(
         this.app,
         this.searchPolicy,
         actor,
@@ -944,8 +994,9 @@ export class GenerationCoordinator {
         callback,
         signal,
       );
-    signal?.throwIfAborted();
-    return callback();
+      signal?.throwIfAborted();
+      return callback();
+    }, signal);
   }
   private active(run: any, actor: Actor, started: number) {
     const current = this.runRow(run.run_id);
@@ -1000,6 +1051,7 @@ export class GenerationCoordinator {
       recipient: accepted.recipient,
       runId: run.run_id,
       privateReports,
+      summaryPlan: this.summaryPlans.get(run.run_id)?.get(persona.id),
     };
     const context = await this.compiler.compile(
       actor,
@@ -1028,6 +1080,125 @@ export class GenerationCoordinator {
     }
     this.active(run, actor, start);
     return { context, binding, model };
+  }
+  /** Match the existing recipient and mention rules before any decision call. */
+  private requiresDecision(run: any, request: any, persona: any): boolean {
+    return !(run.target_message_id ||
+      (request.recipient?.type !== "auto" && request.recipient?.agentIds?.includes(persona.id)) ||
+      (request.recipient?.type === "auto" && String(request.content).toLowerCase().replace(/\s/g, "")
+        .includes("@" + persona.name.toLowerCase().replace(/\s/g, ""))));
+  }
+  /** The optional summary reservation and this conservative floor are checked in
+   * one transaction. Estimating a possible worker does not make it mandatory;
+   * worker settings and limits are validated only once its Persona must respond. */
+  private summaryMandatoryBudget(run: any, personas: any[]) {
+    const request = JSON.parse(run.request_json);
+    const pricing = this.pricing();
+    let calls = 0, tokens = 0, costMicros = 0;
+    const reserve = (output = this.limits.maxOutputTokens) => {
+      output = Math.min(output, this.limits.maxOutputTokens);
+      calls++;
+      tokens += this.limits.maxInputTokens + output;
+      costMicros += Math.ceil((this.limits.maxInputTokens * pricing.inputMicrosPerMillion +
+        output * pricing.outputMicrosPerMillion) / 1_000_000);
+    };
+    for (const persona of personas) {
+      // Even an undecided Persona may respond; protect its answer and fixed workers.
+      reserve();
+      const workers = persona.subAgentPolicy?.mode === "fixed_serial"
+        ? (persona.subAgents ?? []).filter((worker: any) => worker.isEnabled !== false) : [];
+      for (const worker of workers) reserve(worker.maxOutputTokens);
+      if (this.requiresDecision(run, request, persona)) reserve();
+    }
+    return { calls, tokens, costMicros };
+  }
+  private validateSummaryMandatorySettings(run: any, personas: any[]): void {
+    const request = JSON.parse(run.request_json);
+    const check = (model: string, budget: number | undefined,
+      maxOutputTokens = this.limits.maxOutputTokens) => {
+      if (!this.options.provider.supports(model)) throw new GenerationError("MODEL_NOT_ALLOWED");
+      if (budget !== undefined &&
+          (!Number.isSafeInteger(budget) || budget < 0 || budget > maxOutputTokens))
+        throw new GenerationError("THINKING_BUDGET_LIMIT", 409);
+      try {
+        if (this.options.provider.validateThinkingBudget) this.options.provider.validateThinkingBudget(model, budget);
+        else if (budget !== undefined && budget > 0) throw new Error("unsupported");
+      } catch { throw new GenerationError("THINKING_BUDGET_UNSUPPORTED", 409); }
+    };
+    for (const persona of personas) {
+      const requiresDecision = this.requiresDecision(run, request, persona);
+      // Decision calls do not use answer Thinking. Validate it only when the
+      // answer is already mandatory; undecided answers still pass preflight later.
+      check(persona.model || this.options.defaultModel,
+        requiresDecision ? undefined : persona.thinkingBudget);
+      // An undecided Persona may IGNORE or STAMP. Its unused workers must not
+      // reject the turn; actual responders still pass the normal worker preflight.
+      if (requiresDecision) continue;
+      const workers = persona.subAgentPolicy?.mode === "fixed_serial"
+        ? (persona.subAgents ?? []).filter((worker: any) => worker.isEnabled !== false) : [];
+      if (workers.length > this.limits.maxSubAgents) throw new GenerationError("SUBAGENT_LIMIT");
+      for (const worker of workers) {
+        if (worker.provider !== this.options.provider.name &&
+            !(worker.provider === "google" && this.options.provider.name === "synthetic"))
+          throw new GenerationError("PROVIDER_NOT_ALLOWED");
+        const maxOutputTokens = Math.min(this.limits.maxOutputTokens,
+          worker.maxOutputTokens ?? this.limits.maxOutputTokens);
+        check(worker.model || persona.model || this.options.defaultModel,
+          worker.thinkingBudget, maxOutputTokens);
+      }
+    }
+  }
+  private async prepareSummaries(run: any, actor: Actor, personas: any[], start: number, signal: AbortSignal) {
+    const request = JSON.parse(run.request_json);
+    const fixed = new Map<string, RollingSummaryPlan>();
+    this.summaryPlans.set(run.run_id, fixed);
+    const enabled = personas.some((persona) => request.summaryModes?.[persona.id] === "auto");
+    if (enabled) this.validateSummaryMandatorySettings(run, personas);
+    const mandatory = enabled ? this.summaryMandatoryBudget(run, personas) : { calls: 0, tokens: 0, costMicros: 0 };
+    for (const persona of personas) {
+      this.active(run, actor, start);
+      signal.throwIfAborted();
+      const mode = request.summaryModes?.[persona.id] ?? "off";
+      let plan: RollingSummaryPlan = { mode, refs: [] };
+      if (mode === "auto") {
+        const binding = {
+          ...request.inputBinding,
+          ...(run.target_message_id ? { excludeMessageId: run.target_message_id } : {}),
+          recipient: request.recipient, runId: run.run_id, signal,
+          requiresDecision: this.requiresDecision(run, request, persona),
+        };
+        const model = persona.model || this.options.defaultModel;
+        if (this.wall() > run.dispatch_before) throw new GenerationError("DISPATCH_EXPIRED", 409);
+        if (this.options.provider.available === false) throw new GenerationError("PROVIDER_NOT_CONFIGURED", 503);
+        const prepared = await this.compiler.prepareSummary(actor, run.room_id, persona.id,
+          this.options.provider.name, model, binding, mode);
+        plan = prepared.plan;
+        if (prepared.candidate) {
+          const manifest = prepared.candidate.context.manifest;
+          if (manifest.roomRevision !== request.expectedRoomRevision ||
+              manifest.personaRevision !== request.personaRevisions?.[persona.id])
+            throw new GenerationError("CONFIGURATION_REVISION_CHANGED", 409);
+          try {
+            const result = await this.call(run, actor, persona, "summary", start, signal,
+              undefined, [], undefined, { candidate: prepared.candidate, mandatory });
+            if (result.summaryRef) plan = { ...plan, refs: [...plan.refs, result.summaryRef], generated: true, reason: undefined };
+            else plan = { ...plan, reason: result.summaryReason ?? "SUMMARY_NOT_ADOPTED" };
+          } catch (error) {
+            if (!(error instanceof GenerationError) ||
+                !["BUDGET_EXCEEDED", "SUMMARY_PREVIOUSLY_ATTEMPTED"].includes(error.code)) throw error;
+            plan = { ...plan, reason: error.code === "BUDGET_EXCEEDED"
+              ? "SUMMARY_BUDGET_INSUFFICIENT" : error.code };
+          }
+        }
+      }
+      fixed.set(persona.id, immutable(plan));
+      this.app.transaction(() => {
+        this.active(run, actor, start);
+        this.app.db.prepare(`INSERT INTO app_summary_plans
+          (workspace_id,room_id,run_id,persona_id,mode,plan_json,reason,created_at) VALUES(?,?,?,?,?,?,?,?)`)
+          .run(actor.workspaceId, run.room_id, run.run_id, persona.id, mode, stable(plan), plan.reason ?? null, this.wall());
+      });
+    }
   }
   private retryPending() {
     if (this.closing || this.pendingTimer || !this.pending.size) return;
@@ -1110,6 +1281,7 @@ export class GenerationCoordinator {
         request.content?.trim() === "/memory" &&
         !!this.repository.getRoom(actor, run.room_id).internalStateSettings
           ?.enabled;
+      if (!memory) await this.prepareSummaries(run, actor, personas, start, controller.signal);
       let decisions: any[] = [];
       const decisionCallIds = new Map<string, string>();
       for (const persona of personas) {
@@ -1447,16 +1619,22 @@ export class GenerationCoordinator {
       });
     } finally {
       clearTimeout(timer);
-      releaseAnswerHolds(this.app, runId, this.wall());
-      this.running.delete(runId);
-      this.completions.get(runId)?.resolve();
-      this.completions.delete(runId);
-      const next = this.closing
-        ? undefined
-        : this.pending.values().next().value;
-      if (next) {
-        this.pending.delete(next);
-        queueMicrotask(() => void this.execute(next).catch(() => {}));
+      try {
+        releaseAnswerHolds(this.app, runId, this.wall());
+      } finally {
+        // A busy/full database must not strand the in-memory execution lease.
+        // Storage failures still propagate; no call or failed COMMIT is replayed.
+        this.running.delete(runId);
+        this.summaryPlans.delete(runId);
+        this.completions.get(runId)?.resolve();
+        this.completions.delete(runId);
+        const next = this.closing
+          ? undefined
+          : this.pending.values().next().value;
+        if (next) {
+          this.pending.delete(next);
+          queueMicrotask(() => void this.execute(next).catch(() => {}));
+        }
       }
     }
   }
@@ -1470,10 +1648,20 @@ export class GenerationCoordinator {
     worker?: any,
     privateReports: PrivateReportRef[] = [],
     planId?: string,
+    summary?: { candidate: SummaryCandidate; mandatory: { calls: number; tokens: number; costMicros: number } },
   ): Promise<
-    ProviderResult & { callId: string; privateSource?: PrivateReportRef }
+    ProviderResult & { callId: string; privateSource?: PrivateReportRef; summaryRef?: SummaryRef; summaryReason?: string }
   > {
-    const prepared = await this.preflight(
+    const request = JSON.parse(run.request_json);
+    const prepared = summary ? {
+      context: summary.candidate.context,
+      model: persona.model || this.options.defaultModel,
+      binding: {
+        ...request.inputBinding,
+        ...(run.target_message_id ? { excludeMessageId: run.target_message_id } : {}),
+        recipient: request.recipient, runId: run.run_id, privateReports,
+      },
+    } : await this.preflight(
       run,
       actor,
       persona,
@@ -1533,16 +1721,23 @@ export class GenerationCoordinator {
     );
     this.app.transaction(() => {
       this.active(run, actor, start);
+      if (summary && this.app.db.prepare(`SELECT 1 FROM app_provider_calls
+        WHERE workspace_id=? AND room_id=? AND purpose='summary'
+          AND json_extract(manifest_json,'$.summaryGeneration.sourceDigest')=?
+          AND json_extract(manifest_json,'$.summaryGeneration.settingsDigest')=? LIMIT 1`)
+        .get(actor.workspaceId, run.room_id, summary.candidate.sourceDigest, summary.candidate.settingsDigest))
+        throw new GenerationError("SUMMARY_PREVIOUSLY_ATTEMPTED", 409);
       const used = runBudgetStatus(this.app, run.run_id, {
         excludePlanId: planId,
       });
       if (
-        Number(used.calls) >= this.limits.maxCalls ||
+        Number(used.calls) + (summary?.mandatory.calls ?? 0) >= this.limits.maxCalls ||
         Number(used.tokens) +
+          (summary?.mandatory.tokens ?? 0) +
           context.manifest.estimatedInputTokens +
           context.manifest.maxOutputTokens >
           this.limits.maxTotalTokens ||
-        used.costMicros + reserveCost > this.limits.maxCostMicros
+        used.costMicros + (summary?.mandatory.costMicros ?? 0) + reserveCost > this.limits.maxCostMicros
       )
         throw new GenerationError("BUDGET_EXCEEDED");
       this.app.db
@@ -1570,9 +1765,20 @@ export class GenerationCoordinator {
           this.wall(),
         );
       if (planId) consumeAnswerHold(this.app, planId, callId, this.wall());
+      // Persist input dependencies with the call reservation, including calls
+      // whose later dispatch outcome is unknown or whose collection is interrupted.
+      for (const ref of context.manifest.summaries ?? []) {
+        this.app.db.prepare(`INSERT INTO app_rolling_summary_uses
+          (workspace_id,room_id,call_id,summary_id,version,body_digest,source_digest,created_at)
+          VALUES(?,?,?,?,?,?,?,?)`).run(actor.workspaceId, run.room_id, callId,
+            ref.summaryId, ref.version, ref.digest, ref.sourceDigest, this.wall());
+      }
     });
     // Compile again immediately before send; reference changes/ACL changes invalidate prepared bytes.
-    const fresh = await this.compiler.compile(
+    const fresh = summary
+      ? await this.compiler.compileSummaryCandidate(actor, run.room_id, persona.id,
+        this.options.provider.name, model, binding, summary.candidate)
+      : await this.compiler.compile(
       actor,
       run.room_id,
       persona.id,
@@ -1655,6 +1861,7 @@ export class GenerationCoordinator {
                   ? { thinkingBudget: context.manifest.thinkingBudget }
                   : {}),
                 structured:
+                  purpose === "summary" ||
                   purpose === "memory" ||
                   (purpose === "answer" && context.persona.separationEnabled),
               }),
@@ -1683,6 +1890,7 @@ export class GenerationCoordinator {
     // Collection capability belongs only to this started call; authorization is not needed to retain usage.
     let segments: any[] = [];
     let failure: string | undefined;
+    let summaryValidation: ReturnType<typeof validateSummaryOutput> | undefined;
     try {
       if (result.finish !== "STOP")
         throw new GenerationError(
@@ -1698,6 +1906,7 @@ export class GenerationCoordinator {
           purpose === "memory",
           context.persona.separationEnabled,
         );
+      if (summary) summaryValidation = validateSummaryOutput(summary.candidate, result.text);
       if (purpose === "subagent") {
         if (
           typeof result.text !== "string" ||
@@ -1777,6 +1986,8 @@ export class GenerationCoordinator {
           )
         : null;
     let privateSource: PrivateReportRef | undefined;
+    let summaryRef: SummaryRef | undefined;
+    let summaryReason = summaryValidation?.reason;
     let collectionError: string | undefined;
     this.options.hooks?.beforeResultCommit?.();
     const commitCollection = () =>
@@ -1803,7 +2014,7 @@ export class GenerationCoordinator {
                 : "OUTPUT_NOT_AUTHORIZED";
           }
         }
-        if (!failure && run.target_message_id && purpose !== "subagent") {
+        if (!failure && run.target_message_id && purpose !== "subagent" && purpose !== "summary") {
           const target = this.app.db
             .prepare(
               "SELECT current_revision,persona_id,deleted_at FROM messages WHERE workspace_id=? AND room_id=? AND message_id=?",
@@ -1874,7 +2085,7 @@ export class GenerationCoordinator {
             actual,
             failure ?? null,
             this.wall(),
-            digest(result.text ?? ""),
+            summaryValidation?.bodyDigest ?? digest(result.text ?? ""),
             callId,
           );
         this.app.db
@@ -1891,6 +2102,22 @@ export class GenerationCoordinator {
             failure ?? "COMPLETED",
             this.wall(),
           );
+        if (summary && !failure) {
+          // Transient provenance or authorization failures are receipts, not
+          // permanent structural rejection records for this source set.
+          const validation = summaryValidation ?? { reason: "SUMMARY_INVALID_OUTPUT" };
+          summaryReason = validation.reason;
+          summaryRef = persistSummary(this.app, summary.candidate, validation, {
+            actor, roomId: run.room_id, personaId: persona.id, runId: run.run_id,
+            callId, provider: this.options.provider.name, model, now: this.wall(),
+          });
+          if (validation.reason && !failure) {
+            this.app.db.prepare("UPDATE app_provider_calls SET state='INVALID',reason=? WHERE call_id=?")
+              .run(validation.reason, callId);
+            this.app.db.prepare("UPDATE app_generation_receipts SET status=? WHERE call_id=?")
+              .run(validation.reason, callId);
+          }
+        }
         const totals = runBudgetStatus(this.app, run.run_id);
         if (
           totals.costMicros > this.limits.maxCostMicros ||
@@ -1935,6 +2162,7 @@ export class GenerationCoordinator {
     this.options.hooks?.afterResultCommit?.();
     if (failure) throw new GenerationError(failure);
     if (collectionError) throw new GenerationError(collectionError);
-    return { ...result, callId, ...(privateSource ? { privateSource } : {}) };
+    return { ...result, callId, ...(privateSource ? { privateSource } : {}),
+      ...(summaryRef ? { summaryRef } : {}), ...(summaryReason ? { summaryReason } : {}) };
   }
 }

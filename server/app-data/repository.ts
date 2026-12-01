@@ -37,6 +37,7 @@ const ROOM_KEYS = [
   "systemInstruction",
   "internalStateSettings",
   "contextMode",
+  "summaryMode",
   "expectedRevision",
 ];
 const PERSONA_KEYS = [
@@ -54,6 +55,7 @@ const PERSONA_KEYS = [
   "historyWindow",
   "pinFirstMessage",
   "contextMode",
+  "summaryMode",
   "groups",
   "participationProfile",
   "subAgents",
@@ -186,6 +188,10 @@ export class ConversationRepository {
       if (!["auto", "none", "memory", "archive", "both"].includes(x.contextMode))
         throw new AppError("INVALID_INPUT");
       cfg.contextMode = x.contextMode;
+    }
+    if (x.summaryMode !== undefined) {
+      if (!["off", "auto"].includes(x.summaryMode)) throw new AppError("INVALID_INPUT");
+      cfg.summaryMode = x.summaryMode;
     }
     if (x.title !== undefined) cfg.title = string(x.title, 200);
     if (x.description !== undefined)
@@ -442,6 +448,11 @@ export class ConversationRepository {
       if (!["auto", "none", "memory", "archive", "both"].includes(x.contextMode))
         throw new AppError("INVALID_INPUT");
       cfg.contextMode = x.contextMode;
+    }
+    if (x.summaryMode === null) delete cfg.summaryMode;
+    else if (x.summaryMode !== undefined) {
+      if (!["off", "auto"].includes(x.summaryMode)) throw new AppError("INVALID_INPUT");
+      cfg.summaryMode = x.summaryMode;
     }
     if (x.avatarType === "emoji") delete cfg.avatarAttachmentId;
     if (

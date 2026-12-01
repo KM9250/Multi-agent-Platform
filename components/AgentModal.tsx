@@ -69,6 +69,7 @@ const AgentModal: React.FC<AgentModalProps> = ({
   const [color, setColor] = useState(AVATAR_COLORS[0]);
   const [thinkingBudget, setThinkingBudget] = useState<number>(0);
   const [contextMode, setContextMode] = useState<ContextMode | "">("");
+  const [summaryMode, setSummaryMode] = useState<"off" | "auto" | "">("");
   const [historyWindow, setHistoryWindow] = useState<number>(0);
   const [pinFirstMessage, setPinFirstMessage] = useState<boolean>(true);
   const [subAgents, setSubAgents] = useState<SubAgentDefinition[]>([]);
@@ -95,6 +96,7 @@ const AgentModal: React.FC<AgentModalProps> = ({
       setColor(editingAgent.color);
       setThinkingBudget(editingAgent.thinkingBudget);
       setContextMode(editingAgent.contextMode ?? "");
+      setSummaryMode(editingAgent.summaryMode ?? "");
       setHistoryWindow(editingAgent.historyWindow ?? 0);
       setPinFirstMessage(editingAgent.pinFirstMessage ?? true);
       setSubAgents(editingAgent.subAgents ?? []);
@@ -130,6 +132,7 @@ const AgentModal: React.FC<AgentModalProps> = ({
     setColor(AVATAR_COLORS[Math.floor(Math.random() * AVATAR_COLORS.length)]);
     setThinkingBudget(0);
     setContextMode("");
+    setSummaryMode("");
     setHistoryWindow(0);
     setPinFirstMessage(true);
     setSubAgents([]);
@@ -166,6 +169,7 @@ const AgentModal: React.FC<AgentModalProps> = ({
         model,
         framework,
         ...(contextMode ? { contextMode } : {}),
+        ...(summaryMode ? { summaryMode } : {}),
         color,
         avatar: effectiveAvatarType === "image" ? imageAvatar : emojiAvatar,
         avatarType: effectiveAvatarType,
@@ -550,6 +554,17 @@ const AgentModal: React.FC<AgentModalProps> = ({
               className="mt-2 block w-full bg-zinc-800 rounded p-2">
               <option value="">Roomの既定値</option>
               <ContextModeOptions />
+            </select>
+          </label>
+
+          <label className="block text-sm text-zinc-300">
+            会話履歴の圧縮
+            <select aria-label="Persona summary mode" value={summaryMode}
+              onChange={event => setSummaryMode(event.target.value as "off" | "auto" | "")}
+              className="mt-2 block w-full bg-zinc-800 rounded p-2">
+              <option value="">Roomの既定値</option>
+              <option value="off">OFF — 原文を使用</option>
+              <option value="auto">自動 — 長い履歴を要約</option>
             </select>
           </label>
 
