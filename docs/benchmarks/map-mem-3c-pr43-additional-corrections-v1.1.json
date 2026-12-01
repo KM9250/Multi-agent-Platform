@@ -1,0 +1,300 @@
+{
+  "version": "mem3-pr43-additional-corrections-v1.1",
+  "auditBaseCommit": "2d743a4a12b188c86bdfbe38c940e7b21c500804",
+  "implementationCommit": "54e21f80daae15b03ccf6eb1a2cc113af99f29ec",
+  "validation": {
+    "codeCommit": "54e21f80daae15b03ccf6eb1a2cc113af99f29ec",
+    "externalProviderRequestsAllowed": false,
+    "realProviderKeysRemoved": true,
+    "commands": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "startedAt": "2026-12-01T06:02:26.511209+00:00",
+        "durationSeconds": 9.4,
+        "counts": {},
+        "log": "/workspace/Multi-agent-Platform/work/mem3c-pr43-v1_1/typecheck-final.log"
+      },
+      {
+        "command": "npm run test:mem3-eval",
+        "exitCode": 0,
+        "startedAt": "2026-12-01T06:02:35.911649+00:00",
+        "durationSeconds": 24.171,
+        "counts": {
+          "tests": 108,
+          "pass": 108,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "log": "/workspace/Multi-agent-Platform/work/mem3c-pr43-v1_1/mem3-eval-final.log"
+      },
+      {
+        "command": "npm test",
+        "exitCode": 0,
+        "startedAt": "2026-12-01T06:03:00.083209+00:00",
+        "durationSeconds": 652.091,
+        "counts": {
+          "tests": 2670,
+          "pass": 2670,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "log": "/workspace/Multi-agent-Platform/work/mem3c-pr43-v1_1/npm-test-final.log"
+      },
+      {
+        "command": "npm run build",
+        "exitCode": 0,
+        "startedAt": "2026-12-01T06:13:52.176330+00:00",
+        "durationSeconds": 6.058,
+        "counts": {},
+        "log": "/workspace/Multi-agent-Platform/work/mem3c-pr43-v1_1/build-final.log"
+      }
+    ]
+  },
+  "changes": {
+    "F-01-R1": {
+      "files": [
+        "test/eval/mem3/cli.ts",
+        "test/mem3-eval-plan.test.ts",
+        "test/fixtures/mem3-eval-regressions/legacy-wrong-citation-score-v1.json"
+      ],
+      "contract": "Nonempty persisted scores require the current scorer version at both envelope and every trial before aggregation, archival, or writes.",
+      "errors": [
+        "SCORE_VERSION_REQUIRES_OFFLINE_RESCORING",
+        "SCORE_DATA_INVALID",
+        "SCORE_PLAN_MISMATCH"
+      ],
+      "emptyOrAbsentScores": {
+        "scoringStatus": "UNSCORED",
+        "scorerVersion": null,
+        "scored": 0,
+        "citationPass": 0
+      },
+      "recovery": "Offline score from saved outputs, then report; never relabel old annotations as reviewed.",
+      "independentAcceptance": {
+        "passed": 13,
+        "externalCalls": 0,
+        "results": [
+          {
+            "name": "old-top",
+            "expected": "SCORE_VERSION_REQUIRES_OFFLINE_RESCORING",
+            "evidenceUnchanged": true
+          },
+          {
+            "name": "missing-top",
+            "expected": "SCORE_VERSION_REQUIRES_OFFLINE_RESCORING",
+            "evidenceUnchanged": true
+          },
+          {
+            "name": "unknown-top",
+            "expected": "SCORE_VERSION_REQUIRES_OFFLINE_RESCORING",
+            "evidenceUnchanged": true
+          },
+          {
+            "name": "old-trial",
+            "expected": "SCORE_VERSION_REQUIRES_OFFLINE_RESCORING",
+            "evidenceUnchanged": true
+          },
+          {
+            "name": "missing-trial",
+            "expected": "SCORE_VERSION_REQUIRES_OFFLINE_RESCORING",
+            "evidenceUnchanged": true
+          },
+          {
+            "name": "mixed-trials",
+            "expected": "SCORE_VERSION_REQUIRES_OFFLINE_RESCORING",
+            "evidenceUnchanged": true
+          },
+          {
+            "name": "missing-array",
+            "expected": "SCORE_DATA_INVALID",
+            "evidenceUnchanged": true
+          },
+          {
+            "name": "non-array",
+            "expected": "SCORE_DATA_INVALID",
+            "evidenceUnchanged": true
+          },
+          {
+            "name": "mismatch-empty",
+            "expected": "SCORE_PLAN_MISMATCH",
+            "evidenceUnchanged": true
+          },
+          {
+            "name": "absent-file",
+            "status": "UNSCORED",
+            "scored": 0,
+            "citationPass": 0
+          },
+          {
+            "name": "mem3-scorer-v1",
+            "status": "UNSCORED",
+            "scored": 0,
+            "citationPass": 0
+          },
+          {
+            "name": "mem3-scorer-v2",
+            "status": "UNSCORED",
+            "scored": 0,
+            "citationPass": 0
+          },
+          {
+            "name": "empty-version-missing",
+            "status": "UNSCORED",
+            "scored": 0,
+            "citationPass": 0
+          }
+        ]
+      }
+    },
+    "F-04-R1": {
+      "files": [
+        "test/eval/mem3/reports.ts",
+        "test/mem3-eval-costs.test.ts",
+        "test/mem3-eval-transport-path.test.ts"
+      ],
+      "contract": "OR trial-bound evaluationStopReason TRANSPORT_OUTCOME_UNKNOWN into the existing predicate, with one increment per trial.",
+      "mockDiagnostic429": {
+        "evidenceKind": "MOCK_TRANSPORT_ONLY",
+        "counts": {
+          "planned": 1,
+          "completed": 1,
+          "failed": 0,
+          "providerError": 1,
+          "outcomeUnknown": 1
+        },
+        "providerStopReason": "RATE_OR_QUOTA_LIMIT",
+        "evaluationStopReason": "TRANSPORT_OUTCOME_UNKNOWN",
+        "diagnosticOperationState": "OUTCOME_UNKNOWN",
+        "budgetUnitState": "OUTCOME_UNKNOWN",
+        "adapterRequests": [
+          "document",
+          "document",
+          "normal-query",
+          "answer",
+          "diagnostic-query"
+        ],
+        "mockConfirmedJpyMicros": 23,
+        "mockRetainedJpyMicros": 2003255,
+        "extraSendsAfterStopClearAndReport": 0,
+        "artifactCheckpointLedgerUnchangedByReport": true,
+        "jsonMarkdownCountsAgree": true
+      },
+      "multipleMatchingConditions": {
+        "matchingReasons": 3,
+        "outcomeUnknown": 1
+      }
+    }
+  },
+  "saved106ReportOnly": {
+    "reportVersion": "mem3-report-v3",
+    "scoringStatus": "CURRENT",
+    "scorerVersion": "mem3-scorer-v2",
+    "scoreProvenance": {
+      "scorerVersion": "mem3-scorer-v2",
+      "scoringStatus": "CURRENT",
+      "processingCodeCommit": "090e9e949b8866f2091ac3458ce64ec742c4895c",
+      "processingCodeHash": "657c484dad01dc8ea0dcc81c008796ad64635fe1f4d4e64e14e5c20da4882e3d"
+    },
+    "reportProcessingCodeCommit": "54e21f80daae15b03ccf6eb1a2cc113af99f29ec",
+    "reportProcessingCodeHash": "3186f425faa75a48be85d059f55f4864680c907330dc79d9fe3e2c92e9a6eacb",
+    "counts": {
+      "planned": 106,
+      "completed": 106,
+      "failed": 0,
+      "notRun": 0,
+      "scored": 106,
+      "semanticPending": 106,
+      "providerError": 0,
+      "budgetStopped": 0,
+      "evaluationInvalid": 0,
+      "outcomeUnknown": 0,
+      "semanticPass": 0,
+      "semanticFail": 0
+    },
+    "newAnswersGenerated": 0,
+    "scoresRewritten": false,
+    "scoresSha256": "cef441b8e91f2e0614d115492385bf81e1e0bb2b5444c28fa767b81b27da6e3e",
+    "reportSha256": "e9635e375caae0a214c25106dbc6822f95071ece74480957d25d0efabe4685b8",
+    "reportMarkdownSha256": "02282e337dff7335bd15dfe0408f7beed220c7f44e149008c25e2fd1af9bebe1",
+    "datasetVersion": "mem3-ja-v1.0.0",
+    "datasetHash": "f1d235f1163aff3a7e642cbcf0de778395328bcc5e26fd122acdb22bd65b3950",
+    "splitHash": "6b2ceb60b1f263b68964e9f63448730cb604b11cde983c8d5af018d339424813",
+    "planHash": "b007e7b2f1eb04095938403f156141e5a9331e0443b00a4bc26c4b3af99039b7",
+    "evidenceRoot": "/workspace/work/mem3c-evaluation/synthetic",
+    "evidenceIndex": "/workspace/work/mem3c-evaluation/synthetic/evidence-index-v3.json",
+    "evidenceIndexSha256": "8dda34b8d8df5c92d2acdf465143789c8ccdfe85210e9ac7320ba622970788eb",
+    "preservationManifest": "/workspace/work/mem3c-evaluation/synthetic/reanalyses/pr43-v1.1-base-2d743a4/preservation-manifest.json",
+    "preservationManifestSha256": "eb7373e633cfa21e02672167f92a677f14f3b33468ee899f4b0bbcd2b8572c05",
+    "preservation": {
+      "version": "mem3-pr43-v1.1-report-only-preservation-v1",
+      "verifiedAt": "2026-12-01T15:14:25.798983+09:00",
+      "manifestSha256": "eb7373e633cfa21e02672167f92a677f14f3b33468ee899f4b0bbcd2b8572c05",
+      "protectedPreexistingFiles": 1262,
+      "unchangedTrialFiles": 106,
+      "unchangedAnnotationTemplates": 106,
+      "savedScoreCount": 106,
+      "savedScoresVersion": "mem3-scorer-v2",
+      "backupFiles": 115,
+      "changedImmutableOriginalFiles": [],
+      "changedBackupFiles": [],
+      "changedAllowedReportFiles": [
+        "report.json",
+        "report.md"
+      ],
+      "newAllowedFiles": [
+        "analysis-history/report.json/1f5f237b34f436de86bb478dd37d4410dfcc256ac87d0a06357a05a72cdb6833.saved",
+        "analysis-history/report.md/82505fa5e4f7e4ecb54deca7598bc9a303b6e2a7c817369a29e7dfa9f48a6c3e.saved",
+        "evidence-index-v3.json"
+      ],
+      "unexpectedNewFiles": [],
+      "missingReports": [],
+      "ledgerRoot": "/workspace/Multi-agent-Platform/work/mem3c-global-ledger/synthetic",
+      "ledgerFileCount": 1,
+      "sharedLedgerUnchanged": true,
+      "currentOutputFileCount": 1383,
+      "currentOutputFileListSha256": "d1d4106e44737452b55c6c3c236de3bf9a4a8c8d25988a224644276329ff668f",
+      "externalApiCalls": 0
+    },
+    "reproduce": "npm run eval:mem3 -- report --plan ../work/mem3c-evaluation/synthetic/plan.json",
+    "bundle": {
+      "path": "/workspace/work/mem3c-evaluation/synthetic-evidence-pr43-v1.1.tar.gz",
+      "sha256": "6b513decde574f55815f342e6719839581a025a09654fbdb2a3b9164cdd4d4c3"
+    }
+  },
+  "measurementReadiness": {
+    "additionalRestartApprovalRequiredWhenReady": false,
+    "reasonNotStarted": "Target model capability support and configuration checks remain incomplete; handled in a separate PR.",
+    "missingTechnicalConditions": [
+      "explicit supported target model ID and capability definitions",
+      "supported Thinking configuration instead of fixed numeric budget 0",
+      "requested model and response modelVersion recording",
+      "target model Usage/cost validation and current pricing snapshot"
+    ],
+    "startConditions": "One target model ready with allowlist, Usage/cost calculation, modelVersion, price snapshot, send limits and normal preflight; then small representative dev run within existing shared budget.",
+    "allGemini4ModelsRequired": false,
+    "historicalPauseRecordsPreserved": true,
+    "newLedgerStateOrStopEnum": false
+  },
+  "apiCosts": {
+    "externalProviderCalls": 0,
+    "additionalActualCostJPY": 0,
+    "cumulativeActualCostJPY": 0,
+    "actualUnknownCalls": 0,
+    "actualRetainedReservationJPY": 0,
+    "mockAmountsExcluded": true,
+    "provisionalLimitJPY": 1000,
+    "providerBalance": "UNKNOWN",
+    "invoice": "UNRECONCILED"
+  },
+  "limits": [
+    "No real model quality or Summary cost conclusion; all106 semantic reviews remain pending.",
+    "Scorer v2 and all previous audit fixes remain unchanged.",
+    "No model implementation in PR43; future readiness work stays in a separate PR.",
+    "Prior historical artifacts and old execution implementation hash were preserved."
+  ]
+}

@@ -6,15 +6,28 @@
 
 ## 状態と実測の制約
 
-**実Provider評価は利用者の明示指示により保留（`user_paused`）。** 2026年12月1日に「実測は保留し、実装・検証・PRまで完成させる」と指示されたため、今回は有料送信を行わず、実装・オフライン検証・レビュー可能なPRまでを完了範囲とする。live品質、Summary実費比較、初期設定変更の採用判断は未実施として残す。新しい実測開始指示があるまでは再開しない。
+**現在の実測未開始理由は、対象モデルへの対応・設定確認が未完了であること。** 追加修正指示書v1.1第2節の最新方針に従い、実測対象1モデルの明示ID、Thinking、許可設定、Usage・費用計算、要求モデルと応答modelVersion等の記録、価格snapshot、送信上限が整い、通常の事前確認が通れば、追加のユーザー承認待ちを設けず、既存予算内の代表devケースから小規模実測へ進む。Gemini 4ファミリー全機種の対応完了は、最初の実測開始条件にしない。
 
-PR #43の監査対象HEAD `4d466147db8fffbf16c97b05e916bc3ad78edf07` に対するF-01～F-04の修正を、同じPRで扱う。標準60ケース、40／20 split、有限matrix 106試行、保存済みの回答・Source・Usage・台帳は維持する。初回実装の試験結果は本書後半に履歴として残し、修正後の検証・オフライン再採点とは分ける。今回の修正でも実API呼出し0件、追加実費0円、実測は `user_paused` を継続する。
+初回実装とF-01～F-04修正時点では、利用者の「実測は保留し、実装・検証・PRまで完成させる」という指示により `user_paused` であった。その時点の実API呼出し0件・実費0円・段階別状態は履歴として保持する。最新方針は追加承認待ちを解除するものであり、過去の台帳や停止理由を書き換えるものではない。live品質、Summary実費比較、初期設定変更の採用判断はまだ未実施。
+
+現在の追加修正は、再監査HEAD `2d743a4a12b188c86bdfbe38c940e7b21c500804` に対するF-01-R1（report入口の採点版検証）とF-04-R1（診断結果不明の集計）を同じPR #43で扱う。前回F-01～F-04、標準60ケース、40／20 split、有限matrix 106試行、保存済み回答・Source・Usage・台帳を維持し、保存データとmock transportで検証する。モデル対応は合意済みの別PRで扱う。
 
 2026-12-01 11:10（日本時間）の事前確認では、Cloud実行プロセスから `GEMINI_API_KEY` を参照できた。値は記録していない。Hostの `MAP_MODELS`／`MAP_DEFAULT_MODEL` は未設定だった。既存初期Personaの `gemini-2.5-flash`／Thinking 0を候補として調べたところ、公式資料に2026-12-01から別モデルへの自動転送が告知されていたため、この候補の有料送信前に保留とした。
 
-[公式モデル告知](https://aistudio.google.com/docs/models/gemini-2.5-flash)と[廃止予定](https://aistudio.google.com/docs/deprecations#gemini-2.5-flash-models)による転送先は `gemini-3.5-flash-lite`。Thinking設定も変更されるため、従来モデルとして同じ測定を続ける根拠にならない。代替候補の固定ID `gemini-2.5-flash-lite` は現adapterでThinking 0を扱え、公式告知上は廃止されていない。現在は利用者指示による実測保留であり、代替モデルへの有料送信も行わない。UIの `gemini-flash-lite-latest` aliasと同一の固定版だとは扱わない。
+[公式モデル告知](https://aistudio.google.com/docs/models/gemini-2.5-flash)と[廃止予定](https://aistudio.google.com/docs/deprecations#gemini-2.5-flash-models)による転送先は `gemini-3.5-flash-lite`。Thinking設定も変更されるため、従来モデルとして同じ測定を続ける根拠にならない。代替候補の固定ID `gemini-2.5-flash-lite` は当時のadapterでThinking 0を扱え、確認した公式告知上は廃止されていなかった。当時は利用者指示により代替モデルへの有料送信も保留した。UIの `gemini-flash-lite-latest` aliasと同一の固定版だとは扱わない。
 
-[price-preflight.json](../test/fixtures/mem3-eval/price-preflight.json) はこの観測、[pricing-live.json](../test/fixtures/mem3-eval/pricing-live.json) は代替候補の価格snapshotである。後者の作成だけでは有料実行開始の記録にならない。残高は取得しておらず `UNKNOWN`。具体的な実行状態、実測commit、各段階の費用、試験結果は保存したcampaign reportを原本とする。
+[price-preflight.json](../test/fixtures/mem3-eval/price-preflight.json) はこの観測、[pricing-live.json](../test/fixtures/mem3-eval/pricing-live.json) は代替候補の価格snapshotである。後者の作成だけでは有料実行開始の記録にならない。snapshot内の当時の許可状態は履歴として保持し、現在の追加承認Gateへ転用しない。残高は取得しておらず `UNKNOWN`。具体的な実行状態、実測commit、各段階の費用、試験結果は保存したcampaign reportを原本とする。
+
+再監査HEADのコード確認では、モデル名をallowlistへ追加できるだけでは、予定モデルの対応完了にならない。具体的な未完了条件は以下のとおり。
+
+| 対象 | 確認した実装と不足 |
+| --- | --- |
+| 明示IDと能力 | [types.ts](../types.ts) の既存定義はGemini 3.1 Pro Preview／3 Flash Preview等で、予定するGemini 3.8 Flash／Gemini 4の追加対応は含まれない。[GeminiProvider](../server/generation/provider.ts) の `supports` はallowlistへの所属判定であり、モデル別能力の保証ではない |
+| Thinkingと評価条件 | `ProviderRequest` は数値 `thinkingBudget` のみ。adapterはGemini 3の明示した数値budgetを拒否し、送信payloadへ数値Thinkingを載せる対象は2.5系だけ。[評価plan](../test/eval/mem3/plan.ts) は `thinkingBudget: 0` を固定し、[CLI](../test/eval/mem3/cli.ts) もadapter検証を行う。新モデルの能力・既定値への対応と検証が必要 |
+| 応答モデルとUsage | 既存 `ProviderResult` はtext・finish・usageを返し、要求modelと応答modelVersionを対で保存する経路がない。対象モデルのUsage意味、費用単位、Thinking扱いと併せて別PRで対応する |
+| 価格・送信条件 | 保存live価格候補は旧2.5 Flash-Lite用。新対象1モデルの公式情報で価格snapshot、許可設定、入出力上限と保守的予約を確認する。旧候補価格を流用せず、共有累積予算の上限1,000円またはより低い明示上限を維持する |
+
+これらはモデル対応の技術条件であり、新しい承認Gateや停止理由enumは追加しない。現在の2件の修正に、モデル実装、価格変更、有料送信は含めない。
 
 ## データと事前定義Gold
 
@@ -122,7 +135,7 @@ npm run eval:mem3 -- score --plan ../work/mem3c-evaluation/synthetic-new/plan.js
 npm run eval:mem3 -- report --plan ../work/mem3c-evaluation/synthetic-new/plan.json
 ```
 
-次のlive例は後日の再開手順であり、現在の利用者指示では実行しない。PR #43の修正・再監査、別PRでのモデル対応と検証、その後の新しい実測開始指示を経て、代表devケースから開始する。`MEM3_MODEL`と`MEM3_PRICE_SNAPSHOT`は、その時点で確認したモデルIDと価格snapshotを指定する。既定予算はCLI暫定値1,000円。`--budget-jpy` を省略しても「利用者指定額」とは記録しない。
+次のlive例は、PR #43の追加修正・再監査と、別PRで対象1モデルの対応・設定確認が済んだ後の手順である。通常の事前確認が通れば追加の再開承認を求めず、既存予算内で代表devケースから開始する。`MEM3_MODEL`と`MEM3_PRICE_SNAPSHOT`は、その時点で確認したモデルIDと価格snapshotを指定する。既定予算はCLI暫定値1,000円。`--budget-jpy` を省略しても「利用者指定額」とは記録しない。
 
 ```bash
 npm run eval:mem3 -- plan --mode live --output ../work/mem3c-evaluation/live --prices "$MEM3_PRICE_SNAPSHOT" --model "$MEM3_MODEL"
@@ -252,9 +265,11 @@ hybrid追加18件では実装済みDense検索経路と費用台帳を合成Embe
 
 性能は10万MessageのHTTP検索各30回でlexical p95 424.47ms、approx 488.36ms。一方、索引単体mixed検索p95 1,304.76msは既存1秒目安を超えた。いずれもLinux Cloud機器上の有限標本で、対象機器の最終確認は残る。通常操作との並行負荷・INDEX_LAGGINGを除外せず記録した。今回の106試行のE2E分位点には合成生成と検証作業との同時負荷が含まれ、実API遅延の指標ではない。
 
-現在の停止理由は利用者の実測保留指示であり、残高不足・クォータ・キー不足ではない。後日の実測開始指示後、モデルと最新価格を再確認し、上記live `plan`→`run --through S1`から開始する。既に有料送信済みの同一評価を再開する場合だけ、同じ計画・共通台帳を指定して`resume`を使う。価格変更や結果不明attemptの保持予約を勝手にリセットしない。本稼働前の残作業は[確認一覧](map-data-memory-preproduction-checklist.md)へ集約した。
+この初回記録時点の停止理由は利用者の実測保留指示であり、残高不足・クォータ・キー不足ではなかった。本節の `user_paused` と費用0円は当時の記録を保持したものであり、今後の実測開始条件は冒頭の最新方針を適用する。既に有料送信済みの同一評価を再開する場合は、同じ計画・共通台帳を指定して`resume`を使う。価格変更や結果不明attemptの保持予約を勝手にリセットしない。本稼働前の残作業は[確認一覧](map-data-memory-preproduction-checklist.md)へ集約した。
 
 ## PR #43監査修正（F-01～F-04）
+
+本節は前回修正 `090e9e9` と文書HEAD `2d743a4` の記録である。評価器99件・全体2,661件とreport v2は、その時点の証跡であり、今回のF-01-R1／F-04-R1修正後の検証結果へ読み替えない。
 
 対象は監査HEAD `4d466147db8fffbf16c97b05e916bc3ad78edf07`、base `5725770f711553ca38fd18a98f327b2f767775da`。今回の修正は評価用の引用annotation、費用表示、dataset束縛、停止・再開記録に限定する。標準fixture、Gold、split、106試行matrixを良い結果へ変える修正は行わず、製品の公開DTO、DB schema、SourceRef、通常検索5枠／診断10枠は維持する。
 
@@ -294,6 +309,45 @@ F-02／F-04の集計契約は `mem3-report-v2`。trialの `costBreakdown.buckets
 
 ### 費用と後続工程
 
-この修正・mock試験・保存結果の再採点による外部Provider実API呼出しは0件、追加実費は0円。模擬台帳の17円等を累計実費へ加えない。実測は `user_paused`、請求照合は `UNRECONCILED`、Provider残高は `UNKNOWN`を継続する。CLI暫定上限1,000円、より低い明示上限、共有累積台帳、保持予約と再送抑止を変更しない。
+この前回修正・mock試験・保存結果の再採点による外部Provider実API呼出しは0件、追加実費は0円。模擬台帳の17円等を累計実費へ加えない。この時点の実測状態は `user_paused`、請求照合は `UNRECONCILED`、Provider残高は `UNKNOWN`。CLI暫定上限1,000円、より低い明示上限、共有累積台帳、保持予約と再送抑止を変更していない。
 
-進行順は、PR #43修正とオフライン検証、修正後HEADの再監査と利用者によるマージ判断、Gemini 3.8 Flash／Gemini 4ファミリー対応の別PR、その後の利用者指示による小規模dev実測とする。Hydrogenは後続の最初のdev実測候補として扱い、このPRでモデルID・能力・Thinking・応答modelVersion・料金を先行実装しない。モデル対応が完了しても、それだけでは実測を再開しない。
+後続は、PR #43追加修正とオフライン検証、修正後HEADの再監査と利用者によるマージ判断、対象モデル対応の別PRへ進む。今後の小規模dev実測には追加の再開承認待ちを設けず、冒頭の技術条件を満たす1モデルから始める。Hydrogenは後続の最初のdev実測候補として扱い、このPRでモデルID・能力・Thinking・応答modelVersion・料金を先行実装しない。
+
+## PR #43追加修正v1.1（F-01-R1／F-04-R1）
+
+対象は再監査HEAD `2d743a4a12b188c86bdfbe38c940e7b21c500804`。引用採点本体、4区分の費用内訳、custom dataset、予算停止trialとresume、通常queryの429原因保持は維持し、以下の2件を保存出力と模擬transportで検証する。標準60ケース、40／20 split、Gold、106試行matrix、共有累積予算、送信前予約、結果不明の再送抑止は変更しない。
+
+| 指摘 | 修正した契約 | 回帰確認 |
+| --- | --- | --- |
+| F-01-R1 report入口の採点版 | `cli.ts` で非空の保存scoreはトップレベルと全trialが現行 `mem3-scorer-v2` の場合だけ集計する。旧版・版欠落・未知版・混在を、reportの退避・上書き前に拒否する | `test/mem3-eval-plan.test.ts`。未作成／正常な空scoreの進捗report、現行scoreの品質集計、旧誤引用PASSの拒否、壊れた保存形式とplanHash不一致の拒否、拒否前後の成果物・退避一覧の不変 |
+| F-04-R1 診断結果不明 | `reports.ts` でtrialの `evaluationStopReason === TRANSPORT_OUTCOME_UNKNOWN` を結果不明の判定へ加え、該当理由が複数でもtrialごと1件とする | `test/mem3-eval-transport-path.test.ts`、`test/mem3-eval-costs.test.ts`。診断queryだけ429で、予定1・通常回答完了1・失敗0・Provider障害1・結果不明1。JSON／Markdown一致、全体stop解除後の再集計、保持予約と原証跡不変、追加送信0 |
+
+採点ロジックは `mem3-scorer-v2` を維持し、report契約を `mem3-report-v3` へ更新する。生成コードの `reportCodeVersion` と入力scoreの版を区別する。非空の現行scoreは `scoringStatus: CURRENT` と実際の `scorerVersion` を記録し、score未作成／正常な空配列は `scoringStatus: UNSCORED`、トップレベルと `scoreProvenance` の `scorerVersion: null`、Markdown「未採点」として表示する。存在するファイルの `scores` 欠落・非配列を空配列へ補完しない。
+
+拒否は、版の不一致を `SCORE_VERSION_REQUIRES_OFFLINE_RESCORING`、保存形式不正を `SCORE_DATA_INVALID`、plan不一致を `SCORE_PLAN_MISMATCH` で区別する。checkpointの読込み、集計、退避・書込み前に検査し、拒否時は既存成果物とファイル一覧を保持する。復旧は保存回答からオフライン `score` を行い、その後 `report` を行う。annotationの版番号だけを付け替えず、F-01で必要な原文レビューを行う。旧誤引用PASSの回帰fixtureは `test/fixtures/mem3-eval-regressions/legacy-wrong-citation-score-v1.json` に固定し、標準60ケースから分けた。
+
+完了件数、Provider障害件数、結果不明件数は別の観測軸である。通常回答後の診断だけが結果不明なら回答のCOMPLETEDを保ち、診断operation、Usage、保持予約を変更しない。既存score／report退避を維持し、今回のために106回答を新規生成しない。
+
+実装修正commitは `54e21f80daae15b03ccf6eb1a2cc113af99f29ec`。2026-12-01 15:02（日本時間）に、保存済み106試行へ `report` のみを実行し、report v3へ再集計した。scorer v2は変更していないため、再採点・annotation更新・回答再生成は行っていない。予定106、完了106、採点済み106、意味未確定106、評価無効0、結果不明0を確認した。これはsyntheticの保存結果であり、実モデル品質の確認ではない。
+
+生成時の `codeCommit` は `bbc96f02855b5286f480c63a180ed42a136a8299`、入力scoreの `scoreProvenance.processingCodeCommit` は `090e9e949b8866f2091ac3458ce64ec742c4895c`、今回のreport処理は `54e21f80daae15b03ccf6eb1a2cc113af99f29ec` として分離した。今回の `processingCodeHash` は `3186f425faa75a48be85d059f55f4864680c907330dc79d9fe3e2c92e9a6eacb`。plan・dataset・split・rubricの版とhashは前回記録を維持し、旧planのimplementation hashを改変していない。
+
+生証跡は引き続き `/workspace/work/mem3c-evaluation/synthetic/`。更新前の出力等115ファイルを同rootの `reanalyses/pr43-v1.1-base-2d743a4/` に退避し、退避manifestのSHA256は `eb7373e633cfa21e02672167f92a677f14f3b33468ee899f4b0bbcd2b8572c05`。保護対象の既存1,262ファイル、106trial、106annotationテンプレート、保存score106件、共有累積台帳に変更はない。変更はreport JSON／Markdown、新規作成はそれらの自動退避2ファイルだけで、未予定の追加ファイルは0。検証記録は `work/mem3c-pr43-v1_1/preservation-verification.json`。
+
+`scores.json` のSHA256は従来の `cef441b8e91f2e0614d115492385bf81e1e0bb2b5444c28fa767b81b27da6e3e` を維持し、新しい `report.json` は `e9635e375caae0a214c25106dbc6822f95071ece74480957d25d0efabe4685b8`。採点入力は `CURRENT`／`mem3-scorer-v2`、report版は `mem3-report-v3` として記録した。
+
+新版の `evidence-index-v3.json` は1,038ファイルのhashを記録する。保管用bundleは `/workspace/work/mem3c-evaluation/synthetic-evidence-pr43-v1.1.tar.gz`、SHA256は `6b513decde574f55815f342e6719839581a025a09654fbdb2a3b9164cdd4d4c3`。旧index・bundleと前回の採点記録も保持し、新しいreportだけで過去の証跡を置き換えない。
+
+| 検証 | 今回の実行結果 | 証跡 |
+| --- | --- | --- |
+| `npm run typecheck` | 成功、9.4秒 | `work/mem3c-pr43-v1_1/typecheck-final.log` |
+| `npm run test:mem3-eval` | 108成功、失敗・skip・cancel・todo 0、24.171秒 | `work/mem3c-pr43-v1_1/mem3-eval-final.log` |
+| `npm test` | 2,670成功、失敗・skip・cancel・todo 0、652.091秒 | `work/mem3c-pr43-v1_1/npm-test-final.log` |
+| `npm run build` | 成功、6.058秒 | `work/mem3c-pr43-v1_1/build-final.log` |
+| 保存106試行のreportのみ再実行 | report v3／scorer v2、意味未確定106、評価無効0。元score・artifact・annotation・台帳を維持 | `work/mem3c-pr43-v1_1/preservation-verification.json` |
+
+今回の小集計は [追加修正v1.1の検証証跡](benchmarks/map-mem-3c-pr43-additional-corrections-v1.1.json)。4コマンドは修正実装 `54e21f8` で成功し、前回の99件／2,661件とは区別した。評価器108件は全体2,670件にも含まれるため加算しない。実行日時・終了コード・所要時間は `work/mem3c-pr43-v1_1/validation-commands.json` に保存した。
+
+F-01-R1の独立確認は13ケース（拒否9・未採点reportの許容4）で成功し、拒否時の成果物・退避一覧不変を確認した。証跡は `work/mem3c/audit-v11-report-gate.json`。診断429を含むtransport経路6件も成功し、通常回答完了1・Provider障害1・結果不明1、重複加算なし、全体stop解除後も同じ分類、report前後のartifact／checkpoint／台帳不変と追加送信0を確認した。証跡は `work/mem3c/audit-v11-transport.log`。この診断mockでの確認額0.000023円・保持予約2.003255円は模擬台帳上の値であり、実費や実予約へ加算しない。
+
+今回の追加修正・最終検証・保存結果の再集計は外部API呼出し0件、追加実費0円で完了した。確認済み累計実費0円、未確定呼出し0件、実測用の保持予約0円。暫定上限1,000円と既存の低い明示上限の優先は維持し、請求実額は未照合、Provider残高はUNKNOWNのまま。現在の実測未開始理由は対象モデルへの対応・設定確認の未完了であり、追加の許可待ちではない。将来の実測許可と、この追加修正での外部送信0件を分けて扱う。修正後HEADを再監査へ渡し、マージ判断は利用者が行う。
