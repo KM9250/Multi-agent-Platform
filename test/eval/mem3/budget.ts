@@ -23,6 +23,8 @@ export interface TransportObservation {
   startedAt: string; observedAt?: string; httpStatus?: number; reason?: StopReason;
 }
 interface Unit extends ReservationInput {
+  /** Missing only in historical v1 units, which use the original checkpoint snapshot. */
+  priceHash?: string;
   status: "RESERVED" | "DISPATCH_INTENT" | UnitOutcome;
   createdAt: string; settledAt?: string; calls: PhysicalCostRecord[];
   confirmedJpyMicros: number; retainedJpyMicros: number; uncertainCalls: number;
@@ -36,8 +38,10 @@ export interface EvaluationCheckpoint {
   version: "mem3-budget-v1"; evaluationId: string; mode: "synthetic" | "live";
   limitJpyMicros: number; limitOrigin: "provisional_default" | "explicit_config";
   priceSnapshot: PriceSnapshot; priceHash: string; createdAt: string; updatedAt: string;
+  /** Append-only registry. Original snapshot and past units are never repriced. */
+  priceSnapshots?: Record<string, PriceSnapshot>;
   providerBalance: "UNKNOWN";
-  campaigns: Array<{ campaignId: string; outputRoot: string; registeredAt: string }>;
+  campaigns: Array<{ campaignId: string; outputRoot: string; registeredAt: string; priceHash?: string }>;
   units: Record<string, Unit>; transports: TransportObservation[];
   stop: { reason: StopReason; at: string } | null;
   resumes: Array<{ at: string; previousReason: StopReason; acknowledgement: string }>;
@@ -82,9 +86,18 @@ export class EvaluationLedger {
     if (existsSync(this.path)) {
       this.state = JSON.parse(readFileSync(this.path, "utf8"));
       if (this.state.version !== "mem3-budget-v1" || this.state.evaluationId !== evaluationId || this.state.mode !== this.options.mode) throw new EvaluationControlError("EVALUATION_IDENTITY_MISMATCH");
-      if (this.state.priceHash !== priceHash) throw new EvaluationControlError("PRICE_SNAPSHOT_CHANGED");
+      if (priceSnapshotHash(this.state.priceSnapshot) !== this.state.priceHash) throw new EvaluationControlError("PRICE_SNAPSHOT_INTEGRITY_FAILED");
+      for (const [hash, snapshot] of Object.entries(this.state.priceSnapshots ?? {})) {
+        if (priceSnapshotHash(snapshot) !== hash) throw new EvaluationControlError("PRICE_SNAPSHOT_INTEGRITY_FAILED");
+      }
+      for (const unit of Object.values(this.state.units)) {
+        if (unit.priceHash && unit.priceHash !== this.state.priceHash && !this.state.priceSnapshots?.[unit.priceHash]) throw new EvaluationControlError("UNIT_PRICE_SNAPSHOT_MISSING");
+      }
       if (this.options.limitJpy !== undefined && jpyToMicros(this.options.limitJpy) !== this.state.limitJpyMicros) throw new EvaluationControlError("BUDGET_LIMIT_CHANGED");
       if (!Array.isArray(this.state.heldoutHistory)) this.change(s => { s.heldoutHistory = []; });
+      if (priceHash !== this.state.priceHash && !this.state.priceSnapshots?.[priceHash]) {
+        this.change(s => { (s.priceSnapshots ??= {})[priceHash] = structuredClone(this.options.priceSnapshot); });
+      }
       // No automatic release/replay after process death, including unacknowledged dispatch intents.
       return;
     }
@@ -136,11 +149,13 @@ export class EvaluationLedger {
     label(campaignId);
     mkdirSync(outputRoot, { recursive: true, mode: 0o700 });
     const root = realpathSync(outputRoot), bindingPath = join(root, "evaluation-binding.json");
-    const binding = { evaluationId: this.state.evaluationId, ledgerDir: realpathSync(this.ledgerDir), priceHash: this.state.priceHash, mode: this.state.mode };
+    const activePriceHash = priceSnapshotHash(this.options.priceSnapshot);
+    const binding = { evaluationId: this.state.evaluationId, ledgerDir: realpathSync(this.ledgerDir), priceHash: activePriceHash, mode: this.state.mode };
     if (existsSync(bindingPath) && JSON.stringify(JSON.parse(readFileSync(bindingPath, "utf8"))) !== JSON.stringify(binding)) throw new EvaluationControlError("OUTPUT_ALREADY_BOUND");
     const previous = this.state.campaigns.find(c => c.campaignId === campaignId);
     if (previous && previous.outputRoot !== root) throw new EvaluationControlError("CAMPAIGN_ROOT_CHANGED");
-    if (!previous) this.change(s => s.campaigns.push({ campaignId, outputRoot: root, registeredAt: this.now() }));
+    if (previous && (previous.priceHash ?? this.state.priceHash) !== activePriceHash) throw new EvaluationControlError("CAMPAIGN_PRICE_CHANGED");
+    if (!previous) this.change(s => s.campaigns.push({ campaignId, outputRoot: root, registeredAt: this.now(), priceHash: activePriceHash }));
     if (!existsSync(bindingPath)) atomicJson(bindingPath, binding);
   }
   /** Recorded before the first heldout send. New output roots never restore an unused split. */
@@ -183,17 +198,21 @@ export class EvaluationLedger {
     for (const id of [input.unitId, input.campaignId, input.phase, input.trialId, input.attemptId]) label(id);
     integer(input.reservationJpyMicros, "RESERVATION"); integer(input.maxPhysicalCalls, "MAX_CALLS");
     if (!input.maxPhysicalCalls || (this.state.mode === "live" && input.reservationJpyMicros === 0)) throw new EvaluationControlError("EMPTY_PAID_RESERVATION");
-    if (!this.state.campaigns.some(c => c.campaignId === input.campaignId)) throw new EvaluationControlError("CAMPAIGN_NOT_REGISTERED");
+    const campaign = this.state.campaigns.find(c => c.campaignId === input.campaignId);
+    if (!campaign) throw new EvaluationControlError("CAMPAIGN_NOT_REGISTERED");
+    const activePriceHash = priceSnapshotHash(this.options.priceSnapshot);
+    if ((campaign.priceHash ?? this.state.priceHash) !== activePriceHash) throw new EvaluationControlError("CAMPAIGN_PRICE_CHANGED");
     const previous = this.state.units[input.unitId];
     if (previous) {
       if (previous.status !== "RESERVED") throw new EvaluationControlError("UNIT_ALREADY_DISPATCHED");
+      if ((previous.priceHash ?? this.state.priceHash) !== activePriceHash) throw new EvaluationControlError("UNIT_PRICE_CHANGED");
       for (const key of Object.keys(input)) if (JSON.stringify(previous[key]) !== JSON.stringify(input[key])) throw new EvaluationControlError("RESERVATION_CHANGED");
       this.activeUnits.add(input.unitId);
       return structuredClone(previous);
     }
     if (input.retryOf && !this.state.units[input.retryOf]) throw new EvaluationControlError("RETRY_ORIGIN_MISSING");
     if (input.reservationJpyMicros > this.availableJpyMicros()) { this.pause("EVALUATION_BUDGET"); throw new EvaluationControlError("EVALUATION_BUDGET"); }
-    this.change(s => { s.units[input.unitId] = { ...input, status: "RESERVED", createdAt: this.now(), calls: [], confirmedJpyMicros: 0, retainedJpyMicros: input.reservationJpyMicros, uncertainCalls: 0 }; });
+    this.change(s => { s.units[input.unitId] = { ...input, priceHash: activePriceHash, status: "RESERVED", createdAt: this.now(), calls: [], confirmedJpyMicros: 0, retainedJpyMicros: input.reservationJpyMicros, uncertainCalls: 0 }; });
     this.activeUnits.add(input.unitId);
     return structuredClone(this.state.units[input.unitId]);
   }
@@ -236,7 +255,10 @@ export class EvaluationLedger {
         if (!samePhysicalCost(previous, record)) throw new EvaluationControlError("PHYSICAL_COST_CONFLICT");
       } else fresh.push(record);
     }
-    const costs = aggregateCosts(fresh, this.state.priceSnapshot);
+    const unitPriceHash = unit.priceHash ?? this.state.priceHash;
+    const unitPrice = unitPriceHash === this.state.priceHash ? this.state.priceSnapshot : this.state.priceSnapshots?.[unitPriceHash];
+    if (!unitPrice) throw new EvaluationControlError("UNIT_PRICE_SNAPSHOT_MISSING");
+    const costs = aggregateCosts(fresh, unitPrice);
     const missing = Math.max(0, transports.length - fresh.filter(c => c.dispatched).length);
     const unknown = input.outcome === "OUTCOME_UNKNOWN" || costs.uncertainCalls > 0 || missing > 0;
     const retained = unknown ? Math.max(costs.retainedJpyMicros, unit.reservationJpyMicros - costs.confirmedJpyMicros) : 0;
@@ -258,8 +280,9 @@ export class EvaluationLedger {
       stageConfirmedJpyMicros: stage.confirmedJpyMicros, cumulativeConfirmedJpyMicros: total.confirmedJpyMicros,
       uncertainCalls: total.uncertainCalls, retainedJpyMicros: total.retainedJpyMicros,
       limitJpyMicros: this.state.limitJpyMicros, availableJpyMicros: this.availableJpyMicros(), limitOrigin: this.state.limitOrigin,
-      priceVersion: this.state.priceSnapshot.version, originalCurrency: this.state.priceSnapshot.currency,
-      jpyPerCurrency: this.state.priceSnapshot.fx.jpyPerCurrency, fxReferenceAt: this.state.priceSnapshot.fx.referenceAt,
+      priceVersion: this.options.priceSnapshot.version, originalCurrency: this.options.priceSnapshot.currency,
+      jpyPerCurrency: this.options.priceSnapshot.fx.jpyPerCurrency, fxReferenceAt: this.options.priceSnapshot.fx.referenceAt,
+      cumulativePriceHashes: [...new Set(Object.values(this.state.units).map(unit => unit.priceHash ?? this.state.priceHash))],
       billingActual: "UNRECONCILED", providerBalance: "UNKNOWN", stopReason: this.state.stop?.reason ?? null, resumeConditions };
   }
 }
@@ -270,5 +293,6 @@ export function formatPhaseReport(report: ReturnType<EvaluationLedger["phaseRepo
     `Usageまたは結果が未確定の呼出し：${report.uncertainCalls}件`, `未確定分として保持する予約：${formatJpy(report.retainedJpyMicros)}`,
     `評価全体の上限：${formatJpy(report.limitJpyMicros)}`, `次の実行に利用可能な予算：${formatJpy(report.availableJpyMicros)}`,
     `価格表の版：${report.priceVersion}`, `元通貨：${report.originalCurrency}`, `円換算レート・基準日時：${report.jpyPerCurrency} JPY/${report.originalCurrency}・${report.fxReferenceAt}`,
+    "累計は各試行で保存した価格・為替による推計を保持し、現在の価格で再計算しない。",
     "請求実額：未照合", "Provider残高：UNKNOWN", `停止理由：${report.stopReason ?? "なし"}`, `再開に必要な条件：${report.resumeConditions}`].join("\n");
 }

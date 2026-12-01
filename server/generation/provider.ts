@@ -1,3 +1,9 @@
+import {
+  getGeminiModelCapability,
+  validateGeminiThinking,
+  type GeminiThinkingLevel,
+} from "../../shared/model-capabilities";
+
 /** Server-only provider port. No SDK, scheduler or transparent HTTP retries. */
 export interface ProviderRequest {
   model: string;
@@ -11,6 +17,7 @@ export interface ProviderRequest {
   }>;
   maxOutputTokens: number;
   thinkingBudget?: number;
+  thinkingLevel?: GeminiThinkingLevel;
   signal: AbortSignal;
   structured: boolean;
 }
@@ -27,12 +34,22 @@ export interface ProviderResult {
   text: string;
   finish: "STOP" | "SAFETY" | "INCOMPLETE" | "REJECTED";
   usage: ProviderUsage;
+  requestedModel?: string;
+  modelVersion?: string;
+  responseId?: string;
+  providerFinishReason?: string;
+}
+export interface ProviderGenerationSettings {
+  thinkingBudget?: number;
+  thinkingLevel?: GeminiThinkingLevel;
+  maxOutputTokens: number;
 }
 export interface ProviderAdapter {
   readonly name: string;
   readonly available?: boolean;
   supports(model: string): boolean;
   validateThinkingBudget?(model: string, budget: number | undefined): void;
+  validateGenerationSettings?(model: string, settings: ProviderGenerationSettings): void;
   generate(request: ProviderRequest): Promise<ProviderResult>;
 }
 export class ProviderError extends Error {
@@ -44,6 +61,17 @@ function count(value: unknown): number | undefined {
   return Number.isSafeInteger(value) && Number(value) >= 0
     ? Number(value)
     : undefined;
+}
+function safeMetadata(value: unknown, pattern: RegExp): string | undefined {
+  return typeof value === "string" && pattern.test(value) ? value : undefined;
+}
+function validateThinking(model: string, settings: Pick<ProviderGenerationSettings, "thinkingBudget" | "thinkingLevel">): void {
+  try {
+    validateGeminiThinking(model, settings);
+  } catch (error) {
+    // Shared validation emits only stable codes, never request data.
+    throw new ProviderError((error as Error).message);
+  }
 }
 export class GeminiProvider implements ProviderAdapter {
   readonly name = "google";
@@ -71,28 +99,27 @@ export class GeminiProvider implements ProviderAdapter {
     return this.models.has(model);
   }
   validateThinkingBudget(model: string, budget: number | undefined) {
-    if (budget === undefined) return;
-    if (!Number.isSafeInteger(budget) || budget < 0)
-      throw new ProviderError("THINKING_BUDGET_UNSUPPORTED");
-    // Only declared numeric-budget models. Gemini 3 uses a different capability;
-    // do not silently translate a numeric budget to a thinking level.
-    if (/^gemini-2\.5-flash(?:-lite)?$/.test(model)) {
-      const minimum = model.endsWith("-lite") ? 512 : 128;
-      if (budget !== 0 && (budget < minimum || budget > 24576))
-        throw new ProviderError("THINKING_BUDGET_UNSUPPORTED");
-    } else if (model === "gemini-2.5-pro") {
-      if (budget < 128 || budget > 32768)
-        throw new ProviderError("THINKING_BUDGET_UNSUPPORTED");
-    } else if (budget > 0 || /^gemini-3/.test(model)) {
-      throw new ProviderError("THINKING_BUDGET_UNSUPPORTED");
-    }
-    // Legacy zero on models without declared thinking capability means no
-    // reasoning override, matching the former client. Positive values fail closed.
+    validateThinking(model, { thinkingBudget: budget });
+  }
+  validateGenerationSettings(model: string, settings: ProviderGenerationSettings): void {
+    validateThinking(model, settings);
+    const capability = getGeminiModelCapability(model);
+    if (capability && (!Number.isSafeInteger(settings.maxOutputTokens) ||
+        settings.maxOutputTokens <= 0 || settings.maxOutputTokens > capability.maxOutputTokens))
+      throw new ProviderError("MODEL_OUTPUT_LIMIT");
   }
   async generate(request: ProviderRequest): Promise<ProviderResult> {
     if (!this.supports(request.model))
       throw new ProviderError("MODEL_NOT_ALLOWED");
-    this.validateThinkingBudget(request.model, request.thinkingBudget);
+    this.validateGenerationSettings(request.model, request);
+    const capability = getGeminiModelCapability(request.model);
+    if (capability) {
+      // Since Gemini 3.6, a final non-empty model turn is an unsupported prefill.
+      const lastTurn = [...request.contents].reverse().find((turn) => turn.parts.some((part) =>
+        "text" in part ? part.text.length > 0 : !!part.inlineData.data));
+      if (!lastTurn || lastTurn.role !== "user")
+        throw new ProviderError("MODEL_TURN_UNSUPPORTED");
+    }
     // The key is only in a header; no URL, logs, error messages or browser DTOs.
     const response = await this.fetcher(
       `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(request.model)}:generateContent`,
@@ -109,7 +136,9 @@ export class GeminiProvider implements ProviderAdapter {
           contents: request.contents,
           generationConfig: {
             maxOutputTokens: request.maxOutputTokens,
-            ...(request.thinkingBudget !== undefined &&
+            ...(capability
+              ? { thinkingConfig: { thinkingLevel: (request.thinkingLevel ?? capability.defaultThinkingLevel).toUpperCase() } }
+              : request.thinkingBudget !== undefined &&
             /^gemini-2\.5-(?:flash(?:-lite)?|pro)$/.test(request.model)
               ? { thinkingConfig: { thinkingBudget: request.thinkingBudget } }
               : {}),
@@ -126,6 +155,7 @@ export class GeminiProvider implements ProviderAdapter {
         return {
           text: "",
           finish: "REJECTED",
+          requestedModel: request.model,
           usage: {
             completeness: "UNKNOWN",
             semantics: "gemini-v1beta-usageMetadata",
@@ -175,6 +205,11 @@ export class GeminiProvider implements ProviderAdapter {
       usage.totalTokens !== undefined &&
       usage.totalTokens ===
         usage.inputTokens + usage.outputTokens + (usage.thoughtsTokens ?? 0) &&
+      (u.thoughtsTokenCount === undefined || usage.thoughtsTokens !== undefined) &&
+      (u.cachedContentTokenCount === undefined || usage.cachedInputTokens !== undefined) &&
+      // MAP sends no native tools. Unexpected or malformed tool counters cannot
+      // be settled as complete by a cost calculator that has no tool-input price.
+      (u.toolUsePromptTokenCount === undefined || count(u.toolUsePromptTokenCount) === 0) &&
       (usage.cachedInputTokens === undefined ||
         usage.cachedInputTokens <= usage.inputTokens)
         ? "COMPLETE"
@@ -204,9 +239,16 @@ export class GeminiProvider implements ProviderAdapter {
           .join("")
       : "";
     const reason = candidate?.finishReason;
+    const modelVersion = safeMetadata(object?.modelVersion, /^[A-Za-z0-9][A-Za-z0-9._:/-]{0,159}$/);
+    const responseId = safeMetadata(object?.responseId, /^[A-Za-z0-9][A-Za-z0-9._:/+=-]{0,255}$/);
+    const providerFinishReason = safeMetadata(reason, /^[A-Z][A-Z0-9_]{0,63}$/);
     return {
       text,
       usage,
+      requestedModel: request.model,
+      ...(modelVersion !== undefined ? { modelVersion } : {}),
+      ...(responseId !== undefined ? { responseId } : {}),
+      ...(providerFinishReason !== undefined ? { providerFinishReason } : {}),
       finish:
         object?.promptFeedback?.blockReason ||
         [
@@ -217,7 +259,7 @@ export class GeminiProvider implements ProviderAdapter {
           "SPII",
         ].includes(reason)
           ? "SAFETY"
-          : reason === "STOP"
+          : reason === "STOP" && candidate?.continuationToken === undefined
             ? "STOP"
             : "INCOMPLETE",
     };

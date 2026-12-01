@@ -131,7 +131,7 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({ message, agent, onRetry, 
                 <span className="text-xs text-zinc-400 font-medium">
                 {agent.name}
                 </span>
-                {agent.thinkingBudget > 0 && <span className="text-[9px] bg-purple-500/20 text-purple-300 px-1 rounded border border-purple-500/30">Thinking</span>}
+                {((agent.thinkingBudget ?? 0) > 0 || agent.thinkingLevel) && <span className="text-[9px] bg-purple-500/20 text-purple-300 px-1 rounded border border-purple-500/30">Thinking</span>}
                 {agent.framework && agent.framework !== 'standard' && (
                   <span className="text-[9px] bg-teal-500/20 text-teal-300 px-1 rounded border border-teal-500/30 uppercase">{agent.framework}</span>
                 )}

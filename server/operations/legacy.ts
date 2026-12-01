@@ -1,3 +1,4 @@
+import { getGeminiModelCapability, validateGeminiThinking, type GeminiThinkingLevel } from "../../shared/model-capabilities.ts";
 import { createHash } from "node:crypto";
 
 export const IMPORT_LIMITS = Object.freeze({
@@ -23,6 +24,17 @@ export const hash = (value: string | Uint8Array): string =>
 export const json = (value: unknown): string => JSON.stringify(value);
 function fail(code = "IMPORT_INVALID"): never {
   throw new OperationError(code);
+}
+function legacyThinking(model: string, value: Record<string, any>, legacyDefault: boolean) {
+  const capability = getGeminiModelCapability(model);
+  const thinkingBudget = value.thinkingBudget === undefined
+    ? (legacyDefault && !capability && value.thinkingLevel === undefined ? 0 : undefined)
+    : integer(value.thinkingBudget, 32768);
+  const thinkingLevel = value.thinkingLevel === undefined ? undefined : text(value.thinkingLevel, 16) as GeminiThinkingLevel;
+  if (capability || thinkingLevel !== undefined) {
+    try { validateGeminiThinking(model, { thinkingBudget, thinkingLevel }); } catch { fail(); }
+  }
+  return { ...(thinkingBudget === undefined ? {} : { thinkingBudget }), ...(thinkingLevel === undefined ? {} : { thinkingLevel }) };
 }
 const forbidden = new Set([
   "__proto__",
@@ -234,6 +246,7 @@ function persona(value: unknown): LegacyPersona {
     "avatarType",
     "isEnabled",
     "thinkingBudget",
+    "thinkingLevel",
     "historyWindow",
     "pinFirstMessage",
     "subAgents",
@@ -253,7 +266,7 @@ function persona(value: unknown): LegacyPersona {
     avatar: text(p.avatar, IMPORT_LIMITS.attachmentBytes * 2, true),
     avatarType: p.avatarType ?? "emoji",
     isEnabled: boolean(p.isEnabled, true),
-    thinkingBudget: integer(p.thinkingBudget, 32768),
+    ...legacyThinking(text(p.model, 160), p, true),
     historyWindow: integer(p.historyWindow, 200),
     pinFirstMessage: boolean(p.pinFirstMessage, true),
     groups: array(p.groups, 16, true).map((g) => text(g, 100)),
@@ -269,6 +282,7 @@ function persona(value: unknown): LegacyPersona {
         "capabilities",
         "isEnabled",
         "thinkingBudget",
+        "thinkingLevel",
         "maxOutputTokens",
         "maxCallsPerTurn",
       ]);
@@ -281,9 +295,7 @@ function persona(value: unknown): LegacyPersona {
         systemInstruction: text(a.systemInstruction),
         capabilities: array(a.capabilities, 8, true).map((c) => text(c, 100)),
         isEnabled: boolean(a.isEnabled, true),
-        ...(a.thinkingBudget === undefined
-          ? {}
-          : { thinkingBudget: integer(a.thinkingBudget, 32768) }),
+        ...legacyThinking(text(a.model, 160), a, false),
         maxOutputTokens: integer(a.maxOutputTokens, 8192, 1024),
         maxCallsPerTurn: integer(a.maxCallsPerTurn, 1, 1),
       };

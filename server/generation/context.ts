@@ -1,3 +1,4 @@
+import { getGeminiModelCapability, validateGeminiThinking, type GeminiThinkingLevel } from "../../shared/model-capabilities.ts";
 import type { SummarySource, SummaryRef, RollingSummaryPlan, SummaryGeneration, SummaryMode } from "../../shared/summary-contracts.ts";
 import { SUMMARY_POLICY_VERSION, SUMMARY_PROMPT_VERSION, SUMMARY_FORMAT_VERSION, SUMMARY_ESTIMATOR_VERSION } from "../../shared/summary-contracts.ts";
 import { SUMMARY_LIMITS, SUMMARY_INSTRUCTION, SUMMARY_CONTEXT_INSTRUCTION, summarySettingsDigest, sourceFromHistory, readSummarySources, summaryInput, rawSourceTokens, readSummary, savedSummarySources, summaryEnvelope, estimateSummaryTokens, type SummaryCandidate } from "./rolling-summary.ts";
@@ -59,6 +60,7 @@ export interface ContextManifest {
   estimatedInputTokens: number;
   maxOutputTokens: number;
   thinkingBudget?: number;
+  thinkingLevel?: GeminiThinkingLevel;
   retrieval?: ContextPlan;
   /** Digest of normalized provider input, not of a model-produced citation. */
   payloadDigest?: string;
@@ -167,6 +169,7 @@ export class ContextCompiler {
     const manifest:ContextManifest={contract:"MAP-MEM-3:ROLLING_SUMMARY:1",roomId,roomRevision:env.room.revision,personaId,personaRevision:env.revision,
       messages:candidate.sources.map(({id,revision,revisionId,segments,speaker})=>({id,revision,revisionId,segments:segments.map(({id,digest})=>({id,digest})),...(speaker?{speaker}:{} )})),
       attachments:[],purpose:"summary",audience:"room",provider,model,aclRevision:this.policy.revision(actor),estimatedInputTokens,maxOutputTokens,
+      ...(getGeminiModelCapability(model) ? {thinkingLevel:"low" as const} : {}),
       summaryGeneration:{sources:candidate.sources,sourceDigest:candidate.sourceDigest,settingsDigest:candidate.settingsDigest,
         policyVersion:SUMMARY_POLICY_VERSION,promptVersion:SUMMARY_PROMPT_VERSION,formatVersion:SUMMARY_FORMAT_VERSION,estimatorVersion:SUMMARY_ESTIMATOR_VERSION},
       payloadDigest:digest(stable({systemInstruction,contents}))};
@@ -365,12 +368,19 @@ export class ContextCompiler {
       throw new GenerationError("FRAMEWORK_UNSUPPORTED", 409);
     const structuredAnswer =
       !!settings.internalStateSettings?.enabled || framework !== "standard";
-    const thinkingBudget =
-      purpose === "decision" || (purpose === "answer" && estimateAnswer)
-        ? undefined
-        : purpose === "subagent"
-          ? worker?.thinkingBudget
-          : persona.thinkingBudget;
+    const capability = getGeminiModelCapability(model);
+    // Decision and summary have their own low-reasoning policy. An estimate of
+    // an undecided answer must not validate that Persona's unused settings.
+    const thinkingOwner = purpose === "decision" || (purpose === "answer" && estimateAnswer)
+      ? {} : purpose === "subagent" ? worker ?? {} : persona;
+    const thinkingBudget = thinkingOwner.thinkingBudget;
+    const thinkingLevel: GeminiThinkingLevel | undefined = capability
+      ? purpose === "decision" ? "low" : thinkingOwner.thinkingLevel ?? capability.defaultThinkingLevel
+      : thinkingOwner.thinkingLevel;
+    if (capability || thinkingLevel !== undefined) {
+      try { validateGeminiThinking(model, { thinkingBudget, thinkingLevel }); }
+      catch (error) { throw new GenerationError(error instanceof Error ? error.message : "THINKING_LEVEL_UNSUPPORTED", 409); }
+    }
     const maxOutputTokens = Math.min(
       this.limits.maxOutputTokens,
       worker?.maxOutputTokens ?? this.limits.maxOutputTokens,
@@ -399,6 +409,7 @@ export class ContextCompiler {
       estimatedInputTokens: 0,
       maxOutputTokens,
       ...(thinkingBudget !== undefined ? { thinkingBudget } : {}),
+      ...(thinkingLevel !== undefined ? { thinkingLevel } : {}),
     };
     // Preflight all selected sources before reading a single attachment body. The
     // metadata pass bounds aggregate allocation, including base64 expansion and

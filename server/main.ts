@@ -10,6 +10,9 @@ import { SessionService } from "./auth/sessions.ts";
 import { createAppHandler, createAppServer } from "./http/server.ts";
 import { protectedDataRoot } from "./http/config.ts";
 import { GenerationCoordinator } from "./generation/coordinator.ts";
+import { MAX_GENERATION_OUTPUT_TOKENS, DEFAULT_GENERATION_LIMITS, type Pricing } from "./generation/types.ts";
+import { validateGenerationPricing } from "./generation/pricing.ts";
+import { getGeminiModelCapability } from "../shared/model-capabilities.ts";
 import {
   GeminiProvider,
   FakeProvider,
@@ -73,7 +76,31 @@ export function hostConfiguration(env: NodeJS.ProcessEnv = process.env) {
       : providerMode === "unavailable"
         ? "unconfigured"
         : env.MAP_DEFAULT_MODEL!;
-  const pricing = {
+  let pricingByModel: Record<string, Pricing> | undefined;
+  if (env.MAP_MODEL_PRICING_JSON !== undefined) {
+    try {
+      if (env.MAP_MODEL_PRICING_JSON.length > 32_768) throw new Error("too large");
+      const parsed = JSON.parse(env.MAP_MODEL_PRICING_JSON);
+      if (!parsed || Array.isArray(parsed) || typeof parsed !== "object" || !Object.keys(parsed).length)
+        throw new Error("invalid map");
+      for (const [model, value] of Object.entries(parsed)) {
+        if (!allowedModels.includes(model) || !value || Array.isArray(value) || typeof value !== "object" ||
+            Object.keys(value).some(key => !["version", "currency", "inputMicrosPerMillion", "outputMicrosPerMillion",
+              "cachedInputMicrosPerMillion", "validFrom", "validUntil"].includes(key))) throw new Error("invalid model price");
+        validateGenerationPricing(value as Pricing);
+      }
+      if (allowedModels.some(model => !Object.hasOwn(parsed, model)) ||
+          new Set(Object.values(parsed).map((value: any) => value.currency ?? "")).size !== 1)
+        throw new Error("incomplete prices");
+      pricingByModel = parsed;
+    } catch { throw new AuthError("INVALID_MODEL_PRICING", 500); }
+  }
+  // Existing one-model host settings remain valid. A mixed new-model host must
+  // explicitly bind each allowed model to its own schedule.
+  if (providerMode === "gemini" && allowedModels.length > 1 &&
+      allowedModels.some(model => getGeminiModelCapability(model)) && !pricingByModel)
+    throw new AuthError("MODEL_PRICING_REQUIRED", 500);
+  const pricing: Pricing = pricingByModel?.[defaultModel] ?? {
     ...(env.MAP_PRICING_CURRENCY ? { currency: env.MAP_PRICING_CURRENCY } : {}),
     version:
       env.MAP_PRICING_VERSION ??
@@ -82,18 +109,23 @@ export function hostConfiguration(env: NodeJS.ProcessEnv = process.env) {
       env.MAP_INPUT_MICROS_PER_MILLION,
       providerMode !== "gemini" ? 0 : -1,
       0,
-      1_000_000_000,
+      10_000_000_000,
     ),
     outputMicrosPerMillion: numberSetting(
       env.MAP_OUTPUT_MICROS_PER_MILLION,
       providerMode !== "gemini" ? 0 : -1,
       0,
-      1_000_000_000,
+      10_000_000_000,
     ),
+    ...(env.MAP_CACHED_INPUT_MICROS_PER_MILLION !== undefined ? {
+      cachedInputMicrosPerMillion: numberSetting(env.MAP_CACHED_INPUT_MICROS_PER_MILLION, -1, 0, 10_000_000_000),
+    } : {}),
   };
   if (!pricing.version) throw new AuthError("PRICING_REQUIRED", 500);
   if (pricing.currency !== undefined && !/^[A-Z]{3}$/.test(pricing.currency))
     throw new AuthError("INVALID_PRICING_CURRENCY", 500);
+  try { validateGenerationPricing(pricing); }
+  catch { throw new AuthError("INVALID_PRICING", 500); }
   const staticRoot = resolve(env.MAP_STATIC_ROOT ?? "dist"),
     root = protectedDataRoot(env.MAP_DATA_ROOT, staticRoot);
   return {
@@ -112,6 +144,8 @@ export function hostConfiguration(env: NodeJS.ProcessEnv = process.env) {
           : allowedModels,
     defaultModel,
     pricing,
+    pricingByModel,
+    maxOutputTokens: numberSetting(env.MAP_MAX_OUTPUT_TOKENS, DEFAULT_GENERATION_LIMITS.maxOutputTokens, 1, MAX_GENERATION_OUTPUT_TOKENS),
     tlsCert: env.MAP_TLS_CERT,
     tlsKey: env.MAP_TLS_KEY,
     staticRoot,
@@ -156,6 +190,8 @@ export async function startServer(env: NodeJS.ProcessEnv = process.env) {
       provider,
       defaultModel: config.defaultModel,
       pricing: config.pricing,
+      pricingByModel: config.pricingByModel,
+      limits: { maxOutputTokens: config.maxOutputTokens },
       attachmentStore: attachments,
     } as any);
     const imports = new ImportService(app, repository, attachments, policy),

@@ -1,0 +1,100 @@
+{
+  "version": "map-gemini-model-support-v1",
+  "recordedAt": "2026-12-01T07:45:00.780343+00:00",
+  "baseCommit": "ca15ecf3830c07551e249a9f3b7ea9b42df8bd54",
+  "validationTarget": {
+    "kind": "local working tree before commit",
+    "codeAndTestsSha256": "72741001fe94ed378091bd9cb2772421981c80429790b2a8c99f4839f92db168",
+    "hashMethod": "SHA256 of UTF-8 compact JSON sorted [relativePath,fileSHA256] pairs from git tracked + untracked nonignored regular files, excluding docs/. Docs-only evidence updates do not change this digest.",
+    "fileCount": 568
+  },
+  "runtime": {
+    "node": "v24.22.3"
+  },
+  "checks": [
+    {
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "seconds": 8.484,
+      "logSha256": "21e6634943d9632662a93160d61acf14f33463331f3ee288c2c7ca618a7640f9"
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0,
+      "seconds": 5.08,
+      "logSha256": "9b10ff7cfe2346c8504bb04424fae4a4720372f1af2d98e6d16c25e174751279"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "seconds": 512.613,
+      "logSha256": "8b63381bb16a1b8b2d278415e56d390504f4a27a57d5b1eb2c6e168b7ce95624",
+      "tests": 2704,
+      "pass": 2704,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  ],
+  "newDistinctTests": 34,
+  "newTests": {
+    "providerPayloadAndIdentity": 10,
+    "personaWorkerSettingsAndPurposePropagation": 6,
+    "mixedModelPricesAndDispatchExpiry": 8,
+    "evaluationPlanLedgerIdentityFailure": 10
+  },
+  "network": {
+    "realProviderCalls": 0,
+    "additionalActualCostJPY": 0,
+    "providerKeysRemovedForFullSuite": true,
+    "externalNetworkBlockedForFullSuite": true,
+    "externalNetworkDenials": 0,
+    "loopbackAndMockTransportAllowed": true
+  },
+  "liveEvaluation": {
+    "status": "not_run_environment_unavailable",
+    "missing": [
+      "GEMINI_API_KEY in current execution process",
+      "original shared live evaluation ledger"
+    ],
+    "reasonIsAdditionalApproval": false,
+    "initialModel": "gemini-3.8-flash",
+    "thinkingLevel": "low",
+    "maxOutputTokens": 8192,
+    "scope": "dev-smoke",
+    "selectedDevCases": 6,
+    "firstStageCases": 1,
+    "heldoutCases": 0,
+    "sharedBudgetReset": false,
+    "budgetPolicy": "Existing shared limit, provisional ceiling JPY1000 and lower explicit limit preserved",
+    "modelVersionObserved": false,
+    "qualityMeasured": false,
+    "invoiceVerified": false
+  },
+  "reviews": {
+    "independentReadReviews": [
+      "official Developer API capability and bounded REST contract",
+      "model-bound pricing, cached/thinking cost, mandatory reservations, dispatch price expiry",
+      "shared evaluation ledger history and model-identity failure paths"
+    ],
+    "resolvedBeforeCompletion": [
+      "A legacy model may not borrow a new default model price",
+      "Unused default model price expiry does not block a separately priced active model",
+      "Price validity is rechecked at final dispatch",
+      "Postprocessing failure after unverified response identity retains reserved budget"
+    ]
+  },
+  "compatibility": {
+    "databaseSchemaChanged": false,
+    "existingPersonaOrRevisionMigrated": false,
+    "historicalPricingLiveFixtureChanged": false,
+    "standardDatasetGoldAndSplitChanged": false,
+    "providerRetryOrContinuationAdded": false
+  },
+  "limitations": [
+    "No real Provider/modelVersion/latency/quality measurement in this environment",
+    "No invoice or Provider credit balance verification",
+    "Existing live ledger was unavailable; preservation was verified with controlled mock ledgers, not the original file"
+  ]
+}

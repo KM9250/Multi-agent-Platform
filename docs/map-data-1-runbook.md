@@ -46,6 +46,8 @@ The browser polls the authenticated generation reader every two seconds; DATA-1 
 
 ## Real provider and TLS configuration
 
+For Gemini 3.8 Flash and the Gemini 4 family, use the [model compatibility and pricing runbook](map-gemini-model-support.md). Mixed-model hosts require `MAP_MODEL_PRICING_JSON` covering every allowed model, with one currency. `MAP_MAX_OUTPUT_TOKENS` is an explicit bounded override; the existing default remains 2,048. The user has already authorized the bounded MEM-3C dev measurement after model readiness; no additional restart approval is required.
+
 Real calls require an explicit operational decision and approved cost limits. No real-provider call is part of `npm test`, server startup, or the synthetic instructions above. Set the real key only in the server process environment or a protected secret injection; never place it in a Vite variable, frontend JSON, source map or persona export.
 
 Required real-provider settings are:
@@ -188,15 +190,15 @@ even with Room separation off. Their explicit debug summaries remain private;
 this does not enable tools or expose provider-hidden reasoning.
 
 The numeric `thinkingBudget` setting now reaches Persona and fixed-worker provider
-requests. The effective output cap (at most 2048, or a smaller worker/Host cap)
-bounds thinking as well as final output. Larger values fail with
+requests for legacy numeric-budget models. The effective output cap (default 2048, or the explicit worker/Host cap)
+bounds thinking as well as final output. New level-based models use the [capability registry](map-gemini-model-support.md#設定と保存の互換性); numeric zero is not translated to low. Larger values fail with
 `THINKING_BUDGET_LIMIT`; they are not clamped silently. Declared adapter capabilities:
 
 | Model                    | Numeric budget                                                     |
 | ------------------------ | ------------------------------------------------------------------ |
-| `gemini-2.5-flash`       | 0 to disable, or 128–2048 within the effective output cap          |
-| `gemini-2.5-flash-lite`  | 0 to disable, or 512–2048 within the effective output cap          |
-| `gemini-2.5-pro`         | 128–2048 within the effective output cap; zero is rejected         |
+| `gemini-2.5-flash`       | 0 to disable, or 128–24576 within the effective output cap          |
+| `gemini-2.5-flash-lite`  | 0 to disable, or 512–24576 within the effective output cap          |
+| `gemini-2.5-pro`         | 128–32768 within the effective output cap; zero is rejected         |
 | Gemini 3 family          | Numeric budget rejected; no inferred thinking-level conversion     |
 | Other allowlisted models | Positive budgets rejected; legacy zero means no reasoning override |
 

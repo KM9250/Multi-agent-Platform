@@ -1,3 +1,4 @@
+import { getGeminiModelCapability, validateGeminiThinking } from "../../../shared/model-capabilities";
 import { GoogleGenAI } from '@google/genai';
 import type { SubAgentProvider, SubAgentProviderRequest, SubAgentProviderResponse } from './types';
 import type { SubAgentProviderRegistry } from './providerRegistry';
@@ -9,14 +10,22 @@ export class GoogleSubAgentProvider implements SubAgentProvider {
 
   async generate(request: SubAgentProviderRequest): Promise<SubAgentProviderResponse> {
     const started = Date.now();
+    validateGeminiThinking(request.model, request);
+    const capability = getGeminiModelCapability(request.model);
+    const thinkingConfig: any = capability ? { thinkingLevel: request.thinkingLevel ?? capability.defaultThinkingLevel }
+      : request.thinkingBudget !== undefined && /^gemini-2\.5-(?:flash(?:-lite)?|pro)$/.test(request.model)
+        ? { thinkingBudget: request.thinkingBudget } : undefined;
+    const maxOutputTokens = request.maxOutputTokens ?? 2048;
+    if (!Number.isSafeInteger(maxOutputTokens) || maxOutputTokens < 1 || (capability && maxOutputTokens > capability.maxOutputTokens))
+      throw new Error("MODEL_OUTPUT_LIMIT");
     const execute = () => this.client.models.generateContent({
       model: request.model,
       contents: request.prompt,
       config: {
         systemInstruction: request.systemInstruction,
         responseMimeType: 'application/json',
-        maxOutputTokens: request.maxOutputTokens,
-        thinkingConfig: request.thinkingBudget === undefined ? undefined : { thinkingBudget: request.thinkingBudget },
+        maxOutputTokens,
+        thinkingConfig,
         abortSignal: request.signal,
       },
     });

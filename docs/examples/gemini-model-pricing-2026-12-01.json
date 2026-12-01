@@ -1,0 +1,43 @@
+{
+  "gemini-3.8-flash": {
+    "version": "google-standard-gemini-3.8-flash-2026-12-01",
+    "currency": "USD",
+    "inputMicrosPerMillion": 750000,
+    "outputMicrosPerMillion": 3750000,
+    "cachedInputMicrosPerMillion": 75000,
+    "validFrom": "2026-12-01T00:00:00Z",
+    "validUntil": "2026-12-31T00:00:00Z"
+  },
+  "gemini-4-hydrogen": {
+    "version": "google-standard-gemini-4-hydrogen-2026-12-01",
+    "currency": "USD",
+    "inputMicrosPerMillion": 1500000,
+    "outputMicrosPerMillion": 7500000,
+    "cachedInputMicrosPerMillion": 75000,
+    "validFrom": "2026-12-01T00:00:00Z"
+  },
+  "gemini-4-neon": {
+    "version": "google-standard-gemini-4-neon-2026-12-01",
+    "currency": "USD",
+    "inputMicrosPerMillion": 3000000,
+    "outputMicrosPerMillion": 15000000,
+    "cachedInputMicrosPerMillion": 150000,
+    "validFrom": "2026-12-01T00:00:00Z"
+  },
+  "gemini-4-carbon": {
+    "version": "google-standard-gemini-4-carbon-2026-12-01",
+    "currency": "USD",
+    "inputMicrosPerMillion": 4000000,
+    "outputMicrosPerMillion": 20000000,
+    "cachedInputMicrosPerMillion": 200000,
+    "validFrom": "2026-12-01T00:00:00Z"
+  },
+  "gemini-4-argon": {
+    "version": "google-standard-gemini-4-argon-2026-12-01",
+    "currency": "USD",
+    "inputMicrosPerMillion": 4000000,
+    "outputMicrosPerMillion": 20000000,
+    "cachedInputMicrosPerMillion": 200000,
+    "validFrom": "2026-12-01T00:00:00Z"
+  }
+}
