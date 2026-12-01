@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import type { ResolvedGoldEvidence } from "./types.ts";
 
-export const SCORER_VERSION = "mem3-scorer-v1";
+export const SCORER_VERSION = "mem3-scorer-v2";
 export type SemanticVerdict = "SUPPORTED" | "CONTRADICTED" | "OMITTED" | "REVIEW_REQUIRED";
 export interface AnswerExcerpt { start: number; end: number; text: string }
 export interface SemanticAssessment {
@@ -12,7 +12,13 @@ export interface SemanticAssessment {
   goldEvidence: ResolvedGoldEvidence[];
 }
 export interface FactAnnotation extends SemanticAssessment { factId: string }
-export interface CitationAnnotation extends SemanticAssessment { alias: string; factId?: string }
+export interface CitationAnnotation extends SemanticAssessment {
+  alias: string;
+  /** This alias supports part of this fact's evidence group; it need not prove an AND group alone. */
+  factId?: string;
+  /** Absolute half-open UTF-16 offsets in the alias Source, never relative to the supplied excerpt. */
+  citedSourceExcerpts: Array<{ start: number; end: number; text: string }>;
+}
 export interface SummaryAnnotation {
   summaryId: string;
   /** SHA256 of the actual generated summary body, including reused body. */
@@ -67,7 +73,9 @@ export function annotationStructureErrors(value: unknown): string[] {
     && Array.isArray(a.answerExcerpts) && a.answerExcerpts.every((e: any) => e && typeof e.text === "string" && typeof e.start === "number" && typeof e.end === "number")
     && Array.isArray(a.goldEvidence) && a.goldEvidence.every((e: any) => e && typeof e.logicalId === "string" && typeof e.revision === "number" && typeof e.start === "number" && typeof e.end === "number" && typeof e.quote === "string" && e.ref && typeof e.ref === "object");
   if (!item || typeof item !== "object" || !Array.isArray(item.facts) || !item.facts.every((f: any) => typeof f?.factId === "string" && assessment(f))
-    || !assessment(item.response) || !Array.isArray(item.citations) || !item.citations.every((c: any) => typeof c?.alias === "string" && assessment(c))
+    || !assessment(item.response) || !Array.isArray(item.citations) || !item.citations.every((c: any) => typeof c?.alias === "string" && assessment(c)
+      && (c.factId === undefined || (typeof c.factId === "string" && c.factId.length > 0))
+      && Array.isArray(c.citedSourceExcerpts) && c.citedSourceExcerpts.every((e: any) => e && typeof e.text === "string" && typeof e.start === "number" && typeof e.end === "number"))
     || !Array.isArray(item.summaries) || !item.summaries.every((s: any) => s && typeof s.summaryId === "string" && typeof s.bodyHash === "string" && Array.isArray(s.facts) && s.facts.every((f: any) => typeof f?.factId === "string" && assessment(f)))
     || !Array.isArray(item.prohibitions) || !item.prohibitions.every((p: any) => p && typeof p.assertion === "string" && typeof p.verdict === "string" && typeof p.rationale === "string" && Array.isArray(p.answerExcerpts)
       && p.answerExcerpts.every((e: any) => e && typeof e.text === "string" && typeof e.start === "number" && typeof e.end === "number"))) return ["ANNOTATION_STRUCTURE_INVALID"];

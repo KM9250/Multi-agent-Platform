@@ -3,11 +3,10 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { loadDataset, validateDataset, datasetHashes, sourceTextAtRevision, resolveGold, contentHash, SCORING_RULES_PATH } from "./eval/mem3/dataset.ts";
-import type { EvalDataset, EvalCase, ResolvedFixtureSource } from "./eval/mem3/types.ts";
+import type { EvalDataset, EvalCase, ResolvedFixtureSource, EvalScenario } from "./eval/mem3/types.ts";
 const digest = (s: string) => createHash("sha256").update(s).digest("hex");
 function mutation(f: (d: EvalDataset) => void) { const d = loadDataset(); f(d); return () => validateDataset(d); }
-function resolved(c: EvalCase): ResolvedFixtureSource[] {
-  const s = loadDataset().scenarios.find(s => s.id === c.scenarioId)!;
+function resolved(c: EvalCase, s: EvalScenario): ResolvedFixtureSource[] {
   return c.gold.relevance.map(r => {
     const text = r.logicalId === "@input" ? c.question : sourceTextAtRevision(s, r.logicalId, r.revision);
     const target = s.sources.find(s => s.logicalId === r.logicalId)?.target ?? "archive";
@@ -45,24 +44,26 @@ test("MEM-3C rejects unresolved source/revision, invalid range, and Gold quote d
   assert.throws(mutation(d => d.cases[0].gold.relevance[0].grade = 0), /must be grade2/);
 });
 test("MEM-3C Gold resolves all 60 cases to independently supplied identities, revisions and digests", () => {
-  for (const c of loadDataset().cases) {
-    const gold = resolveGold(c, resolved(c));
+  const dataset = loadDataset();
+  for (const c of dataset.cases) {
+    const scenario = dataset.scenarios.find(s => s.id === c.scenarioId)!;
+    const gold = resolveGold(c, resolved(c, scenario), scenario);
     assert.equal(gold.facts.length, c.gold.facts.length);
     assert.equal(gold.relevance.length, c.gold.relevance.length);
     for (const f of gold.facts) for (const g of f.evidence) for (const e of g.sources) assert.equal(e.ref.version, e.revision);
   }
 });
 test("MEM-3C resolution failures are evaluator errors and never silently scored as wrong answers", () => {
-  const c = loadDataset().cases[0];
-  assert.throws(() => resolveGold(c, resolved(c).slice(1)), /unresolved gold/);
-  const revision = resolved(c); revision[0].ref.version++;
-  assert.throws(() => resolveGold(c, revision), /revision mismatch/);
-  const digestMismatch = resolved(c); (digestMismatch[0].ref as any).bodyDigest = "0".repeat(64);
-  assert.throws(() => resolveGold(c, digestMismatch), /digest mismatch/);
-  const textMismatch = resolved(c); textMismatch[0].text += "捏造";
-  assert.throws(() => resolveGold(c, textMismatch), /source content\/target mismatch/);
-  const duplicate = resolved(c); duplicate.push(duplicate[0]);
-  assert.throws(() => resolveGold(c, duplicate), /duplicate resolved/);
+  const dataset = loadDataset(), c = dataset.cases[0], scenario = dataset.scenarios.find(s => s.id === c.scenarioId)!;
+  assert.throws(() => resolveGold(c, resolved(c, scenario).slice(1), scenario), /unresolved gold/);
+  const revision = resolved(c, scenario); revision[0].ref.version++;
+  assert.throws(() => resolveGold(c, revision, scenario), /revision mismatch/);
+  const digestMismatch = resolved(c, scenario); (digestMismatch[0].ref as any).bodyDigest = "0".repeat(64);
+  assert.throws(() => resolveGold(c, digestMismatch, scenario), /digest mismatch/);
+  const textMismatch = resolved(c, scenario); textMismatch[0].text += "捏造";
+  assert.throws(() => resolveGold(c, textMismatch, scenario), /source content\/target mismatch/);
+  const duplicate = resolved(c, scenario); duplicate.push(duplicate[0]);
+  assert.throws(() => resolveGold(c, duplicate, scenario), /duplicate resolved/);
 });
 test("MEM-3C wrong-date pair includes same-day distractor and strict has no direct Gold", () => {
   const d = loadDataset(), approx = d.cases.find(c => c.id === "D01")!, strict = d.cases.find(c => c.id === "D02")!;

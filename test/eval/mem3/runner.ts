@@ -243,7 +243,7 @@ export async function executeTrial(options: TrialOptions): Promise<TrialArtifact
       catch (error) { options.onProviderError?.("TRANSPORT_OUTCOME_UNKNOWN"); throw error; }
     } };
     // Source/Gold errors are evaluator failures, detected before document embedding or generation.
-    resolveGold({ ...options.case, gold: { ...options.case.gold, relevance: options.case.gold.relevance.filter(r => r.logicalId !== "@input") } }, originalRefs(app, state));
+    resolveGold({ ...options.case, gold: { ...options.case.gold, relevance: options.case.gold.relevance.filter(r => r.logicalId !== "@input") } }, originalRefs(app, state), options.scenario);
     const beforeOps = new Set(app.db.prepare("SELECT operation_id FROM search_operations").all().map(r => String(r.operation_id)));
     const start = performance.now(), startedAt = new Date().toISOString(), indexStart = performance.now();
     await requestIndexUpdate(app, policy, state.actor, state.roomId, { force: true });
@@ -273,7 +273,7 @@ export async function executeTrial(options: TrialOptions): Promise<TrialArtifact
     const acceptedRequest = JSON.parse(String(app.db.prepare("SELECT request_json FROM app_generation_runs WHERE run_id=?").get(accepted.runId)!.request_json));
     const acceptedSegment = app.db.prepare("SELECT segment_id FROM message_segments WHERE message_id=? AND revision=? AND visibility='public'").get(acceptedRequest.inputBinding.messageId, acceptedRequest.inputBinding.revision)!;
     const acceptedRef = refFromSegment(app, state, acceptedRequest.inputBinding.messageId, acceptedRequest.inputBinding.revision, String(acceptedSegment.segment_id));
-    const resolvedGold = resolveGold(options.case, [...originalRefs(app, state), { logicalId: "@input", revision: acceptedRef.version, ref: acceptedRef, text: options.case.question }]);
+    const resolvedGold = resolveGold(options.case, [...originalRefs(app, state), { logicalId: "@input", revision: acceptedRef.version, ref: acceptedRef, text: options.case.question }], options.scenario);
     // This is the actual selected history BEFORE compression, normalized only by
     // omitting generated database IDs. It includes continued answers and their seq.
     // Exact wire input (including IDs and derived summary text) is separately hashed

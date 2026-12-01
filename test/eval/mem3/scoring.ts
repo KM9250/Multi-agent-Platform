@@ -1,8 +1,8 @@
 import type { SourceRef, SearchCitation, SearchTarget } from "../../../shared/search-sources.ts";
 import type { ResolvedGold, ResolvedGoldEvidence, ResolvedGoldFact, EvalCategory, EvalSplit, EvalDataset } from "./types.ts";
 import type { TrialArtifact } from "./runner.ts";
-import { loadDataset, contentHash, resolveGold } from "./dataset.ts";
-import { annotationTemplate, annotationBindingErrors, annotationStructureErrors, hashAnswer, SCORER_VERSION, type TrialAnnotation, type SemanticAssessment, type SemanticVerdict } from "./annotations.ts";
+import { contentHash, resolveGold } from "./dataset.ts";
+import { annotationTemplate, annotationBindingErrors, annotationStructureErrors, hashAnswer, SCORER_VERSION, type TrialAnnotation, type CitationAnnotation, type SemanticAssessment, type SemanticVerdict } from "./annotations.ts";
 
 export { SCORER_VERSION, hashAnswer };
 export type FailureClass = "routing" | "retrieval" | "packing" | "summary" | "answer" | "citation" | "source_unavailable" | "evaluation_invalid";
@@ -33,7 +33,7 @@ export interface TrialScore {
   answerHash: string; scorerVersion: string; datasetVersion: string; datasetHash: string;
   retrieval: RetrievalScore[]; evidence: EvidenceScore[];
   semantic: { facts: Array<{ factId: string; verdict: SemanticVerdict }>; response: SemanticVerdict; prohibitions: Array<{ assertion: string; verdict: string }>; verdict: "PASS" | "FAIL" | "REVIEW_REQUIRED" };
-  citations: { observed: number; structurallyValid: number; unresolvedAliases: string[]; missingOriginalFactIds: string[]; missingQuotedFactIds: string[]; citedEvidenceFactIds: string[]; semantic: Array<{ alias: string; verdict: SemanticVerdict }>; verdict: "PASS" | "FAIL" | "REVIEW_REQUIRED" | "N/A" };
+  citations: { observed: number; structurallyValid: number; unresolvedAliases: string[]; missingOriginalFactIds: string[]; missingQuotedFactIds: string[]; citedEvidenceFactIds: string[]; supportedEvidenceFactIds: string[]; incompleteEvidenceFactIds: string[]; semantic: Array<{ alias: string; verdict: SemanticVerdict }>; verdict: "PASS" | "FAIL" | "REVIEW_REQUIRED" | "N/A" };
   summaries: Array<{ summaryId: string; action: SummaryObservation["action"]; reason?: string; eligibleFactIds: string[]; facts: Array<{ factId: string; verdict: SemanticVerdict }>; verdict: "PASS" | "FAIL" | "REVIEW_REQUIRED" | "N/A" }>;
   failureClasses: FailureClass[]; invalidReasons: string[]; scored: boolean; semanticPending: boolean;
   reviewer?: TrialAnnotation["reviewer"];
@@ -127,9 +127,47 @@ function assessmentErrors(assessment: SemanticAssessment, text: string, allowed:
 function semanticVerdict(values: SemanticVerdict[]): "PASS" | "FAIL" | "REVIEW_REQUIRED" {
   return values.some(v => v === "CONTRADICTED" || v === "OMITTED") ? "FAIL" : values.some(v => v === "REVIEW_REQUIRED") ? "REVIEW_REQUIRED" : "PASS";
 }
+/** Resolve one observed alias against its exact raw supply, never against matching text elsewhere. */
+function citationSupply(trial: ScoringTrial, alias: string): RawSupply | undefined {
+  const mappings = trial.aliases.filter(item => item.alias === alias);
+  const supplied = trial.supplies.filter((item): item is RawSupply => item.channel === "search" && item.alias === alias);
+  if (!/^S[1-9][0-9]*$/.test(alias) || mappings.length !== 1 || supplied.length !== 1) return undefined;
+  const ref = mappings[0].citation, source = supplied[0];
+  try {
+    if (sourceIdentity(ref) !== sourceIdentity(source.citation) || ref.start !== source.citation.start || ref.end !== source.citation.end
+      || !Number.isSafeInteger(ref.start) || !Number.isSafeInteger(ref.end) || ref.start < 0 || ref.end <= ref.start || source.text.length !== ref.end - ref.start) return undefined;
+  } catch { return undefined; }
+  return source;
+}
+function sameGoldEvidence(a: ResolvedGoldEvidence, b: ResolvedGoldEvidence): boolean {
+  try { return sourceIdentity(a.ref) === sourceIdentity(b.ref) && a.logicalId === b.logicalId && a.revision === b.revision
+    && a.start === b.start && a.end === b.end && a.quote === b.quote; } catch { return false; }
+}
+function citationAssessmentErrors(trial: ScoringTrial, citation: CitationAnnotation): string[] {
+  const errors: string[] = [], source = citationSupply(trial, citation.alias);
+  if (citation.verdict === "SUPPORTED" && (!source || citation.citedSourceExcerpts.length === 0)) errors.push("ANNOTATION_CITED_SOURCE_EVIDENCE_REQUIRED");
+  for (const excerpt of citation.citedSourceExcerpts) {
+    if (!source || !Number.isSafeInteger(excerpt.start) || !Number.isSafeInteger(excerpt.end) || excerpt.start < source.citation.start
+      || excerpt.end > source.citation.end || excerpt.end <= excerpt.start
+      || source.text.slice(excerpt.start - source.citation.start, excerpt.end - source.citation.start) !== excerpt.text)
+      errors.push("ANNOTATION_CITED_SOURCE_EXCERPT_MISMATCH");
+  }
+  if (citation.verdict === "SUPPORTED" && citation.factId) {
+    const fact = trial.resolvedGold.facts.find(item => item.id === citation.factId);
+    const supporting = fact?.evidence.flatMap(group => group.sources).some(gold => citation.goldEvidence.some(item => sameGoldEvidence(item, gold))
+      && source && covers(source, gold)
+      && citation.citedSourceExcerpts.some(excerpt => excerpt.start <= gold.start && excerpt.end >= gold.end));
+    if (!supporting) errors.push("ANNOTATION_CITATION_FACT_EVIDENCE_MISMATCH");
+  }
+  return errors;
+}
 export function scoreTrial(trial: ScoringTrial, annotation?: TrialAnnotation): TrialScore {
   const invalidReasons: string[] = [], failureClasses = new Set<FailureClass>();
-  if (annotation) { const errors = annotationStructureErrors(annotation); invalidReasons.push(...errors); if (errors.length) annotation = undefined; }
+  if (annotation) {
+    // A v1 annotation remains a v1 review record. New fields/version cannot be inferred from its old verdict.
+    if (annotation.scorerVersion !== SCORER_VERSION) invalidReasons.push("ANNOTATION_SCORER_VERSION_MISMATCH", "ANNOTATION_CITED_SOURCE_REVIEW_REQUIRED");
+    const errors = annotationStructureErrors(annotation); invalidReasons.push(...errors); if (errors.length) annotation = undefined;
+  }
   if (annotation) {
     invalidReasons.push(...annotationBindingErrors(annotation, trial));
     const allGold = trial.resolvedGold.facts.flatMap(f => f.evidence.flatMap(g => g.sources));
@@ -145,7 +183,7 @@ export function scoreTrial(trial: ScoringTrial, annotation?: TrialAnnotation): T
     for (const citation of annotation.citations) {
       if (annotationAliases.has(citation.alias) || !trial.answer.includes(`[[MAP_SOURCE:${citation.alias}]]`) || (citation.factId && !trial.resolvedGold.facts.some(f => f.id === citation.factId))) invalidReasons.push("ANNOTATION_CITATION_INVALID");
       annotationAliases.add(citation.alias);
-      invalidReasons.push(...assessmentErrors(citation, trial.answer, allGold, true));
+      invalidReasons.push(...assessmentErrors(citation, trial.answer, allGold, true), ...citationAssessmentErrors(trial, citation));
     }
     const prohibited = new Set<string>();
     for (const prohibition of annotation.prohibitions) {
@@ -185,16 +223,34 @@ export function scoreTrial(trial: ScoringTrial, annotation?: TrialAnnotation): T
   const mentioned = [...new Set([...trial.answer.matchAll(/\[\[MAP_SOURCE:([^\]]+)\]\]/g)].map(match => match[1]))];
   const unresolvedAliases: string[] = [], validAliases = new Map<string, SearchCitation>();
   for (const alias of mentioned) {
-    const mappings = trial.aliases.filter(a => a.alias === alias);
-    const supply = mappings.length === 1 && trial.supplies.find(s => s.channel === "search" && s.alias === alias && sourceIdentity(s.citation) === sourceIdentity(mappings[0].citation) && s.citation.start === mappings[0].citation.start && s.citation.end === mappings[0].citation.end);
-    if (!/^S[1-9][0-9]*$/.test(alias) || !supply || mappings.length !== 1) unresolvedAliases.push(alias);
-    else validAliases.set(alias, mappings[0].citation);
+    const supply = citationSupply(trial, alias);
+    if (!supply) unresolvedAliases.push(alias);
+    else validAliases.set(alias, supply.citation);
   }
   const missingOriginalFactIds = trial.resolvedGold.facts.filter(f => f.requiresOriginal || trial.resolvedGold.exactQuoteRequired).filter(f => !groupMet(f, e => trial.supplies.some(s => s.channel !== "summary" && covers(s, e)))).map(f => f.id);
   const missingQuotedFactIds = trial.resolvedGold.facts.filter(f => f.requiresOriginal).filter(f => !groupMet(f, e => trial.answer.includes(e.quote))).map(f => f.id);
-  const citedEvidenceFactIds = trial.resolvedGold.facts.filter(f => groupMet(f, e => [...validAliases.values()].some(c => sourceIdentity(c) === sourceIdentity(e.ref) && c.start <= e.start && c.end >= e.end))).map(f => f.id);
+  const citedEvidenceFactIds = trial.resolvedGold.facts.filter(f => groupMet(f, e => [...validAliases.keys()].some(alias => covers(citationSupply(trial, alias)!, e)))).map(f => f.id);
+  // A partial alias assignment is valid; the complete evidence group is evaluated across the citation SET.
+  // OR groups cannot borrow missing members from each other, and supplemental unassigned citations add no semantic fact credit.
+  const assignedFactIds = new Set(effectiveAnnotation?.citations.filter(c => c.verdict === "SUPPORTED" && c.factId).map(c => c.factId!) ?? []);
+  const supportedEvidenceFactIds = trial.resolvedGold.facts.filter(fact => groupMet(fact, gold => effectiveAnnotation?.citations.some(citation =>
+    citation.verdict === "SUPPORTED" && citation.factId === fact.id && citation.goldEvidence.some(evidence => sameGoldEvidence(evidence, gold))
+    && !!citationSupply(trial, citation.alias) && covers(citationSupply(trial, citation.alias)!, gold)
+    && citation.citedSourceExcerpts.some(excerpt => excerpt.start <= gold.start && excerpt.end >= gold.end)) ?? false)).map(fact => fact.id);
+  // Pending meaning/assignment may defer a physically complete group, but never grants semantic fact credit.
+  // Reviewed supplemental/other-fact aliases cannot fill a missing member; unfinished templates remain uncertainty.
+  const potentiallyAssignedFactIds = trial.resolvedGold.facts.filter(fact => groupMet(fact, gold => [...validAliases.keys()].some(alias => {
+    const citation = effectiveAnnotation?.citations.find(item => item.alias === alias);
+    const compatible = citation?.factId === fact.id || !citation || (citation.verdict === "REVIEW_REQUIRED" && !citation.factId);
+    return compatible && covers(citationSupply(trial, alias)!, gold);
+  }))).map(fact => fact.id);
+  const incompleteEvidenceFactIds = [...assignedFactIds].filter(factId => !potentiallyAssignedFactIds.includes(factId));
+  const pendingEvidenceReview = [...assignedFactIds].some(factId => !supportedEvidenceFactIds.includes(factId));
   const citationSemantic = mentioned.map(alias => ({ alias, verdict: effectiveAnnotation?.citations.find(c => c.alias === alias)?.verdict ?? "REVIEW_REQUIRED" as SemanticVerdict }));
-  const citationVerdict = unresolvedAliases.length || missingOriginalFactIds.length || missingQuotedFactIds.length ? "FAIL" : mentioned.length ? semanticVerdict(citationSemantic.map(c => c.verdict)) : "N/A";
+  const reviewedCitationVerdict = semanticVerdict(citationSemantic.map(c => c.verdict));
+  const citationVerdict = invalidReasons.some(reason => reason.startsWith("ANNOTATION_")) ? "REVIEW_REQUIRED"
+    : unresolvedAliases.length || missingOriginalFactIds.length || missingQuotedFactIds.length || incompleteEvidenceFactIds.length ? "FAIL"
+    : mentioned.length ? reviewedCitationVerdict === "PASS" && pendingEvidenceReview ? "REVIEW_REQUIRED" : reviewedCitationVerdict : "N/A";
   if (citationVerdict === "FAIL") failureClasses.add("citation");
   const summaries = trial.summaries.map(summary => {
     const eligible = trial.resolvedGold.facts.filter(f => groupMet(f, e => summary.sources.some(s => sourceIdentity(s) === sourceIdentity(e.ref))));
@@ -208,30 +264,44 @@ export function scoreTrial(trial: ScoringTrial, annotation?: TrialAnnotation): T
   return { trialId: trial.trialId, caseId: trial.caseId, category: trial.category, split: trial.split, mode: trial.mode, status: trial.status,
     answerHash: hashAnswer(trial.answer), scorerVersion: SCORER_VERSION, datasetVersion: trial.datasetVersion, datasetHash: trial.datasetHash,
     retrieval, evidence, semantic: { facts, response, prohibitions, verdict },
-    citations: { observed: mentioned.length, structurallyValid: validAliases.size, unresolvedAliases, missingOriginalFactIds, missingQuotedFactIds, citedEvidenceFactIds, semantic: citationSemantic, verdict: citationVerdict }, summaries,
+    citations: { observed: mentioned.length, structurallyValid: validAliases.size, unresolvedAliases, missingOriginalFactIds, missingQuotedFactIds, citedEvidenceFactIds, supportedEvidenceFactIds, incompleteEvidenceFactIds, semantic: citationSemantic, verdict: citationVerdict }, summaries,
     failureClasses: [...failureClasses], invalidReasons: [...new Set(invalidReasons)], scored: trial.status === "COMPLETED" && invalidReasons.length === 0,
     semanticPending: verdict === "REVIEW_REQUIRED" || citationVerdict === "REVIEW_REQUIRED" || summaries.some(s => s.verdict === "REVIEW_REQUIRED"),
     ...(effectiveAnnotation ? { reviewer: effectiveAnnotation.reviewer } : {}) };
 }
 
 /** Converts only persisted evidence. No repository read, API request, or retrieval-derived Gold. */
-export function artifactToScoringTrial(artifact: TrialArtifact, binding: { datasetVersion: string; datasetHash: string; dataset?: EvalDataset }): ScoringTrial {
-  const dataset = binding.dataset ?? loadDataset();
-  if (dataset.version !== binding.datasetVersion || contentHash(dataset) !== binding.datasetHash) throw new Error("SCORING_DATASET_BINDING_MISMATCH");
+export function artifactToScoringTrial(artifact: TrialArtifact, binding: { datasetVersion: string; datasetHash: string; dataset: EvalDataset }): ScoringTrial {
+  const dataset = binding.dataset;
+  if (!dataset || dataset.version !== binding.datasetVersion || contentHash(dataset) !== binding.datasetHash) throw new Error("SCORING_DATASET_BINDING_MISMATCH");
   const testCase = dataset.cases.find(c => c.id === artifact.caseId);
   if (!testCase || testCase.scenarioId !== artifact.scenarioId || testCase.category !== artifact.category || testCase.split !== artifact.split) throw new Error("SCORING_CASE_BINDING_MISMATCH");
   if (hashAnswer(artifact.answer) !== artifact.answerHash) throw new Error("ARTIFACT_ANSWER_HASH_MISMATCH");
-  const resolvedGold = resolveGold(testCase, artifact.resolvedSources);
+  const scenario = dataset.scenarios.find(s => s.id === testCase.scenarioId);
+  if (!scenario) throw new Error("SCORING_SCENARIO_BINDING_MISMATCH");
+  const resolvedGold = resolveGold(testCase, artifact.resolvedSources, scenario);
   const supplies: SuppliedEvidence[] = artifact.supplied.map(item => {
     if (item.via === "summary") {
       if (!item.summaryId || !Array.isArray(item.sourceRefs)) throw new Error("ARTIFACT_SUMMARY_SUPPLY_INVALID");
       return { channel: "summary", summaryId: item.summaryId, text: item.text, sources: item.sourceRefs };
     }
     if (!item.ref || !Number.isSafeInteger(item.start) || !Number.isSafeInteger(item.end) || item.start! < 0 || item.end! <= item.start! || item.text.length !== item.end! - item.start!) throw new Error("ARTIFACT_RAW_SUPPLY_INVALID");
+    const original = artifact.resolvedSources.find(source => sourceIdentity(source.ref) === sourceIdentity(item.ref!));
+    if (original) {
+      if (item.end! > original.text.length || original.text.slice(item.start, item.end) !== item.text) throw new Error("ARTIFACT_RAW_SUPPLY_SOURCE_MISMATCH");
+    } else if (item.via !== "history" || item.ref.target !== "archive" || item.start !== 0 || hashAnswer(item.text) !== item.ref.segmentDigest) {
+      // Continuation histories can contain prior generated turns outside fixture Gold; their complete original segment still binds its bytes.
+      throw new Error("ARTIFACT_RAW_SUPPLY_SOURCE_UNRESOLVED");
+    }
     return { channel: item.via, citation: { ...item.ref, start: item.start!, end: item.end! }, text: item.text, ...(item.alias ? { alias: item.alias } : {}) };
   });
   const parseManifest = (row: any) => row.manifest ?? JSON.parse(String(row.manifest_json));
   const answer = artifact.providerCalls.find(row => row.purpose === "answer"), answerManifest = answer && parseManifest(answer);
+  for (const alias of answerManifest?.retrieval?.sources ?? []) {
+    const matching = supplies.filter((supply): supply is RawSupply => supply.channel === "search" && supply.alias === alias.alias);
+    if (matching.length !== 1 || sourceIdentity(matching[0].citation) !== sourceIdentity(alias.citation)
+      || matching[0].citation.start !== alias.citation.start || matching[0].citation.end !== alias.citation.end) throw new Error("ARTIFACT_CITATION_SUPPLY_MISMATCH");
+  }
   const sourcesFromSummary = (sources: any[]): SourceRef[] => sources.flatMap(source => source.segments.map((segment: any) => ({
     target: "archive" as const, workspaceId: artifact.resolvedSources[0].ref.workspaceId, roomId: artifact.resolvedSources[0].ref.roomId,
     messageId: source.id, revisionId: source.revisionId, version: source.revision, segmentId: segment.id, segmentDigest: segment.digest,
@@ -275,7 +345,7 @@ export function createTrialAnnotationTemplate(trial: ScoringTrial): TrialAnnotat
   const template = annotationTemplate({ ...trial, factIds: trial.resolvedGold.facts.map(f => f.id), prohibitedAssertions: trial.resolvedGold.prohibitedAssertions });
   template.facts = template.facts.map(f => ({ ...f, goldEvidence: trial.resolvedGold.facts.find(g => g.id === f.factId)?.evidence[0]?.sources ?? [] }));
   const aliases = [...new Set([...trial.answer.matchAll(/\[\[MAP_SOURCE:([^\]]+)\]\]/g)].map(match => match[1]))];
-  template.citations = aliases.map(alias => ({ alias, verdict: "REVIEW_REQUIRED", rationale: "主張と引用先の支持関係は未判定", answerExcerpts: [], goldEvidence: [] }));
+  template.citations = aliases.map(alias => ({ alias, verdict: "REVIEW_REQUIRED", rationale: "主張と引用先の支持関係は未判定", answerExcerpts: [], goldEvidence: [], citedSourceExcerpts: [] }));
   template.summaries = trial.summaries.filter(s => s.action !== "not_generated").map(summary => ({ summaryId: summary.summaryId, bodyHash: hashAnswer(summary.text),
     facts: trial.resolvedGold.facts.filter(f => groupMet(f, e => summary.sources.some(source => sourceIdentity(source) === sourceIdentity(e.ref)))).map(fact => ({
       factId: fact.id, verdict: "REVIEW_REQUIRED", rationale: "実際に圧縮されたSourceの必要事実。要約の意味は未判定", answerExcerpts: [], goldEvidence: fact.evidence[0]?.sources ?? [],

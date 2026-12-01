@@ -135,9 +135,10 @@ export function datasetHashes(dataset = loadDataset()) {
     splitHash: contentHash(dataset.cases.map(c => ({ id: c.id, scenarioId: c.scenarioId, split: c.split }))),
     scoringVersion: rules.version as string, scoringHash: contentHash(rules) };
 }
-/** Called after seeding and accept. A resolution defect is an evaluator error, not a model wrong answer. */
-export function resolveGold(testCase: EvalCase, resolvedSources: ResolvedFixtureSource[], scenario = loadDataset().scenarios.find(s => s.id === testCase.scenarioId)): ResolvedGold {
-  invariant(scenario && scenario.id === testCase.scenarioId, `unresolved scenario ${testCase.scenarioId}`);
+/** Resolve only against the scenario selected by the plan; never reload a default fixture. */
+export function resolveGold(testCase: EvalCase, resolvedSources: ResolvedFixtureSource[], scenario: EvalScenario): ResolvedGold {
+  invariant(scenario && scenario.id === testCase.scenarioId && scenario.split === testCase.split && testCase.execution.room === scenario.id,
+    `unresolved scenario ${testCase.scenarioId}`);
   const map = new Map<string, ResolvedFixtureSource>();
   for (const source of resolvedSources) {
     const key = `${source.logicalId}@${source.revision}`;

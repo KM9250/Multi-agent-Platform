@@ -1,18 +1,24 @@
 #!/usr/bin/env node
 /** Only `run/resume --mode live` can construct real adapters. All other commands are offline. */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { resolve, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { makePlan, readPlan, saveJson, implementationHash, digest, type EvalPlan, type PlannedTrial } from "./plan.ts";
-import { EvaluationLedger, formatPhaseReport, type EvaluationCheckpoint } from "./budget.ts";
-import { nativeMicrosToJpyMicros, type PriceSnapshot, costsFromArtifact } from "./costs.ts";
+import { EvaluationLedger, EvaluationControlError, formatPhaseReport, type EvaluationCheckpoint, type StopReason } from "./budget.ts";
+import { nativeMicrosToJpyMicros, type PriceSnapshot, costsFromArtifact, costBreakdownFromUnit, runtimeComparisonCost } from "./costs.ts";
 import { createObservedFetch } from "./transport.ts";
 import { GeminiProvider } from "../../../server/generation/provider.ts";
 import { annotationTemplate, SCORER_VERSION, type TrialAnnotation } from "./annotations.ts";
 import { scoreTrial, type TrialScore } from "./scoring.ts";
-import { buildReport, reportMarkdown, summaryCumulativeDifference } from "./reports.ts";
+import { buildReport, reportMarkdown, summaryCumulativeDifference, REPORT_VERSION } from "./reports.ts";
 
-interface TrialState { status: string; artifact?: string; unitId: string; reason?: string; startedAt: string; completedAt?: string }
+export interface TrialState {
+  status: string; artifact?: string; unitId: string; attemptId?: string;
+  reservationState?: "NOT_CREATED" | "RESERVED" | "DISPATCHED" | "UNKNOWN";
+  reason?: string; providerStopReason?: StopReason; evaluationStopReason?: StopReason;
+  coordinatorErrorCode?: string; startedAt: string; completedAt?: string;
+}
 interface Checkpoint { version: "mem3-execution-v1"; planHash: string; trials: Record<string, TrialState>; phases: Record<string, unknown>; heldoutHistory: Array<{ at: string; action: string; planHash: string }> }
 function json<T = any>(path: string): T { return JSON.parse(readFileSync(path, "utf8")); }
 function args(argv: string[]) {
@@ -56,11 +62,32 @@ export function trialReservation(plan: EvalPlan, trial: PlannedTrial) {
   const native = plan.limits.maxCostMicros * 2 + docMicros;
   return { reservationJpyMicros: plan.mode === "synthetic" ? 0 : nativeMicrosToJpyMicros(native,plan.price), maxPhysicalCalls: plan.limits.maxCalls * 2 + documents };
 }
-export async function executePlan(plan: EvalPlan, options: { resume: boolean; mode: string; through: string; ack?: string }) {
+/** Transport reasons are bound to this attempt, never copied from a campaign-wide stop. */
+export function trialStopReasons(snapshot: EvaluationCheckpoint, unitId: string): Pick<TrialState,"providerStopReason"|"evaluationStopReason"> {
+  const event = snapshot.transports.find(t=>t.unitId===unitId && t.reason);
+  return event?.reason ? {providerStopReason:event.reason} : {};
+}
+function reservationState(snapshot: EvaluationCheckpoint, unitId: string): TrialState["reservationState"] {
+  if (snapshot.transports.some(t=>t.unitId===unitId)) return "DISPATCHED";
+  if (!snapshot.units[unitId]) return "NOT_CREATED";
+  return snapshot.units[unitId].status === "RESERVED" ? "RESERVED" : "UNKNOWN";
+}
+function reservationFailure(error: unknown): { reason: string; evaluationStopReason: StopReason } {
+  const systemCode = typeof error === "object" && error !== null && "code" in error ? error.code : undefined;
+  const code = error instanceof EvaluationControlError ? error.code :
+    typeof systemCode === "string" && ["EACCES","ENOSPC","EROFS","EIO","EPERM","EMFILE","ENFILE"].includes(systemCode)
+      ? systemCode : "RESERVATION_STORAGE_FAILURE";
+  return { reason:code, evaluationStopReason: code === "EVALUATION_BUDGET" ? "EVALUATION_BUDGET" :
+    /STORAGE|LOCK/.test(code) || !(error instanceof EvaluationControlError) ? "STORAGE_FAILURE" : "EVALUATION_INVALID" };
+}
+/** Dependencies are internal test injection only; the CLI exposes no bypass of preflight or send controls. */
+export async function executePlan(plan: EvalPlan, options: { resume: boolean; mode: string; through: string; ack?: string }, dependencies: {
+  openLedger?: typeof openLedger; executeTrial?: typeof import("./runner.ts").executeTrial; fetch?: typeof fetch;
+} = {}) {
   if (options.mode !== plan.mode) throw new Error("EXPLICIT_RUN_MODE_MISMATCH");
   if (!["S1","S2","S4"].includes(options.through)) throw new Error("INVALID_THROUGH_PHASE");
   if (implementationHash() !== plan.implementationHash) throw new Error("IMPLEMENTATION_CHANGED_REPLAN_WITH_RECORDED_REASON_REQUIRED");
-  const cp = checkpoint(plan), ledger = openLedger(plan);
+  const cp = checkpoint(plan), ledger = (dependencies.openLedger ?? openLedger)(plan);
   try {
     ledger.registerCampaign(plan.campaignId,plan.outputRoot);
     if (ledger.checkpoint().stop) {
@@ -72,15 +99,20 @@ export async function executePlan(plan: EvalPlan, options: { resume: boolean; mo
       const provider = new GeminiProvider({ apiKey: process.env.GEMINI_API_KEY, allowedModels: plan.allowedModels });
       provider.validateThinkingBudget(plan.model,plan.thinkingBudget);
     }
-    const { executeTrial } = await import("./runner.ts");
+    const executeTrial = dependencies.executeTrial ?? (await import("./runner.ts")).executeTrial;
     let activePhase = "S1";
     const limit = { S1: 1, S2: 2, S4: 4 }[options.through]!;
     for (const trial of plan.matrix.filter(t=>Number(t.phase.slice(1))<=limit)) {
       const prior = cp.trials[trial.id];
       if (prior) {
-        if (prior.status === "STARTING") {
+        if (prior.status === "STARTING" || prior.status === "BUDGET_PAUSED") {
           const snapshot = ledger.checkpoint();
-          const provenUnsent = options.resume && snapshot.units[prior.unitId]?.status === "RESERVED" && !snapshot.transports.some(t=>t.unitId===prior.unitId);
+          const unit = snapshot.units[prior.unitId];
+          const noDispatch = !snapshot.transports.some(t=>t.unitId===prior.unitId) && !(unit?.calls.length);
+          const provenUnsent = options.resume && noDispatch && (prior.status === "STARTING"
+            ? unit?.status === "RESERVED"
+            : !!options.ack && prior.evaluationStopReason === "EVALUATION_BUDGET" &&
+              (unit?.status === "RESERVED" || (!unit && prior.reservationState === "NOT_CREATED")));
           if (!provenUnsent) { ledger.pause("EVALUATION_INVALID"); saveStage(plan,cp,ledger,trial.phase,"PAUSED","未完了attemptのDB・transport intentを照合する。自動再送しない。"); return; }
           // Same idempotent request and dedicated DB; never remove prior Summary/receipt evidence.
         } else continue;
@@ -96,17 +128,30 @@ export async function executePlan(plan: EvalPlan, options: { resume: boolean; mo
         cp.heldoutHistory.push({at:new Date().toISOString(),action:exposure.previousExposure?"previously_exposed_no_fresh_final_claim":"first_final_evaluation_no_tuning",planHash:plan.planHash});saveJson(checkpointPath(plan),cp);
       }
       const unitId = `${plan.campaignId}/${trial.id}/attempt1`;
+      if (prior && prior.unitId !== unitId) throw new Error("TRIAL_ATTEMPT_IDENTITY_MISMATCH");
       try { ledger.reserve({ unitId,campaignId:plan.campaignId,phase:trial.phase,trialId:trial.id,attemptId:"attempt1",...trialReservation(plan,trial) }); }
-      catch { saveStage(plan,cp,ledger,trial.phase,"PAUSED","保存済み予約と総額上限を確認する。上限を自動引上げしない。"); return; }
-      cp.trials[trial.id] = { status:"STARTING",unitId,startedAt:new Date().toISOString() }; saveJson(checkpointPath(plan),cp);
+      catch (error) {
+        const failure = reservationFailure(error);
+        cp.trials[trial.id] = {status:failure.evaluationStopReason === "EVALUATION_BUDGET" ? "BUDGET_PAUSED" : "EVALUATION_INVALID",
+          unitId,attemptId:"attempt1",reservationState:reservationState(ledger.checkpoint(),unitId),
+          startedAt:prior?.startedAt??new Date().toISOString(),...failure};
+        // Persist the affected trial even if the ledger itself has become unwritable.
+        saveJson(checkpointPath(plan),cp);
+        if (!ledger.checkpoint().stop) {
+          try { ledger.pause(failure.evaluationStopReason); }
+          catch { saveStage(plan,cp,ledger,trial.phase,"FAILED","台帳の保存失敗を修復し、対象attemptの未送信状態を照合する。"); return; }
+        }
+        saveStage(plan,cp,ledger,trial.phase,"PAUSED","保存済み予約と総額上限を確認し、明示resumeと--ackで再開する。上限を自動引上げしない。"); return;
+      }
+      cp.trials[trial.id] = { status:"STARTING",unitId,attemptId:"attempt1",reservationState:"RESERVED",startedAt:prior?.startedAt??new Date().toISOString() }; saveJson(checkpointPath(plan),cp);
       try {
         const artifact = await executeTrial({
           case: plan.dataset.cases.find(c=>c.id===trial.caseId)!, scenario: plan.dataset.scenarios.find(s=>s.id===trial.scenarioId)!,
           trialId:trial.id, scenarioRoot:join(plan.outputRoot,"environments",trial.environmentKey), mode:plan.mode,
           model:plan.model, pricing:{ version:plan.price.version,currency:plan.price.currency,...plan.price.generation },
-          limits:plan.limits, arm:trial.arm, fetch:plan.mode === "live" ? createObservedFetch({ledger,unitId}) : undefined,
+          limits:plan.limits, arm:trial.arm, fetch:plan.mode === "live" ? createObservedFetch({ledger,unitId,fetch:dependencies.fetch}) : undefined,
           thinkingBudget:plan.thinkingBudget,assertCanDispatch:()=>ledger.assertCanDispatch(),continuedConversation:trial.continuedConversation??false,
-          onProviderError:()=>{if(!ledger.checkpoint().stop)ledger.pause("TRANSPORT_OUTCOME_UNKNOWN");},
+          onProviderError:()=>{cp.trials[trial.id].evaluationStopReason="TRANSPORT_OUTCOME_UNKNOWN";if(!ledger.checkpoint().stop)ledger.pause("TRANSPORT_OUTCOME_UNKNOWN");},
           embeddingPriceMicrosPerThousandTokens:plan.mode==="synthetic"?1:plan.price.embedding.priceMicrosPerThousandTokens,
           phase:trial.phase, datasetVersion:plan.dataset.version,datasetHash:plan.datasetHash,
         } as any);
@@ -116,7 +161,9 @@ export async function executePlan(plan: EvalPlan, options: { resume: boolean; mo
         const unknown = calls.some((c:any)=>c.dispatched && (c.state === "OUTCOME_UNKNOWN" || c.state === "DISPATCH_INTENT"));
         ledger.settle(unitId,{outcome:unknown?"OUTCOME_UNKNOWN":artifact.status === "COMPLETED"?"COMPLETED":"FAILED",calls});
         if (unknown && !ledger.checkpoint().stop) ledger.pause("TRANSPORT_OUTCOME_UNKNOWN");
-        cp.trials[trial.id] = { ...cp.trials[trial.id], status:artifact.status,artifact:artifactPath,completedAt:new Date().toISOString() };
+        cp.trials[trial.id] = { ...cp.trials[trial.id], ...trialStopReasons(ledger.checkpoint(),unitId),
+          reservationState:reservationState(ledger.checkpoint(),unitId),status:artifact.status,artifact:artifactPath,
+          ...(artifact.errorCode?{coordinatorErrorCode:artifact.errorCode}:{}),completedAt:new Date().toISOString() };
         saveJson(checkpointPath(plan),cp); saveJson(join(plan.outputRoot,"cost-checkpoint.json"),ledger.checkpoint());
         console.log(JSON.stringify({trial:trial.id,phase:trial.phase,status:artifact.status,mode:plan.mode}));
       } catch (error: any) {
@@ -128,8 +175,13 @@ export async function executePlan(plan: EvalPlan, options: { resume: boolean; mo
         const transports=ledger.checkpoint().transports.filter(t=>t.unitId===unitId);
         const unknown=sent&&(transports.some(t=>t.state!=="RESPONSE_OBSERVED")||transports.length>calls.filter(c=>c.dispatched).length||calls.some(c=>c.dispatched&&(c.calculatedCostMicros===null||c.usage?.completeness!=="COMPLETE")));
         if(["RESERVED","DISPATCH_INTENT"].includes(ledger.checkpoint().units[unitId]?.status))ledger.settle(unitId,{outcome:unknown?"OUTCOME_UNKNOWN":sent?"FAILED":"UNSENT",calls});
-        ledger.pause(unknown?"TRANSPORT_OUTCOME_UNKNOWN":"EVALUATION_INVALID");
-        cp.trials[trial.id] = {...cp.trials[trial.id],status:unknown?"OUTCOME_UNKNOWN":"EVALUATION_INVALID",...(artifactPath?{artifact:artifactPath}:{}),reason:failure?.errorCode??"RUNNER_FAILED_REQUIRES_REVIEW"};
+        const reasons=trialStopReasons(ledger.checkpoint(),unitId);
+        const evaluationStopReason=unknown?"TRANSPORT_OUTCOME_UNKNOWN":"EVALUATION_INVALID";
+        ledger.pause(evaluationStopReason);
+        cp.trials[trial.id] = {...cp.trials[trial.id],...reasons,evaluationStopReason,
+          reservationState:reservationState(ledger.checkpoint(),unitId),status:unknown?"OUTCOME_UNKNOWN":"EVALUATION_INVALID",
+          ...(artifactPath?{artifact:artifactPath}:{}),...(failure?.errorCode?{coordinatorErrorCode:failure.errorCode}:{}),
+          reason:failure?.errorCode??"RUNNER_FAILED_REQUIRES_REVIEW",completedAt:new Date().toISOString()};
       }
       if (ledger.checkpoint().stop) { saveStage(plan,cp,ledger,trial.phase,"PAUSED","停止理由を解消して同じplan/checkpointをresumeする。結果不明attemptは再送しない。"); return; }
     }
@@ -147,10 +199,28 @@ async function score(plan: EvalPlan, annotationsDir?: string) {
     const annotationPath=join(annotationsDir??join(plan.outputRoot,"annotations"),`${trial.id}.json`);
     const annotation=existsSync(annotationPath)?json<TrialAnnotation>(annotationPath):undefined;
     scores.push(scoreTrial(input,annotation));
-    if (!annotation) saveJson(join(plan.outputRoot,"annotation-templates",`${trial.id}.json`),createTrialAnnotationTemplate(input));
+    if (!annotation) {
+      preserveAnalysisFile(plan,`annotation-templates/${trial.id}.json`);
+      saveJson(join(plan.outputRoot,"annotation-templates",`${trial.id}.json`),createTrialAnnotationTemplate(input));
+    }
   }
-  saveJson(join(plan.outputRoot,"scores.json"),{planHash:plan.planHash,scorerVersion:SCORER_VERSION,rubricVersion:plan.scoringVersion,rubricHash:plan.scoringHash,scores});
+  preserveAnalysisFile(plan,"scores.json");
+  saveJson(join(plan.outputRoot,"scores.json"),{...analysisProvenance(plan),rubricVersion:plan.scoringVersion,rubricHash:plan.scoringHash,scores});
   console.log(`score: ${scores.length}試行。外部API呼出し0件。API費用0円。`);
+}
+/** Re-analysis never erases an earlier score, report or review template. */
+function preserveAnalysisFile(plan: EvalPlan, name: string) {
+  const path=join(plan.outputRoot,name); if(!existsSync(path))return;
+  const content=readFileSync(path,"utf8"),directory=join(plan.outputRoot,"analysis-history",name);
+  mkdirSync(directory,{recursive:true,mode:0o700});
+  const archive=join(directory,`${digest(content)}.saved`);
+  if(!existsSync(archive))writeFileSync(archive,content,{mode:0o600,flag:"wx"});
+}
+function analysisProvenance(plan: EvalPlan) {
+  return {planHash:plan.planHash,codeCommit:plan.codeCommit,datasetVersion:plan.dataset.version,datasetHash:plan.datasetHash,
+    scorerVersion:SCORER_VERSION,reportVersion:REPORT_VERSION,
+    processingCodeCommit:execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),
+    processingCodeHash:digest(["cli","dataset","scoring","annotations","reports","costs"].map(name=>[name,readFileSync(new URL(`./${name}.ts`,import.meta.url),"utf8")]))};
 }
 function report(plan: EvalPlan) {
   const cp=checkpoint(plan), stored=existsSync(join(plan.outputRoot,"scores.json"))?json(join(plan.outputRoot,"scores.json")):{planHash:plan.planHash,scores:[]};
@@ -158,19 +228,22 @@ function report(plan: EvalPlan) {
   const costs:EvaluationCheckpoint|undefined=existsSync(join(plan.outputRoot,"cost-checkpoint.json"))?json(join(plan.outputRoot,"cost-checkpoint.json")):undefined;
   const planned=plan.matrix.map(t=>{ const state=cp.trials[t.id], unit=state&&costs?.units[state.unitId], art=state?.artifact?json(state.artifact):undefined;
     return {trialId:t.id,caseId:t.caseId,category:t.category,split:t.split,arm:t.arm.name,phase:t.phase,mode:plan.mode,status:state?.status??"NOT_RUN",errorCode:state?.reason??art?.errorCode,
-      e2eMs:art?.timing?.e2eMs??art?.e2eMs,costJPY:unit?unit.confirmedJpyMicros/1e6:undefined,uncertain:!!unit?.uncertainCalls}; });
+      coordinatorErrorCode:state?.coordinatorErrorCode??art?.errorCode,providerStopReason:state?.providerStopReason,evaluationStopReason:state?.evaluationStopReason,
+      e2eMs:art?.timing?.e2eMs??art?.e2eMs,costJPY:unit?unit.confirmedJpyMicros/1e6:undefined,costBreakdown:costBreakdownFromUnit(unit,plan.price),uncertain:!!unit?.uncertainCalls}; });
   const result=buildReport(planned,stored.scores);
   const summaryComparisons=plan.dataset.scenarios.filter(s=>plan.dataset.cases.some(c=>c.scenarioId===s.id&&c.category==="summary")).flatMap(s=>{
     const kinds=[{kind:"fixed_prefix_checkpoints",auto:"baseline",off:"summary-off"},...(plan.matrix.some(t=>t.scenarioId===s.id&&t.continuedConversation)?[{kind:"continued_conversation",auto:"continuation-auto",off:"continuation-off"}]:[])];
     return kinds.map(kind=>({scenarioId:s.id,kind:kind.kind,mode:plan.mode,points:summaryCumulativeDifference(plan.dataset.cases.filter(c=>c.scenarioId===s.id).map(c=>{
       const auto=planned.find(t=>t.caseId===c.id&&t.arm===kind.auto),off=planned.find(t=>t.caseId===c.id&&t.arm===kind.off);
-      return {checkpoint:c.checkpoint!,autoJPY:auto?.costJPY??null,offJPY:off?.costJPY??null,autoCompleted:auto?.status==="COMPLETED",offCompleted:off?.status==="COMPLETED",uncertain:plan.mode==="synthetic"||auto?.uncertain||off?.uncertain}; }))}));
+      return {checkpoint:c.checkpoint!,mode:plan.mode,autoJPY:runtimeComparisonCost(auto?.costBreakdown),offJPY:runtimeComparisonCost(off?.costBreakdown),autoCompleted:auto?.status==="COMPLETED",offCompleted:off?.status==="COMPLETED",uncertain:plan.mode==="synthetic"||auto?.uncertain||off?.uncertain}; }))}));
   });
-  saveJson(join(plan.outputRoot,"report.json"),{...result,planHash:plan.planHash,codeCommit:plan.codeCommit,datasetHash:plan.datasetHash,priceHash:plan.priceHash,phases:cp.phases,summaryComparisons,heldoutHistory:cp.heldoutHistory});
-  const comparisonsTable=["","## Summary off／auto","","|シナリオ|比較|checkpoint|auto累計推計|off累計推計|ΔC(n)|比較可能|","|---|---|---|---:|---:|---:|---|"];
+  preserveAnalysisFile(plan,"report.json"); preserveAnalysisFile(plan,"report.md");
+  const provenance=analysisProvenance(plan);
+  saveJson(join(plan.outputRoot,"report.json"),{...result,...provenance,scoreProvenance:{scorerVersion:stored.scorerVersion,processingCodeCommit:stored.processingCodeCommit,processingCodeHash:stored.processingCodeHash},priceHash:plan.priceHash,phases:cp.phases,summaryComparisons,heldoutHistory:cp.heldoutHistory});
+  const comparisonsTable=["","## Summary off／auto（通常実行費用）","","|シナリオ|比較|checkpoint|auto通常累計推計|off通常累計推計|ΔC_runtime(n)|比較可能|","|---|---|---|---:|---:|---:|---|"];
   for(const comparison of summaryComparisons)for(const point of comparison.points)comparisonsTable.push(`|${comparison.scenarioId}|${comparison.kind}|${point.checkpoint}|${point.autoConfirmedJPY}|${point.offConfirmedJPY}|${point.deltaJPY??"N/A"}|${point.comparable}|`);
-  comparisonsTable.push("","合成Providerでは実費比較・損益分岐を判定しない。継続比較のΔCは後の再生成で再び正になり得る。","providerInputs[].digestは実入力、inputDigestはfixtureの共通prefix、rawHistoryDigestは圧縮前に選ばれた履歴を識別する。","");
-  writeFileSync(join(plan.outputRoot,"report.md"),reportMarkdown(result)+comparisonsTable.join("\n")+"\n## 段階別費用\n\n```json\n"+JSON.stringify(cp.phases,null,2)+"\n```\n",{mode:0o600});
+  comparisonsTable.push("","索引・診断費用は上記の通常実行差に含めず、費用内訳と評価総額に含める。合成Providerでは実費比較・損益分岐を判定しない。継続比較のΔCは後の再生成で再び正になり得る。","providerInputs[].digestは実入力、inputDigestはfixtureの共通prefix、rawHistoryDigestは圧縮前に選ばれた履歴を識別する。","");
+  writeFileSync(join(plan.outputRoot,"report.md"),reportMarkdown(result)+comparisonsTable.join("\n")+"\n## 再集計の版・対象\n\n```json\n"+JSON.stringify(provenance,null,2)+"\n```\n\n## 段階別費用\n\n```json\n"+JSON.stringify(cp.phases,null,2)+"\n```\n",{mode:0o600});
   console.log(JSON.stringify({report:join(plan.outputRoot,"report.json"),counts:result.total.counts,apiCalls:0}));
 }
 export async function main(argv=process.argv.slice(2)) {

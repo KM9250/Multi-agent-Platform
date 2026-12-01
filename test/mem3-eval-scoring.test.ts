@@ -23,7 +23,7 @@ function review(t: ScoringTrial): TrialAnnotation {
   a.reviewer = { kind: "agent_review", id: "test-reviewer" };
   const answerExcerpts = [{ start: 0, end: t.answer.indexOf("[["), text: t.answer.slice(0, t.answer.indexOf("[[")) }];
   const checked = { verdict: "SUPPORTED" as const, rationale: "原文の30件と障害対応のみの例外を照合。", answerExcerpts, goldEvidence: [evidence] };
-  a.facts = [{ factId: "fact", ...checked }]; a.response = checked; a.citations = [{ alias: "S1", factId: "fact", ...checked }];
+  a.facts = [{ factId: "fact", ...checked }]; a.response = checked; a.citations = [{ alias: "S1", factId: "fact", ...checked, citedSourceExcerpts: [{ start: 0, end: text.length, text }] }];
   a.prohibitions = [{ assertion: gold.prohibitedAssertions[0], verdict: "ABSENT", rationale: "300件とは述べていない。", answerExcerpts: [] }];
   return a;
 }
@@ -170,6 +170,14 @@ test("MEM-3C persisted runner artifacts resolve fixed Gold offline and bind answ
   assert.equal(input.resolvedGold.facts[0].evidence[0].sources[0].logicalId, scenario.sources[0].logicalId);
   assert.throws(() => artifactToScoringTrial({ ...artifact, answer: "別回答" }, binding), /ANSWER_HASH/);
   assert.throws(() => artifactToScoringTrial(artifact, { ...binding, datasetHash: "different" }), /DATASET_BINDING/);
+  // F1-T3: persisted raw supply and manifest alias must still identify the actual original, beyond matching display text.
+  const changedText = structuredClone(artifact); changedText.supplied[0].text = "別" + changedText.supplied[0].text.slice(1);
+  assert.throws(() => artifactToScoringTrial(changedText, binding), /RAW_SUPPLY_SOURCE_MISMATCH/);
+  const changedDigest = structuredClone(artifact); changedDigest.supplied[0].ref.segmentDigest = "substituted-digest";
+  assert.throws(() => artifactToScoringTrial(changedDigest, binding), /RAW_SUPPLY_SOURCE_UNRESOLVED/);
+  const changedAlias = structuredClone(artifact);
+  changedAlias.providerCalls[0].manifest_json = JSON.stringify({ retrieval: { sources: [{ alias: "S1", citation: { ...resolvedSources[1].ref, start: 0, end: primary.text.length } }] } });
+  assert.throws(() => artifactToScoringTrial(changedAlias, binding), /CITATION_SUPPLY_MISMATCH/);
 });
 
 
@@ -203,4 +211,189 @@ test("MEM-3C unscored terminal failures retain provider, evaluator, budget and u
   assert.equal(report.total.counts.budgetStopped, 1);
   assert.equal(report.total.counts.outcomeUnknown, 1);
   assert.deepEqual([report.total.counts.planned, report.total.counts.failed, report.total.counts.notRun], [5, 4, 1]);
+});
+
+function citationAuditFixture(groups: string[][] = [["A"]], cited: string[] = ["A"]) {
+  const texts: Record<string, string> = { A: "上限は30件。", B: "会場は北館です。", C: "承認担当は佐伯です。", D: "締切は12月9日です。" };
+  const refs = Object.fromEntries(Object.entries(texts).map(([id, text]) => [id, { ...archive(`audit-${id}`), segmentDigest: hashAnswer(text) } as SourceRef]));
+  const evidence = Object.fromEntries(Object.entries(texts).map(([id, text]) => [id, { logicalId: id, revision: 1, ref: refs[id], start: 0, end: text.length, quote: text } as ResolvedGoldEvidence]));
+  const answer = "上限は30件。" + cited.map((_, index) => `[[MAP_SOURCE:S${index + 1}]]`).join("");
+  const gold: ResolvedGold = { facts: [{ id: "limit", statement: "原資料の条件を満たす。", evidence: groups.map(group => ({ sources: group.map(id => evidence[id]) })) }],
+    expectedResponse: "answer", exactQuoteRequired: false, prohibitedAssertions: [], responseCriterion: "原資料の条件を説明する。",
+    relevance: Object.keys(texts).map(id => ({ logicalId: id, revision: 1, ref: refs[id], grade: groups.flat().includes(id) ? 2 : 0 })) };
+  const t = trial({ answer, resolvedGold: gold, searches: [], summaries: [],
+    aliases: cited.map((id, index) => ({ alias: `S${index + 1}`, citation: { ...refs[id], start: 0, end: texts[id].length } })),
+    supplies: Object.keys(texts).map(id => ({ channel: "history" as const, citation: { ...refs[id], start: 0, end: texts[id].length }, text: texts[id] })),
+  });
+  t.supplies.push(...cited.map((id, index) => ({ channel: "search" as const, citation: { ...refs[id], start: 0, end: texts[id].length }, text: texts[id], alias: `S${index + 1}` })));
+  const annotation = createTrialAnnotationTemplate(t);
+  function support(aliasIndex: number, goldIds: string[] = [cited[aliasIndex]], factId: string | undefined = "limit") {
+    const id = cited[aliasIndex];
+    return { alias: `S${aliasIndex + 1}`, ...(factId ? { factId } : {}), verdict: "SUPPORTED" as const, rationale: "回答の該当箇所とこのaliasの実供給原文を照合した。",
+      answerExcerpts: [{ start: 0, end: "上限は30件。".length, text: "上限は30件。" }], goldEvidence: goldIds.map(id => evidence[id]),
+      citedSourceExcerpts: [{ start: 0, end: texts[id].length, text: texts[id] }] };
+  }
+  return { t, texts, refs, evidence, annotation, support };
+}
+
+test("F1-T1 unrelated Gold cannot certify an actually cited source, with or without its valid excerpt", () => {
+  const { t, annotation, support } = citationAuditFixture([["A"]], ["B"]);
+  for (const hasExcerpt of [false, true]) {
+    annotation.citations = [{ ...support(0, ["A"]), ...(hasExcerpt ? {} : { citedSourceExcerpts: [] }) }];
+    const result = scoreTrial(t, annotation);
+    assert(result.invalidReasons.includes("ANNOTATION_CITATION_FACT_EVIDENCE_MISMATCH"));
+    if (!hasExcerpt) assert(result.invalidReasons.includes("ANNOTATION_CITED_SOURCE_EVIDENCE_REQUIRED"));
+    assert.equal(result.citations.verdict, "REVIEW_REQUIRED");
+    assert.equal(result.semantic.verdict, "REVIEW_REQUIRED");
+    assert(result.failureClasses.includes("evaluation_invalid"));
+    assert(!result.failureClasses.includes("answer"));
+    assert.deepEqual(result.citations.citedEvidenceFactIds, []);
+  }
+});
+
+test("F1-T2 correct alias/source/version/range and reviewed excerpt receives citation credit", () => {
+  const { t, annotation, support } = citationAuditFixture(); annotation.citations = [support(0)];
+  const result = scoreTrial(t, annotation);
+  assert.deepEqual(result.invalidReasons, []); assert.equal(result.citations.verdict, "PASS");
+  assert.deepEqual(result.citations.citedEvidenceFactIds, ["limit"]);
+  assert.deepEqual(result.citations.incompleteEvidenceFactIds, []);
+  assert.equal(result.semantic.verdict, "REVIEW_REQUIRED", "citation review does not invent answer fact review");
+});
+
+test("F1-T3 Source identity, revision and digest substitutions fail even for identical text", () => {
+  for (const mutation of ["source", "revision", "digest", "range", "alias-source", "alias-revision", "alias-digest", "same-text-source"] as const) {
+    const { t, annotation, support, refs, texts } = citationAuditFixture(); annotation.citations = [support(0)];
+    const cited = annotation.citations[0], original = cited.goldEvidence[0];
+    if (mutation === "source") cited.goldEvidence = [{ ...original, ref: refs.B }];
+    if (mutation === "revision") cited.goldEvidence = [{ ...original, revision: 2, ref: { ...original.ref, version: 2 } }];
+    if (mutation === "digest") cited.goldEvidence = [{ ...original, ref: { ...original.ref, segmentDigest: "another-digest" } as SourceRef }];
+    if (mutation === "range") cited.goldEvidence = [{ ...original, start: 1, quote: original.quote.slice(1) }];
+    if (mutation === "alias-source") t.aliases[0].citation = { ...t.aliases[0].citation, messageId: "another-source" } as SearchCitation;
+    if (mutation === "alias-revision") t.aliases[0].citation = { ...t.aliases[0].citation, version: 2 };
+    if (mutation === "alias-digest") t.aliases[0].citation = { ...t.aliases[0].citation, segmentDigest: "another-digest" } as SearchCitation;
+    if (mutation === "same-text-source") {
+      const separateSource = { ...refs.B, segmentDigest: hashAnswer(texts.A) } as SourceRef;
+      t.aliases[0].citation = { ...separateSource, start: 0, end: texts.A.length };
+      const supply = t.supplies.find(s => s.channel === "search")!;
+      if (supply.channel !== "summary") { supply.citation = t.aliases[0].citation; supply.text = texts.A; }
+    }
+    const result = scoreTrial(t, annotation);
+    assert(result.invalidReasons.length > 0, mutation); assert.notEqual(result.citations.verdict, "PASS", mutation);
+    assert(!result.failureClasses.includes("answer"), mutation);
+  }
+});
+
+test("F1-T4 source excerpts use absolute UTF16 offsets and reject outside, partial-relative or altered bytes", () => {
+  const { t, annotation, support, evidence } = citationAuditFixture();
+  const prefix = "😀前置き。", sourceText = prefix + evidence.A.quote + "付記。";
+  const ref = { ...evidence.A.ref, segmentDigest: hashAnswer(sourceText) } as SourceRef;
+  const required = { ...evidence.A, ref, start: prefix.length, end: prefix.length + evidence.A.quote.length };
+  t.resolvedGold.facts[0].evidence = [{ sources: [required] }];
+  annotation.facts[0].goldEvidence = [required];
+  t.aliases[0].citation = { ...ref, start: required.start, end: required.end };
+  t.supplies = [{ channel: "search", alias: "S1", citation: t.aliases[0].citation, text: required.quote }];
+  annotation.citations = [{ ...support(0), goldEvidence: [required], citedSourceExcerpts: [{ start: required.start, end: required.end, text: required.quote }] }];
+  assert.equal(scoreTrial(t, annotation).citations.verdict, "PASS");
+  for (const excerpt of [
+    { start: 0, end: required.quote.length, text: required.quote },
+    { start: required.start - 1, end: required.end, text: "." + required.quote },
+    { start: required.start, end: required.end + 1, text: required.quote + "付" },
+    { start: required.start, end: required.end, text: "上限は300件。" },
+    { start: required.start + .5, end: required.end, text: required.quote },
+  ]) {
+    annotation.citations[0].citedSourceExcerpts = [excerpt];
+    const result = scoreTrial(t, annotation);
+    assert(result.invalidReasons.includes("ANNOTATION_CITED_SOURCE_EXCERPT_MISMATCH")); assert.notEqual(result.citations.verdict, "PASS");
+  }
+});
+
+test("F1-T5 empty pending templates remain review-required; v1 reviews are not relabeled", () => {
+  const { t, annotation } = citationAuditFixture();
+  assert.deepEqual(annotation.citations[0].citedSourceExcerpts, []);
+  assert.deepEqual(scoreTrial(t, annotation).invalidReasons, []); assert.equal(scoreTrial(t, annotation).citations.verdict, "REVIEW_REQUIRED");
+  const legacy = structuredClone(annotation) as any; legacy.scorerVersion = "mem3-scorer-v1"; delete legacy.citations[0].citedSourceExcerpts;
+  const result = scoreTrial(t, legacy);
+  assert(result.invalidReasons.includes("ANNOTATION_SCORER_VERSION_MISMATCH"));
+  assert(result.invalidReasons.includes("ANNOTATION_CITED_SOURCE_REVIEW_REQUIRED"));
+  assert.equal(result.citations.verdict, "REVIEW_REQUIRED"); assert.equal(legacy.scorerVersion, "mem3-scorer-v1");
+});
+
+test("F1-T6 separate aliases may each support part of an AND evidence group", () => {
+  const { t, annotation, support } = citationAuditFixture([["A", "B"]], ["A", "B"]);
+  annotation.citations = [support(0), support(1)];
+  const result = scoreTrial(t, annotation);
+  assert.deepEqual(result.invalidReasons, []); assert.equal(result.citations.verdict, "PASS");
+  assert.deepEqual(result.citations.citedEvidenceFactIds, ["limit"]); assert.deepEqual(result.citations.incompleteEvidenceFactIds, []);
+});
+
+test("F1-T7 A and D cannot fulfill the OR groups (A AND B) OR (C AND D)", () => {
+  const { t, annotation, support } = citationAuditFixture([["A", "B"], ["C", "D"]], ["A", "D"]);
+  annotation.citations = [support(0), support(1)];
+  const result = scoreTrial(t, annotation);
+  assert.deepEqual(result.invalidReasons, [], "each annotation correctly supports its own partial Gold");
+  assert.deepEqual(result.citations.citedEvidenceFactIds, []); assert.deepEqual(result.citations.incompleteEvidenceFactIds, ["limit"]);
+  assert.equal(result.citations.verdict, "FAIL", "citation set is structurally incomplete");
+  assert.equal(result.semantic.verdict, "REVIEW_REQUIRED", "structural citation coverage is not answer meaning");
+});
+
+test("F1-T8 extra explanatory Gold is allowed and supplemental citations never auto-complete required facts", () => {
+  const a = citationAuditFixture([["A"]], ["A"]);
+  a.t.resolvedGold.facts.push({ id: "place", statement: a.texts.B, evidence: [{ sources: [a.evidence.B] }] });
+  a.annotation.citations = [a.support(0, ["A", "B"])];
+  assert.deepEqual(scoreTrial(a.t, a.annotation).invalidReasons, []);
+  assert.equal(scoreTrial(a.t, a.annotation).citations.verdict, "PASS");
+  const b = citationAuditFixture([["A"]], ["B"]);
+  const supplemental = b.support(0, []); delete supplemental.factId;
+  b.annotation.citations = [supplemental];
+  const result = scoreTrial(b.t, b.annotation);
+  assert.deepEqual(result.invalidReasons, []); assert.equal(result.citations.verdict, "PASS");
+  assert.deepEqual(result.citations.citedEvidenceFactIds, []);
+  assert.equal(result.semantic.facts[0].verdict, "REVIEW_REQUIRED");
+});
+
+test("F1-T9 matching raw excerpts cannot create a semantic PASS without review; no transport is invoked", () => {
+  const previous = globalThis.fetch; let calls = 0;
+  globalThis.fetch = async () => { calls++; throw new Error("EXTERNAL_PROVIDER_FORBIDDEN"); };
+  try {
+    const { t, annotation, support } = citationAuditFixture();
+    annotation.citations = [{ ...support(0), verdict: "REVIEW_REQUIRED" }];
+    const result = scoreTrial(t, annotation);
+    assert.deepEqual(result.invalidReasons, []); assert.equal(result.citations.verdict, "REVIEW_REQUIRED");
+    assert.equal(result.semantic.verdict, "REVIEW_REQUIRED"); assert.equal(calls, 0);
+  } finally { globalThis.fetch = previous; }
+});
+
+
+test("F1-T8 required citation groups cannot borrow supplemental or other-fact reviews", () => {
+  for (const assignment of ["supplemental", "other-fact"] as const) {
+    const { t, annotation, support, evidence } = citationAuditFixture([["A", "B"]], ["A", "B"]);
+    const second = support(1);
+    if (assignment === "supplemental") delete second.factId;
+    else { second.factId = "place"; t.resolvedGold.facts.push({ id: "place", statement: evidence.B.quote, evidence: [{ sources: [evidence.B] }] }); }
+    annotation.citations = [support(0), second];
+    const result = scoreTrial(t, annotation);
+    assert.deepEqual(result.invalidReasons, [], assignment);
+    assert(result.citations.citedEvidenceFactIds.includes("limit"), "raw structural coverage stays independently visible");
+    assert(!result.citations.supportedEvidenceFactIds.includes("limit"), assignment);
+    assert.deepEqual(result.citations.incompleteEvidenceFactIds, ["limit"], assignment);
+    assert.equal(result.citations.verdict, "FAIL", assignment);
+    assert.equal(result.semantic.facts[0].verdict, "REVIEW_REQUIRED", assignment);
+  }
+});
+
+
+test("F1-T6/T9 a pending member of a complete assigned AND group stays review-required", () => {
+  for (const hasExcerpts of [true, false]) for (const assignment of ["same-fact", "untouched-template", "unannotated"] as const) {
+    const { t, annotation, support } = citationAuditFixture([["A", "B"]], ["A", "B"]);
+    const pending = { ...support(1), verdict: "REVIEW_REQUIRED" as const, ...(hasExcerpts ? {} : { citedSourceExcerpts: [], goldEvidence: [] }) };
+    if (assignment === "untouched-template") delete pending.factId;
+    annotation.citations = assignment === "unannotated" ? [support(0)] : [support(0), pending];
+    const result = scoreTrial(t, annotation);
+    assert.deepEqual(result.invalidReasons, []);
+    assert.deepEqual(result.citations.citedEvidenceFactIds, ["limit"]);
+    assert.deepEqual(result.citations.supportedEvidenceFactIds, []);
+    assert.deepEqual(result.citations.incompleteEvidenceFactIds, []);
+    assert.equal(result.citations.verdict, "REVIEW_REQUIRED");
+    assert(!result.failureClasses.includes("citation"));
+  }
 });

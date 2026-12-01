@@ -1,11 +1,13 @@
 import type { EvalCategory, EvalSplit } from "./types.ts";
 import type { TrialScore, Metric, FailureClass } from "./scoring.ts";
+import { COST_CATEGORIES, unknownCostBreakdown, type CostBreakdown, type CostBucket, type CostCategory } from "./costs.ts";
 
-export const REPORT_VERSION = "mem3-report-v1";
+export const REPORT_VERSION = "mem3-report-v2";
 export interface PlannedTrial {
   trialId: string; caseId: string; category: EvalCategory; split: EvalSplit;
   arm: string; phase: string; mode: "synthetic" | "live";
-  status?: string; errorCode?: string; e2eMs?: number; costJPY?: number | null; uncertain?: boolean;
+  status?: string; errorCode?: string; coordinatorErrorCode?: string | null; providerStopReason?: string | null; evaluationStopReason?: string | null;
+  e2eMs?: number; costJPY?: number | null; uncertain?: boolean; costBreakdown?: CostBreakdown;
 }
 export interface Counts {
   planned: number; completed: number; failed: number; notRun: number;
@@ -24,11 +26,19 @@ export interface ReportRow {
   evidence: { facts: number; retrieved: number; searchRaw: number; historyRaw: number; mixedRaw: number; summaryLineage: number; summarySupported: number; notSupplied: number; requirementSatisfied: number };
   citation: { pass: number; fail: number; pending: number; notApplicable: number; observedAliases: number; validAliases: number; supportedAliases: number; contradictedAliases: number; omittedAliases: number; pendingAliases: number; missingOriginalFacts: number; missingQuotedFacts: number; citedEvidenceFacts: number };
   summary: { pass: number; fail: number; pending: number; notApplicable: number; generated: number; reused: number; rejected: number; notGenerated: number; invalidatedReplanned: number; eligibleFacts: number; supportedFacts: number; contradictedFacts: number; omittedFacts: number; pendingFacts: number };
-  costs: { confirmedJPY: number; uncertainTrials: number; unknownCostTrials: number; billed: "UNRECONCILED" };
+  costs: {
+    confirmedJPY: number; confirmedJpyMicros: number; uncertainTrials: number; unknownCostTrials: number;
+    breakdownUnknownTrials: number; uncertainCalls: number; retainedJpyMicros: number; retainedUnknownTrials: number;
+    unallocatedRetainedJpyMicros: number; unallocatedReservationUnknownTrials: number;
+    buckets: Record<CostCategory, CostBucket>; byPurpose: CostBreakdown["byPurpose"]; billed: "UNRECONCILED";
+  };
+  stops: { provider: Record<string, number>; evaluation: Record<string, number>; coordinator: Record<string, number>; unknownCauseTrials: number };
   latency: { measured: number; p50Ms: number | null; p95Ms: number | null; interpretation: string };
 }
 export interface EvaluationReport {
   version: typeof REPORT_VERSION; generatedAt: string; rows: ReportRow[]; total: ReportRow;
+  trials: Array<PlannedTrial & { status: string; costBreakdown: CostBreakdown }>;
+  provenance?: { planHash: string; datasetHash: string; sourceCodeCommit: string; scorerVersion: string; reportCodeCommit?: string };
   caution: string[];
 }
 function aggregateMetric(metrics: (Metric | undefined)[]): MetricAggregate {
@@ -45,10 +55,47 @@ function percentile(values: number[], p: number): number | null {
   const sorted = values.slice().sort((a, b) => a - b);
   return sorted[Math.max(0, Math.ceil(p * sorted.length) - 1)];
 }
+function trialCosts(plan: PlannedTrial): CostBreakdown {
+  if (plan.costBreakdown) return plan.costBreakdown;
+  return unknownCostBreakdown(typeof plan.costJPY === "number" && Number.isFinite(plan.costJPY) ? Math.round(plan.costJPY * 1_000_000) : null);
+}
+function groupedCosts(planned: PlannedTrial[]): ReportRow["costs"] {
+  const costs = planned.map(p => ({ plan: p, cost: trialCosts(p) }));
+  const buckets = Object.fromEntries(COST_CATEGORIES.map(category => [category, {
+    confirmedJpyMicros: costs.every(({ cost }) => cost.buckets[category].confirmedJpyMicros !== null)
+      ? costs.reduce((sum, { cost }) => sum + cost.buckets[category].knownConfirmedJpyMicros, 0) : null,
+    knownConfirmedJpyMicros: costs.reduce((sum, { cost }) => sum + cost.buckets[category].knownConfirmedJpyMicros, 0),
+    retainedJpyMicros: costs.reduce((sum, { cost }) => sum + cost.buckets[category].retainedJpyMicros, 0),
+    uncertainCalls: costs.reduce((sum, { cost }) => sum + cost.buckets[category].uncertainCalls, 0),
+    physicalCalls: costs.reduce((sum, { cost }) => sum + cost.buckets[category].physicalCalls, 0),
+  }])) as Record<CostCategory, CostBucket>;
+  const confirmed = costs.reduce((sum, { cost }) => sum + (cost.confirmedJpyMicros ?? 0), 0);
+  if (COST_CATEGORIES.reduce((sum, category) => sum + buckets[category].knownConfirmedJpyMicros, 0) !== confirmed) throw new Error("REPORT_COST_BREAKDOWN_SUM_MISMATCH");
+  const byPurpose: CostBreakdown["byPurpose"] = {};
+  for (const { cost } of costs) for (const [purpose, entry] of Object.entries(cost.byPurpose)) {
+    const out = byPurpose[purpose] ??= { calls: 0, confirmedJpyMicros: 0, uncertainCalls: 0, retainedJpyMicros: 0 };
+    out.calls += entry.calls; out.confirmedJpyMicros += entry.confirmedJpyMicros; out.uncertainCalls += entry.uncertainCalls; out.retainedJpyMicros += entry.retainedJpyMicros;
+  }
+  return { confirmedJPY: confirmed / 1_000_000, confirmedJpyMicros: confirmed, buckets, byPurpose,
+    uncertainTrials: costs.filter(({ plan, cost }) => plan.uncertain || cost.uncertainCalls > 0).length,
+    unknownCostTrials: costs.filter(({ plan, cost }) => cost.confirmedJpyMicros === null && (plan.costJPY === null || (!!plan.status && plan.status !== "NOT_RUN"))).length,
+    breakdownUnknownTrials: costs.filter(({ cost }) => cost.status !== "COMPLETE").length,
+    uncertainCalls: costs.reduce((sum, { cost }) => sum + cost.uncertainCalls, 0),
+    retainedJpyMicros: costs.reduce((sum, { cost }) => sum + (cost.retainedJpyMicros ?? 0), 0),
+    retainedUnknownTrials: costs.filter(({ cost }) => cost.retainedJpyMicros === null).length,
+    unallocatedRetainedJpyMicros: costs.reduce((sum, { cost }) => sum + (cost.unallocatedRetainedJpyMicros ?? 0), 0),
+    unallocatedReservationUnknownTrials: costs.filter(({ cost }) => cost.unallocatedRetainedJpyMicros === null).length,
+    billed: "UNRECONCILED" };
+}
+const providerReasons = new Set(["AUTHENTICATION_REJECTED", "PAYMENT_REQUIRED", "RATE_OR_QUOTA_LIMIT", "TRANSPORT_OUTCOME_UNKNOWN", "MODEL_OR_INPUT_REJECTED", "PROVIDER_REJECTED"]);
+function countReason(target: Record<string, number>, reason: string | null | undefined) {
+  if (reason && reason !== "UNKNOWN") target[reason] = (target[reason] ?? 0) + 1;
+}
 function row(planned: PlannedTrial[], scores: Map<string, TrialScore>, labels: Pick<ReportRow, "category" | "split" | "arm" | "phase" | "mode">): ReportRow {
   const counts: Counts = { planned: planned.length, completed: 0, failed: 0, notRun: 0, scored: 0, semanticPending: 0,
     providerError: 0, budgetStopped: 0, evaluationInvalid: 0, outcomeUnknown: 0, semanticPass: 0, semanticFail: 0 };
   const failures: ReportRow["failures"] = {};
+  const stops: ReportRow["stops"] = { provider: {}, evaluation: {}, coordinator: {}, unknownCauseTrials: 0 };
   const evidence = { facts: 0, retrieved: 0, searchRaw: 0, historyRaw: 0, mixedRaw: 0, summaryLineage: 0, summarySupported: 0, notSupplied: 0, requirementSatisfied: 0 };
   const citation = { pass: 0, fail: 0, pending: 0, notApplicable: 0, observedAliases: 0, validAliases: 0, supportedAliases: 0, contradictedAliases: 0, omittedAliases: 0, pendingAliases: 0, missingOriginalFacts: 0, missingQuotedFacts: 0, citedEvidenceFacts: 0 };
   const summary = { pass: 0, fail: 0, pending: 0, notApplicable: 0, generated: 0, reused: 0, rejected: 0, notGenerated: 0, invalidatedReplanned: 0, eligibleFacts: 0, supportedFacts: 0, contradictedFacts: 0, omittedFacts: 0, pendingFacts: 0 };
@@ -60,10 +107,15 @@ function row(planned: PlannedTrial[], scores: Map<string, TrialScore>, labels: P
     if (status === "COMPLETED") counts.completed++;
     else if (["NOT_RUN", "PLANNED", "PENDING", "BUDGET_PAUSED", "BUDGET_STOPPED", "PAUSED"].includes(status)) counts.notRun++;
     else counts.failed++;
-    const outcome = `${status} ${plan.errorCode ?? ""}`;
-    if (/PROVIDER|AUTH|PAYMENT|QUOTA|RATE_LIMIT|MODEL_REJECT/.test(outcome)) counts.providerError++;
-    if (/BUDGET/.test(outcome)) counts.budgetStopped++;
-    if (/UNKNOWN|DISPATCH_INTENT/.test(outcome)) counts.outcomeUnknown++;
+    const coordinator = plan.coordinatorErrorCode ?? plan.errorCode;
+    const outcome = `${status} ${coordinator ?? ""}`;
+    // Trial-bound transport cause and coordinator outcome are independent observations.
+    // Missing old causes remain unknown; no phase-wide stop reason is copied here.
+    if (providerReasons.has(plan.providerStopReason ?? "") || /PROVIDER|AUTH|PAYMENT|QUOTA|RATE_LIMIT|MODEL_REJECT/.test(outcome)) counts.providerError++;
+    if (plan.evaluationStopReason === "EVALUATION_BUDGET" || /BUDGET/.test(outcome)) counts.budgetStopped++;
+    if (plan.providerStopReason === "TRANSPORT_OUTCOME_UNKNOWN" || /UNKNOWN|DISPATCH_INTENT/.test(outcome)) counts.outcomeUnknown++;
+    countReason(stops.provider, plan.providerStopReason); countReason(stops.evaluation, plan.evaluationStopReason); countReason(stops.coordinator, coordinator);
+    if (!["COMPLETED", "NOT_RUN", "PLANNED", "PENDING"].includes(status) && !plan.providerStopReason && !plan.evaluationStopReason) stops.unknownCauseTrials++;
     const invalid = /EVALUATION_INVALID/.test(outcome) || !!score?.failureClasses.includes("evaluation_invalid");
     if (invalid) {
       counts.evaluationInvalid++;
@@ -103,14 +155,12 @@ function row(planned: PlannedTrial[], scores: Map<string, TrialScore>, labels: P
     ndcgAt10: aggregateMetric(planned.map(p => scores.get(p.trialId)?.retrieval.find(s => s.target === target)?.ndcgAt10)),
   }])) as ReportRow["retrieval"];
   const measured = planned.map(p => p.e2eMs).filter((x): x is number => x !== undefined && Number.isFinite(x) && x >= 0);
-  return { ...labels, counts, retrieval, failures, evidence, citation, summary,
-    costs: { confirmedJPY: planned.reduce((sum, p) => sum + (typeof p.costJPY === "number" && Number.isFinite(p.costJPY) ? p.costJPY : 0), 0),
-      uncertainTrials: planned.filter(p => p.uncertain).length, unknownCostTrials: planned.filter(p => p.costJPY === null || (p.costJPY === undefined && !!p.status && p.status !== "NOT_RUN")).length,
-      billed: "UNRECONCILED" },
+  return { ...labels, counts, retrieval, failures, evidence, citation, summary, stops,
+    costs: groupedCosts(planned),
     latency: { measured: measured.length, p50Ms: percentile(measured, .5), p95Ms: percentile(measured, .95),
       interpretation: measured.length < 100 ? "少数標本の記述統計。安定したp95や対象機器の性能を保証しない。" : "この機器・入力分布・並行度での標本分位点。対象機器の保証値ではない。" } };
 }
-export function buildReport(planned: PlannedTrial[], scores: TrialScore[], generatedAt = new Date().toISOString()): EvaluationReport {
+export function buildReport(planned: PlannedTrial[], scores: TrialScore[], generatedAt = new Date().toISOString(), provenance?: EvaluationReport["provenance"]): EvaluationReport {
   if (new Set(planned.map(p => p.trialId)).size !== planned.length) throw new Error("DUPLICATE_PLANNED_TRIAL");
   if (new Set(scores.map(p => p.trialId)).size !== scores.length) throw new Error("DUPLICATE_SCORED_TRIAL");
   const plannedIds = new Set(planned.map(p => p.trialId));
@@ -121,7 +171,9 @@ export function buildReport(planned: PlannedTrial[], scores: TrialScore[], gener
     const key = JSON.stringify([p.category, p.split, p.arm, p.phase, p.mode]);
     groups.set(key, [...(groups.get(key) ?? []), p]);
   }
-  return { version: REPORT_VERSION, generatedAt,
+  return { version: REPORT_VERSION, generatedAt, ...(provenance ? { provenance } : {}),
+    trials: planned.map(p => ({ ...p, status: p.status ?? scoreMap.get(p.trialId)?.status ?? "NOT_RUN",
+      providerStopReason: p.providerStopReason ?? null, evaluationStopReason: p.evaluationStopReason ?? null, coordinatorErrorCode: p.coordinatorErrorCode ?? p.errorCode ?? null, costBreakdown: trialCosts(p) })),
     rows: [...groups.values()].map(items => row(items, scoreMap, { category: items[0].category, split: items[0].split, arm: items[0].arm, phase: items[0].phase, mode: items[0].mode })),
     total: row(planned, scoreMap, { category: "all", split: "all", arm: "all", phase: "all", mode: new Set(planned.map(p => p.mode)).size === 1 ? planned[0]?.mode ?? "none" : "mixed" }),
     caution: ["合成Providerの成功は実モデル品質の確認ではない。", "未判定関連度は0へ補完せずINVALID。意味判定はannotationによる明示判定のみ。",
@@ -159,17 +211,33 @@ export function reportMarkdown(report: EvaluationReport): string {
   for (const r of report.rows) { const c = r.counts, cost = r.costs;
     const amount = cost.unknownCostTrials === c.planned && c.planned > 0 ? "未確定" : `¥${cost.confirmedJPY.toFixed(6)}${cost.uncertainTrials || cost.unknownCostTrials ? " ＋ 未確定分" : ""}`;
     lines.push(`|${rowLabel(r)}|${c.planned}|${c.completed}|${c.failed}|${c.notRun}|${amount}|${cost.uncertainTrials}|${cost.unknownCostTrials}|${c.semanticPass} / ${c.scored}|`); }
+  lines.push("", "費用内訳（確認できた円換算推計。請求実額は未照合。分類不明と金額未確定を区別）", "",
+    "|分類・split・arm・段階・種別|通常実行|索引作成|診断|分類不明|確認総額|内訳不明試行|未確定呼出し|保持予約|未配分保持予約|",
+    "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|");
+  const yen = (micros: number) => `¥${(micros / 1_000_000).toFixed(6)}`;
+  const bucketAmount = (bucket: CostBucket) => bucket.confirmedJpyMicros === null ? `不明（確認分${yen(bucket.knownConfirmedJpyMicros)}）` : yen(bucket.confirmedJpyMicros);
+  for (const r of [...report.rows, report.total]) { const c = r.costs;
+    lines.push(`|${rowLabel(r)}|${COST_CATEGORIES.map(category => bucketAmount(c.buckets[category])).join("|")}|${yen(c.confirmedJpyMicros)}${c.unknownCostTrials ? " ＋ 未確定分" : ""}|${c.breakdownUnknownTrials}|${c.uncertainCalls}|${yen(c.retainedJpyMicros)}${c.retainedUnknownTrials ? " ＋ 不明" : ""}|${yen(c.unallocatedRetainedJpyMicros)}${c.unallocatedReservationUnknownTrials ? " ＋ 不明" : ""}|`); }
+  lines.push("", "trial別費用内訳", "", "|trial|通常実行|索引作成|診断|分類不明|確認総額|未確定呼出し|保持予約|未配分保持予約|", "|---|---:|---:|---:|---:|---:|---:|---:|---:|");
+  for (const t of report.trials) { const c = t.costBreakdown;
+    lines.push(`|${t.trialId}|${COST_CATEGORIES.map(category => bucketAmount(c.buckets[category])).join("|")}|${c.confirmedJpyMicros === null ? "不明" : yen(c.confirmedJpyMicros)}|${c.uncertainCalls}|${c.retainedJpyMicros === null ? "不明" : yen(c.retainedJpyMicros)}|${c.unallocatedRetainedJpyMicros === null ? "不明" : yen(c.unallocatedRetainedJpyMicros)}|`); }
+  lines.push("", "停止分類（Provider原因と結果不明は同じtrialで併存し得る）", "",
+    "|分類・split・arm・段階・種別|予算停止|Provider停止|結果不明|原因情報未記録|", "|---|---:|---:|---:|---:|");
+  for (const r of [...report.rows, report.total]) lines.push(`|${rowLabel(r)}|${r.counts.budgetStopped}|${r.counts.providerError}|${r.counts.outcomeUnknown}|${r.stops.unknownCauseTrials}|`);
+  lines.push("", "|trial|状態|Provider停止理由|評価停止理由|Coordinator errorCode|", "|---|---|---|---|---|");
+  for (const t of report.trials.filter(t => !["COMPLETED", "NOT_RUN", "PLANNED", "PENDING"].includes(t.status) || t.providerStopReason || t.evaluationStopReason))
+    lines.push(`|${t.trialId}|${t.status}|${t.providerStopReason ?? "不明・未記録"}|${t.evaluationStopReason ?? "不明・未記録"}|${t.coordinatorErrorCode ?? "未記録"}|`);
   lines.push("", "失敗分類（複数分類あり）: " + JSON.stringify(report.total.failures), "", ...report.caution.map(text => `- ${text}`), "");
   return lines.join("\n");
 }
 /** Continuation comparison: unknown or failed arms never become zero-cost successes. */
-export function summaryCumulativeDifference(points: Array<{ checkpoint: string; autoJPY: number | null; offJPY: number | null; autoCompleted: boolean; offCompleted: boolean; uncertain?: boolean }>) {
+export function summaryCumulativeDifference(points: Array<{ checkpoint: string; autoJPY: number | null; offJPY: number | null; autoCompleted: boolean; offCompleted: boolean; uncertain?: boolean; mode?: "synthetic" | "live" }>) {
   let auto = 0, off = 0, comparable = true;
   return points.map((point, index) => {
-    comparable = comparable && point.autoCompleted && point.offCompleted && !point.uncertain && point.autoJPY !== null && point.offJPY !== null;
+    comparable = comparable && point.mode !== "synthetic" && point.autoCompleted && point.offCompleted && !point.uncertain && point.autoJPY !== null && point.offJPY !== null;
     if (point.autoJPY !== null) auto += point.autoJPY;
     if (point.offJPY !== null) off += point.offJPY;
     return { checkpoint: point.checkpoint, n: index + 1, autoConfirmedJPY: auto, offConfirmedJPY: off,
-      deltaJPY: comparable ? auto - off : null, comparable, atOrBelowZero: comparable ? auto <= off : null };
+      deltaJPY: comparable ? auto - off : null, deltaRuntimeJPY: comparable ? auto - off : null, costBasis: "runtime_only" as const, comparable, atOrBelowZero: comparable ? auto <= off : null };
   });
 }

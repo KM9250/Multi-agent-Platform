@@ -67,3 +67,83 @@ test("MEM3 collector takes provider/search SQL originals and never adds producer
   assert.equal(collected[2].dispatched, false);
   const totals = aggregateCosts(collected, price); assert.equal(totals.physicalCalls, 2); assert.equal(totals.uncertainCalls, 1);
 });
+
+// Audit fixtures below are mock yen amounts only. They never represent paid API charges.
+const reportPrice: PriceSnapshot = { ...price, currency: "JPY", fx: { ...price.fx, jpyPerCurrency: "1" } };
+const reportPlan = { trialId: "audit", caseId: "c", category: "summary" as const, split: "dev" as const, arm: "auto", phase: "S2", mode: "synthetic" as const, status: "COMPLETED" };
+function auditCall(id: string, yen: number, extra: Partial<PhysicalCostRecord> = {}): PhysicalCostRecord {
+  return record({ id, purpose: "answer", calculatedCostMicros: yen * 1_000_000, reservedCostMicros: yen * 1_000_000, ...extra });
+}
+
+test("F2-T1 mock runtime5/index7/diagnostic5 remain distinct and reconcile to17 in trial/group/total JSON and Markdown", async () => {
+  const { costBreakdownFromUnit } = await import("./eval/mem3/costs.ts");
+  const { buildReport, reportMarkdown } = await import("./eval/mem3/reports.ts");
+  const unit = { calls: [auditCall("answer", 3), auditCall("query", 2, { kind: "embedding", purpose: "QUERY_EMBEDDING" }),
+    auditCall("document", 7, { kind: "embedding", purpose: "DOCUMENT_EMBEDDING" }), auditCall("diagnostic", 5, { kind: "embedding", purpose: "QUERY_EMBEDDING", diagnostic: true })],
+    confirmedJpyMicros: 17_000_000, retainedJpyMicros: 0, uncertainCalls: 0 };
+  const before = structuredClone(unit), breakdown = costBreakdownFromUnit(unit, reportPrice);
+  const report = buildReport([{ ...reportPlan, costBreakdown: breakdown }], []);
+  for (const costs of [report.rows[0].costs, report.total.costs, report.trials[0].costBreakdown]) {
+    assert.deepEqual([costs.buckets.runtime.confirmedJpyMicros, costs.buckets.indexing.confirmedJpyMicros, costs.buckets.diagnostic.confirmedJpyMicros, costs.buckets.unclassified.confirmedJpyMicros], [5_000_000, 7_000_000, 5_000_000, 0]);
+    assert.equal(costs.confirmedJpyMicros, 17_000_000);
+  }
+  assert.equal(report.total.costs.byPurpose["diagnostic:QUERY_EMBEDDING"].confirmedJpyMicros, 5_000_000);
+  assert.match(reportMarkdown(report), /\|¥5\.000000\|¥7\.000000\|¥5\.000000\|¥0\.000000\|¥17\.000000\|/);
+  assert.match(reportMarkdown(report), /trial別費用内訳/);
+  assert.deepEqual(unit, before, "report derivation never changes amounts, reservations or ledger state");
+  assert.throws(() => costBreakdownFromUnit({ ...unit, confirmedJpyMicros: 16_000_000 }, reportPrice), /UNIT_COST_TOTAL_MISMATCH/);
+});
+test("F2-T2 duplicate physical calls, receipts and producerUsage do not inflate categories; diagnostic wins over indexing", async () => {
+  const { costsFromArtifact, costBreakdownFromUnit, costCategory } = await import("./eval/mem3/costs.ts");
+  const row = { operation_id: "both", purpose: "DOCUMENT_EMBEDDING", state: "SUCCEEDED", usage_json: JSON.stringify({ completeness: "COMPLETE", unit: "input_token", quantity: 50 }), estimated_cost_micros: 7_000_000, reserved_cost_micros: 7_000_000, dispatched_at: 1 };
+  const artifact: any = { searchOperations: [row, row], diagnosticOperationIds: ["both"], indexOperationIds: ["both"], generationReceipts: [{ call_id: "producer" }], producerUsage: { actualCostMicros: 50_000_000 } };
+  const calls = costsFromArtifact(artifact, { origin: "original-snapshot", phase: "S2", trialId: "trial" });
+  const copied = { ...calls[0], trialId: "cloned-trial", phase: "S4" };
+  const cost = costBreakdownFromUnit({ calls: [...calls, copied], confirmedJpyMicros: 7_000_000, retainedJpyMicros: 0 }, reportPrice);
+  assert.equal(cost.physicalIdentities.length, 1); assert.equal(cost.buckets.diagnostic.physicalCalls, 1);
+  assert.equal(cost.buckets.diagnostic.confirmedJpyMicros, 7_000_000); assert.equal(cost.buckets.indexing.confirmedJpyMicros, 0);
+  assert.equal(cost.buckets.runtime.confirmedJpyMicros, 0); assert.equal(cost.confirmedJpyMicros, 7_000_000);
+  assert.equal(costCategory(auditCall("unknown-purpose", 4, { purpose: "future_unknown_purpose" })), "unclassified");
+});
+test("F2-T3 partial Usage, unknown outcomes, unallocated hold and legacy missing breakdown never become zero-cost success", async () => {
+  const { costBreakdownFromUnit, runtimeComparisonCost } = await import("./eval/mem3/costs.ts");
+  const { buildReport, reportMarkdown } = await import("./eval/mem3/reports.ts");
+  const partial = costBreakdownFromUnit({ calls: [auditCall("partial", 1, { state: "OUTCOME_UNKNOWN", usage: { completeness: "PARTIAL", inputTokens: 3, semantics: "mock" }, reservedCostMicros: 5_000_000 })], confirmedJpyMicros: 1_000_000, retainedJpyMicros: 9_000_000, uncertainCalls: 2 }, reportPrice);
+  assert.equal(partial.status, "COMPLETE", "classification evidence is complete even though Usage and outcome are not");
+  assert.equal(partial.buckets.runtime.confirmedJpyMicros, 1_000_000); assert.equal(partial.buckets.runtime.retainedJpyMicros, 4_000_000);
+  assert.equal(partial.unallocatedRetainedJpyMicros, 5_000_000); assert.equal(partial.uncertainCalls, 2); assert.equal(runtimeComparisonCost(partial), null);
+  const legacy = costBreakdownFromUnit({ confirmedJpyMicros: 11_000_000, retainedJpyMicros: 3_000_000 }, reportPrice);
+  assert.equal(legacy.status, "UNKNOWN"); assert.equal(legacy.confirmedJpyMicros, 11_000_000); assert.equal(legacy.buckets.runtime.confirmedJpyMicros, null);
+  assert.equal(legacy.buckets.unclassified.confirmedJpyMicros, 11_000_000); assert.equal(legacy.unallocatedRetainedJpyMicros, 3_000_000); assert.equal(runtimeComparisonCost(legacy), null);
+  const unknown = costBreakdownFromUnit(undefined, reportPrice); assert.equal(unknown.confirmedJpyMicros, null); assert.equal(unknown.retainedJpyMicros, null);
+  const report = buildReport([{ ...reportPlan, costBreakdown: partial, uncertain: true }, { ...reportPlan, trialId: "legacy", costBreakdown: legacy }], []);
+  assert.equal(report.total.costs.confirmedJpyMicros, 12_000_000); assert.equal(report.total.costs.buckets.unclassified.knownConfirmedJpyMicros, 11_000_000);
+  assert.equal(report.total.costs.unallocatedRetainedJpyMicros, 8_000_000); assert.equal(report.total.costs.retainedJpyMicros, 12_000_000);
+  assert.equal(report.total.costs.unknownCostTrials, 0, "known totals differ from unknown attribution"); assert.equal(report.total.costs.breakdownUnknownTrials, 1);
+  const md = reportMarkdown(report); assert.match(md, /未配分保持予約/); assert.match(md, /不明（確認分¥1\.000000）/); assert.match(md, /¥11\.000000/);
+});
+test("F2-T4 diagnostics change campaign cost but not Summary runtime delta; synthetic is no observed break-even", async () => {
+  const { costBreakdownFromUnit, runtimeComparisonCost } = await import("./eval/mem3/costs.ts");
+  const { buildReport, summaryCumulativeDifference } = await import("./eval/mem3/reports.ts");
+  const auto = costBreakdownFromUnit({ calls: [auditCall("summary-rejected", 2, { purpose: "summary", state: "INVALID" }), auditCall("auto-answer", 1), auditCall("auto-diag", 5, { diagnostic: true })], confirmedJpyMicros: 8_000_000, retainedJpyMicros: 0 }, reportPrice);
+  const off = costBreakdownFromUnit({ calls: [auditCall("off-answer", 3), auditCall("off-diag", 7, { diagnostic: true })], confirmedJpyMicros: 10_000_000, retainedJpyMicros: 0 }, reportPrice);
+  const point = { checkpoint: "initial", autoJPY: runtimeComparisonCost(auto), offJPY: runtimeComparisonCost(off), autoCompleted: true, offCompleted: true };
+  assert.equal(summaryCumulativeDifference([{ ...point, mode: "live" }])[0].deltaRuntimeJPY, 0);
+  assert.equal(summaryCumulativeDifference([{ ...point, mode: "live" }])[0].costBasis, "runtime_only");
+  const report = buildReport([{ ...reportPlan, costBreakdown: auto }, { ...reportPlan, trialId: "off", arm: "off", costBreakdown: off }], []);
+  assert.equal(report.total.costs.confirmedJpyMicros, 18_000_000); assert.equal(report.total.costs.buckets.diagnostic.confirmedJpyMicros, 12_000_000);
+  const synthetic = summaryCumulativeDifference([{ ...point, mode: "synthetic" }])[0]; assert.equal(synthetic.deltaRuntimeJPY, null); assert.equal(synthetic.atOrBelowZero, null);
+});
+test("F04 report preserves independent trial Provider cause and unknown outcome after global stop is absent", async () => {
+  const { buildReport, reportMarkdown } = await import("./eval/mem3/reports.ts");
+  const report = buildReport([
+    { ...reportPlan, trialId: "quota", status: "NEEDS_REVIEW", coordinatorErrorCode: "SEARCH_OUTCOME_UNKNOWN", providerStopReason: "RATE_OR_QUOTA_LIMIT", evaluationStopReason: null },
+    { ...reportPlan, trialId: "budget", status: "BUDGET_PAUSED", evaluationStopReason: "EVALUATION_BUDGET" },
+    { ...reportPlan, trialId: "storage", status: "EVALUATION_INVALID", evaluationStopReason: "STORAGE_FAILURE" },
+    { ...reportPlan, trialId: "old-unknown", status: "NEEDS_REVIEW", errorCode: "SEARCH_OUTCOME_UNKNOWN" },
+    { ...reportPlan, trialId: "untouched", status: "NOT_RUN" },
+  ], []);
+  assert.equal(report.total.counts.providerError, 1); assert.equal(report.total.counts.outcomeUnknown, 2); assert.equal(report.total.counts.budgetStopped, 1);
+  assert.equal(report.total.stops.provider.RATE_OR_QUOTA_LIMIT, 1); assert.equal(report.trials[3].providerStopReason, null);
+  const md = reportMarkdown(report); assert.match(md, /RATE_OR_QUOTA_LIMIT/); assert.match(md, /SEARCH_OUTCOME_UNKNOWN/); assert.match(md, /予算停止\|Provider停止\|結果不明/);
+});

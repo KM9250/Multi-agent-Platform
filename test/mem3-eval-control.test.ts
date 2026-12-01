@@ -3,8 +3,11 @@ import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { EvaluationLedger, formatPhaseReport } from "./eval/mem3/budget.ts";
+import { EvaluationControlError, EvaluationLedger, formatPhaseReport } from "./eval/mem3/budget.ts";
 import { createObservedFetch } from "./eval/mem3/transport.ts";
+import { executePlan, main } from "./eval/mem3/cli.ts";
+import { loadDataset } from "./eval/mem3/dataset.ts";
+import { makePlan, saveJson } from "./eval/mem3/plan.ts";
 import { GeminiProvider } from "../server/generation/provider.ts";
 import { GoogleEmbeddingProvider } from "../server/search/embedding.ts";
 import type { PhysicalCostRecord, PriceSnapshot } from "./eval/mem3/costs.ts";
@@ -140,3 +143,178 @@ test("MEM3 only a proven unsent reservation can be voided; intent keeps hold", t
   assert.throws(() => f.ledger.voidUnsentReservation("unit-two"), /UNSENT_NOT_PROVEN/);
   assert.equal(f.ledger.availableJpyMicros(), 5_000_000);
 });
+
+/** CLI control tests use mock yen and an injected local ledger, never the campaign ledger or paid adapters. */
+function executionFixture(t: any, budgetJpy: number) {
+  const dir = mkdtempSync(join(tmpdir(), "mem3-cli-control-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const planPrice: PriceSnapshot = { ...price, version: "cli-control-synthetic-v1",
+    generation: { ...price.generation, model: "synthetic", inputMicrosPerMillion: 0, outputMicrosPerMillion: 0 },
+    embedding: { ...price.embedding, model: "synthetic", priceMicrosPerThousandTokens: 0 } };
+  const plan = makePlan({ dataset: loadDataset(), mode: "synthetic", price: planPrice, model: "synthetic",
+    allowedModels: ["synthetic"], budgetJpy, outputRoot: join(dir, "campaign") });
+  const planPath = join(plan.outputRoot, "plan.json"), ledgerDir = join(dir, "ledger");
+  saveJson(planPath, plan);
+  let fetchCalls = 0, trialCalls = 0;
+  const forbiddenFetch: typeof fetch = async () => { fetchCalls++; throw new Error("EXTERNAL_PROVIDER_CALL_FORBIDDEN"); };
+  t.mock.method(globalThis, "fetch", forbiddenFetch);
+  const open = () => EvaluationLedger.open({ ledgerDir, evaluationId: plan.evaluationId, mode: "synthetic", priceSnapshot: planPrice, limitJpy: budgetJpy });
+  const dependencies = {
+    openLedger: () => {
+      const ledger = open(), reserve = ledger.reserve.bind(ledger);
+      ledger.reserve = input => reserve({ ...input, reservationJpyMicros: 2_000_000 });
+      return ledger;
+    },
+    // This tests dispatch control only. Real Coordinator evidence is tested in transport-path.test.ts.
+    executeTrial: async (options: any) => { trialCalls++; return { contract: "control-test-only", status: "COMPLETED",
+      trialId: options.trialId, environment: { root: options.scenarioRoot } } as any; },
+    fetch: forbiddenFetch,
+  };
+  const saved = () => JSON.parse(readFileSync(join(plan.outputRoot, "checkpoint.json"), "utf8"));
+  const report = async () => { await main(["report", "--plan", planPath]); return JSON.parse(readFileSync(join(plan.outputRoot, "report.json"), "utf8")); };
+  const run = (resume = false, ack?: string, through = "S1") => executePlan(plan, { resume, mode: "synthetic", through, ack }, dependencies);
+  return { plan, planPath, dir, ledgerDir, dependencies, open, saved, report, run, counts: () => ({ fetchCalls, trialCalls }) };
+}
+
+test("MEM3 F4-T1 reservation stop persists only the affected trial in the standard 106-trial plan", async t => {
+  const f = executionFixture(t, 1), first = f.plan.matrix[0];
+  assert.equal(f.plan.matrix.length, 106);
+  await f.run(false, undefined, "S4");
+  const cp = f.saved(), state = cp.trials[first.id];
+  assert.deepEqual(Object.keys(cp.trials), [first.id]);
+  assert.equal(state.status, "BUDGET_PAUSED");
+  assert.equal(state.evaluationStopReason, "EVALUATION_BUDGET");
+  assert.equal(state.reason, "EVALUATION_BUDGET");
+  assert.equal(state.unitId, `${f.plan.campaignId}/${first.id}/attempt1`);
+  assert.equal(state.attemptId, "attempt1");
+  assert.equal(state.reservationState, "NOT_CREATED");
+  const ledger = f.open();
+  try { assert.equal(ledger.checkpoint().units[state.unitId], undefined); assert.equal(ledger.checkpoint().transports.length, 0); }
+  finally { ledger.releaseLock(); }
+  const result = await f.report();
+  assert.equal(result.total.counts.planned, 106); assert.equal(result.total.counts.notRun, 106);
+  assert.equal(result.total.counts.budgetStopped, 1); assert.equal(result.total.counts.providerError, 0);
+  assert.deepEqual(f.counts(), { fetchCalls: 0, trialCalls: 0 });
+});
+
+test("MEM3 F4-T2 only explicit acknowledged resume retries the proven unsent budget-paused trial once", async t => {
+  const f = executionFixture(t, 3), first = f.plan.matrix[0], beforePlan = readFileSync(f.planPath, "utf8");
+  const other = f.open();
+  try {
+    other.registerCampaign(f.plan.campaignId, f.plan.outputRoot);
+    other.reserve({ unitId: "other-unsent", campaignId: f.plan.campaignId, phase: "S1", trialId: "other", attemptId: "one", reservationJpyMicros: 2_000_000, maxPhysicalCalls: 1 });
+  } finally { other.releaseLock(); }
+  await f.run();
+  assert.equal(f.saved().trials[first.id].status, "BUDGET_PAUSED");
+  await assert.rejects(f.run(false), /EXPLICIT_RESUME_ACK_REQUIRED/);
+  await assert.rejects(f.run(true), /EXPLICIT_RESUME_ACK_REQUIRED/);
+  const resolved = f.open();
+  try {
+    resolved.settle("other-unsent", { outcome: "UNSENT", calls: [] });
+    assert.equal(resolved.checkpoint().units["other-unsent"].status, "UNSENT");
+    assert.equal(resolved.availableJpyMicros(), 3_000_000);
+  } finally { resolved.releaseLock(); }
+  await f.run(true, "another unit was confirmed unsent and settled; budget unchanged");
+  assert.equal(f.saved().trials[first.id].status, "COMPLETED");
+  await f.run(true, "verify completed evidence without re-execution");
+  assert.deepEqual(f.counts(), { fetchCalls: 0, trialCalls: 1 });
+  assert.equal(readFileSync(f.planPath, "utf8"), beforePlan);
+  const ledger = f.open();
+  try { assert.equal(ledger.checkpoint().limitJpyMicros, 3_000_000); assert.equal(ledger.checkpoint().units[f.saved().trials[first.id].unitId].status, "COMPLETED"); }
+  finally { ledger.releaseLock(); }
+});
+
+test("MEM3 F4-T5 insufficient resume stops at the same trial and never dispatches later trials", async t => {
+  const f = executionFixture(t, 1), first = f.plan.matrix[0];
+  await f.run(false, undefined, "S4");
+  const initial = f.saved().trials[first.id];
+  await f.run(true, "budget still insufficient; verify same trial remains paused", "S4");
+  const cp = f.saved();
+  assert.deepEqual(Object.keys(cp.trials), [first.id]);
+  assert.equal(cp.trials[first.id].status, "BUDGET_PAUSED");
+  assert.equal(cp.trials[first.id].unitId, initial.unitId);
+  assert.equal(cp.trials[first.id].startedAt, initial.startedAt);
+  assert.equal(cp.trials[first.id].reservationState, "NOT_CREATED");
+  assert.deepEqual(f.counts(), { fetchCalls: 0, trialCalls: 0 });
+  const ledger = f.open();
+  try { assert.equal(ledger.checkpoint().limitJpyMicros, 1_000_000); assert.equal(ledger.checkpoint().stop?.reason, "EVALUATION_BUDGET"); }
+  finally { ledger.releaseLock(); }
+});
+
+test("MEM3 F4-T5 non-budget reservation failures preserve their cause and are not budget stops", async t => {
+  const f = executionFixture(t, 3), first = f.plan.matrix[0];
+  f.dependencies.openLedger = () => { const ledger = f.open(); ledger.reserve = () => { throw new EvaluationControlError("RESERVATION_CHANGED"); }; return ledger; };
+  await f.run();
+  const state = f.saved().trials[first.id];
+  assert.equal(state.status, "EVALUATION_INVALID"); assert.equal(state.reason, "RESERVATION_CHANGED");
+  assert.equal(state.evaluationStopReason, "EVALUATION_INVALID"); assert.equal(state.reservationState, "NOT_CREATED");
+  const result = await f.report();
+  assert.equal(result.total.counts.budgetStopped, 0); assert.equal(result.total.counts.evaluationInvalid, 1);
+  assert.deepEqual(f.counts(), { fetchCalls: 0, trialCalls: 0 });
+});
+
+test("MEM3 F4-T5 reservation storage failure keeps safe errno without exposing its message", async t => {
+  const f = executionFixture(t, 3), first = f.plan.matrix[0];
+  f.dependencies.openLedger = () => { const ledger = f.open(); ledger.reserve = () => { throw Object.assign(new Error("SECRET-private-storage-path"), { code: "EACCES" }); }; return ledger; };
+  await f.run();
+  const state = f.saved().trials[first.id];
+  assert.equal(state.status, "EVALUATION_INVALID"); assert.equal(state.reason, "EACCES");
+  assert.equal(state.evaluationStopReason, "STORAGE_FAILURE");
+  assert(!JSON.stringify(f.saved()).includes("SECRET"));
+  assert.equal((await f.report()).total.counts.budgetStopped, 0);
+  assert.deepEqual(f.counts(), { fetchCalls: 0, trialCalls: 0 });
+});
+
+test("MEM3 budget-paused trial still requires explicit resume and acknowledgement after global stop is cleared", async t => {
+  const f = executionFixture(t, 3), first = f.plan.matrix[0];
+  const ledger = f.open();
+  try {
+    ledger.registerCampaign(f.plan.campaignId, f.plan.outputRoot);
+    ledger.reserve({ unitId: "other-unsent", campaignId: f.plan.campaignId, phase: "S1", trialId: "other", attemptId: "one", reservationJpyMicros: 2_000_000, maxPhysicalCalls: 1 });
+  } finally { ledger.releaseLock(); }
+  await f.run();
+  const resetGlobalStop = () => { const current = f.open(); try { current.resume("operator cleared campaign stop separately"); } finally { current.releaseLock(); } };
+  const settled = f.open();
+  try { settled.settle("other-unsent", { outcome: "UNSENT", calls: [] }); }
+  finally { settled.releaseLock(); }
+  resetGlobalStop();
+  await f.run(false, "ack without resume cannot restart a budget-paused trial");
+  assert.equal(f.saved().trials[first.id].status, "BUDGET_PAUSED");
+  assert.equal(f.counts().trialCalls, 0);
+  resetGlobalStop();
+  await f.run(true);
+  assert.equal(f.saved().trials[first.id].status, "BUDGET_PAUSED"); assert.equal(f.counts().trialCalls, 0);
+  await f.run(true, "explicitly resume the proven unsent budget-paused trial");
+  assert.equal(f.saved().trials[first.id].status, "COMPLETED");
+  assert.deepEqual(f.counts(), { fetchCalls: 0, trialCalls: 1 });
+});
+
+for (const condition of ["dispatch_intent", "outcome_unknown", "missing_unsent_proof", "budget_state_with_intent"] as const) {
+  test(`MEM3 F4-T3 explicit resume never resends ${condition}`, async t => {
+    const f = executionFixture(t, 3), first = f.plan.matrix[0], unitId = `${f.plan.campaignId}/${first.id}/attempt1`;
+    const ledger = f.open();
+    try {
+      ledger.registerCampaign(f.plan.campaignId, f.plan.outputRoot);
+      if (condition !== "missing_unsent_proof") {
+        ledger.reserve({ unitId, campaignId: f.plan.campaignId, phase: first.phase, trialId: first.id, attemptId: "attempt1", reservationJpyMicros: 2_000_000, maxPhysicalCalls: 1 });
+        const intent = ledger.beginTransport(unitId, "generation");
+        if (condition === "outcome_unknown") {
+          ledger.observeTransport(intent.transportId, { reason: "TRANSPORT_OUTCOME_UNKNOWN", outcomeUnknown: true });
+          ledger.settle(unitId, { outcome: "OUTCOME_UNKNOWN", calls: [] });
+        }
+      }
+    } finally { ledger.releaseLock(); }
+    saveJson(join(f.plan.outputRoot, "checkpoint.json"), { version: "mem3-execution-v1", planHash: f.plan.planHash,
+      trials: { [first.id]: { status: condition === "outcome_unknown" ? "OUTCOME_UNKNOWN" : condition === "budget_state_with_intent" ? "BUDGET_PAUSED" : "STARTING",
+        unitId, attemptId: "attempt1", startedAt: new Date().toISOString(),
+        ...(condition === "budget_state_with_intent" ? { reservationState: "NOT_CREATED", evaluationStopReason: "EVALUATION_BUDGET" } : {}) } }, phases: {}, heldoutHistory: [] });
+    await f.run(true, "inspect existing attempt; unknown outcomes must never be replayed");
+    assert.deepEqual(f.counts(), { fetchCalls: 0, trialCalls: 0 });
+    const reopened = f.open();
+    try {
+      assert.equal(reopened.totals().retainedJpyMicros, condition === "missing_unsent_proof" ? 0 : 2_000_000);
+      assert.equal(reopened.checkpoint().transports.length, condition === "missing_unsent_proof" ? 0 : 1);
+      assert.deepEqual(Object.keys(f.saved().trials), [first.id]);
+    } finally { reopened.releaseLock(); }
+  });
+}
