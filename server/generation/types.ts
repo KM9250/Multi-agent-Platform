@@ -1,6 +1,8 @@
 import type { DatabaseSync } from "node:sqlite";
 import type { ProviderAdapter } from "./provider";
 import type { TurnContext } from "../../shared/context-contracts.ts";
+import type { EmbeddingProvider } from "../search/embedding.ts";
+import type { ContextSearchObservation } from "./context-plan.ts";
 export interface Actor {
   actorId: string;
   workspaceId: string;
@@ -98,6 +100,8 @@ export interface CoordinatorOptions {
   };
   limits?: Partial<GenerationLimits>;
   pricing?: Pricing;
+  /** Internal dependency injection; never accepted from a public request. */
+  searchEmbeddingProvider?: EmbeddingProvider;
   hooks?: {
     beforeAcceptCommit?: () => void;
     afterAcceptCommit?: () => void;
@@ -108,6 +112,8 @@ export interface CoordinatorOptions {
     beforeResultCommit?: () => void;
     afterResultCommit?: () => void;
     afterContext?: () => void;
+    /** Immutable verified ranking before packing; absent in ordinary operation. */
+    observeContextSearch?: (observation: ContextSearchObservation) => void | Promise<void>;
   };
   now?: () => number;
   monotonic?: () => number;

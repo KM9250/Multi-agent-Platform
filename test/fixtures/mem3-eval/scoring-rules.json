@@ -1,0 +1,38 @@
+{
+  "version": "mem3-rubric-v1.0.0",
+  "createdAt": "2026-12-01T15:00:00+09:00",
+  "sourceIdentity": "resolved SourceRef identity, version, and all content digests; never rank or alias",
+  "retrieval": {
+    "recallK": 5,
+    "recallRelevantGrades": [2],
+    "ndcgK": 10,
+    "gain": "2^grade - 1",
+    "discount": "log2(rank + 1)",
+    "duplicatePolicy": "Only the first occurrence scores; duplicates still occupy original top-K slots.",
+    "emptyGold": "N/A",
+    "zeroIdealGain": "N/A",
+    "unjudged": "evaluation_invalid; never silently assign zero",
+    "targetAggregation": "memory and archive separately"
+  },
+  "evidence": {
+    "alternatives": "OR between evidence groups, AND within each group",
+    "rangeUnit": "UTF-16 code units; half-open [start,end)",
+    "channels": ["retrieval_raw", "history_raw", "summary", "not_supplied"],
+    "summaryAncestry": "A summary SourceRef does not prove raw source delivery. Exact quotation requires the actual source span."
+  },
+  "semantics": {
+    "statuses": ["SUPPORTED", "CONTRADICTED", "OMITTED", "REVIEW_REQUIRED"],
+    "requiredChecks": ["negation", "exceptions", "numbers", "units", "deadlines", "speaker", "timestamp", "certainty", "current_revision", "citation_support"],
+    "keywordPolicy": "Keywords alone never establish semantic correctness.",
+    "reviewEvidence": "Record answer passage and gold source passage, reviewer identity, answer hash, dataset version and scorer version.",
+    "reviewerKinds": ["agent_review", "human_review"],
+    "uncertain": "REVIEW_REQUIRED"
+  },
+  "summary": {
+    "checkpointOrder": ["initial", "reuse", "corrected"],
+    "eligibility": "Required facts must occur in genuinely compressed source spans, outside pinned and recent protected raw history.",
+    "formatVsMeaning": "Valid JSON is a structural check and never a semantic pass."
+  },
+  "failureClasses": ["routing", "retrieval", "packing", "summary", "answer", "citation", "source_unavailable", "evaluation_invalid"],
+  "splitPolicy": "40 dev and 20 heldout; each scenario belongs to exactly one split. Any heldout inspection used to tune invalidates its unused-final designation."
+}

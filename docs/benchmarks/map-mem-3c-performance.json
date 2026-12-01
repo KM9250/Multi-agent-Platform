@@ -1,0 +1,342 @@
+{
+  "schema": "MAP-MEM-3C:PERFORMANCE:1",
+  "recordedAt": "2026-12-01T11:17:37.582077+09:00",
+  "timeZone": "Asia/Tokyo",
+  "baseCommit": "5725770f711553ca38fd18a98f327b2f767775da",
+  "measurementCode": "Base commit plus the MEM-3C internal observation/provider-injection hooks; benchmark source hashes and working source hashes retained below. Hooks unused by these commands.",
+  "benchmarkSourceHashes": {
+    "test/bench/app-data.bench.ts": "c42a456b3152e7e870ad5c41380d4ec8511e74ca1b904e325a19afe0678b3f70",
+    "test/bench/memory-context-lineage.bench.ts": "41881e4a28bb5cb0c636719a0be2d2c8c0ff1b1cef57f906dc9162fcb072f8d5",
+    "test/bench/memory-note-validation.bench.ts": "b3945d0640d909ad8554a1b151052f46016944fb332cbf83ab7d4356f6705b30",
+    "test/bench/rolling-summary.bench.ts": "505cac074b2ea64c87f32e7cdd5a22f7d3509ddf354069fb64fb7d8eb802b438",
+    "test/bench/search-coexist.bench.ts": "2f5433738368c48fc7dc2ca4e6545be734c6ce6e5cf90e6087afdffc9483a3a3",
+    "test/bench/search.bench.ts": "4e24235f3040572d0f6bf833cd4bad31afacea1f57864aec007f77bb325e1ca8",
+    "test/bench/summary-lineage.bench.ts": "47245de658231b23916b7db3de5709dcd090a9441f0fbea6c2bd508ab71e5ff8"
+  },
+  "environment": {
+    "platform": "linux",
+    "kernel": "6.18.64",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logicalCpus": 5,
+    "totalRAMBytes": 18882637824,
+    "node": "v24.19.0",
+    "sqliteVersion": "3.53.3",
+    "cpuQuotaCores": 4,
+    "memoryLimitBytes": 17179869184
+  },
+  "realExternalProviderCalls": 0,
+  "apiCostJpy": 0,
+  "providerUsage": null,
+  "invoiceActual": null,
+  "isolatedArchive": {
+    "command": "MAP_SEARCH_BENCH_MESSAGES=100000 MAP_SEARCH_BENCH_TRIALS=30 npm run bench:search",
+    "log": "work/mem3c/bench-search-100k.log",
+    "sourceTreeScope": "server/search/backend.ts and shared/search-sources.ts unchanged from base commit",
+    "messages": 100000,
+    "corpus": {
+      "historical": 5000,
+      "private": 15000,
+      "public": 90000,
+      "utf16Units": 2811360,
+      "segments": 105000,
+      "meanUtf16Units": 26.774857142857144
+    },
+    "documentLengthDistribution": {
+      "unit": "UTF-16 code units (all fixture characters are BMP)",
+      "count": 105000,
+      "min": 7,
+      "p50": 28,
+      "p95": 28,
+      "max": 28,
+      "mean": 26.774857142857144
+    },
+    "concurrency": 1,
+    "cache": "Fresh derived DB build; measured queries run after build/validation/quality probes. OS cache not flushed. No separate cold-query p95.",
+    "buildMs": 24649,
+    "validationMs": 2617,
+    "deltaMs": 3.17,
+    "derivedDBBytes": 260468736,
+    "maxRSSBytes": 256139264,
+    "search": {
+      "allDatesMixed": {
+        "samples": 30,
+        "p50Ms": 317.43,
+        "p95Ms": 1304.76
+      },
+      "strict": {
+        "samples": 30,
+        "p50Ms": 18.04,
+        "p95Ms": 129.61
+      },
+      "approx": {
+        "samples": 30,
+        "p50Ms": 220.14,
+        "p95Ms": 319.46
+      },
+      "exactId": {
+        "samples": 30,
+        "p50Ms": 0.14,
+        "p95Ms": 0.29
+      }
+    },
+    "syntheticRegressionOnly": [
+      {
+        "query": "月面 基地 予備電源",
+        "recallAt10": 1
+      },
+      {
+        "query": "白猫の避難所",
+        "recallAt10": 1
+      },
+      {
+        "query": "ＰＲ３９レビュー",
+        "recallAt10": 1
+      }
+    ]
+  },
+  "archiveHttpCoexist": {
+    "command": "npm run bench:search-coexist -- 100000 30",
+    "log": "work/mem3c/bench-search-coexist-100k.log",
+    "corpus": {
+      "messages": 100000,
+      "deltaMessages": 1,
+      "furtherPublicMessagesDuringQueryTrials": 293,
+      "historyRevisions": 5000,
+      "meanInitialBodyUtf16": 35.88877,
+      "sourceScope": "public_message/public",
+      "denseProfiles": 0,
+      "queryTrialsPerMode": 30,
+      "heartbeatIntervalMs": 50,
+      "saveIntervalMs": 80
+    },
+    "documentLengthDistribution": {
+      "unit": "UTF-16 code units (all fixture characters are BMP)",
+      "count": 105000,
+      "min": 19,
+      "p50": 36,
+      "p95": 36,
+      "max": 42,
+      "mean": 36.17449523809524
+    },
+    "concurrency": {
+      "httpSearch": 1,
+      "indexWorkerMaximum": 1,
+      "backgroundRoomWrites": 1,
+      "coordHeartbeat": 1
+    },
+    "cache": "no OS cache flush; timed trials follow build, delta and an initial HTTP probe",
+    "seedMs": 68207.704181,
+    "buildPrimaryMs": 48209.415211,
+    "deltaMs": 806.0035900000075,
+    "lexicalHttp": {
+      "count": 30,
+      "p50Ms": 360.72630700000445,
+      "p95Ms": 424.4738500000094,
+      "maxMs": 446.9997449999937
+    },
+    "approxDateHttp": {
+      "count": 30,
+      "p50Ms": 402.0283290000225,
+      "p95Ms": 488.3572819999972,
+      "maxMs": 547.4151610000117
+    },
+    "saveDuringQueries": {
+      "count": 293,
+      "p50Ms": 1.3476729999965755,
+      "p95Ms": 3.0035250000073574,
+      "maxMs": 10.570264000009047
+    },
+    "heartbeatDuringQueries": {
+      "count": 467,
+      "p50Ms": 50.212561000007554,
+      "p95Ms": 53.29132000000391,
+      "maxMs": 66.28402600000845
+    },
+    "writeErrors": 0,
+    "renewalErrors": 0,
+    "responses": {
+      "externalCalls": 0,
+      "verified": 61,
+      "excluded": 0
+    },
+    "statusCounts": {
+      "ready": 1,
+      "partial": 60
+    },
+    "reasonCounts": {
+      "INDEX_LAGGING": 60
+    },
+    "indexWorkers": {
+      "started": 25,
+      "completed": 24,
+      "cancelled": 1,
+      "failed": 0,
+      "queueWaitTotalMs": 48201,
+      "maxConcurrent": 1,
+      "cancelAndExitMs": 759.2951379999868,
+      "limits": {
+        "concurrent": 1,
+        "queued": 4,
+        "deadlineMs": 1800000,
+        "refreshIntervalMs": 5000
+      }
+    },
+    "serverAndThreadsSampledPeakRssBytes": 370593792,
+    "rssScope": "node parent including worker threads, excluding forked lexical processes"
+  },
+  "summaryContinuationSynthetic": {
+    "command": "npm run bench:summary -- 30 1050",
+    "evidence": {
+      "name": "bench-summary",
+      "command": [
+        "npm",
+        "run",
+        "bench:summary",
+        "--",
+        "30",
+        "1050"
+      ],
+      "startedAt": "2026-12-01T11:17:03.916891+09:00",
+      "durationSeconds": 3.549643397000068,
+      "exitCode": 0,
+      "baseCommit": "5725770f711553ca38fd18a98f327b2f767775da",
+      "workingSourceHash": "3a6dd8406fcb325f00a20a1ef7a803abee3887790c70169c2335f136910feeab",
+      "sourcesStableDuringCommand": true,
+      "log": "work/mem3c/bench-summary.log",
+      "externalProviderCalls": 0
+    },
+    "messages": 30,
+    "documentLengthDistribution": {
+      "unit": "UTF-16 code units (all fixture characters are BMP)",
+      "count": 30,
+      "min": 1068,
+      "p50": 1069,
+      "p95": 1069,
+      "max": 1069,
+      "mean": 1068.7
+    },
+    "concurrency": {
+      "generation": 1,
+      "loopbackReader": 1
+    },
+    "cache": "Initial summary absent, next turn reuses validated summary, source correction triggers invalidation and replan; OS cache not flushed.",
+    "phases": [
+      {
+        "phase": "generate",
+        "samples": 1,
+        "endToEndMs": 492.6190929999998,
+        "summaryCalls": 1,
+        "allSyntheticProviderCalls": 2,
+        "estimatedInputTokens": {
+          "uncompressedEstimate": 13401,
+          "compressedEstimate": 7093,
+          "estimatedReduction": 6308
+        }
+      },
+      {
+        "phase": "reuse",
+        "samples": 1,
+        "endToEndMs": 289.9877969999998,
+        "summaryCalls": 0,
+        "allSyntheticProviderCalls": 1,
+        "estimatedInputTokens": {
+          "uncompressedEstimate": 13622,
+          "compressedEstimate": 7314,
+          "estimatedReduction": 6308
+        }
+      },
+      {
+        "phase": "invalidate-and-replan",
+        "samples": 1,
+        "endToEndMs": 328.18431399999963,
+        "summaryCalls": 1,
+        "allSyntheticProviderCalls": 2,
+        "estimatedInputTokens": {
+          "uncompressedEstimate": 13868,
+          "compressedEstimate": 7535,
+          "estimatedReduction": 6333
+        }
+      }
+    ],
+    "sourceCorrectionMs": 1.3400120000001152,
+    "httpReads": {
+      "count": 13,
+      "p50Ms": 49.188270999999986,
+      "p95Ms": 236.55765900000006,
+      "maxMs": 236.55765900000006
+    },
+    "synchronousTransactions": {
+      "count": 135,
+      "p50Ms": 0.4974339999998847,
+      "p95Ms": 6.772485999999844,
+      "maxMs": 20.10741199999984
+    },
+    "p95Claim": null,
+    "limitations": "One local synthetic sample; statement/transaction durations include instrumentation overhead. Usage and cost are deterministic synthetic counters and tariffs. No semantic-quality, actual-tokenizer, invoice, or target-device latency claim."
+  },
+  "mixedLineageSynthetic": {
+    "command": "npm run bench:summary-lineage -- 120 6",
+    "evidence": {
+      "name": "bench-summary-lineage",
+      "command": [
+        "npm",
+        "run",
+        "bench:summary-lineage",
+        "--",
+        "120",
+        "6"
+      ],
+      "startedAt": "2026-12-01T11:17:07.474283+09:00",
+      "durationSeconds": 20.272711329000003,
+      "exitCode": 0,
+      "baseCommit": "5725770f711553ca38fd18a98f327b2f767775da",
+      "workingSourceHash": "3a6dd8406fcb325f00a20a1ef7a803abee3887790c70169c2335f136910feeab",
+      "sourcesStableDuringCommand": true,
+      "log": "work/mem3c/bench-summary-lineage.log",
+      "externalProviderCalls": 0
+    },
+    "summaryDepth": 120,
+    "noteDepth": 6,
+    "concurrency": {
+      "lineageWriter": 1,
+      "loopbackReader": 1
+    },
+    "memoryDurationMs": 979.4566080000004,
+    "summaryValidationMs": 955.6634640000011,
+    "invalidationMs": 456.01959499999793,
+    "writerSlices": {
+      "count": 67,
+      "p50Ms": 7.38440300000002,
+      "p95Ms": 10.27870299999995,
+      "maxMs": 14.717301000000589
+    },
+    "maxCallsPerSlice": 4,
+    "httpReads": {
+      "count": 61,
+      "p50Ms": 31.618819999999687,
+      "p95Ms": 53.01187299999947,
+      "maxMs": 68.69987000000037
+    },
+    "limitations": "Summary receipts are constructed by an explicit synthetic lineage fixture; ordinary generation is measured separately. Final synchronous file-identity validation is linear in unique ancestor Note files, not constant IO. One local sample, not real provider quality, billing, or target-device performance."
+  },
+  "existingTargets": {
+    "source": "docs/map-mem-2.md",
+    "targetDeviceLexicalDateP95Ms": 1000,
+    "targetDeviceHybridP95Ms": 3000,
+    "newThresholds": false
+  },
+  "interpretation": [
+    "Local finite samples on shared Cloud hardware; development activity elsewhere on host may affect tails. No hardware equivalence or statistically stable live-provider p95 claim.",
+    "Isolated mixed lexical p95 is above the existing 1000 ms target in this sample. Preserve this result; target-machine confirmation remains pending.",
+    "HTTP measurements include worker startup and source verification, with concurrent save/COORD traffic. Partial/index-lagging responses remain in the denominator.",
+    "Archive search does not call dense embeddings. These 100000 messages were never sent to an external provider.",
+    "Summary results use FakeProvider and synthetic token estimates. They are runtime/provenance regression evidence, not semantic quality, tokenizer, cost savings or actual billing evidence.",
+    "The three summary stages each have one observation; a meaningful stage p95 cannot be inferred. Live End-to-End timing belongs in campaign artifacts."
+  ],
+  "measuredImplementationCommit": "54b275e1acac95a8f8567aa8682b456e4518f32e",
+  "commitVerification": {
+    "sourceManifest": "work/mem3c/source-3a6dd8406fcb325f00a20a1ef7a803abee3887790c70169c2335f136910feeab.json",
+    "allRecordedDependenciesMatch": true,
+    "method": "SHA-256 comparison of recorded production, benchmark and integration source files after commit; no differences. Docs and evaluator-only edits do not enter these existing benchmark commands."
+  }
+}

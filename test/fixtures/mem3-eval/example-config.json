@@ -1,0 +1,22 @@
+{
+  "schema": "mem3-eval-settings-example-v1",
+  "purpose": "説明用。CLIはこのファイルを--configで読み込まない。planの個別引数へ対応させる。",
+  "dataset": "test/fixtures/mem3-eval/dataset.json",
+  "mode": "synthetic",
+  "model": "synthetic",
+  "thinkingBudget": 0,
+  "pricingFile": "test/fixtures/mem3-eval/price-preflight.json",
+  "outputRoot": "work/mem3c-evaluation/synthetic",
+  "budgetJpy": 1000,
+  "budgetSource": "provisional_default",
+  "limits": "既存DEFAULT_GENERATION_LIMITSを維持。Run/profileのより厳しい上限を優先する。",
+  "summaryComparison": "同じfixture prefixの独立DB/Vaultでoff/auto。単一Persona、Workerなし。",
+  "live": {
+    "mode": "live",
+    "model": "既存allowlistと現在adapterに適合し、実際の呼出方式の公式価格を確認できた候補1種類のみ",
+    "pricingFile": "検証済み価格・為替snapshot。price-preflight.jsonの停止理由が残る間は送信しない。",
+    "keyEnvironmentVariable": "GEMINI_API_KEY",
+    "seed": "unsupported",
+    "temperature": "unsupported"
+  }
+}
