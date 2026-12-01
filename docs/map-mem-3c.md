@@ -98,24 +98,24 @@ transport observerはfetch注入点で送信・応答日時と固定分類のHTT
 
 ```bash
 npm run test:mem3-eval
-npm run eval:mem3 -- plan --mode synthetic --output work/mem3c/synthetic
-npm run eval:mem3 -- run --plan work/mem3c/synthetic/plan.json --mode synthetic --through S4
-npm run eval:mem3 -- score --plan work/mem3c/synthetic/plan.json
-npm run eval:mem3 -- report --plan work/mem3c/synthetic/plan.json
+npm run eval:mem3 -- plan --mode synthetic --output ../work/mem3c-evaluation/synthetic
+npm run eval:mem3 -- run --plan ../work/mem3c-evaluation/synthetic/plan.json --mode synthetic --through S4
+npm run eval:mem3 -- score --plan ../work/mem3c-evaluation/synthetic/plan.json
+npm run eval:mem3 -- report --plan ../work/mem3c-evaluation/synthetic/plan.json
 ```
 
 次のlive例は後日の再開手順であり、現在の利用者指示では実行しない。新しい実測開始指示を受け、モデル選択・最新価格・予算を保存済み計画で固定してから実行する。既定予算はCLI暫定値1,000円。`--budget-jpy` を省略しても「利用者指定額」とは記録しない。
 
 ```bash
-npm run eval:mem3 -- plan --mode live --output work/mem3c/live --prices test/fixtures/mem3-eval/pricing-live.json --model gemini-2.5-flash-lite
-npm run eval:mem3 -- run --plan work/mem3c/live/plan.json --mode live --through S1
-npm run eval:mem3 -- run --plan work/mem3c/live/plan.json --mode live --through S2
-npm run eval:mem3 -- run --plan work/mem3c/live/plan.json --mode live --through S4
-npm run eval:mem3 -- score --plan work/mem3c/live/plan.json --annotations work/mem3c/live/annotations
-npm run eval:mem3 -- report --plan work/mem3c/live/plan.json
+npm run eval:mem3 -- plan --mode live --output ../work/mem3c-evaluation/live --prices test/fixtures/mem3-eval/pricing-live.json --model gemini-2.5-flash-lite
+npm run eval:mem3 -- run --plan ../work/mem3c-evaluation/live/plan.json --mode live --through S1
+npm run eval:mem3 -- run --plan ../work/mem3c-evaluation/live/plan.json --mode live --through S2
+npm run eval:mem3 -- run --plan ../work/mem3c-evaluation/live/plan.json --mode live --through S4
+npm run eval:mem3 -- score --plan ../work/mem3c-evaluation/live/plan.json --annotations ../work/mem3c-evaluation/live/annotations
+npm run eval:mem3 -- report --plan ../work/mem3c-evaluation/live/plan.json
 ```
 
-停止原因を解消して同じ計画を続ける場合は `resume --plan work/mem3c/live/plan.json --mode live --through S4 --ack <保存された停止理由>`。ackは不明送信の再送や保持予約の解放を許可するものではない。`DISPATCH_INTENT`／OUTCOME_UNKNOWNに該当するattemptは保全し、未送信が確認できた残件だけ進む。
+停止原因を解消して同じ計画を続ける場合は `resume --plan ../work/mem3c-evaluation/live/plan.json --mode live --through S4 --ack <保存された停止理由>`。ackは不明送信の再送や保持予約の解放を許可するものではない。`DISPATCH_INTENT`／OUTCOME_UNKNOWNに該当するattemptは保全し、未送信が確認できた残件だけ進む。
 
 `plan` はデータ・設定・比較・価格・予算を検証して予定を保存する。`run` は保存済み計画を明示したsyntheticまたはliveで実行する。`resume` は同じcheckpointを続行する。`score` は実出力とannotationから採点する。`report` は保存証跡を再集計する。plan／score／reportと通常のnpm testは外部APIを呼ばない。既存の単発 `test:app-data-provider` の最大1呼び出し契約は変更しない。
 

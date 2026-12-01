@@ -42,6 +42,7 @@ test("MEM-3C plans freeze dataset/rubric/split/config; changing output cannot mo
   saveJson(path,{...a,model:"different"});assert.throws(()=>readPlan(path),/PLAN_INTEGRITY/);
   assert.throws(()=>makePlan({...options,outputRoot:join(root,"c"),budgetJpy:1001}),/BUDGET/);
   assert.throws(()=>makePlan({...options,outputRoot:join(root,"c"),allowedModels:[]}),/ALLOWLIST/);
+  assert.throws(()=>makePlan({...options,outputRoot:join(process.cwd(),"work/forbidden-evaluation")}),/OUTSIDE_SOURCE_TREE/);
   assert.equal(trialReservation(a,a.matrix[0]).reservationJpyMicros,0);
 });
 test("MEM-3C saved score/report operate with transport forbidden and preserve unexecuted denominators",async t=>{

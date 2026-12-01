@@ -2,6 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, realpathSync, renameSync, writeFileSync, openSync, fsyncSync, closeSync, existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import type { EvalDataset, EvalCase } from "./types.ts";
 import { datasetHashes } from "./dataset.ts";
 import { validatePriceSnapshot, priceSnapshotHash, type PriceSnapshot } from "./costs.ts";
@@ -89,6 +90,8 @@ export function makeMatrix(dataset: EvalDataset): PlannedTrial[] {
   return matrix.map((t, sequence) => ({ ...t, sequence }));
 }
 export function makePlan(options: { dataset: EvalDataset; mode: "synthetic" | "live"; outputRoot: string; price: PriceSnapshot; model: string; allowedModels: string[]; budgetJpy?: number; repo?: string }): EvalPlan {
+  const sourceRoot=resolve(fileURLToPath(new URL("../../../",import.meta.url))),outputRoot=resolve(options.outputRoot);
+  if(outputRoot===sourceRoot||outputRoot.startsWith(sourceRoot+"/")||sourceRoot.startsWith(outputRoot+"/"))throw new Error("EVALUATION_OUTPUT_MUST_BE_OUTSIDE_SOURCE_TREE");
   validatePriceSnapshot(options.price);
   if (!options.allowedModels.includes(options.model) || options.model !== options.price.generation.model) throw new Error("MODEL_PRICE_ALLOWLIST_MISMATCH");
   if ((options.mode === "synthetic") !== (options.model === "synthetic")) throw new Error("EXPLICIT_SYNTHETIC_LIVE_MODEL_REQUIRED");
@@ -100,7 +103,7 @@ export function makePlan(options: { dataset: EvalDataset; mode: "synthetic" | "l
   const priorLedger = existsSync(resolve(ledgerDir,"evaluation.json")) ? JSON.parse(readFileSync(resolve(ledgerDir,"evaluation.json"),"utf8")) : undefined;
   const limits = { ...DEFAULT_GENERATION_LIMITS };
   const plan: EvalPlan = { version: PLAN_VERSION, evaluationId: EVALUATION_ID, campaignId: randomUUID(), createdAt: new Date().toISOString(), timeZone: "Asia/Tokyo",
-    mode: options.mode, outputRoot: resolve(options.outputRoot), ledgerDir, codeCommit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: repo, encoding: "utf8" }).trim(), implementationHash: implementationHash(repo),
+    mode: options.mode, outputRoot, ledgerDir, codeCommit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: repo, encoding: "utf8" }).trim(), implementationHash: implementationHash(repo),
     dataset: options.dataset, ...datasetHashes(options.dataset),
     price: options.price, priceHash: priceSnapshotHash(options.price), model: options.model, allowedModels: options.allowedModels,
     thinkingBudget: 0, budgetJpy, budgetSource: options.budgetJpy === undefined ? "provisional_default" : "explicit_configuration",
