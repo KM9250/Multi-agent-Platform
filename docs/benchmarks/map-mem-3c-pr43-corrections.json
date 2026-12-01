@@ -1,0 +1,433 @@
+{
+  "version": "mem3-pr43-corrections-v1",
+  "state": "IMPLEMENTED_OFFLINE_VALIDATED",
+  "liveStatus": "user_paused",
+  "auditBaseCommit": "4d466147db8fffbf16c97b05e916bc3ad78edf07",
+  "correctionCodeCommit": "090e9e949b8866f2091ac3458ce64ec742c4895c",
+  "generationCodeCommit": "bbc96f02855b5286f480c63a180ed42a136a8299",
+  "planHash": "b007e7b2f1eb04095938403f156141e5a9331e0443b00a4bc26c4b3af99039b7",
+  "processingCodeHash": "657c484dad01dc8ea0dcc81c008796ad64635fe1f4d4e64e14e5c20da4882e3d",
+  "versions": {
+    "dataset": "mem3-ja-v1.0.0",
+    "datasetHash": "f1d235f1163aff3a7e642cbcf0de778395328bcc5e26fd122acdb22bd65b3950",
+    "splitHash": "6b2ceb60b1f263b68964e9f63448730cb604b11cde983c8d5af018d339424813",
+    "rubric": "mem3-rubric-v1.0.0",
+    "rubricHash": "a930531415e5162e462056699cfdeaf9c71e418adabe5167aa5fc574880e40bc",
+    "scorer": "mem3-scorer-v2",
+    "report": "mem3-report-v2",
+    "price": "synthetic-zero-api-cost-v1",
+    "fx": {
+      "jpyPerCurrency": "1",
+      "source": "JPY identity",
+      "referenceAt": "2026-12-01T00:00:00+09:00",
+      "retrievedAt": "2026-12-01T00:00:00+09:00"
+    }
+  },
+  "validation": {
+    "codeCommit": "090e9e949b8866f2091ac3458ce64ec742c4895c",
+    "externalProviderRequestsAllowed": false,
+    "realProviderKeysRemoved": true,
+    "commands": [
+      {
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "startedAt": "2026-12-01T05:01:38.739573+00:00",
+        "durationSeconds": 11.01,
+        "counts": {},
+        "log": "/workspace/Multi-agent-Platform/work/mem3c-pr43-corrections/typecheck-final.log"
+      },
+      {
+        "command": "npm run test:mem3-eval",
+        "exitCode": 0,
+        "startedAt": "2026-12-01T05:01:49.752137+00:00",
+        "durationSeconds": 27.178,
+        "counts": {
+          "tests": 99,
+          "pass": 99,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "log": "/workspace/Multi-agent-Platform/work/mem3c-pr43-corrections/mem3-eval-final.log"
+      },
+      {
+        "command": "npm test",
+        "exitCode": 0,
+        "startedAt": "2026-12-01T05:02:16.930990+00:00",
+        "durationSeconds": 666.756,
+        "counts": {
+          "tests": 2661,
+          "pass": 2661,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "log": "/workspace/Multi-agent-Platform/work/mem3c-pr43-corrections/npm-test-final.log"
+      },
+      {
+        "command": "npm run build",
+        "exitCode": 0,
+        "startedAt": "2026-12-01T05:13:23.689625+00:00",
+        "durationSeconds": 3.625,
+        "counts": {},
+        "log": "/workspace/Multi-agent-Platform/work/mem3c-pr43-corrections/build-final.log"
+      }
+    ]
+  },
+  "offlineReanalysis": {
+    "counts": {
+      "planned": 106,
+      "completed": 106,
+      "failed": 0,
+      "notRun": 0,
+      "scored": 106,
+      "semanticPending": 106,
+      "providerError": 0,
+      "budgetStopped": 0,
+      "evaluationInvalid": 0,
+      "outcomeUnknown": 0,
+      "semanticPass": 0,
+      "semanticFail": 0
+    },
+    "failures": {
+      "citation": 12,
+      "retrieval": 10
+    },
+    "scoreSha256": "cef441b8e91f2e0614d115492385bf81e1e0bb2b5444c28fa767b81b27da6e3e",
+    "reportSha256": "616141b0b9333a8f2d0afc046ed41952f05079a42b0aefdab0d80a5b30c260cf",
+    "reportMarkdownSha256": "16d1deec19fba0247a6b84f674924c18f6ef772d81b4c5e898f91c96cb105302",
+    "evidenceIndex": "/workspace/work/mem3c-evaluation/synthetic/evidence-index-v2.json",
+    "evidenceIndexSha256": "664a19e7ba97a7ebe4ddee4db48f71f731566c98168b3dfdbb914ad6bdc4e282",
+    "preservationManifest": "/workspace/work/mem3c-evaluation/synthetic/reanalyses/pr43-original-4d466147/preservation-manifest.json",
+    "preservationManifestSha256": "8205847217864b0198d293c66340c4c969dd22f93c13646c3b7a07d551033fe1",
+    "preservation": {
+      "version": "mem3-pr43-preservation-verification-v1",
+      "protectedExecutionFiles": 110,
+      "unchangedTrialFiles": 106,
+      "backupFiles": 114,
+      "changedExecutionFiles": [],
+      "changedBackupFiles": [],
+      "externalApiCalls": 0
+    },
+    "evidenceRoot": "/workspace/work/mem3c-evaluation/synthetic",
+    "annotationReviewStatus": "No real-model semantic review;106 pending preserved",
+    "bundle": {
+      "path": "/workspace/work/mem3c-evaluation/synthetic-evidence-pr43-v2.tar.gz",
+      "sha256": "eeb0f53386302e936eae0cd07d2639d2e2f43e9d8fae226ae08b2310dd655887"
+    },
+    "summaryComparison": {
+      "sets": 7,
+      "points": 21,
+      "comparablePoints": 0,
+      "reason": "synthetic; no real model cost or quality comparison"
+    },
+    "reproduce": [
+      "npm run eval:mem3 -- score --plan ../work/mem3c-evaluation/synthetic/plan.json",
+      "npm run eval:mem3 -- report --plan ../work/mem3c-evaluation/synthetic/plan.json"
+    ]
+  },
+  "acceptanceExamples": {
+    "notice": "MOCK_ONLY; mock monetary values are excluded from actual API cost",
+    "F01": {
+      "suite": "independent-citation-adversarial",
+      "passed": 6,
+      "externalCalls": 0,
+      "findings": [
+        {
+          "name": "A-supported_B-pending-same-fact",
+          "citation": "REVIEW_REQUIRED",
+          "invalid": [],
+          "supportedFactIds": []
+        },
+        {
+          "name": "A-supported_B-untouched-template",
+          "citation": "REVIEW_REQUIRED",
+          "invalid": [],
+          "supportedFactIds": []
+        },
+        {
+          "name": "supplemental-B-cannot-complete-fact",
+          "citation": "FAIL",
+          "invalid": [],
+          "supportedFactIds": []
+        },
+        {
+          "name": "A-D-cannot-complete-AB-or-CD",
+          "citation": "FAIL",
+          "invalid": [],
+          "supportedFactIds": []
+        },
+        {
+          "name": "A-B-reviewed-complete",
+          "citation": "PASS",
+          "invalid": [],
+          "supportedFactIds": [
+            "limit"
+          ]
+        },
+        {
+          "name": "Gold-A-cannot-certify-cited-B",
+          "citation": "REVIEW_REQUIRED",
+          "invalid": [
+            "ANNOTATION_CITATION_FACT_EVIDENCE_MISMATCH"
+          ],
+          "supportedFactIds": []
+        }
+      ]
+    },
+    "F02": {
+      "confirmedJpyMicros": 17000000,
+      "buckets": {
+        "runtime": {
+          "confirmedJpyMicros": 5000000,
+          "knownConfirmedJpyMicros": 5000000,
+          "retainedJpyMicros": 0,
+          "uncertainCalls": 0,
+          "physicalCalls": 2
+        },
+        "indexing": {
+          "confirmedJpyMicros": 7000000,
+          "knownConfirmedJpyMicros": 7000000,
+          "retainedJpyMicros": 0,
+          "uncertainCalls": 0,
+          "physicalCalls": 1
+        },
+        "diagnostic": {
+          "confirmedJpyMicros": 5000000,
+          "knownConfirmedJpyMicros": 5000000,
+          "retainedJpyMicros": 0,
+          "uncertainCalls": 0,
+          "physicalCalls": 1
+        },
+        "unclassified": {
+          "confirmedJpyMicros": 0,
+          "knownConfirmedJpyMicros": 0,
+          "retainedJpyMicros": 0,
+          "uncertainCalls": 0,
+          "physicalCalls": 0
+        }
+      },
+      "runtimeComparison": {
+        "auto": {
+          "version": "mem3-cost-breakdown-v1",
+          "status": "COMPLETE",
+          "confirmedJpyMicros": 8000000,
+          "retainedJpyMicros": 0,
+          "uncertainCalls": 0,
+          "unallocatedRetainedJpyMicros": 0,
+          "buckets": {
+            "runtime": {
+              "confirmedJpyMicros": 3000000,
+              "knownConfirmedJpyMicros": 3000000,
+              "retainedJpyMicros": 0,
+              "uncertainCalls": 0,
+              "physicalCalls": 2
+            },
+            "indexing": {
+              "confirmedJpyMicros": 0,
+              "knownConfirmedJpyMicros": 0,
+              "retainedJpyMicros": 0,
+              "uncertainCalls": 0,
+              "physicalCalls": 0
+            },
+            "diagnostic": {
+              "confirmedJpyMicros": 5000000,
+              "knownConfirmedJpyMicros": 5000000,
+              "retainedJpyMicros": 0,
+              "uncertainCalls": 0,
+              "physicalCalls": 1
+            },
+            "unclassified": {
+              "confirmedJpyMicros": 0,
+              "knownConfirmedJpyMicros": 0,
+              "retainedJpyMicros": 0,
+              "uncertainCalls": 0,
+              "physicalCalls": 0
+            }
+          },
+          "byPurpose": {
+            "summary": {
+              "calls": 1,
+              "confirmedJpyMicros": 2000000,
+              "uncertainCalls": 0,
+              "retainedJpyMicros": 0
+            },
+            "answer": {
+              "calls": 1,
+              "confirmedJpyMicros": 1000000,
+              "uncertainCalls": 0,
+              "retainedJpyMicros": 0
+            },
+            "diagnostic:QUERY_EMBEDDING": {
+              "calls": 1,
+              "confirmedJpyMicros": 5000000,
+              "uncertainCalls": 0,
+              "retainedJpyMicros": 0
+            }
+          },
+          "physicalIdentities": [
+            "[\"MOCK-ONLY-db\",\"generation\",\"summary-rejected\"]",
+            "[\"MOCK-ONLY-db\",\"generation\",\"auto-answer\"]",
+            "[\"MOCK-ONLY-db\",\"embedding\",\"auto-diag\"]"
+          ],
+          "missingBreakdownEvidence": false
+        },
+        "off": {
+          "version": "mem3-cost-breakdown-v1",
+          "status": "COMPLETE",
+          "confirmedJpyMicros": 10000000,
+          "retainedJpyMicros": 0,
+          "uncertainCalls": 0,
+          "unallocatedRetainedJpyMicros": 0,
+          "buckets": {
+            "runtime": {
+              "confirmedJpyMicros": 3000000,
+              "knownConfirmedJpyMicros": 3000000,
+              "retainedJpyMicros": 0,
+              "uncertainCalls": 0,
+              "physicalCalls": 1
+            },
+            "indexing": {
+              "confirmedJpyMicros": 0,
+              "knownConfirmedJpyMicros": 0,
+              "retainedJpyMicros": 0,
+              "uncertainCalls": 0,
+              "physicalCalls": 0
+            },
+            "diagnostic": {
+              "confirmedJpyMicros": 7000000,
+              "knownConfirmedJpyMicros": 7000000,
+              "retainedJpyMicros": 0,
+              "uncertainCalls": 0,
+              "physicalCalls": 1
+            },
+            "unclassified": {
+              "confirmedJpyMicros": 0,
+              "knownConfirmedJpyMicros": 0,
+              "retainedJpyMicros": 0,
+              "uncertainCalls": 0,
+              "physicalCalls": 0
+            }
+          },
+          "byPurpose": {
+            "answer": {
+              "calls": 1,
+              "confirmedJpyMicros": 3000000,
+              "uncertainCalls": 0,
+              "retainedJpyMicros": 0
+            },
+            "diagnostic:QUERY_EMBEDDING": {
+              "calls": 1,
+              "confirmedJpyMicros": 7000000,
+              "uncertainCalls": 0,
+              "retainedJpyMicros": 0
+            }
+          },
+          "physicalIdentities": [
+            "[\"MOCK-ONLY-db\",\"generation\",\"off-answer\"]",
+            "[\"MOCK-ONLY-db\",\"embedding\",\"off-diag\"]"
+          ],
+          "missingBreakdownEvidence": false
+        },
+        "comparison": [
+          {
+            "checkpoint": "mock-initial",
+            "n": 1,
+            "autoConfirmedJPY": 3,
+            "offConfirmedJPY": 3,
+            "deltaJPY": 0,
+            "deltaRuntimeJPY": 0,
+            "costBasis": "runtime_only",
+            "comparable": true,
+            "atOrBelowZero": true
+          }
+        ],
+        "autoCampaignMockJPY": 8,
+        "offCampaignMockJPY": 10,
+        "interpretation": "保存済み模擬台帳の算術。実モデルの損益分岐ではない。"
+      },
+      "source": "test/mem3-eval-costs.test.ts; work/mem3c-pr43-corrections/f02-example.json"
+    },
+    "F03": {
+      "source": "test/mem3-eval-runner.test.ts",
+      "validated": [
+        "custom source suffix without Gold range changes",
+        "renamed scenario absent from standard fixture",
+        "offline saved plan after original dataset deletion",
+        "dataset/body/digest/revision/scenario mismatches rejected",
+        "old scores and templates preserved"
+      ]
+    },
+    "F04": {
+      "source": [
+        "test/mem3-eval-control.test.ts",
+        "test/mem3-eval-transport-path.test.ts"
+      ],
+      "budgetBeforeSend": {
+        "mockLimitJPY": 1,
+        "mockNextReservationJPY": 2,
+        "planned": 106,
+        "budgetStopped": 1,
+        "untouched": 105,
+        "providerFetches": 0,
+        "reservationState": "NOT_CREATED"
+      },
+      "resume": {
+        "mockLimitJPY": 3,
+        "otherUnsentReservationJPY": 2,
+        "trialReservationJPY": 2,
+        "otherSettlement": "UNSENT",
+        "trialExecutionsAfterExplicitResume": 1,
+        "limitUnchanged": true,
+        "unknownAttemptReplay": false
+      },
+      "mockQuery429": {
+        "documentFetches": 2,
+        "queryFetches": 1,
+        "laterGenerationFetches": 0,
+        "diagnosticFetches": 0,
+        "providerStopReason": "RATE_OR_QUOTA_LIMIT",
+        "coordinatorErrorCode": "SEARCH_OUTCOME_UNKNOWN",
+        "providerError": 1,
+        "outcomeUnknown": 1,
+        "retainedAfterResumeJpyMicros": 2003272
+      },
+      "nonBudgetFailureReasons": [
+        "RESERVATION_CHANGED",
+        "EACCES"
+      ]
+    }
+  },
+  "costs": {
+    "externalProviderApiCalls": 0,
+    "additionalActualApiCostJPY": 0,
+    "cumulativeActualApiCostJPY": 0,
+    "retainedUnconfirmedJPY": 0,
+    "providerBalance": "UNKNOWN",
+    "invoice": "UNRECONCILED",
+    "provisionalLimitJPY": 1000,
+    "stages": [
+      {
+        "stage": "S0 audit corrections and mock validation",
+        "apiCostJPY": 0
+      },
+      {
+        "stage": "S1-S4 real Provider evaluation",
+        "status": "user_paused",
+        "apiCostJPY": 0
+      },
+      {
+        "stage": "S5 offline106 reanalysis",
+        "apiCostJPY": 0
+      }
+    ]
+  },
+  "limitations": [
+    "Live evaluation remains user_paused; no real model quality/cost recommendation changed.",
+    "106 synthetic trials remain semantically pending; no human review claim.",
+    "Original run/resume implementation hash is unchanged; old plan cannot run modified execution code.",
+    "Prior browser and scale benchmarks were not repeated for this evaluator-only correction."
+  ]
+}

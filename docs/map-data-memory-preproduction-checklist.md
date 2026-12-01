@@ -6,20 +6,22 @@ MEM-3Cの基準commitは `5725770f711553ca38fd18a98f327b2f767775da`（PR #42マ�
 
 今回の実Provider評価は、利用者の「実測は保留し、実装・検証・PRまで完成させる」という明示指示により `user_paused`。有料送信は0件。キー参照不可・残高不足・クォータ不足が原因だと記録しない。後日の再開には新しい実測開始指示とモデル／価格の再確認が必要。
 
+PR #43のF-01～F-04修正では、引用根拠対応、通常／索引／診断の費用内訳、custom datasetの束縛、trialの停止原因とresumeをオフラインで確認した。今回の修正による追加実費も0円。旧実装の70件・全体2,614件は当時の証跡であり、修正後HEADの試験成功として読み替えない。修正実装 `090e9e9` で評価器99件・全体2,661件が成功し、保存106試行を外部API 0件で再集計した。新版の版・commit・結果は [PR #43監査修正](map-mem-3c.md#pr-43監査修正f-01f-04) に分けて記録する。
+
 状態の意味：`未確認` は対象環境で未実施、`一部確認` は限定環境／条件だけに証跡あり、`保留` は明確な停止条件あり、`確認済み` は記載した対象環境・commit・証跡の範囲内で完了。空欄の代わりに未確定事項を記す。
 
 | 項目 | 状態 | 対象環境 | 確認したcommit | 証跡・既存手順 | 残作業 |
 | --- | --- | --- | --- | --- | --- |
 | 採用実Provider・モデル・設定 | 保留（user_paused） | MEM-3C隔離評価環境／実運用Hostは未確認 | コード調査 `5725770`。実送信なし（user_paused） | [事前確認JSON](../test/fixtures/mem3-eval/price-preflight.json)、[Provider運用手順](map-data-1-runbook.md#real-provider-and-tls-configuration) | `gemini-2.5-flash` は2026-12-01から別モデルへ自動転送との公式告知あり。採用モデルの明示選択、allowlist、Thinking、入出力上限、実Usageを同じ条件で確認。キー登録と実行プロセスの参照を区別する |
-| Providerエラー・取消・切断 | 一部確認 | 既存Linux合成試験。実運用Hostは未確認 | MEM-3C `bbc96f0`、専用70件 | [MEM-3B検証](map-mem-3b-validation.md)（Crash・Storage・Browser節）、MEM-3C mock transport試験 | 本番ネットワークで取消・切断・再起動時に後続送信が止まることを確認。402、認証拒否、429、timeoutを区別し、不明送信は自動再送しない。実残高を使い切る試験は不要 |
-| 単価・Usage計算・実請求 | 一部確認／請求未照合 | 公式料金表／ECB参考値を確認。実課金資料は未照合 | 単位・計算コード調査 `5725770` | [MEM-3C料金事前確認](../test/fixtures/mem3-eval/price-preflight.json)、[生成費用契約](map-data-1-runbook.md#bounds-and-checks)、[検索Profile](map-mem-2.md#外部profile) | 採用モデルの実行方式に合う価格・通貨・適用日を固定。100万token生成単価と1,000token Embedding単価を照合。cached割引、税、決済手数料の差を明示し、Usage計算額と請求実額を照合 |
+| Providerエラー・取消・切断 | 一部確認 | 既存Linux合成試験。実運用Hostは未確認 | 初回MEM-3C `bbc96f0`。F-04修正・検証 `090e9e9` | [MEM-3B検証](map-mem-3b-validation.md)（Crash・Storage・Browser節）、[trial停止原因とresume](map-mem-3c.md#pr-43監査修正f-01f-04) | 本番ネットワークで取消・切断・再起動時に後続送信が止まることを確認。429原因と結果不明を別軸で保持し、全体stop解除後も過去trialの原因を残す。予算停止の未送信trialだけを明示resumeし、不明送信は自動再送しない。実残高を使い切る試験は不要 |
+| 単価・Usage計算・実請求 | 一部確認／請求未照合 | 公式料金表／ECB参考値、F-02模擬台帳。実課金資料は未照合 | 単位・計算コード調査 `5725770`。F-02修正・検証 `090e9e9` | [MEM-3C料金事前確認](../test/fixtures/mem3-eval/price-preflight.json)、[費用内訳の修正](map-mem-3c.md#pr-43監査修正f-01f-04)、[検索Profile](map-mem-2.md#外部profile) | 採用モデルの実行方式に合う価格・通貨・適用日を固定。通常／索引／診断／分類不明、未知Usage、未配分保持予約を区別し、cached割引・税・決済手数料の差と実請求を照合。模擬17円等は実費へ加算しない |
 | 実データ移行・照合 | 未確認 | 利用者の既存ブラウザー／実データを使う隔離移行先 | 合成移行の既存証跡はDATA-1文書。実データ確認commitは未確定 | [移行手順](map-data-1-migration.md#旧ブラウザからの移行)、[DATA-1検証](map-data-1-validation.md) | 元Export保全、Dry Run、件数／本文／版／Digest／時刻／添付／分類／旧ID対応を照合。別ブラウザーで再確認後に切替え。旧Storageの削除は別の明示操作 |
 | Backup作成・別Root Restore | 一部確認 | Linux合成DB／Vault。対象機器・実媒体は未確認 | MEM-3B `64e17d0bee01de552cf586ed1d0b855e2c0d62a2` に試験記録。対象機器commit未確定 | [Backup手順](map-data-1-runbook.md#backup-and-restore)、[Summary Backup互換](map-mem-3b-validation.md#旧データmanifestbackup互換) | 対象機器で停止、`VACUUM INTO`、実媒体への保存、空の別Root復元、資格情報再設定、明示resume、原文・Memory・Summary由来・添付・削除状態を確認。Backup作成成功と復元成功を分ける。RPO／RTO／保持世代は運用者の既存方針を記録 |
 | 索引再構築・Scope・引用 | 一部確認 | Linux合成原本／派生索引。実データ規模は未確認 | MEM-2／3Aの検証文書に各commit。基準 `5725770` へ継承 | [検索Host操作](map-mem-2.md#hostの操作)、[MEM-3A検証](map-mem-3a-validation.md) | 対象機器で原本から再構築、同期、現在権限、現行版／Digest／引用範囲を確認。Restore後の停止Profileを確認し、Dense再構築費用を事前予約。10万Messageのローカル性能測定と実Embedding送信を区別 |
 | TLS・認証・秘密情報 | 未確認 | 実TLS／Reverse Proxy／利用端末／秘密管理 | 合成HTTP・build検査はDATA-1／MEM-3B文書。本番配置commit未確定 | [TLS／Cookie／Host／Origin](map-data-1-runbook.md#real-provider-and-tls-configuration)、[既存監査](map-data-1-pr38-audit.md) | 実証明書、接続Origin、proxy上書き、Secure Cookie、CSRF、logout・失効・権限を確認。キーはserver秘密管理のみ。旧bundleへキーを含めた履歴がある場合は既存のrotation／配布物撤去手順を実施 |
 | 長時間・容量・停止・再起動 | 一部確認 | Linux合成Crash／BUSY／FULL。対象機器の継続稼働は未確認 | MEM-3B `64e17d0`、PR #42 `5725770` に回帰継承 | [Crash／Storageの記録](map-mem-3b-validation.md)、[Host statusと容量](map-data-1-runbook.md#backup-and-restore) | 対象機器で想定会話量・稼働時間・同時処理条件を記録し、容量警告、停止、再起動、cancel、切断、lockの回復を確認。不明Usage／予約が残る場合に再送しないことを確認 |
 | 対象OS／Filesystem | 未確認 | 対象OS、実ディスク権限、Backup媒体 | Linux合成境界はDATA-1文書。対象OScommit未確定 | [DATA-1未実施項目](map-data-1-validation.md#未実施gateと利用手順)、[移行・復元](map-data-1-migration.md#空の別領域へのrestoreと再開) | Windowsを使用する場合は既存保留のJunction／Reparse Point／大文字小文字等を確認。対象機器未指定のままLinux結果を代用しない |
-| 残るMemory／Archive／Summary実品質 | 保留（user_paused） | MEM-3C架空日本語60ケースと、後続の利用者確認 | 合成実行 `bbc96f0`、実測commitなし。fixture／scorer hashはmanifest | [MEM-3C](map-mem-3c.md)、[60ケースfixture](../test/fixtures/mem3-eval/)、保存trial・annotation | 全必要比較、意味判定の完了数、未採点・不明・未実施を確認。実測できない場合は設定を維持し、その理由を残す。対象利用者固有の語彙・長期運用・実データ品質は別途確認 |
+| 残るMemory／Archive／Summary実品質 | 保留（user_paused） | MEM-3C架空日本語60ケースと、後続の利用者確認 | 合成実行 `bbc96f0`、再採点 `090e9e9`、実測commitなし | [MEM-3C](map-mem-3c.md)、[60ケースfixture](../test/fixtures/mem3-eval/)、保存trial・annotation | 引用の実供給抜粋とfact根拠対応、選択datasetへの束縛を確認。旧annotationの版付替えでレビュー済みにしない。実品質・意味未判定は別に残し、現行設定を維持。対象利用者固有の語彙・長期運用・実データ品質は別途確認 |
 
 MEM-3Cのオフライン証跡は [統合試験](benchmarks/map-mem-3c-integrations.json) と [性能測定](benchmarks/map-mem-3c-performance.json)。これらは合成Provider／隔離環境の証跡で、有料API呼び出しは0件。対象機器の確認済み状態へ読み替えない。
 
@@ -27,4 +29,6 @@ MEM-3Cのオフライン証跡は [統合試験](benchmarks/map-mem-3c-integrati
 
 対象環境で確認するときは、日時（タイムゾーン付き）、コードcommit、設定digest、操作者、証跡の保存先、結果、残作業を該当行へ追記する。過去の行や合成試験の制約を消さず、実際に確認した範囲だけ状態を更新する。
 
-今回の実装・検証状態と段階別0円の記録は [MEM-3C完了記録](map-mem-3c.md#今回の完了記録2026年12月1日)。106試行の合成実行、70件の評価器試験、2,614件の全体回帰を確認した範囲のみ更新した。
+初回実装の段階別0円と106試行の合成実行、70件の評価器試験、2,614件の全体回帰は [初回実装の記録](map-mem-3c.md#初回実装の記録監査対象4d46614)。F-01～F-04の修正後の試験・新版での保存結果再集計は [監査修正記録](map-mem-3c.md#pr-43監査修正f-01f-04) を参照する。いずれも実Providerの品質・実請求・本番配置を確認済みとはしない。
+
+次の順序を維持する：PR #43の修正とオフライン検証 → 修正後HEADの再監査・利用者によるマージ判断 → Gemini 3.8 Flash／Gemini 4ファミリー対応の別PR → 利用者の実測再開指示後に代表devケースで小規模評価。Hydrogenは後続実測の候補であり、この一覧の更新で採用モデル・料金・Thinking設定を確定しない。heldoutは設定探索へ使わない。
