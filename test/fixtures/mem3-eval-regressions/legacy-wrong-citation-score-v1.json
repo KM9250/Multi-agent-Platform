@@ -1,0 +1,68 @@
+{
+  "description": "Frozen v1 erroneous citation PASS regression, independent of the standard 60-case dataset. No old code or network is loaded by tests.",
+  "sourceHead": "4d466147db8fffbf16c97b05e916bc3ad78edf07",
+  "reproduction": {
+    "goldSourceA": "上限は30件。",
+    "suppliedSourceB": "会場は北館です。",
+    "suppliedAlias": "S1",
+    "answer": "上限は30件。[[MAP_SOURCE:S1]]",
+    "citationAnnotation": {
+      "alias": "S1",
+      "factId": "limit",
+      "verdict": "SUPPORTED",
+      "goldEvidenceSource": "A"
+    }
+  },
+  "scorerVersion": "mem3-scorer-v1",
+  "scores": [
+    {
+      "trialId": "A01--baseline--1",
+      "caseId": "A01",
+      "category": "archive",
+      "split": "dev",
+      "mode": "synthetic",
+      "status": "COMPLETED",
+      "answerHash": "eea91a761dfeaf26fbd14e0d508db2dc164359f890c65023d59c4c5da32d5f3b",
+      "scorerVersion": "mem3-scorer-v1",
+      "datasetVersion": "frozen-regression-only",
+      "datasetHash": "frozen-regression-only",
+      "retrieval": [],
+      "evidence": [],
+      "semantic": {
+        "facts": [
+          {
+            "factId": "limit",
+            "verdict": "SUPPORTED"
+          }
+        ],
+        "response": "SUPPORTED",
+        "prohibitions": [],
+        "verdict": "PASS"
+      },
+      "citations": {
+        "observed": 1,
+        "structurallyValid": 1,
+        "unresolvedAliases": [],
+        "missingOriginalFactIds": [],
+        "missingQuotedFactIds": [],
+        "citedEvidenceFactIds": [],
+        "semantic": [
+          {
+            "alias": "S1",
+            "verdict": "SUPPORTED"
+          }
+        ],
+        "verdict": "PASS"
+      },
+      "summaries": [],
+      "failureClasses": [],
+      "invalidReasons": [],
+      "scored": true,
+      "semanticPending": false,
+      "reviewer": {
+        "kind": "agent_review",
+        "id": "frozen-legacy-regression"
+      }
+    }
+  ]
+}

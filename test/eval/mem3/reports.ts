@@ -2,7 +2,7 @@ import type { EvalCategory, EvalSplit } from "./types.ts";
 import type { TrialScore, Metric, FailureClass } from "./scoring.ts";
 import { COST_CATEGORIES, unknownCostBreakdown, type CostBreakdown, type CostBucket, type CostCategory } from "./costs.ts";
 
-export const REPORT_VERSION = "mem3-report-v2";
+export const REPORT_VERSION = "mem3-report-v3";
 export interface PlannedTrial {
   trialId: string; caseId: string; category: EvalCategory; split: EvalSplit;
   arm: string; phase: string; mode: "synthetic" | "live";
@@ -113,7 +113,7 @@ function row(planned: PlannedTrial[], scores: Map<string, TrialScore>, labels: P
     // Missing old causes remain unknown; no phase-wide stop reason is copied here.
     if (providerReasons.has(plan.providerStopReason ?? "") || /PROVIDER|AUTH|PAYMENT|QUOTA|RATE_LIMIT|MODEL_REJECT/.test(outcome)) counts.providerError++;
     if (plan.evaluationStopReason === "EVALUATION_BUDGET" || /BUDGET/.test(outcome)) counts.budgetStopped++;
-    if (plan.providerStopReason === "TRANSPORT_OUTCOME_UNKNOWN" || /UNKNOWN|DISPATCH_INTENT/.test(outcome)) counts.outcomeUnknown++;
+    if (plan.providerStopReason === "TRANSPORT_OUTCOME_UNKNOWN" || plan.evaluationStopReason === "TRANSPORT_OUTCOME_UNKNOWN" || /UNKNOWN|DISPATCH_INTENT/.test(outcome)) counts.outcomeUnknown++;
     countReason(stops.provider, plan.providerStopReason); countReason(stops.evaluation, plan.evaluationStopReason); countReason(stops.coordinator, coordinator);
     if (!["COMPLETED", "NOT_RUN", "PLANNED", "PENDING"].includes(status) && !plan.providerStopReason && !plan.evaluationStopReason) stops.unknownCauseTrials++;
     const invalid = /EVALUATION_INVALID/.test(outcome) || !!score?.failureClasses.includes("evaluation_invalid");

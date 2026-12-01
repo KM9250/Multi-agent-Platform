@@ -216,15 +216,29 @@ function preserveAnalysisFile(plan: EvalPlan, name: string) {
   const archive=join(directory,`${digest(content)}.saved`);
   if(!existsSync(archive))writeFileSync(archive,content,{mode:0o600,flag:"wx"});
 }
-function analysisProvenance(plan: EvalPlan) {
+function analysisProvenance(plan: EvalPlan, scorerVersion: string | null = SCORER_VERSION) {
   return {planHash:plan.planHash,codeCommit:plan.codeCommit,datasetVersion:plan.dataset.version,datasetHash:plan.datasetHash,
-    scorerVersion:SCORER_VERSION,reportVersion:REPORT_VERSION,
+    scorerVersion,reportVersion:REPORT_VERSION,reportCodeVersion:REPORT_VERSION,
     processingCodeCommit:execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),
     processingCodeHash:digest(["cli","dataset","scoring","annotations","reports","costs"].map(name=>[name,readFileSync(new URL(`./${name}.ts`,import.meta.url),"utf8")]))};
 }
-function report(plan: EvalPlan) {
-  const cp=checkpoint(plan), stored=existsSync(join(plan.outputRoot,"scores.json"))?json(join(plan.outputRoot,"scores.json")):{planHash:plan.planHash,scores:[]};
+/** Validate persisted score versions before aggregation or touching any prior analysis output. */
+function reportScores(plan: EvalPlan) {
+  const path=join(plan.outputRoot,"scores.json");
+  let stored: any = {planHash:plan.planHash,scores:[]};
+  if(existsSync(path)) {
+    try { stored=json(path); } catch { throw new Error("SCORE_DATA_INVALID"); }
+  }
+  if(!stored || typeof stored!=="object" || Array.isArray(stored) || !Array.isArray(stored.scores)) throw new Error("SCORE_DATA_INVALID");
   if(stored.planHash!==plan.planHash) throw new Error("SCORE_PLAN_MISMATCH");
+  if(stored.scores.length && (stored.scorerVersion!==SCORER_VERSION || stored.scores.some((score:any)=>!score || typeof score!=="object" || Array.isArray(score) || score.scorerVersion!==SCORER_VERSION)))
+    throw new Error("SCORE_VERSION_REQUIRES_OFFLINE_RESCORING");
+  return {stored,scorerVersion:stored.scores.length ? stored.scorerVersion as string : null,
+    scoringStatus:stored.scores.length ? "CURRENT" as const : "UNSCORED" as const};
+}
+function report(plan: EvalPlan) {
+  const {stored,scorerVersion,scoringStatus}=reportScores(plan);
+  const cp=checkpoint(plan);
   const costs:EvaluationCheckpoint|undefined=existsSync(join(plan.outputRoot,"cost-checkpoint.json"))?json(join(plan.outputRoot,"cost-checkpoint.json")):undefined;
   const planned=plan.matrix.map(t=>{ const state=cp.trials[t.id], unit=state&&costs?.units[state.unitId], art=state?.artifact?json(state.artifact):undefined;
     return {trialId:t.id,caseId:t.caseId,category:t.category,split:t.split,arm:t.arm.name,phase:t.phase,mode:plan.mode,status:state?.status??"NOT_RUN",errorCode:state?.reason??art?.errorCode,
@@ -238,12 +252,15 @@ function report(plan: EvalPlan) {
       return {checkpoint:c.checkpoint!,mode:plan.mode,autoJPY:runtimeComparisonCost(auto?.costBreakdown),offJPY:runtimeComparisonCost(off?.costBreakdown),autoCompleted:auto?.status==="COMPLETED",offCompleted:off?.status==="COMPLETED",uncertain:plan.mode==="synthetic"||auto?.uncertain||off?.uncertain}; }))}));
   });
   preserveAnalysisFile(plan,"report.json"); preserveAnalysisFile(plan,"report.md");
-  const provenance=analysisProvenance(plan);
-  saveJson(join(plan.outputRoot,"report.json"),{...result,...provenance,scoreProvenance:{scorerVersion:stored.scorerVersion,processingCodeCommit:stored.processingCodeCommit,processingCodeHash:stored.processingCodeHash},priceHash:plan.priceHash,phases:cp.phases,summaryComparisons,heldoutHistory:cp.heldoutHistory});
+  const provenance={...analysisProvenance(plan,scorerVersion),scoringStatus};
+  const scoreProvenance={scorerVersion,scoringStatus,processingCodeCommit:scorerVersion ? stored.processingCodeCommit??null : null,processingCodeHash:scorerVersion ? stored.processingCodeHash??null : null};
+  saveJson(join(plan.outputRoot,"report.json"),{...result,...provenance,scoreProvenance,priceHash:plan.priceHash,phases:cp.phases,summaryComparisons,heldoutHistory:cp.heldoutHistory});
   const comparisonsTable=["","## Summary off／auto（通常実行費用）","","|シナリオ|比較|checkpoint|auto通常累計推計|off通常累計推計|ΔC_runtime(n)|比較可能|","|---|---|---|---:|---:|---:|---|"];
   for(const comparison of summaryComparisons)for(const point of comparison.points)comparisonsTable.push(`|${comparison.scenarioId}|${comparison.kind}|${point.checkpoint}|${point.autoConfirmedJPY}|${point.offConfirmedJPY}|${point.deltaJPY??"N/A"}|${point.comparable}|`);
   comparisonsTable.push("","索引・診断費用は上記の通常実行差に含めず、費用内訳と評価総額に含める。合成Providerでは実費比較・損益分岐を判定しない。継続比較のΔCは後の再生成で再び正になり得る。","providerInputs[].digestは実入力、inputDigestはfixtureの共通prefix、rawHistoryDigestは圧縮前に選ばれた履歴を識別する。","");
-  writeFileSync(join(plan.outputRoot,"report.md"),reportMarkdown(result)+comparisonsTable.join("\n")+"\n## 再集計の版・対象\n\n```json\n"+JSON.stringify(provenance,null,2)+"\n```\n\n## 段階別費用\n\n```json\n"+JSON.stringify(cp.phases,null,2)+"\n```\n",{mode:0o600});
+  const scoreDescription=scoringStatus==="UNSCORED" ? "採点入力: 未採点（UNSCORED、保存済み採点結果0件）。" : `採点入力: 現行版の保存済み採点 ${scorerVersion}（${stored.scores.length}試行）。`;
+  const scoreMetadata=`${scoreDescription}\n\nレポート生成コードの版: ${REPORT_VERSION}。\n\n`;
+  writeFileSync(join(plan.outputRoot,"report.md"),scoreMetadata+reportMarkdown(result)+comparisonsTable.join("\n")+"\n## 再集計の版・対象\n\n```json\n"+JSON.stringify({...provenance,scoreProvenance},null,2)+"\n```\n\n## 段階別費用\n\n```json\n"+JSON.stringify(cp.phases,null,2)+"\n```\n",{mode:0o600});
   console.log(JSON.stringify({report:join(plan.outputRoot,"report.json"),counts:result.total.counts,apiCalls:0}));
 }
 export async function main(argv=process.argv.slice(2)) {
@@ -270,5 +287,10 @@ export async function main(argv=process.argv.slice(2)) {
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)main().catch(error=>{
   const code=typeof error?.message==="string"&&/^[A-Z0-9_:-]{1,150}$/.test(error.message)?error.message:"EVALUATION_FAILED_INSPECT_SAVED_EVIDENCE";
-  console.error(code);process.exitCode=1;
+  console.error(code);
+  if(["SCORE_VERSION_REQUIRES_OFFLINE_RESCORING","SCORE_DATA_INVALID","SCORE_PLAN_MISMATCH"].includes(code)) {
+    console.error("正しい保存済みplanを指定し、保存済み出力からオフラインで npm run eval:mem3 -- score --plan <plan.json> を実行し、その後 npm run eval:mem3 -- report --plan <plan.json> を実行してください。外部Providerへの再送は不要です。");
+    if(code==="SCORE_VERSION_REQUIRES_OFFLINE_RESCORING")console.error("旧score・annotationの版番号だけを変更しないでください。引用原文の根拠が不足するannotationは追加レビューが必要です。");
+  }
+  process.exitCode=1;
 });

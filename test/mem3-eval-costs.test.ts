@@ -147,3 +147,24 @@ test("F04 report preserves independent trial Provider cause and unknown outcome 
   assert.equal(report.total.stops.provider.RATE_OR_QUOTA_LIMIT, 1); assert.equal(report.trials[3].providerStopReason, null);
   const md = reportMarkdown(report); assert.match(md, /RATE_OR_QUOTA_LIMIT/); assert.match(md, /SEARCH_OUTCOME_UNKNOWN/); assert.match(md, /予算停止\|Provider停止\|結果不明/);
 });
+
+test("R2-T2 diagnostic evaluation cause joins existing unknown conditions once per trial", async () => {
+  const { buildReport, reportMarkdown, REPORT_VERSION } = await import("./eval/mem3/reports.ts");
+  assert.equal(REPORT_VERSION, "mem3-report-v3");
+  const cases = [
+    { trialId: "diagnostic-only", status: "COMPLETED", providerStopReason: "RATE_OR_QUOTA_LIMIT", evaluationStopReason: "TRANSPORT_OUTCOME_UNKNOWN", coordinatorErrorCode: null },
+    { trialId: "three-unknown-signals", status: "COMPLETED", providerStopReason: "TRANSPORT_OUTCOME_UNKNOWN", evaluationStopReason: "TRANSPORT_OUTCOME_UNKNOWN", coordinatorErrorCode: "SEARCH_OUTCOME_UNKNOWN" },
+    { trialId: "existing-normal-query-429", status: "NEEDS_REVIEW", providerStopReason: "RATE_OR_QUOTA_LIMIT", evaluationStopReason: null, coordinatorErrorCode: "SEARCH_OUTCOME_UNKNOWN" },
+  ];
+  for (const signals of cases) {
+    const planned = [{ ...reportPlan, ...signals }], before = structuredClone(planned), report = buildReport(planned, []);
+    const counts = report.total.counts;
+    assert.equal(counts.planned, 1); assert.equal(counts.providerError, 1); assert.equal(counts.outcomeUnknown, 1);
+    assert.equal(counts.completed, signals.status === "COMPLETED" ? 1 : 0);
+    assert.equal(counts.failed, signals.status === "COMPLETED" ? 0 : 1);
+    assert.equal(report.trials[0].status, signals.status, "unknown diagnostics do not rewrite a completed answer");
+    assert.match(reportMarkdown(report), /\|all \/ all \/ all \/ all \/ synthetic\|0\|1\|1\|/);
+    if (signals.evaluationStopReason) assert.equal(report.total.stops.evaluation.TRANSPORT_OUTCOME_UNKNOWN, 1);
+    assert.deepEqual(planned, before, "aggregation does not rewrite stored causes or outcomes");
+  }
+});

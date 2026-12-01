@@ -153,3 +153,77 @@ test("MEM-3C F4-T4 CLI persists real Coordinator query 429 independently of unkn
   assert.deepEqual(sent, ["document", "document", "query"]); assert.equal(externalCalls, 0);
   assert(!readFileSync(checkpointPath, "utf8").includes("SECRET"));
 });
+
+test("MEM-3C R2-T1/T3 completed answer retains diagnostic 429 uncertainty through read-only report after stop clears", async t => {
+  const dir = mkdtempSync(join(tmpdir(), "mem3-cli-diagnostic-429-")), ledgerDir = join(dir, "ledger");
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const originalKey = process.env.GEMINI_API_KEY;
+  process.env.GEMINI_API_KEY = "SECRET_MOCK_ONLY_NO_EXTERNAL_PROVIDER";
+  t.after(() => { if (originalKey === undefined) delete process.env.GEMINI_API_KEY; else process.env.GEMINI_API_KEY = originalKey; });
+  let externalCalls = 0;
+  t.mock.method(globalThis, "fetch", async () => { externalCalls++; throw new Error("EXTERNAL_PROVIDER_CALL_FORBIDDEN"); });
+  const plan = makePlan({ dataset: loadDataset(), mode: "live", outputRoot: join(dir, "campaign"),
+    price, model: price.generation.model, allowedModels: [price.generation.model], budgetJpy: 10 });
+  const hybrid = plan.matrix.find(trial => trial.arm.name === "memory-hybrid" && trial.split === "dev")!;
+  plan.matrix = [{ ...hybrid, phase: "S1", sequence: 0 }];
+  plan.planHash = digest({ ...plan, planHash: undefined });
+  const planPath = join(plan.outputRoot, "plan.json"); saveJson(planPath, plan);
+  const openLedger = () => EvaluationLedger.open({ ledgerDir, evaluationId: plan.evaluationId, mode: "live", priceSnapshot: price, limitJpy: 10 });
+  const sent: string[] = [], answer = "承認済みの原文を確認しました。";
+  let queries = 0;
+  const fetch: typeof globalThis.fetch = async (url, init) => {
+    assert.equal(new URL(String(url)).hostname, "generativelanguage.googleapis.com");
+    if (String(url).endsWith(":generateContent")) {
+      sent.push("answer");
+      return Response.json({ candidates: [{ content: { role: "model", parts: [{ text: answer }] }, finishReason: "STOP" }],
+        usageMetadata: { promptTokenCount: 100, candidatesTokenCount: 10, totalTokenCount: 110 } });
+    }
+    const body = JSON.parse(String(init!.body)), isQuery = body.content.parts[0].text.startsWith("task: search result | query:");
+    if (isQuery) queries++;
+    sent.push(!isQuery ? "document" : queries === 1 ? "normal-query" : "diagnostic-query");
+    if (queries === 2) return new Response("{}", { status: 429 });
+    return Response.json({ embedding: { values: Array.from({ length: 768 }, (_, i) => i === 0 ? 1 : 0) }, usageMetadata: { promptTokenCount: 12 } });
+  };
+  await executePlan(plan, { resume: false, mode: "live", through: "S1" }, { openLedger, fetch });
+  const expectedSends = ["document", "document", "normal-query", "answer", "diagnostic-query"];
+  assert.deepEqual(sent, expectedSends);
+  const checkpointPath = join(plan.outputRoot, "checkpoint.json"), ledgerPath = join(ledgerDir, "evaluation.json");
+  const saved = JSON.parse(readFileSync(checkpointPath, "utf8")).trials[hybrid.id];
+  assert.equal(saved.status, "COMPLETED"); assert.equal(saved.providerStopReason, "RATE_OR_QUOTA_LIMIT");
+  assert.equal(saved.evaluationStopReason, "TRANSPORT_OUTCOME_UNKNOWN"); assert.equal(saved.reservationState, "DISPATCHED");
+  assert.equal(saved.coordinatorErrorCode, undefined, "diagnostic failure must not replace the successful answer's result");
+  const artifact = JSON.parse(readFileSync(saved.artifact, "utf8"));
+  assert.equal(artifact.status, "COMPLETED"); assert.equal(artifact.answer, answer);
+  assert.equal(artifact.diagnosticOperationIds.length, 1);
+  const diagnostic = artifact.searchOperations.find(operation => operation.operation_id === artifact.diagnosticOperationIds[0]);
+  assert.equal(diagnostic.purpose, "QUERY_EMBEDDING"); assert.equal(diagnostic.state, "OUTCOME_UNKNOWN");
+  assert.equal(diagnostic.estimated_cost_micros, null); assert.equal(diagnostic.usage_json, null);
+  assert(diagnostic.reserved_cost_micros > 0);
+  const unitBefore = JSON.parse(readFileSync(ledgerPath, "utf8")).units[saved.unitId];
+  assert.equal(unitBefore.status, "OUTCOME_UNKNOWN"); assert.equal(unitBefore.uncertainCalls, 1); assert(unitBefore.retainedJpyMicros > 0);
+  const assertReport = async () => {
+    await main(["report", "--plan", planPath]);
+    const report = JSON.parse(readFileSync(join(plan.outputRoot, "report.json"), "utf8"));
+    for (const [key, value] of Object.entries({ planned: 1, completed: 1, failed: 0, providerError: 1, outcomeUnknown: 1 })) assert.equal(report.total.counts[key], value, key);
+    assert.equal(report.total.stops.provider.RATE_OR_QUOTA_LIMIT, 1);
+    assert.equal(report.total.stops.evaluation.TRANSPORT_OUTCOME_UNKNOWN, 1);
+    const markdown = readFileSync(join(plan.outputRoot, "report.md"), "utf8");
+    assert.match(markdown, /\|all\|all\|all\|all\|live\|1\|1\|0\|/);
+    assert.match(markdown, /\|all \/ all \/ all \/ all \/ live\|0\|1\|1\|0\|/);
+    assert.match(markdown, /RATE_OR_QUOTA_LIMIT\|TRANSPORT_OUTCOME_UNKNOWN/);
+  };
+  await assertReport();
+  const ledger = openLedger();
+  try {
+    assert.equal(ledger.checkpoint().stop?.reason, "RATE_OR_QUOTA_LIMIT");
+    ledger.resume("mock quota resolved; retain unknown diagnostic attempt without resending it");
+    assert.equal(ledger.checkpoint().stop, null);
+    assert.deepEqual(ledger.checkpoint().units[saved.unitId], unitBefore);
+  } finally { ledger.releaseLock(); }
+  const evidenceFiles = [saved.artifact, checkpointPath, ledgerPath, join(plan.outputRoot, "cost-checkpoint.json")];
+  const bytesBeforeReport = evidenceFiles.map(path => readFileSync(path));
+  await assertReport();
+  evidenceFiles.forEach((path, index) => assert.deepEqual(readFileSync(path), bytesBeforeReport[index], `offline report must not modify ${path}`));
+  assert.deepEqual(sent, expectedSends); assert.equal(externalCalls, 0);
+  assert(!readFileSync(checkpointPath, "utf8").includes("SECRET"));
+});
