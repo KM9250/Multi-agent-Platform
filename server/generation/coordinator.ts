@@ -1695,6 +1695,8 @@ export class GenerationCoordinator {
           dateInterpretation: accepted.contextDateInterpretation,
           limits: this.limits,
           signal,
+          embeddingProvider: this.options.searchEmbeddingProvider,
+          observeSearch: this.options.hooks?.observeContextSearch,
         },
       );
       this.active(run, actor, start);

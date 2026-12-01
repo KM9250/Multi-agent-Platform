@@ -20,6 +20,7 @@ import { lexicalQuery } from "./query-process.ts";
 import { SearchSources } from "./sources.ts";
 import { withVerifiedNoteAncestors } from "../memory/source-validation.ts";
 import { assertAiSearchBinding, type AiSearchBinding } from "./ai-binding.ts";
+import type { EmbeddingProvider } from "./embedding.ts";
 
 export type AiSearchResponse = SearchResponse & { generationId?: string };
 
@@ -76,11 +77,12 @@ export async function searchAiContext(
   req: ReturnType<typeof searchInput>,
   binding: AiSearchBinding,
   signal?: AbortSignal,
+  embeddingProvider?: EmbeddingProvider,
 ): Promise<AiSearchResponse> {
   assertAiSearchBinding(app, policy, actor, roomId, binding);
   if (req.revisionMode !== "current") throw new AppError("AI_CURRENT_REVISION_REQUIRED", 400);
   if (signal?.aborted) throw signal.reason;
-  return searchInternal(app, policy, actor, roomId, req, signal, binding);
+  return searchInternal(app, policy, actor, roomId, req, signal, binding, embeddingProvider);
 }
 
 async function searchInternal(
@@ -91,6 +93,7 @@ async function searchInternal(
   req: ReturnType<typeof searchInput>,
   clientSignal?: AbortSignal,
   aiBinding?: AiSearchBinding,
+  embeddingProvider?: EmbeddingProvider,
 ): Promise<AiSearchResponse> {
   const start = performance.now();
   const sources = new SearchSources(app, policy, actor, roomId, aiBinding);
@@ -247,6 +250,7 @@ async function searchInternal(
           profile,
           signal: denseSignal,
           aiBinding,
+          provider: embeddingProvider,
         },
       ).catch((error) => {
         if (aiBinding && (clientSignal?.aborted || stopsAiRun(error))) throw error;

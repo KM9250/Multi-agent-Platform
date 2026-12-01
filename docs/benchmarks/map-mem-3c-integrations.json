@@ -1,0 +1,254 @@
+{
+  "schema": "MAP-MEM-3C:INTEGRATIONS:1",
+  "recordedAt": "2026-12-01T11:19:44.308946+09:00",
+  "timeZone": "Asia/Tokyo",
+  "environment": {
+    "node": "v24.19.0",
+    "chromium": "151.0.7922.173",
+    "python": "3.12.14",
+    "fastapi": "0.165.0",
+    "uvicorn": "0.55.0"
+  },
+  "macpReferenceCommit": "e88937d0c8132ae7d18098a24d01ee28bffda655",
+  "macpTrackedFilesUnmodified": true,
+  "externalProviderCalls": 0,
+  "apiCostJpy": 0,
+  "isolation": "Temporary SQLite/Vault roots; loopback HTTP only; synthetic Provider; GEMINI_API_KEY removed from child environment. Browser suite counts are command outcomes, not assertion counts. Full npm tests ran concurrently with some integrations, so command durations are not benchmark claims.",
+  "commands": [
+    {
+      "name": "build-validation",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "startedAt": "2026-12-01T11:17:27.768800+09:00",
+      "durationSeconds": 5.6162003430000595,
+      "exitCode": 0,
+      "baseCommit": "5725770f711553ca38fd18a98f327b2f767775da",
+      "workingSourceHash": "3a6dd8406fcb325f00a20a1ef7a803abee3887790c70169c2335f136910feeab",
+      "sourcesStableDuringCommand": true,
+      "log": "work/mem3c/build-validation.log",
+      "externalProviderCalls": 0
+    },
+    {
+      "name": "context-browser",
+      "command": [
+        "npm",
+        "run",
+        "test:context-browser"
+      ],
+      "startedAt": "2026-12-01T11:17:33.393098+09:00",
+      "durationSeconds": 6.503973678000079,
+      "exitCode": 0,
+      "baseCommit": "5725770f711553ca38fd18a98f327b2f767775da",
+      "workingSourceHash": "3a6dd8406fcb325f00a20a1ef7a803abee3887790c70169c2335f136910feeab",
+      "sourcesStableDuringCommand": true,
+      "log": "work/mem3c/context-browser.log",
+      "externalProviderCalls": 0,
+      "result": {
+        "suite": "context-browser",
+        "passed": true,
+        "syntheticProviderCalls": 2,
+        "realProviderCalls": 0
+      }
+    },
+    {
+      "name": "summary-browser",
+      "command": [
+        "npm",
+        "run",
+        "test:summary-browser"
+      ],
+      "startedAt": "2026-12-01T11:17:39.906453+09:00",
+      "durationSeconds": 6.3968939009999986,
+      "exitCode": 0,
+      "baseCommit": "5725770f711553ca38fd18a98f327b2f767775da",
+      "workingSourceHash": "3a6dd8406fcb325f00a20a1ef7a803abee3887790c70169c2335f136910feeab",
+      "sourcesStableDuringCommand": true,
+      "log": "work/mem3c/summary-browser.log",
+      "externalProviderCalls": 0,
+      "result": {
+        "suite": "summary-browser",
+        "passed": true,
+        "syntheticProviderCalls": 3,
+        "realProviderCalls": 0
+      }
+    },
+    {
+      "name": "search-browser",
+      "command": [
+        "npm",
+        "run",
+        "test:search-browser"
+      ],
+      "startedAt": "2026-12-01T11:17:46.315447+09:00",
+      "durationSeconds": 12.996232260999932,
+      "exitCode": 0,
+      "baseCommit": "5725770f711553ca38fd18a98f327b2f767775da",
+      "workingSourceHash": "3a6dd8406fcb325f00a20a1ef7a803abee3887790c70169c2335f136910feeab",
+      "sourcesStableDuringCommand": true,
+      "log": "work/mem3c/search-browser.log",
+      "externalProviderCalls": 0,
+      "result": {
+        "suite": "search-browser",
+        "passed": true,
+        "providerCalls": 0,
+        "checks": [
+          "explicit search",
+          "default local Memory empty search",
+          "planned dense failure with no external provider",
+          "partial result and retry guidance before archive synchronization",
+          "authorized private excerpt",
+          "date range",
+          "resolved original",
+          "room switch during delayed HTTP",
+          "reload",
+          "resync",
+          "cross-tab logout",
+          "browser stores and bundle"
+        ]
+      }
+    },
+    {
+      "name": "memory-browser",
+      "command": [
+        "npm",
+        "run",
+        "test:memory-browser"
+      ],
+      "startedAt": "2026-12-01T11:17:59.320757+09:00",
+      "durationSeconds": 25.921927049000033,
+      "exitCode": 0,
+      "baseCommit": "5725770f711553ca38fd18a98f327b2f767775da",
+      "workingSourceHash": "3a6dd8406fcb325f00a20a1ef7a803abee3887790c70169c2335f136910feeab",
+      "sourcesStableDuringCommand": true,
+      "log": "work/mem3c/memory-browser.log",
+      "externalProviderCalls": 0,
+      "result": {
+        "suite": "memory-browser",
+        "passed": true,
+        "providerCalls": 1,
+        "receipts": 2,
+        "checks": [
+          "scoped generation",
+          "review and classify",
+          "batch approval with lost ACK",
+          "reload",
+          "trusted file edit and rename",
+          "historical version",
+          "handwritten registrar and original version",
+          "protected original source",
+          "existing-note proposal preserved as reviewed text",
+          "stale V1 retraction conflicts, V2 preserved and explicitly retracted",
+          "retraction after known external deletion",
+          "browser storage empty",
+          "escaped Markdown"
+        ]
+      }
+    },
+    {
+      "name": "app-data-browser",
+      "command": [
+        "npm",
+        "run",
+        "test:app-data-browser"
+      ],
+      "startedAt": "2026-12-01T11:18:25.257892+09:00",
+      "durationSeconds": 21.14209696299997,
+      "exitCode": 0,
+      "baseCommit": "5725770f711553ca38fd18a98f327b2f767775da",
+      "workingSourceHash": "3a6dd8406fcb325f00a20a1ef7a803abee3887790c70169c2335f136910feeab",
+      "sourcesStableDuringCommand": true,
+      "log": "work/mem3c/app-data-browser.log",
+      "externalProviderCalls": 0,
+      "result": {
+        "suite": "app-data-browser",
+        "provider": "synthetic",
+        "checks": [
+          "real login cookie",
+          "UI room/persona",
+          "upload/download",
+          "avatar/context restore",
+          "persisted turn",
+          "lost acceptance ACK recovery",
+          "reload",
+          "fresh browser",
+          "storage clear",
+          "correction/history",
+          "explicit regeneration",
+          "stale editor conflict",
+          "rejected send retains editable draft",
+          "logout rejection",
+          "session revocation clears cache",
+          "memory explicit authorized reader",
+          "migration dry-run/import",
+          "window-one pin conflict guidance and retained input/attachment after reload",
+          "literal HTML/no external requests"
+        ],
+        "providerCalls": 3,
+        "http": {
+          "GET 200": 87,
+          "GET 401": 6,
+          "GET 404": 1,
+          "POST 200": 5,
+          "POST 201": 6,
+          "POST 202": 5,
+          "PATCH 200": 3,
+          "PATCH 409": 1,
+          "POST 409": 1
+        },
+        "externalRequests": 0,
+        "passed": true
+      }
+    },
+    {
+      "name": "macp",
+      "command": [
+        "npm",
+        "run",
+        "test:macp"
+      ],
+      "startedAt": "2026-12-01T11:18:46.423434+09:00",
+      "durationSeconds": 3.6872986660000606,
+      "exitCode": 0,
+      "baseCommit": "5725770f711553ca38fd18a98f327b2f767775da",
+      "workingSourceHash": "3a6dd8406fcb325f00a20a1ef7a803abee3887790c70169c2335f136910feeab",
+      "sourcesStableDuringCommand": true,
+      "log": "work/mem3c/macp.log",
+      "externalProviderCalls": 0,
+      "result": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "notification-macp",
+      "command": [
+        "npm",
+        "run",
+        "test:notification-macp"
+      ],
+      "startedAt": "2026-12-01T11:18:50.119754+09:00",
+      "durationSeconds": 12.000145825000004,
+      "exitCode": 0,
+      "baseCommit": "5725770f711553ca38fd18a98f327b2f767775da",
+      "workingSourceHash": "3a6dd8406fcb325f00a20a1ef7a803abee3887790c70169c2335f136910feeab",
+      "sourcesStableDuringCommand": true,
+      "log": "work/mem3c/notification-macp.log",
+      "externalProviderCalls": 0,
+      "result": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    }
+  ]
+}

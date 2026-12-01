@@ -1,0 +1,97 @@
+{
+  "version": "mem3-price-preflight-2026-12-01-v1",
+  "retrievedAt": "2026-12-01T02:10:22Z",
+  "displayTimeZone": "Asia/Tokyo",
+  "status": "PAUSED",
+  "stopReason": "MODEL_REDIRECT_REQUIRES_EXPLICIT_SELECTION",
+  "paidRequests": 0,
+  "candidate": {
+    "model": "gemini-2.5-flash",
+    "thinkingBudget": 0,
+    "selectedFrom": "constants.ts DEFAULT_AGENTS[0]",
+    "hostAllowlistConfigured": false,
+    "keyReadable": true,
+    "providerBalance": "UNKNOWN"
+  },
+  "redirect": {
+    "announcedEffectiveDate": "2026-12-01",
+    "effectiveTimeZone": "not specified by source",
+    "requestedModel": "gemini-2.5-flash",
+    "reportedDestinationModel": "gemini-3.5-flash-lite",
+    "automatic": true,
+    "oldModelMeasurementValid": false,
+    "adapterCompatibility": "Provider request uses numeric thinkingBudget; destination documentation replaces it with thinking_level; no silent translation or replacement",
+    "sources": [
+      "https://aistudio.google.com/docs/deprecations#gemini-2.5-flash-models",
+      "https://aistudio.google.com/docs/models/gemini-2.5-flash"
+    ]
+  },
+  "pricing": {
+    "version": "google-standard-text-observed-2026-12-01",
+    "source": "https://aistudio.google.com/docs/pricing",
+    "currency": "USD",
+    "unit": "per_1000000_tokens",
+    "tier": "Standard paid",
+    "api": "v1beta generateContent and embedContent; non-batch",
+    "retrievedAt": "2026-12-01T02:10:22Z",
+    "applicability": "Published rates observed on 2026-12-01; no general original effective date stated. Redirect tariff applies from announced 2026-12-01.",
+    "models": [
+      {
+        "model": "gemini-3.5-flash-lite",
+        "role": "published redirect destination, not selected",
+        "inputMicrosPerMillion": 300000,
+        "outputMicrosPerMillion": 2500000,
+        "sourceAnchor": "#gemini-3.5-flash-lite"
+      },
+      {
+        "model": "gemini-2.5-flash-lite",
+        "role": "alternative requiring explicit selection; no shutdown announced",
+        "inputMicrosPerMillion": 100000,
+        "outputMicrosPerMillion": 400000,
+        "sourceAnchor": "#gemini-2.5-flash-lite",
+        "adapterThinkingBudget": 0
+      }
+    ],
+    "embedding": {
+      "model": "gemini-embedding-2",
+      "modality": "text",
+      "priceUsdPerMillionTokens": "0.20",
+      "priceMicrosPerThousandTokens": 200,
+      "unit": "per_1000_input_tokens",
+      "sourceAnchor": "#gemini-embedding-2"
+    },
+    "taxIncluded": false,
+    "paymentFeesIncluded": false,
+    "cachedTokenDiscountInHostCalculation": false,
+    "billingReconciled": false
+  },
+  "fx": {
+    "version": "ecb-2026-11-30-usd-jpy-v1",
+    "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+    "referenceDate": "2026-11-30",
+    "referenceTimeZone": "Europe/Frankfurt",
+    "referenceTimePrecision": "business date; page states approximate publication at 16:00 CET, not exact observation time",
+    "retrievedAt": "2026-12-01T02:10:22Z",
+    "base": "EUR",
+    "usdPerEur": "1.0894",
+    "jpyPerEur": "173.91",
+    "jpyPerUsd": "159.63833302735452",
+    "formula": "173.91 / 1.0894",
+    "exactRatioNumerator": 1739100,
+    "exactRatioDenominator": 10894,
+    "displayLabel": "円換算推計",
+    "transactionRate": false
+  },
+  "errorEvidence": {
+    "billingSource": "https://aistudio.google.com/docs/billing#prepay",
+    "troubleshootingSource": "https://aistudio.google.com/docs/troubleshooting",
+    "http402": "prepay payment/credit exhausted; preserve adapter outcome semantics",
+    "http429": "rate or quota; not sufficient to infer balance",
+    "jsonShapeCaution": "Current /docs/api-errors page explicitly describes Interactions API. This product uses v1beta generateContent/embedContent; do not adopt that JSON schema."
+  },
+  "resumeConditions": [
+    "Explicitly select an available model and confirm its adapter settings and evaluation allowlist.",
+    "Fix an execution pricing and FX snapshot in the same campaign before any paid request.",
+    "Retain campaign total budget and outstanding reservations; model choice does not reset evaluation spend."
+  ]
+}
