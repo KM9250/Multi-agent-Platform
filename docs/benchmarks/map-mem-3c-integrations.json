@@ -250,5 +250,11 @@
         "todo": 0
       }
     }
-  ]
+  ],
+  "measuredImplementationCommit": "54b275e1acac95a8f8567aa8682b456e4518f32e",
+  "commitVerification": {
+    "sourceManifest": "work/mem3c/source-3a6dd8406fcb325f00a20a1ef7a803abee3887790c70169c2335f136910feeab.json",
+    "allRecordedDependenciesMatch": true,
+    "method": "SHA-256 comparison of recorded production, benchmark and integration source files after commit; no differences. Docs and evaluator-only edits do not enter these existing benchmark commands."
+  }
 }

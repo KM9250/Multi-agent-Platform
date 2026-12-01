@@ -143,3 +143,93 @@ Gitには小さいfixture・Gold・split・設定例・採点規則・価格snap
 | 永続checkpointと再送抑制 | 中断後の完了済み／結果不明の有料処理を自動再送しない |
 
 日本語60件の構成、SourceRefと実際のContext供給経路を結ぶ観測、Summaryの3チェックポイント、既存台帳と評価全体予算を組み合わせた実行制御はMAP向けの設計判断である。上記ベンチマークの導入や論文手法の完全再現とは説明しない。
+
+## 今回の完了記録（2026年12月1日）
+
+評価器実装・オフライン検証は完了。実Provider評価は **利用者指示による保留**。実Provider呼出し0件、実モデル回答0件、実回答の意味判定0件である。以下の合成実行件数を、live品質確認の分母へ混ぜない。
+
+実行コードcommitは `bbc96f02855b5286f480c63a180ed42a136a8299`、実行対象hashは `4649b727da39f2bdea0add0b1a2303f85c8e14e3b6695776a14a7f0fd0386aeb`。製品側差分はpacking前の不変な検索結果観測hookと、既存Embedding adapterの内部注入点に限定した。公開DTO・UI・製品DB schema・検索件数・Summary contract versionは変更していない。PR #42のF-01／F-02を含む回帰を維持した。
+
+| 確認 | 結果 | 証跡 |
+|---|---|---|
+| `npm run typecheck` | 成功 | `work/mem3c/typecheck-final.log` |
+| `npm run build` | 成功、3.19秒 | `work/mem3c/build-final.log` |
+| `npm test` | 2,614成功、失敗・skip・cancel 0、663.00秒 | `work/mem3c/npm-test.log` |
+| `npm run test:mem3-eval` | 70成功、失敗・skip・cancel 0、22.15秒 | `work/mem3c/mem3-eval-final.log` |
+| Browser統合 | context／summary／search／memory／app-dataの5入口成功 | [統合証跡](benchmarks/map-mem-3c-integrations.json) |
+| 既存MACP統合 | MACP 9、notification 8成功 | 同上。既定の上流固定commit `e88937d` |
+| CLI全行程 | plan→run/resume→score→report、106/106試行完了 | [オフライン集計](benchmarks/map-mem-3c-offline.json) |
+| 保存証跡の独立点検 | 106試行、問題0件 | [artifact監査](benchmarks/map-mem-3c-artifact-audit.json) |
+
+全体試験の起動後に追加されたdataset／plan／観測／transport経路の試験も、最終専用70件で実施した。両スイートの件数は重複するため合計しない。HTTP 402／429／401およびHTTP 200の壊れたEmbedding応答は、mock transportを使って実Coordinator経由でも確認し、lexical fallback後の新規生成・診断送信を0件に抑えた。テストのための実API呼出しは0件。
+
+最初のCLI実行は、評価Vaultをリポジトリ配下へ置こうとして既存保護により送信前停止した。これを評価器の不備として保存し、`plan`に同じ配置の事前拒否を追加した。製品保護を緩めず、専用出力先をリポジトリ外へ修正して再実行した。旧証跡 `work/mem3c/synthetic/` と共通予算台帳は保持し、総額をリセットしていない。実行が終わったDBはcheckpoint・close済みである。
+
+### 固定版と再監査
+
+| 対象 | 版／内容hash |
+|---|---|
+| Dataset | `mem3-ja-v1.0.0` / `f1d235f1163aff3a7e642cbcf0de778395328bcc5e26fd122acdb22bd65b3950` |
+| Split | `6b2ceb60b1f263b68964e9f63448730cb604b11cde983c8d5af018d339424813` |
+| Rubric | `mem3-rubric-v1.0.0` / `a930531415e5162e462056699cfdeaf9c71e418adabe5167aa5fc574880e40bc` |
+| Scorer | `mem3-scorer-v1` |
+| Plan | `b007e7b2f1eb04095938403f156141e5a9331e0443b00a4bc26c4b3af99039b7` |
+| 合成費用表・為替 | `synthetic-zero-api-cost-v1`、JPY、換算率1 |
+| 未採用のlive料金候補 | `google-standard-gemini25-flash-lite-2026-12-01-ecb20261130-v1`、USD、ECB 2026-11-30、159.638333027355 JPY/USD |
+
+合成モデルは`synthetic`、Thinking 0、生成入力上限16,384／出力上限2,048、検索は対象ごと5件を維持。実モデルは使用していない。候補価格の確認はモデル採用・実測開始の承認ではない。
+
+生証跡は `/workspace/work/mem3c-evaluation/synthetic/`（このcheckoutから `../work/mem3c-evaluation/synthetic/`）へ保存した。`plan.json`、`checkpoint.json`、`cost-checkpoint.json`、`trials/`、`environments/`、`scores.json`、`report.json`／`report.md`、未判定annotationテンプレート、ファイルごとのSHA256を持つ`evidence-index.json`を含む。全体予算は `work/mem3c-global-ledger/synthetic/evaluation.json`。別のcampaign出力でもこの台帳を使う。liveは別の明示modeでのみ開始され、今回その台帳も有料trialも作成していない。
+
+Gitには [小集計](benchmarks/map-mem-3c-offline.json)、[試行別hash・指標](benchmarks/map-mem-3c-trials.json)、[独立監査](benchmarks/map-mem-3c-artifact-audit.json)、性能・統合証跡を保存した。大きいDB／原入力・回答は専用出力先に残す。下記は保存済み出力だけを使い、外部呼出し0件で再集計する。
+
+```bash
+npm run eval:mem3 -- score --plan ../work/mem3c-evaluation/synthetic/plan.json
+npm run eval:mem3 -- report --plan ../work/mem3c-evaluation/synthetic/plan.json
+```
+
+### 分類別結果と分母
+
+基準60、Memory hybrid追加18、Summary off追加18、dev decision2＋Worker2、継続会話のdev1シナリオ×3点×2armの6試行、合計106を事前固定した。継続6試行の目的は、回答履歴が分岐するときの累積費用を固定prefix比較と分けて記録すること。反復回数は各条件1回であり、総当たりは行わない。
+
+以下は **合成回答を使った既存lexical検索の観測**。回答・引用の実モデル品質ではない。各行は基準armのみで、分類別に実行失敗0、未実施0、構造採点済みは予定件数と同数、意味判定未確定も予定件数と同数。
+
+| 分類 | 予定／完了／構造採点 | 意味未確定 | Memory Recall@5 | Archive Recall@5 | Archive nDCG@10（有効件数） |
+|---|---:|---:|---|---|---|
+| Memory | 12 / 12 / 12 | 12 | 12/12 | 対象外 | 対象外 |
+| Archive | 12 / 12 / 12 | 12 | 対象外 | 12/12 | 0.5869（12） |
+| 日付・時刻 | 6 / 6 / 6 | 6 | 対象外 | 4/4、N/A 2件 | 1.0000（4）、N/A 2件 |
+| 訂正・関係 | 6 / 6 / 6 | 6 | 6/6 | 1/6 | 0.2094（6） |
+| 証拠不足 | 6 / 6 / 6 | 6 | N/A 6件 | N/A 6件 | 0.5258（6、補助grade 1のみ） |
+| Summary | 18 / 18 / 18 | 18 | 対象外 | 対象外 | 対象外 |
+
+Memory対象18件の基準nDCG@10は1.0000。Archiveの訂正根拠は基準6件中5件が検索上位5枠から外れた。必要事実は通常履歴またはMemoryにも供給されており、検索不成功とContext欠落を混同しない。この弱点は保持したが、heldout結果から設定やGoldを変更していない。全106試行に評価無効・未判定Sourceの黙示0化はなく、意味判定は106件ともREVIEW_REQUIRED。引用が必要な12件では、意図的に引用しない合成回答の引用欠落を検出した。
+
+hybrid追加18件では実装済みDense検索経路と費用台帳を合成Embeddingで通した。これは実Embeddingの改善確認ではない。`methods`、coverage、元の順位、診断順位を各trialに保持し、lexicalのみへのdegradeも結果のまま集計する。
+
+### Summary off／auto
+
+主比較18組の実際の圧縮前履歴digestが全て一致し、DB／Vaultは独立。autoの初回6件で生成、再利用6件でSummary追加生成0、訂正後6件で失効・再計画／生成を確認した。各チェックポイント3事実、合計54事実が実際の圧縮対象へ入り、保護された通常履歴からは供給されないことを検証した。offは18件ともSummary生成0。
+
+固定prefixを維持するため、出力・receipt保存後に評価ターンの入力／回答だけを通常の削除経路で次回履歴から除き、原資料と生成済みSummaryの由来は保持する。継続会話6試行ではこの削除をせず、`continued_conversation`として別に保存した。`inputDigest`はfixture prefix、`rawHistoryDigest`は選択された圧縮前履歴、`providerInputs[].digest`は実際の送信内容を識別する。
+
+両armの実API費用は0円。合成token数・合成Summaryを使って、実モデル品質、費用削減額、損益分岐を推定しない。集計の`ΔC(n)`はこの理由でN/Aとする。実測再開後はSummary生成・再利用・再生成・不採用・失敗を含め、未確定Usageがなければ計算できる。
+
+### 段階別費用と採用判断
+
+| 実工程 | 状態 | 今段階のAPI費用 | 累計 | 未確定呼出し／予約 | 次に利用可能な暫定予算 |
+|---|---|---:|---:|---:|---:|
+| S0 実装・オフライン検証 | COMPLETED | 0円 | 0円 | 0件／0円 | 1,000円 |
+| S1 実疎通・実索引 | PAUSED（user_paused） | 0円 | 0円 | 0件／0円 | 1,000円 |
+| S2 dev実評価 | PAUSED（user_paused） | 0円 | 0円 | 0件／0円 | 1,000円 |
+| S3 実測に基づく調整 | PAUSED（user_paused） | 0円 | 0円 | 0件／0円 | 1,000円 |
+| S4 heldout実評価 | PAUSED（user_paused） | 0円 | 0円 | 0件／0円 | 1,000円 |
+| S5 集計・ローカル性能・一覧 | COMPLETED（実品質判断は保留） | 0円 | 0円 | 0件／0円 | 1,000円 |
+
+上限1,000円はCLIの暫定値。Provider残高UNKNOWN、請求実額未照合。外部呼出しがないためAPI費用0円と断定できる。合成CLI内のS1～S4というラベルは実行制御の模擬通過であり、この表の実Provider工程の完了を意味しない。価格・為替は合成JPY／1、live候補のUSD／ECB snapshotは未使用。
+
+今回の採用判断は **検索・Context・Summaryの現行設定を維持**。初期Memory検索は現行lexicalを継続し、hybrid採用は実Embedding比較まで保留。Summary autoの既存opt-inと適合条件を維持し、全Personaへの自動有効化や閾値変更は行わない。検索各5件、Context予算、入力16,384／出力2,048、保護件数・圧縮条件・validator versionは変更しない。hybrid、Summary auto、decision／Workerの品質や実費改善は確認できていない。採用実モデルも未決であり、転送が告知された旧モデルを本稼働推奨とはしない。
+
+性能は10万MessageのHTTP検索各30回でlexical p95 424.47ms、approx 488.36ms。一方、索引単体mixed検索p95 1,304.76msは既存1秒目安を超えた。いずれもLinux Cloud機器上の有限標本で、対象機器の最終確認は残る。通常操作との並行負荷・INDEX_LAGGINGを除外せず記録した。今回の106試行のE2E分位点には合成生成と検証作業との同時負荷が含まれ、実API遅延の指標ではない。
+
+現在の停止理由は利用者の実測保留指示であり、残高不足・クォータ・キー不足ではない。後日の実測開始指示後、モデルと最新価格を再確認し、上記live `plan`→`run --through S1`から開始する。既に有料送信済みの同一評価を再開する場合だけ、同じ計画・共通台帳を指定して`resume`を使う。価格変更や結果不明attemptの保持予約を勝手にリセットしない。本稼働前の残作業は[確認一覧](map-data-memory-preproduction-checklist.md)へ集約した。

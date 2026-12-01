@@ -332,5 +332,11 @@
     "Archive search does not call dense embeddings. These 100000 messages were never sent to an external provider.",
     "Summary results use FakeProvider and synthetic token estimates. They are runtime/provenance regression evidence, not semantic quality, tokenizer, cost savings or actual billing evidence.",
     "The three summary stages each have one observation; a meaningful stage p95 cannot be inferred. Live End-to-End timing belongs in campaign artifacts."
-  ]
+  ],
+  "measuredImplementationCommit": "54b275e1acac95a8f8567aa8682b456e4518f32e",
+  "commitVerification": {
+    "sourceManifest": "work/mem3c/source-3a6dd8406fcb325f00a20a1ef7a803abee3887790c70169c2335f136910feeab.json",
+    "allRecordedDependenciesMatch": true,
+    "method": "SHA-256 comparison of recorded production, benchmark and integration source files after commit; no differences. Docs and evaluator-only edits do not enter these existing benchmark commands."
+  }
 }

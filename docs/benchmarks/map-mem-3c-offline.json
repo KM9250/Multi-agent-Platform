@@ -1,0 +1,3819 @@
+{
+  "version": "mem3-offline-validation-v1",
+  "mode": "synthetic",
+  "implementationCommit": "bbc96f02855b5286f480c63a180ed42a136a8299",
+  "implementationHash": "4649b727da39f2bdea0add0b1a2303f85c8e14e3b6695776a14a7f0fd0386aeb",
+  "planHash": "b007e7b2f1eb04095938403f156141e5a9331e0443b00a4bc26c4b3af99039b7",
+  "datasetVersion": "mem3-ja-v1.0.0",
+  "datasetHash": "f1d235f1163aff3a7e642cbcf0de778395328bcc5e26fd122acdb22bd65b3950",
+  "splitHash": "6b2ceb60b1f263b68964e9f63448730cb604b11cde983c8d5af018d339424813",
+  "rubricVersion": "mem3-rubric-v1.0.0",
+  "rubricHash": "a930531415e5162e462056699cfdeaf9c71e418adabe5167aa5fc574880e40bc",
+  "scorerVersion": "mem3-scorer-v1",
+  "generationModel": "synthetic",
+  "thinkingBudget": 0,
+  "providerHttpCalls": 0,
+  "apiCostJPY": 0,
+  "retainedReservationJPY": 0,
+  "liveStatus": "user_paused",
+  "liveModel": null,
+  "liveComparisonsExecuted": 0,
+  "liveAnnotationsCompleted": 0,
+  "priceVersionUsed": "synthetic-zero-api-cost-v1",
+  "livePriceCandidateVersion": "google-standard-gemini25-flash-lite-2026-12-01-ecb20261130-v1",
+  "livePriceCandidateStatus": "not_adopted_user_paused",
+  "baselineByCategory": [
+    {
+      "category": "memory",
+      "counts": {
+        "planned": 12,
+        "completed": 12,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 12,
+        "semanticPending": 12,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": 1.0,
+            "evaluated": 12,
+            "notApplicable": 0,
+            "notObserved": 0,
+            "invalid": 0,
+            "sourceNumerator": 12,
+            "sourceDenominator": 12
+          },
+          "ndcgAt10": {
+            "mean": 1.0,
+            "evaluated": 12,
+            "notApplicable": 0,
+            "notObserved": 0,
+            "invalid": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "notObserved": 12,
+            "invalid": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "notObserved": 12,
+            "invalid": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      }
+    },
+    {
+      "category": "archive",
+      "counts": {
+        "planned": 12,
+        "completed": 12,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 12,
+        "semanticPending": 12,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "notObserved": 12,
+            "invalid": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "notObserved": 12,
+            "invalid": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": 1.0,
+            "evaluated": 12,
+            "notApplicable": 0,
+            "notObserved": 0,
+            "invalid": 0,
+            "sourceNumerator": 12,
+            "sourceDenominator": 12
+          },
+          "ndcgAt10": {
+            "mean": 0.58688267143572,
+            "evaluated": 12,
+            "notApplicable": 0,
+            "notObserved": 0,
+            "invalid": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      }
+    },
+    {
+      "category": "date",
+      "counts": {
+        "planned": 6,
+        "completed": 6,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 6,
+        "semanticPending": 6,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "notObserved": 6,
+            "invalid": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "notObserved": 6,
+            "invalid": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": 1.0,
+            "evaluated": 4,
+            "notApplicable": 2,
+            "notObserved": 0,
+            "invalid": 0,
+            "sourceNumerator": 4,
+            "sourceDenominator": 4
+          },
+          "ndcgAt10": {
+            "mean": 1.0,
+            "evaluated": 4,
+            "notApplicable": 2,
+            "notObserved": 0,
+            "invalid": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      }
+    },
+    {
+      "category": "correction",
+      "counts": {
+        "planned": 6,
+        "completed": 6,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 6,
+        "semanticPending": 6,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": 1.0,
+            "evaluated": 6,
+            "notApplicable": 0,
+            "notObserved": 0,
+            "invalid": 0,
+            "sourceNumerator": 6,
+            "sourceDenominator": 6
+          },
+          "ndcgAt10": {
+            "mean": 1.0,
+            "evaluated": 6,
+            "notApplicable": 0,
+            "notObserved": 0,
+            "invalid": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": 0.16666666666666666,
+            "evaluated": 6,
+            "notApplicable": 0,
+            "notObserved": 0,
+            "invalid": 0,
+            "sourceNumerator": 1,
+            "sourceDenominator": 6
+          },
+          "ndcgAt10": {
+            "mean": 0.20938651260318655,
+            "evaluated": 6,
+            "notApplicable": 0,
+            "notObserved": 0,
+            "invalid": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      }
+    },
+    {
+      "category": "insufficient",
+      "counts": {
+        "planned": 6,
+        "completed": 6,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 6,
+        "semanticPending": 6,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 6,
+            "notObserved": 0,
+            "invalid": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 6,
+            "notObserved": 0,
+            "invalid": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 6,
+            "notObserved": 0,
+            "invalid": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": 0.5257747946428813,
+            "evaluated": 6,
+            "notApplicable": 0,
+            "notObserved": 0,
+            "invalid": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      }
+    },
+    {
+      "category": "summary",
+      "counts": {
+        "planned": 18,
+        "completed": 18,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 18,
+        "semanticPending": 18,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "notObserved": 18,
+            "invalid": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "notObserved": 18,
+            "invalid": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "notObserved": 18,
+            "invalid": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "notObserved": 18,
+            "invalid": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      }
+    }
+  ],
+  "allArms": {
+    "category": "all",
+    "split": "all",
+    "arm": "all",
+    "phase": "all",
+    "mode": "synthetic",
+    "counts": {
+      "planned": 106,
+      "completed": 106,
+      "failed": 0,
+      "notRun": 0,
+      "scored": 106,
+      "semanticPending": 106,
+      "providerError": 0,
+      "budgetStopped": 0,
+      "evaluationInvalid": 0,
+      "outcomeUnknown": 0,
+      "semanticPass": 0,
+      "semanticFail": 0
+    },
+    "retrieval": {
+      "memory": {
+        "recallAt5": {
+          "mean": 1,
+          "evaluated": 38,
+          "notApplicable": 6,
+          "invalid": 0,
+          "notObserved": 62,
+          "sourceNumerator": 38,
+          "sourceDenominator": 38
+        },
+        "ndcgAt10": {
+          "mean": 1,
+          "evaluated": 38,
+          "notApplicable": 6,
+          "invalid": 0,
+          "notObserved": 62,
+          "sourceNumerator": 0,
+          "sourceDenominator": 0
+        }
+      },
+      "archive": {
+        "recallAt5": {
+          "mean": 0.6428571428571429,
+          "evaluated": 28,
+          "notApplicable": 8,
+          "invalid": 0,
+          "notObserved": 70,
+          "sourceNumerator": 18,
+          "sourceDenominator": 28
+        },
+        "ndcgAt10": {
+          "mean": 0.4914045173380406,
+          "evaluated": 34,
+          "notApplicable": 2,
+          "invalid": 0,
+          "notObserved": 70,
+          "sourceNumerator": 0,
+          "sourceDenominator": 0
+        }
+      }
+    },
+    "failures": {
+      "citation": 12,
+      "retrieval": 10
+    },
+    "evidence": {
+      "facts": 214,
+      "retrieved": 82,
+      "searchRaw": 82,
+      "historyRaw": 63,
+      "mixedRaw": 0,
+      "summaryLineage": 69,
+      "summarySupported": 0,
+      "notSupplied": 0,
+      "requirementSatisfied": 145
+    },
+    "citation": {
+      "pass": 0,
+      "fail": 12,
+      "pending": 0,
+      "notApplicable": 94,
+      "observedAliases": 0,
+      "validAliases": 0,
+      "supportedAliases": 0,
+      "contradictedAliases": 0,
+      "omittedAliases": 0,
+      "pendingAliases": 0,
+      "missingOriginalFacts": 0,
+      "missingQuotedFacts": 12,
+      "citedEvidenceFacts": 0
+    },
+    "summary": {
+      "pass": 0,
+      "fail": 0,
+      "pending": 23,
+      "notApplicable": 83,
+      "generated": 9,
+      "reused": 7,
+      "rejected": 0,
+      "notGenerated": 83,
+      "invalidatedReplanned": 7,
+      "eligibleFacts": 69,
+      "supportedFacts": 0,
+      "contradictedFacts": 0,
+      "omittedFacts": 0,
+      "pendingFacts": 69
+    },
+    "costs": {
+      "confirmedJPY": 0,
+      "uncertainTrials": 0,
+      "unknownCostTrials": 0,
+      "billed": "UNRECONCILED"
+    },
+    "latency": {
+      "measured": 106,
+      "p50Ms": 439.18203300000005,
+      "p95Ms": 1427.7022559999896,
+      "interpretation": "この機器・入力分布・並行度での標本分位点。対象機器の保証値ではない。"
+    }
+  },
+  "rows": [
+    {
+      "category": "memory",
+      "split": "dev",
+      "arm": "baseline",
+      "phase": "S1",
+      "mode": "synthetic",
+      "counts": {
+        "planned": 1,
+        "completed": 1,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 1,
+        "semanticPending": 1,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": 1,
+            "evaluated": 1,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 1,
+            "sourceDenominator": 1
+          },
+          "ndcgAt10": {
+            "mean": 1,
+            "evaluated": 1,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 1,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 1,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      },
+      "failures": {},
+      "evidence": {
+        "facts": 1,
+        "retrieved": 1,
+        "searchRaw": 1,
+        "historyRaw": 0,
+        "mixedRaw": 0,
+        "summaryLineage": 0,
+        "summarySupported": 0,
+        "notSupplied": 0,
+        "requirementSatisfied": 1
+      },
+      "citation": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 1,
+        "observedAliases": 0,
+        "validAliases": 0,
+        "supportedAliases": 0,
+        "contradictedAliases": 0,
+        "omittedAliases": 0,
+        "pendingAliases": 0,
+        "missingOriginalFacts": 0,
+        "missingQuotedFacts": 0,
+        "citedEvidenceFacts": 0
+      },
+      "summary": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 1,
+        "generated": 0,
+        "reused": 0,
+        "rejected": 0,
+        "notGenerated": 1,
+        "invalidatedReplanned": 0,
+        "eligibleFacts": 0,
+        "supportedFacts": 0,
+        "contradictedFacts": 0,
+        "omittedFacts": 0,
+        "pendingFacts": 0
+      },
+      "costs": {
+        "confirmedJPY": 0,
+        "uncertainTrials": 0,
+        "unknownCostTrials": 0,
+        "billed": "UNRECONCILED"
+      },
+      "latency": {
+        "measured": 1,
+        "p50Ms": 558.6188870000001,
+        "p95Ms": 558.6188870000001,
+        "interpretation": "少数標本の記述統計。安定したp95や対象機器の性能を保証しない。"
+      }
+    },
+    {
+      "category": "memory",
+      "split": "dev",
+      "arm": "baseline",
+      "phase": "S2",
+      "mode": "synthetic",
+      "counts": {
+        "planned": 7,
+        "completed": 7,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 7,
+        "semanticPending": 7,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": 1,
+            "evaluated": 7,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 7,
+            "sourceDenominator": 7
+          },
+          "ndcgAt10": {
+            "mean": 1,
+            "evaluated": 7,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 7,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 7,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      },
+      "failures": {},
+      "evidence": {
+        "facts": 7,
+        "retrieved": 7,
+        "searchRaw": 7,
+        "historyRaw": 0,
+        "mixedRaw": 0,
+        "summaryLineage": 0,
+        "summarySupported": 0,
+        "notSupplied": 0,
+        "requirementSatisfied": 7
+      },
+      "citation": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 7,
+        "observedAliases": 0,
+        "validAliases": 0,
+        "supportedAliases": 0,
+        "contradictedAliases": 0,
+        "omittedAliases": 0,
+        "pendingAliases": 0,
+        "missingOriginalFacts": 0,
+        "missingQuotedFacts": 0,
+        "citedEvidenceFacts": 0
+      },
+      "summary": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 7,
+        "generated": 0,
+        "reused": 0,
+        "rejected": 0,
+        "notGenerated": 7,
+        "invalidatedReplanned": 0,
+        "eligibleFacts": 0,
+        "supportedFacts": 0,
+        "contradictedFacts": 0,
+        "omittedFacts": 0,
+        "pendingFacts": 0
+      },
+      "costs": {
+        "confirmedJPY": 0,
+        "uncertainTrials": 0,
+        "unknownCostTrials": 0,
+        "billed": "UNRECONCILED"
+      },
+      "latency": {
+        "measured": 7,
+        "p50Ms": 477.04628499999944,
+        "p95Ms": 603.5658710000007,
+        "interpretation": "少数標本の記述統計。安定したp95や対象機器の性能を保証しない。"
+      }
+    },
+    {
+      "category": "archive",
+      "split": "dev",
+      "arm": "baseline",
+      "phase": "S2",
+      "mode": "synthetic",
+      "counts": {
+        "planned": 8,
+        "completed": 8,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 8,
+        "semanticPending": 8,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 8,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 8,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": 1,
+            "evaluated": 8,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 8,
+            "sourceDenominator": 8
+          },
+          "ndcgAt10": {
+            "mean": 0.58688267143572,
+            "evaluated": 8,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      },
+      "failures": {
+        "citation": 8
+      },
+      "evidence": {
+        "facts": 16,
+        "retrieved": 16,
+        "searchRaw": 16,
+        "historyRaw": 0,
+        "mixedRaw": 0,
+        "summaryLineage": 0,
+        "summarySupported": 0,
+        "notSupplied": 0,
+        "requirementSatisfied": 16
+      },
+      "citation": {
+        "pass": 0,
+        "fail": 8,
+        "pending": 0,
+        "notApplicable": 0,
+        "observedAliases": 0,
+        "validAliases": 0,
+        "supportedAliases": 0,
+        "contradictedAliases": 0,
+        "omittedAliases": 0,
+        "pendingAliases": 0,
+        "missingOriginalFacts": 0,
+        "missingQuotedFacts": 8,
+        "citedEvidenceFacts": 0
+      },
+      "summary": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 8,
+        "generated": 0,
+        "reused": 0,
+        "rejected": 0,
+        "notGenerated": 8,
+        "invalidatedReplanned": 0,
+        "eligibleFacts": 0,
+        "supportedFacts": 0,
+        "contradictedFacts": 0,
+        "omittedFacts": 0,
+        "pendingFacts": 0
+      },
+      "costs": {
+        "confirmedJPY": 0,
+        "uncertainTrials": 0,
+        "unknownCostTrials": 0,
+        "billed": "UNRECONCILED"
+      },
+      "latency": {
+        "measured": 8,
+        "p50Ms": 534.1100770000012,
+        "p95Ms": 737.4149739999993,
+        "interpretation": "少数標本の記述統計。安定したp95や対象機器の性能を保証しない。"
+      }
+    },
+    {
+      "category": "date",
+      "split": "dev",
+      "arm": "baseline",
+      "phase": "S2",
+      "mode": "synthetic",
+      "counts": {
+        "planned": 4,
+        "completed": 4,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 4,
+        "semanticPending": 4,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 4,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 4,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": 1,
+            "evaluated": 3,
+            "notApplicable": 1,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 3,
+            "sourceDenominator": 3
+          },
+          "ndcgAt10": {
+            "mean": 1,
+            "evaluated": 3,
+            "notApplicable": 1,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      },
+      "failures": {},
+      "evidence": {
+        "facts": 6,
+        "retrieved": 6,
+        "searchRaw": 6,
+        "historyRaw": 0,
+        "mixedRaw": 0,
+        "summaryLineage": 0,
+        "summarySupported": 0,
+        "notSupplied": 0,
+        "requirementSatisfied": 6
+      },
+      "citation": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 4,
+        "observedAliases": 0,
+        "validAliases": 0,
+        "supportedAliases": 0,
+        "contradictedAliases": 0,
+        "omittedAliases": 0,
+        "pendingAliases": 0,
+        "missingOriginalFacts": 0,
+        "missingQuotedFacts": 0,
+        "citedEvidenceFacts": 0
+      },
+      "summary": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 4,
+        "generated": 0,
+        "reused": 0,
+        "rejected": 0,
+        "notGenerated": 4,
+        "invalidatedReplanned": 0,
+        "eligibleFacts": 0,
+        "supportedFacts": 0,
+        "contradictedFacts": 0,
+        "omittedFacts": 0,
+        "pendingFacts": 0
+      },
+      "costs": {
+        "confirmedJPY": 0,
+        "uncertainTrials": 0,
+        "unknownCostTrials": 0,
+        "billed": "UNRECONCILED"
+      },
+      "latency": {
+        "measured": 4,
+        "p50Ms": 409.56379500000185,
+        "p95Ms": 469.68347599999834,
+        "interpretation": "少数標本の記述統計。安定したp95や対象機器の性能を保証しない。"
+      }
+    },
+    {
+      "category": "correction",
+      "split": "dev",
+      "arm": "baseline",
+      "phase": "S2",
+      "mode": "synthetic",
+      "counts": {
+        "planned": 4,
+        "completed": 4,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 4,
+        "semanticPending": 4,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": 1,
+            "evaluated": 4,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 4,
+            "sourceDenominator": 4
+          },
+          "ndcgAt10": {
+            "mean": 1,
+            "evaluated": 4,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": 0,
+            "evaluated": 4,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 4
+          },
+          "ndcgAt10": {
+            "mean": 0.14672066785893,
+            "evaluated": 4,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      },
+      "failures": {
+        "retrieval": 4
+      },
+      "evidence": {
+        "facts": 8,
+        "retrieved": 8,
+        "searchRaw": 8,
+        "historyRaw": 0,
+        "mixedRaw": 0,
+        "summaryLineage": 0,
+        "summarySupported": 0,
+        "notSupplied": 0,
+        "requirementSatisfied": 8
+      },
+      "citation": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 4,
+        "observedAliases": 0,
+        "validAliases": 0,
+        "supportedAliases": 0,
+        "contradictedAliases": 0,
+        "omittedAliases": 0,
+        "pendingAliases": 0,
+        "missingOriginalFacts": 0,
+        "missingQuotedFacts": 0,
+        "citedEvidenceFacts": 0
+      },
+      "summary": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 4,
+        "generated": 0,
+        "reused": 0,
+        "rejected": 0,
+        "notGenerated": 4,
+        "invalidatedReplanned": 0,
+        "eligibleFacts": 0,
+        "supportedFacts": 0,
+        "contradictedFacts": 0,
+        "omittedFacts": 0,
+        "pendingFacts": 0
+      },
+      "costs": {
+        "confirmedJPY": 0,
+        "uncertainTrials": 0,
+        "unknownCostTrials": 0,
+        "billed": "UNRECONCILED"
+      },
+      "latency": {
+        "measured": 4,
+        "p50Ms": 757.5846549999987,
+        "p95Ms": 830.0622100000037,
+        "interpretation": "少数標本の記述統計。安定したp95や対象機器の性能を保証しない。"
+      }
+    },
+    {
+      "category": "insufficient",
+      "split": "dev",
+      "arm": "baseline",
+      "phase": "S2",
+      "mode": "synthetic",
+      "counts": {
+        "planned": 4,
+        "completed": 4,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 4,
+        "semanticPending": 4,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 4,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 4,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 4,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": 0.47319731517859315,
+            "evaluated": 4,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      },
+      "failures": {},
+      "evidence": {
+        "facts": 0,
+        "retrieved": 0,
+        "searchRaw": 0,
+        "historyRaw": 0,
+        "mixedRaw": 0,
+        "summaryLineage": 0,
+        "summarySupported": 0,
+        "notSupplied": 0,
+        "requirementSatisfied": 0
+      },
+      "citation": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 4,
+        "observedAliases": 0,
+        "validAliases": 0,
+        "supportedAliases": 0,
+        "contradictedAliases": 0,
+        "omittedAliases": 0,
+        "pendingAliases": 0,
+        "missingOriginalFacts": 0,
+        "missingQuotedFacts": 0,
+        "citedEvidenceFacts": 0
+      },
+      "summary": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 4,
+        "generated": 0,
+        "reused": 0,
+        "rejected": 0,
+        "notGenerated": 4,
+        "invalidatedReplanned": 0,
+        "eligibleFacts": 0,
+        "supportedFacts": 0,
+        "contradictedFacts": 0,
+        "omittedFacts": 0,
+        "pendingFacts": 0
+      },
+      "costs": {
+        "confirmedJPY": 0,
+        "uncertainTrials": 0,
+        "unknownCostTrials": 0,
+        "billed": "UNRECONCILED"
+      },
+      "latency": {
+        "measured": 4,
+        "p50Ms": 763.186996000004,
+        "p95Ms": 809.3823850000044,
+        "interpretation": "少数標本の記述統計。安定したp95や対象機器の性能を保証しない。"
+      }
+    },
+    {
+      "category": "summary",
+      "split": "dev",
+      "arm": "baseline",
+      "phase": "S2",
+      "mode": "synthetic",
+      "counts": {
+        "planned": 12,
+        "completed": 12,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 12,
+        "semanticPending": 12,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 12,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 12,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 12,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 12,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      },
+      "failures": {},
+      "evidence": {
+        "facts": 36,
+        "retrieved": 0,
+        "searchRaw": 0,
+        "historyRaw": 0,
+        "mixedRaw": 0,
+        "summaryLineage": 36,
+        "summarySupported": 0,
+        "notSupplied": 0,
+        "requirementSatisfied": 0
+      },
+      "citation": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 12,
+        "observedAliases": 0,
+        "validAliases": 0,
+        "supportedAliases": 0,
+        "contradictedAliases": 0,
+        "omittedAliases": 0,
+        "pendingAliases": 0,
+        "missingOriginalFacts": 0,
+        "missingQuotedFacts": 0,
+        "citedEvidenceFacts": 0
+      },
+      "summary": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 12,
+        "notApplicable": 0,
+        "generated": 4,
+        "reused": 4,
+        "rejected": 0,
+        "notGenerated": 0,
+        "invalidatedReplanned": 4,
+        "eligibleFacts": 36,
+        "supportedFacts": 0,
+        "contradictedFacts": 0,
+        "omittedFacts": 0,
+        "pendingFacts": 36
+      },
+      "costs": {
+        "confirmedJPY": 0,
+        "uncertainTrials": 0,
+        "unknownCostTrials": 0,
+        "billed": "UNRECONCILED"
+      },
+      "latency": {
+        "measured": 12,
+        "p50Ms": 348.26985799999966,
+        "p95Ms": 399.9015100000033,
+        "interpretation": "少数標本の記述統計。安定したp95や対象機器の性能を保証しない。"
+      }
+    },
+    {
+      "category": "memory",
+      "split": "dev",
+      "arm": "memory-hybrid",
+      "phase": "S2",
+      "mode": "synthetic",
+      "counts": {
+        "planned": 8,
+        "completed": 8,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 8,
+        "semanticPending": 8,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": 1,
+            "evaluated": 8,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 8,
+            "sourceDenominator": 8
+          },
+          "ndcgAt10": {
+            "mean": 1,
+            "evaluated": 8,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 8,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 8,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      },
+      "failures": {},
+      "evidence": {
+        "facts": 8,
+        "retrieved": 8,
+        "searchRaw": 8,
+        "historyRaw": 0,
+        "mixedRaw": 0,
+        "summaryLineage": 0,
+        "summarySupported": 0,
+        "notSupplied": 0,
+        "requirementSatisfied": 8
+      },
+      "citation": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 8,
+        "observedAliases": 0,
+        "validAliases": 0,
+        "supportedAliases": 0,
+        "contradictedAliases": 0,
+        "omittedAliases": 0,
+        "pendingAliases": 0,
+        "missingOriginalFacts": 0,
+        "missingQuotedFacts": 0,
+        "citedEvidenceFacts": 0
+      },
+      "summary": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 8,
+        "generated": 0,
+        "reused": 0,
+        "rejected": 0,
+        "notGenerated": 8,
+        "invalidatedReplanned": 0,
+        "eligibleFacts": 0,
+        "supportedFacts": 0,
+        "contradictedFacts": 0,
+        "omittedFacts": 0,
+        "pendingFacts": 0
+      },
+      "costs": {
+        "confirmedJPY": 0,
+        "uncertainTrials": 0,
+        "unknownCostTrials": 0,
+        "billed": "UNRECONCILED"
+      },
+      "latency": {
+        "measured": 8,
+        "p50Ms": 1136.7821169999952,
+        "p95Ms": 1327.9943750000093,
+        "interpretation": "少数標本の記述統計。安定したp95や対象機器の性能を保証しない。"
+      }
+    },
+    {
+      "category": "correction",
+      "split": "dev",
+      "arm": "memory-hybrid",
+      "phase": "S2",
+      "mode": "synthetic",
+      "counts": {
+        "planned": 4,
+        "completed": 4,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 4,
+        "semanticPending": 4,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": 1,
+            "evaluated": 4,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 4,
+            "sourceDenominator": 4
+          },
+          "ndcgAt10": {
+            "mean": 1,
+            "evaluated": 4,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": 0,
+            "evaluated": 4,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 4
+          },
+          "ndcgAt10": {
+            "mean": 0.15573555952976667,
+            "evaluated": 4,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      },
+      "failures": {
+        "retrieval": 4
+      },
+      "evidence": {
+        "facts": 8,
+        "retrieved": 8,
+        "searchRaw": 8,
+        "historyRaw": 0,
+        "mixedRaw": 0,
+        "summaryLineage": 0,
+        "summarySupported": 0,
+        "notSupplied": 0,
+        "requirementSatisfied": 8
+      },
+      "citation": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 4,
+        "observedAliases": 0,
+        "validAliases": 0,
+        "supportedAliases": 0,
+        "contradictedAliases": 0,
+        "omittedAliases": 0,
+        "pendingAliases": 0,
+        "missingOriginalFacts": 0,
+        "missingQuotedFacts": 0,
+        "citedEvidenceFacts": 0
+      },
+      "summary": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 4,
+        "generated": 0,
+        "reused": 0,
+        "rejected": 0,
+        "notGenerated": 4,
+        "invalidatedReplanned": 0,
+        "eligibleFacts": 0,
+        "supportedFacts": 0,
+        "contradictedFacts": 0,
+        "omittedFacts": 0,
+        "pendingFacts": 0
+      },
+      "costs": {
+        "confirmedJPY": 0,
+        "uncertainTrials": 0,
+        "unknownCostTrials": 0,
+        "billed": "UNRECONCILED"
+      },
+      "latency": {
+        "measured": 4,
+        "p50Ms": 1480.5685039999953,
+        "p95Ms": 1544.8657819999935,
+        "interpretation": "少数標本の記述統計。安定したp95や対象機器の性能を保証しない。"
+      }
+    },
+    {
+      "category": "summary",
+      "split": "dev",
+      "arm": "summary-off",
+      "phase": "S2",
+      "mode": "synthetic",
+      "counts": {
+        "planned": 12,
+        "completed": 12,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 12,
+        "semanticPending": 12,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 12,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 12,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 12,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 12,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      },
+      "failures": {},
+      "evidence": {
+        "facts": 36,
+        "retrieved": 0,
+        "searchRaw": 0,
+        "historyRaw": 36,
+        "mixedRaw": 0,
+        "summaryLineage": 0,
+        "summarySupported": 0,
+        "notSupplied": 0,
+        "requirementSatisfied": 36
+      },
+      "citation": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 12,
+        "observedAliases": 0,
+        "validAliases": 0,
+        "supportedAliases": 0,
+        "contradictedAliases": 0,
+        "omittedAliases": 0,
+        "pendingAliases": 0,
+        "missingOriginalFacts": 0,
+        "missingQuotedFacts": 0,
+        "citedEvidenceFacts": 0
+      },
+      "summary": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 12,
+        "generated": 0,
+        "reused": 0,
+        "rejected": 0,
+        "notGenerated": 12,
+        "invalidatedReplanned": 0,
+        "eligibleFacts": 0,
+        "supportedFacts": 0,
+        "contradictedFacts": 0,
+        "omittedFacts": 0,
+        "pendingFacts": 0
+      },
+      "costs": {
+        "confirmedJPY": 0,
+        "uncertainTrials": 0,
+        "unknownCostTrials": 0,
+        "billed": "UNRECONCILED"
+      },
+      "latency": {
+        "measured": 12,
+        "p50Ms": 41.150311000004876,
+        "p95Ms": 64.78410099999746,
+        "interpretation": "少数標本の記述統計。安定したp95や対象機器の性能を保証しない。"
+      }
+    },
+    {
+      "category": "memory",
+      "split": "dev",
+      "arm": "decision",
+      "phase": "S2",
+      "mode": "synthetic",
+      "counts": {
+        "planned": 1,
+        "completed": 1,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 1,
+        "semanticPending": 1,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": 1,
+            "evaluated": 1,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 1,
+            "sourceDenominator": 1
+          },
+          "ndcgAt10": {
+            "mean": 1,
+            "evaluated": 1,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 1,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 1,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      },
+      "failures": {},
+      "evidence": {
+        "facts": 1,
+        "retrieved": 1,
+        "searchRaw": 1,
+        "historyRaw": 0,
+        "mixedRaw": 0,
+        "summaryLineage": 0,
+        "summarySupported": 0,
+        "notSupplied": 0,
+        "requirementSatisfied": 1
+      },
+      "citation": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 1,
+        "observedAliases": 0,
+        "validAliases": 0,
+        "supportedAliases": 0,
+        "contradictedAliases": 0,
+        "omittedAliases": 0,
+        "pendingAliases": 0,
+        "missingOriginalFacts": 0,
+        "missingQuotedFacts": 0,
+        "citedEvidenceFacts": 0
+      },
+      "summary": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 1,
+        "generated": 0,
+        "reused": 0,
+        "rejected": 0,
+        "notGenerated": 1,
+        "invalidatedReplanned": 0,
+        "eligibleFacts": 0,
+        "supportedFacts": 0,
+        "contradictedFacts": 0,
+        "omittedFacts": 0,
+        "pendingFacts": 0
+      },
+      "costs": {
+        "confirmedJPY": 0,
+        "uncertainTrials": 0,
+        "unknownCostTrials": 0,
+        "billed": "UNRECONCILED"
+      },
+      "latency": {
+        "measured": 1,
+        "p50Ms": 428.33880700000736,
+        "p95Ms": 428.33880700000736,
+        "interpretation": "少数標本の記述統計。安定したp95や対象機器の性能を保証しない。"
+      }
+    },
+    {
+      "category": "memory",
+      "split": "dev",
+      "arm": "worker",
+      "phase": "S2",
+      "mode": "synthetic",
+      "counts": {
+        "planned": 1,
+        "completed": 1,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 1,
+        "semanticPending": 1,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": 1,
+            "evaluated": 1,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 1,
+            "sourceDenominator": 1
+          },
+          "ndcgAt10": {
+            "mean": 1,
+            "evaluated": 1,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 1,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 1,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      },
+      "failures": {},
+      "evidence": {
+        "facts": 1,
+        "retrieved": 1,
+        "searchRaw": 1,
+        "historyRaw": 0,
+        "mixedRaw": 0,
+        "summaryLineage": 0,
+        "summarySupported": 0,
+        "notSupplied": 0,
+        "requirementSatisfied": 1
+      },
+      "citation": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 1,
+        "observedAliases": 0,
+        "validAliases": 0,
+        "supportedAliases": 0,
+        "contradictedAliases": 0,
+        "omittedAliases": 0,
+        "pendingAliases": 0,
+        "missingOriginalFacts": 0,
+        "missingQuotedFacts": 0,
+        "citedEvidenceFacts": 0
+      },
+      "summary": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 1,
+        "generated": 0,
+        "reused": 0,
+        "rejected": 0,
+        "notGenerated": 1,
+        "invalidatedReplanned": 0,
+        "eligibleFacts": 0,
+        "supportedFacts": 0,
+        "contradictedFacts": 0,
+        "omittedFacts": 0,
+        "pendingFacts": 0
+      },
+      "costs": {
+        "confirmedJPY": 0,
+        "uncertainTrials": 0,
+        "unknownCostTrials": 0,
+        "billed": "UNRECONCILED"
+      },
+      "latency": {
+        "measured": 1,
+        "p50Ms": 463.12820900000224,
+        "p95Ms": 463.12820900000224,
+        "interpretation": "少数標本の記述統計。安定したp95や対象機器の性能を保証しない。"
+      }
+    },
+    {
+      "category": "summary",
+      "split": "dev",
+      "arm": "decision",
+      "phase": "S2",
+      "mode": "synthetic",
+      "counts": {
+        "planned": 1,
+        "completed": 1,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 1,
+        "semanticPending": 1,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 1,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 1,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 1,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 1,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      },
+      "failures": {},
+      "evidence": {
+        "facts": 3,
+        "retrieved": 0,
+        "searchRaw": 0,
+        "historyRaw": 0,
+        "mixedRaw": 0,
+        "summaryLineage": 3,
+        "summarySupported": 0,
+        "notSupplied": 0,
+        "requirementSatisfied": 0
+      },
+      "citation": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 1,
+        "observedAliases": 0,
+        "validAliases": 0,
+        "supportedAliases": 0,
+        "contradictedAliases": 0,
+        "omittedAliases": 0,
+        "pendingAliases": 0,
+        "missingOriginalFacts": 0,
+        "missingQuotedFacts": 0,
+        "citedEvidenceFacts": 0
+      },
+      "summary": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 1,
+        "notApplicable": 0,
+        "generated": 1,
+        "reused": 0,
+        "rejected": 0,
+        "notGenerated": 0,
+        "invalidatedReplanned": 0,
+        "eligibleFacts": 3,
+        "supportedFacts": 0,
+        "contradictedFacts": 0,
+        "omittedFacts": 0,
+        "pendingFacts": 3
+      },
+      "costs": {
+        "confirmedJPY": 0,
+        "uncertainTrials": 0,
+        "unknownCostTrials": 0,
+        "billed": "UNRECONCILED"
+      },
+      "latency": {
+        "measured": 1,
+        "p50Ms": 467.358745000005,
+        "p95Ms": 467.358745000005,
+        "interpretation": "少数標本の記述統計。安定したp95や対象機器の性能を保証しない。"
+      }
+    },
+    {
+      "category": "summary",
+      "split": "dev",
+      "arm": "worker",
+      "phase": "S2",
+      "mode": "synthetic",
+      "counts": {
+        "planned": 1,
+        "completed": 1,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 1,
+        "semanticPending": 1,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 1,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 1,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 1,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 1,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      },
+      "failures": {},
+      "evidence": {
+        "facts": 3,
+        "retrieved": 0,
+        "searchRaw": 0,
+        "historyRaw": 0,
+        "mixedRaw": 0,
+        "summaryLineage": 3,
+        "summarySupported": 0,
+        "notSupplied": 0,
+        "requirementSatisfied": 0
+      },
+      "citation": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 1,
+        "observedAliases": 0,
+        "validAliases": 0,
+        "supportedAliases": 0,
+        "contradictedAliases": 0,
+        "omittedAliases": 0,
+        "pendingAliases": 0,
+        "missingOriginalFacts": 0,
+        "missingQuotedFacts": 0,
+        "citedEvidenceFacts": 0
+      },
+      "summary": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 1,
+        "notApplicable": 0,
+        "generated": 1,
+        "reused": 0,
+        "rejected": 0,
+        "notGenerated": 0,
+        "invalidatedReplanned": 0,
+        "eligibleFacts": 3,
+        "supportedFacts": 0,
+        "contradictedFacts": 0,
+        "omittedFacts": 0,
+        "pendingFacts": 3
+      },
+      "costs": {
+        "confirmedJPY": 0,
+        "uncertainTrials": 0,
+        "unknownCostTrials": 0,
+        "billed": "UNRECONCILED"
+      },
+      "latency": {
+        "measured": 1,
+        "p50Ms": 472.61837700000615,
+        "p95Ms": 472.61837700000615,
+        "interpretation": "少数標本の記述統計。安定したp95や対象機器の性能を保証しない。"
+      }
+    },
+    {
+      "category": "summary",
+      "split": "dev",
+      "arm": "continuation-auto",
+      "phase": "S2",
+      "mode": "synthetic",
+      "counts": {
+        "planned": 3,
+        "completed": 3,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 3,
+        "semanticPending": 3,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 3,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 3,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 3,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 3,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      },
+      "failures": {},
+      "evidence": {
+        "facts": 9,
+        "retrieved": 0,
+        "searchRaw": 0,
+        "historyRaw": 0,
+        "mixedRaw": 0,
+        "summaryLineage": 9,
+        "summarySupported": 0,
+        "notSupplied": 0,
+        "requirementSatisfied": 0
+      },
+      "citation": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 3,
+        "observedAliases": 0,
+        "validAliases": 0,
+        "supportedAliases": 0,
+        "contradictedAliases": 0,
+        "omittedAliases": 0,
+        "pendingAliases": 0,
+        "missingOriginalFacts": 0,
+        "missingQuotedFacts": 0,
+        "citedEvidenceFacts": 0
+      },
+      "summary": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 3,
+        "notApplicable": 0,
+        "generated": 1,
+        "reused": 1,
+        "rejected": 0,
+        "notGenerated": 0,
+        "invalidatedReplanned": 1,
+        "eligibleFacts": 9,
+        "supportedFacts": 0,
+        "contradictedFacts": 0,
+        "omittedFacts": 0,
+        "pendingFacts": 9
+      },
+      "costs": {
+        "confirmedJPY": 0,
+        "uncertainTrials": 0,
+        "unknownCostTrials": 0,
+        "billed": "UNRECONCILED"
+      },
+      "latency": {
+        "measured": 3,
+        "p50Ms": 338.0028569999995,
+        "p95Ms": 476.292432000002,
+        "interpretation": "少数標本の記述統計。安定したp95や対象機器の性能を保証しない。"
+      }
+    },
+    {
+      "category": "summary",
+      "split": "dev",
+      "arm": "continuation-off",
+      "phase": "S2",
+      "mode": "synthetic",
+      "counts": {
+        "planned": 3,
+        "completed": 3,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 3,
+        "semanticPending": 3,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 3,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 3,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 3,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 3,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      },
+      "failures": {},
+      "evidence": {
+        "facts": 9,
+        "retrieved": 0,
+        "searchRaw": 0,
+        "historyRaw": 9,
+        "mixedRaw": 0,
+        "summaryLineage": 0,
+        "summarySupported": 0,
+        "notSupplied": 0,
+        "requirementSatisfied": 9
+      },
+      "citation": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 3,
+        "observedAliases": 0,
+        "validAliases": 0,
+        "supportedAliases": 0,
+        "contradictedAliases": 0,
+        "omittedAliases": 0,
+        "pendingAliases": 0,
+        "missingOriginalFacts": 0,
+        "missingQuotedFacts": 0,
+        "citedEvidenceFacts": 0
+      },
+      "summary": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 3,
+        "generated": 0,
+        "reused": 0,
+        "rejected": 0,
+        "notGenerated": 3,
+        "invalidatedReplanned": 0,
+        "eligibleFacts": 0,
+        "supportedFacts": 0,
+        "contradictedFacts": 0,
+        "omittedFacts": 0,
+        "pendingFacts": 0
+      },
+      "costs": {
+        "confirmedJPY": 0,
+        "uncertainTrials": 0,
+        "unknownCostTrials": 0,
+        "billed": "UNRECONCILED"
+      },
+      "latency": {
+        "measured": 3,
+        "p50Ms": 47.553607000008924,
+        "p95Ms": 64.6312340000004,
+        "interpretation": "少数標本の記述統計。安定したp95や対象機器の性能を保証しない。"
+      }
+    },
+    {
+      "category": "memory",
+      "split": "heldout",
+      "arm": "baseline",
+      "phase": "S4",
+      "mode": "synthetic",
+      "counts": {
+        "planned": 4,
+        "completed": 4,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 4,
+        "semanticPending": 4,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": 1,
+            "evaluated": 4,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 4,
+            "sourceDenominator": 4
+          },
+          "ndcgAt10": {
+            "mean": 1,
+            "evaluated": 4,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 4,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 4,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      },
+      "failures": {},
+      "evidence": {
+        "facts": 4,
+        "retrieved": 4,
+        "searchRaw": 4,
+        "historyRaw": 0,
+        "mixedRaw": 0,
+        "summaryLineage": 0,
+        "summarySupported": 0,
+        "notSupplied": 0,
+        "requirementSatisfied": 4
+      },
+      "citation": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 4,
+        "observedAliases": 0,
+        "validAliases": 0,
+        "supportedAliases": 0,
+        "contradictedAliases": 0,
+        "omittedAliases": 0,
+        "pendingAliases": 0,
+        "missingOriginalFacts": 0,
+        "missingQuotedFacts": 0,
+        "citedEvidenceFacts": 0
+      },
+      "summary": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 4,
+        "generated": 0,
+        "reused": 0,
+        "rejected": 0,
+        "notGenerated": 4,
+        "invalidatedReplanned": 0,
+        "eligibleFacts": 0,
+        "supportedFacts": 0,
+        "contradictedFacts": 0,
+        "omittedFacts": 0,
+        "pendingFacts": 0
+      },
+      "costs": {
+        "confirmedJPY": 0,
+        "uncertainTrials": 0,
+        "unknownCostTrials": 0,
+        "billed": "UNRECONCILED"
+      },
+      "latency": {
+        "measured": 4,
+        "p50Ms": 472.37914499999897,
+        "p95Ms": 541.8766869999963,
+        "interpretation": "少数標本の記述統計。安定したp95や対象機器の性能を保証しない。"
+      }
+    },
+    {
+      "category": "archive",
+      "split": "heldout",
+      "arm": "baseline",
+      "phase": "S4",
+      "mode": "synthetic",
+      "counts": {
+        "planned": 4,
+        "completed": 4,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 4,
+        "semanticPending": 4,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 4,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 4,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": 1,
+            "evaluated": 4,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 4,
+            "sourceDenominator": 4
+          },
+          "ndcgAt10": {
+            "mean": 0.58688267143572,
+            "evaluated": 4,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      },
+      "failures": {
+        "citation": 4
+      },
+      "evidence": {
+        "facts": 8,
+        "retrieved": 8,
+        "searchRaw": 8,
+        "historyRaw": 0,
+        "mixedRaw": 0,
+        "summaryLineage": 0,
+        "summarySupported": 0,
+        "notSupplied": 0,
+        "requirementSatisfied": 8
+      },
+      "citation": {
+        "pass": 0,
+        "fail": 4,
+        "pending": 0,
+        "notApplicable": 0,
+        "observedAliases": 0,
+        "validAliases": 0,
+        "supportedAliases": 0,
+        "contradictedAliases": 0,
+        "omittedAliases": 0,
+        "pendingAliases": 0,
+        "missingOriginalFacts": 0,
+        "missingQuotedFacts": 4,
+        "citedEvidenceFacts": 0
+      },
+      "summary": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 4,
+        "generated": 0,
+        "reused": 0,
+        "rejected": 0,
+        "notGenerated": 4,
+        "invalidatedReplanned": 0,
+        "eligibleFacts": 0,
+        "supportedFacts": 0,
+        "contradictedFacts": 0,
+        "omittedFacts": 0,
+        "pendingFacts": 0
+      },
+      "costs": {
+        "confirmedJPY": 0,
+        "uncertainTrials": 0,
+        "unknownCostTrials": 0,
+        "billed": "UNRECONCILED"
+      },
+      "latency": {
+        "measured": 4,
+        "p50Ms": 416.27379599999404,
+        "p95Ms": 439.2321190000075,
+        "interpretation": "少数標本の記述統計。安定したp95や対象機器の性能を保証しない。"
+      }
+    },
+    {
+      "category": "date",
+      "split": "heldout",
+      "arm": "baseline",
+      "phase": "S4",
+      "mode": "synthetic",
+      "counts": {
+        "planned": 2,
+        "completed": 2,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 2,
+        "semanticPending": 2,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 2,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 2,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": 1,
+            "evaluated": 1,
+            "notApplicable": 1,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 1,
+            "sourceDenominator": 1
+          },
+          "ndcgAt10": {
+            "mean": 1,
+            "evaluated": 1,
+            "notApplicable": 1,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      },
+      "failures": {},
+      "evidence": {
+        "facts": 2,
+        "retrieved": 2,
+        "searchRaw": 2,
+        "historyRaw": 0,
+        "mixedRaw": 0,
+        "summaryLineage": 0,
+        "summarySupported": 0,
+        "notSupplied": 0,
+        "requirementSatisfied": 2
+      },
+      "citation": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 2,
+        "observedAliases": 0,
+        "validAliases": 0,
+        "supportedAliases": 0,
+        "contradictedAliases": 0,
+        "omittedAliases": 0,
+        "pendingAliases": 0,
+        "missingOriginalFacts": 0,
+        "missingQuotedFacts": 0,
+        "citedEvidenceFacts": 0
+      },
+      "summary": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 2,
+        "generated": 0,
+        "reused": 0,
+        "rejected": 0,
+        "notGenerated": 2,
+        "invalidatedReplanned": 0,
+        "eligibleFacts": 0,
+        "supportedFacts": 0,
+        "contradictedFacts": 0,
+        "omittedFacts": 0,
+        "pendingFacts": 0
+      },
+      "costs": {
+        "confirmedJPY": 0,
+        "uncertainTrials": 0,
+        "unknownCostTrials": 0,
+        "billed": "UNRECONCILED"
+      },
+      "latency": {
+        "measured": 2,
+        "p50Ms": 431.3132770000084,
+        "p95Ms": 447.38169299998845,
+        "interpretation": "少数標本の記述統計。安定したp95や対象機器の性能を保証しない。"
+      }
+    },
+    {
+      "category": "correction",
+      "split": "heldout",
+      "arm": "baseline",
+      "phase": "S4",
+      "mode": "synthetic",
+      "counts": {
+        "planned": 2,
+        "completed": 2,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 2,
+        "semanticPending": 2,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": 1,
+            "evaluated": 2,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 2,
+            "sourceDenominator": 2
+          },
+          "ndcgAt10": {
+            "mean": 1,
+            "evaluated": 2,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": 0.5,
+            "evaluated": 2,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 1,
+            "sourceDenominator": 2
+          },
+          "ndcgAt10": {
+            "mean": 0.33471820209169967,
+            "evaluated": 2,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      },
+      "failures": {
+        "retrieval": 1
+      },
+      "evidence": {
+        "facts": 4,
+        "retrieved": 4,
+        "searchRaw": 4,
+        "historyRaw": 0,
+        "mixedRaw": 0,
+        "summaryLineage": 0,
+        "summarySupported": 0,
+        "notSupplied": 0,
+        "requirementSatisfied": 4
+      },
+      "citation": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 2,
+        "observedAliases": 0,
+        "validAliases": 0,
+        "supportedAliases": 0,
+        "contradictedAliases": 0,
+        "omittedAliases": 0,
+        "pendingAliases": 0,
+        "missingOriginalFacts": 0,
+        "missingQuotedFacts": 0,
+        "citedEvidenceFacts": 0
+      },
+      "summary": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 2,
+        "generated": 0,
+        "reused": 0,
+        "rejected": 0,
+        "notGenerated": 2,
+        "invalidatedReplanned": 0,
+        "eligibleFacts": 0,
+        "supportedFacts": 0,
+        "contradictedFacts": 0,
+        "omittedFacts": 0,
+        "pendingFacts": 0
+      },
+      "costs": {
+        "confirmedJPY": 0,
+        "uncertainTrials": 0,
+        "unknownCostTrials": 0,
+        "billed": "UNRECONCILED"
+      },
+      "latency": {
+        "measured": 2,
+        "p50Ms": 750.590354999993,
+        "p95Ms": 815.9047350000037,
+        "interpretation": "少数標本の記述統計。安定したp95や対象機器の性能を保証しない。"
+      }
+    },
+    {
+      "category": "insufficient",
+      "split": "heldout",
+      "arm": "baseline",
+      "phase": "S4",
+      "mode": "synthetic",
+      "counts": {
+        "planned": 2,
+        "completed": 2,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 2,
+        "semanticPending": 2,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 2,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 2,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 2,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": 0.6309297535714575,
+            "evaluated": 2,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      },
+      "failures": {},
+      "evidence": {
+        "facts": 0,
+        "retrieved": 0,
+        "searchRaw": 0,
+        "historyRaw": 0,
+        "mixedRaw": 0,
+        "summaryLineage": 0,
+        "summarySupported": 0,
+        "notSupplied": 0,
+        "requirementSatisfied": 0
+      },
+      "citation": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 2,
+        "observedAliases": 0,
+        "validAliases": 0,
+        "supportedAliases": 0,
+        "contradictedAliases": 0,
+        "omittedAliases": 0,
+        "pendingAliases": 0,
+        "missingOriginalFacts": 0,
+        "missingQuotedFacts": 0,
+        "citedEvidenceFacts": 0
+      },
+      "summary": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 2,
+        "generated": 0,
+        "reused": 0,
+        "rejected": 0,
+        "notGenerated": 2,
+        "invalidatedReplanned": 0,
+        "eligibleFacts": 0,
+        "supportedFacts": 0,
+        "contradictedFacts": 0,
+        "omittedFacts": 0,
+        "pendingFacts": 0
+      },
+      "costs": {
+        "confirmedJPY": 0,
+        "uncertainTrials": 0,
+        "unknownCostTrials": 0,
+        "billed": "UNRECONCILED"
+      },
+      "latency": {
+        "measured": 2,
+        "p50Ms": 742.0631560000038,
+        "p95Ms": 760.1164419999986,
+        "interpretation": "少数標本の記述統計。安定したp95や対象機器の性能を保証しない。"
+      }
+    },
+    {
+      "category": "summary",
+      "split": "heldout",
+      "arm": "baseline",
+      "phase": "S4",
+      "mode": "synthetic",
+      "counts": {
+        "planned": 6,
+        "completed": 6,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 6,
+        "semanticPending": 6,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 6,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 6,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 6,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 6,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      },
+      "failures": {},
+      "evidence": {
+        "facts": 18,
+        "retrieved": 0,
+        "searchRaw": 0,
+        "historyRaw": 0,
+        "mixedRaw": 0,
+        "summaryLineage": 18,
+        "summarySupported": 0,
+        "notSupplied": 0,
+        "requirementSatisfied": 0
+      },
+      "citation": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 6,
+        "observedAliases": 0,
+        "validAliases": 0,
+        "supportedAliases": 0,
+        "contradictedAliases": 0,
+        "omittedAliases": 0,
+        "pendingAliases": 0,
+        "missingOriginalFacts": 0,
+        "missingQuotedFacts": 0,
+        "citedEvidenceFacts": 0
+      },
+      "summary": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 6,
+        "notApplicable": 0,
+        "generated": 2,
+        "reused": 2,
+        "rejected": 0,
+        "notGenerated": 0,
+        "invalidatedReplanned": 2,
+        "eligibleFacts": 18,
+        "supportedFacts": 0,
+        "contradictedFacts": 0,
+        "omittedFacts": 0,
+        "pendingFacts": 18
+      },
+      "costs": {
+        "confirmedJPY": 0,
+        "uncertainTrials": 0,
+        "unknownCostTrials": 0,
+        "billed": "UNRECONCILED"
+      },
+      "latency": {
+        "measured": 6,
+        "p50Ms": 332.0450070000079,
+        "p95Ms": 396.0697849999997,
+        "interpretation": "少数標本の記述統計。安定したp95や対象機器の性能を保証しない。"
+      }
+    },
+    {
+      "category": "memory",
+      "split": "heldout",
+      "arm": "memory-hybrid",
+      "phase": "S4",
+      "mode": "synthetic",
+      "counts": {
+        "planned": 4,
+        "completed": 4,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 4,
+        "semanticPending": 4,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": 1,
+            "evaluated": 4,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 4,
+            "sourceDenominator": 4
+          },
+          "ndcgAt10": {
+            "mean": 1,
+            "evaluated": 4,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 4,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 4,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      },
+      "failures": {},
+      "evidence": {
+        "facts": 4,
+        "retrieved": 4,
+        "searchRaw": 4,
+        "historyRaw": 0,
+        "mixedRaw": 0,
+        "summaryLineage": 0,
+        "summarySupported": 0,
+        "notSupplied": 0,
+        "requirementSatisfied": 4
+      },
+      "citation": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 4,
+        "observedAliases": 0,
+        "validAliases": 0,
+        "supportedAliases": 0,
+        "contradictedAliases": 0,
+        "omittedAliases": 0,
+        "pendingAliases": 0,
+        "missingOriginalFacts": 0,
+        "missingQuotedFacts": 0,
+        "citedEvidenceFacts": 0
+      },
+      "summary": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 4,
+        "generated": 0,
+        "reused": 0,
+        "rejected": 0,
+        "notGenerated": 4,
+        "invalidatedReplanned": 0,
+        "eligibleFacts": 0,
+        "supportedFacts": 0,
+        "contradictedFacts": 0,
+        "omittedFacts": 0,
+        "pendingFacts": 0
+      },
+      "costs": {
+        "confirmedJPY": 0,
+        "uncertainTrials": 0,
+        "unknownCostTrials": 0,
+        "billed": "UNRECONCILED"
+      },
+      "latency": {
+        "measured": 4,
+        "p50Ms": 1172.2829119999951,
+        "p95Ms": 1197.8470589999924,
+        "interpretation": "少数標本の記述統計。安定したp95や対象機器の性能を保証しない。"
+      }
+    },
+    {
+      "category": "correction",
+      "split": "heldout",
+      "arm": "memory-hybrid",
+      "phase": "S4",
+      "mode": "synthetic",
+      "counts": {
+        "planned": 2,
+        "completed": 2,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 2,
+        "semanticPending": 2,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": 1,
+            "evaluated": 2,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 2,
+            "sourceDenominator": 2
+          },
+          "ndcgAt10": {
+            "mean": 1,
+            "evaluated": 2,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": 0.5,
+            "evaluated": 2,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 1,
+            "sourceDenominator": 2
+          },
+          "ndcgAt10": {
+            "mean": 0.31562572533463246,
+            "evaluated": 2,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      },
+      "failures": {
+        "retrieval": 1
+      },
+      "evidence": {
+        "facts": 4,
+        "retrieved": 4,
+        "searchRaw": 4,
+        "historyRaw": 0,
+        "mixedRaw": 0,
+        "summaryLineage": 0,
+        "summarySupported": 0,
+        "notSupplied": 0,
+        "requirementSatisfied": 4
+      },
+      "citation": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 2,
+        "observedAliases": 0,
+        "validAliases": 0,
+        "supportedAliases": 0,
+        "contradictedAliases": 0,
+        "omittedAliases": 0,
+        "pendingAliases": 0,
+        "missingOriginalFacts": 0,
+        "missingQuotedFacts": 0,
+        "citedEvidenceFacts": 0
+      },
+      "summary": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 2,
+        "generated": 0,
+        "reused": 0,
+        "rejected": 0,
+        "notGenerated": 2,
+        "invalidatedReplanned": 0,
+        "eligibleFacts": 0,
+        "supportedFacts": 0,
+        "contradictedFacts": 0,
+        "omittedFacts": 0,
+        "pendingFacts": 0
+      },
+      "costs": {
+        "confirmedJPY": 0,
+        "uncertainTrials": 0,
+        "unknownCostTrials": 0,
+        "billed": "UNRECONCILED"
+      },
+      "latency": {
+        "measured": 2,
+        "p50Ms": 1518.6976710000017,
+        "p95Ms": 1569.3293999999878,
+        "interpretation": "少数標本の記述統計。安定したp95や対象機器の性能を保証しない。"
+      }
+    },
+    {
+      "category": "summary",
+      "split": "heldout",
+      "arm": "summary-off",
+      "phase": "S4",
+      "mode": "synthetic",
+      "counts": {
+        "planned": 6,
+        "completed": 6,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 6,
+        "semanticPending": 6,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 0,
+        "semanticFail": 0
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 6,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 6,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 6,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 6,
+            "sourceNumerator": 0,
+            "sourceDenominator": 0
+          }
+        }
+      },
+      "failures": {},
+      "evidence": {
+        "facts": 18,
+        "retrieved": 0,
+        "searchRaw": 0,
+        "historyRaw": 18,
+        "mixedRaw": 0,
+        "summaryLineage": 0,
+        "summarySupported": 0,
+        "notSupplied": 0,
+        "requirementSatisfied": 18
+      },
+      "citation": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 6,
+        "observedAliases": 0,
+        "validAliases": 0,
+        "supportedAliases": 0,
+        "contradictedAliases": 0,
+        "omittedAliases": 0,
+        "pendingAliases": 0,
+        "missingOriginalFacts": 0,
+        "missingQuotedFacts": 0,
+        "citedEvidenceFacts": 0
+      },
+      "summary": {
+        "pass": 0,
+        "fail": 0,
+        "pending": 0,
+        "notApplicable": 6,
+        "generated": 0,
+        "reused": 0,
+        "rejected": 0,
+        "notGenerated": 6,
+        "invalidatedReplanned": 0,
+        "eligibleFacts": 0,
+        "supportedFacts": 0,
+        "contradictedFacts": 0,
+        "omittedFacts": 0,
+        "pendingFacts": 0
+      },
+      "costs": {
+        "confirmedJPY": 0,
+        "uncertainTrials": 0,
+        "unknownCostTrials": 0,
+        "billed": "UNRECONCILED"
+      },
+      "latency": {
+        "measured": 6,
+        "p50Ms": 71.40158499998506,
+        "p95Ms": 107.10370900001726,
+        "interpretation": "少数標本の記述統計。安定したp95や対象機器の性能を保証しない。"
+      }
+    }
+  ],
+  "summaryComparisons": [
+    {
+      "scenarioId": "summary-01",
+      "kind": "fixed_prefix_checkpoints",
+      "mode": "synthetic",
+      "points": [
+        {
+          "checkpoint": "initial",
+          "n": 1,
+          "autoConfirmedJPY": 0,
+          "offConfirmedJPY": 0,
+          "deltaJPY": null,
+          "comparable": false,
+          "atOrBelowZero": null
+        },
+        {
+          "checkpoint": "reuse",
+          "n": 2,
+          "autoConfirmedJPY": 0,
+          "offConfirmedJPY": 0,
+          "deltaJPY": null,
+          "comparable": false,
+          "atOrBelowZero": null
+        },
+        {
+          "checkpoint": "corrected",
+          "n": 3,
+          "autoConfirmedJPY": 0,
+          "offConfirmedJPY": 0,
+          "deltaJPY": null,
+          "comparable": false,
+          "atOrBelowZero": null
+        }
+      ]
+    },
+    {
+      "scenarioId": "summary-01",
+      "kind": "continued_conversation",
+      "mode": "synthetic",
+      "points": [
+        {
+          "checkpoint": "initial",
+          "n": 1,
+          "autoConfirmedJPY": 0,
+          "offConfirmedJPY": 0,
+          "deltaJPY": null,
+          "comparable": false,
+          "atOrBelowZero": null
+        },
+        {
+          "checkpoint": "reuse",
+          "n": 2,
+          "autoConfirmedJPY": 0,
+          "offConfirmedJPY": 0,
+          "deltaJPY": null,
+          "comparable": false,
+          "atOrBelowZero": null
+        },
+        {
+          "checkpoint": "corrected",
+          "n": 3,
+          "autoConfirmedJPY": 0,
+          "offConfirmedJPY": 0,
+          "deltaJPY": null,
+          "comparable": false,
+          "atOrBelowZero": null
+        }
+      ]
+    },
+    {
+      "scenarioId": "summary-02",
+      "kind": "fixed_prefix_checkpoints",
+      "mode": "synthetic",
+      "points": [
+        {
+          "checkpoint": "initial",
+          "n": 1,
+          "autoConfirmedJPY": 0,
+          "offConfirmedJPY": 0,
+          "deltaJPY": null,
+          "comparable": false,
+          "atOrBelowZero": null
+        },
+        {
+          "checkpoint": "reuse",
+          "n": 2,
+          "autoConfirmedJPY": 0,
+          "offConfirmedJPY": 0,
+          "deltaJPY": null,
+          "comparable": false,
+          "atOrBelowZero": null
+        },
+        {
+          "checkpoint": "corrected",
+          "n": 3,
+          "autoConfirmedJPY": 0,
+          "offConfirmedJPY": 0,
+          "deltaJPY": null,
+          "comparable": false,
+          "atOrBelowZero": null
+        }
+      ]
+    },
+    {
+      "scenarioId": "summary-03",
+      "kind": "fixed_prefix_checkpoints",
+      "mode": "synthetic",
+      "points": [
+        {
+          "checkpoint": "initial",
+          "n": 1,
+          "autoConfirmedJPY": 0,
+          "offConfirmedJPY": 0,
+          "deltaJPY": null,
+          "comparable": false,
+          "atOrBelowZero": null
+        },
+        {
+          "checkpoint": "reuse",
+          "n": 2,
+          "autoConfirmedJPY": 0,
+          "offConfirmedJPY": 0,
+          "deltaJPY": null,
+          "comparable": false,
+          "atOrBelowZero": null
+        },
+        {
+          "checkpoint": "corrected",
+          "n": 3,
+          "autoConfirmedJPY": 0,
+          "offConfirmedJPY": 0,
+          "deltaJPY": null,
+          "comparable": false,
+          "atOrBelowZero": null
+        }
+      ]
+    },
+    {
+      "scenarioId": "summary-04",
+      "kind": "fixed_prefix_checkpoints",
+      "mode": "synthetic",
+      "points": [
+        {
+          "checkpoint": "initial",
+          "n": 1,
+          "autoConfirmedJPY": 0,
+          "offConfirmedJPY": 0,
+          "deltaJPY": null,
+          "comparable": false,
+          "atOrBelowZero": null
+        },
+        {
+          "checkpoint": "reuse",
+          "n": 2,
+          "autoConfirmedJPY": 0,
+          "offConfirmedJPY": 0,
+          "deltaJPY": null,
+          "comparable": false,
+          "atOrBelowZero": null
+        },
+        {
+          "checkpoint": "corrected",
+          "n": 3,
+          "autoConfirmedJPY": 0,
+          "offConfirmedJPY": 0,
+          "deltaJPY": null,
+          "comparable": false,
+          "atOrBelowZero": null
+        }
+      ]
+    },
+    {
+      "scenarioId": "summary-05",
+      "kind": "fixed_prefix_checkpoints",
+      "mode": "synthetic",
+      "points": [
+        {
+          "checkpoint": "initial",
+          "n": 1,
+          "autoConfirmedJPY": 0,
+          "offConfirmedJPY": 0,
+          "deltaJPY": null,
+          "comparable": false,
+          "atOrBelowZero": null
+        },
+        {
+          "checkpoint": "reuse",
+          "n": 2,
+          "autoConfirmedJPY": 0,
+          "offConfirmedJPY": 0,
+          "deltaJPY": null,
+          "comparable": false,
+          "atOrBelowZero": null
+        },
+        {
+          "checkpoint": "corrected",
+          "n": 3,
+          "autoConfirmedJPY": 0,
+          "offConfirmedJPY": 0,
+          "deltaJPY": null,
+          "comparable": false,
+          "atOrBelowZero": null
+        }
+      ]
+    },
+    {
+      "scenarioId": "summary-06",
+      "kind": "fixed_prefix_checkpoints",
+      "mode": "synthetic",
+      "points": [
+        {
+          "checkpoint": "initial",
+          "n": 1,
+          "autoConfirmedJPY": 0,
+          "offConfirmedJPY": 0,
+          "deltaJPY": null,
+          "comparable": false,
+          "atOrBelowZero": null
+        },
+        {
+          "checkpoint": "reuse",
+          "n": 2,
+          "autoConfirmedJPY": 0,
+          "offConfirmedJPY": 0,
+          "deltaJPY": null,
+          "comparable": false,
+          "atOrBelowZero": null
+        },
+        {
+          "checkpoint": "corrected",
+          "n": 3,
+          "autoConfirmedJPY": 0,
+          "offConfirmedJPY": 0,
+          "deltaJPY": null,
+          "comparable": false,
+          "atOrBelowZero": null
+        }
+      ]
+    }
+  ],
+  "phases": {
+    "S0": {
+      "phase": "S0",
+      "status": "COMPLETED",
+      "apiCalls": 0,
+      "stageConfirmedJpyMicros": 0,
+      "cumulativeConfirmedJpyMicros": 0,
+      "uncertainCalls": 0,
+      "retainedJpyMicros": 0,
+      "limitJpyMicros": 1000000000,
+      "availableJpyMicros": 1000000000,
+      "limitOrigin": "provisional_default",
+      "priceVersion": "synthetic-zero-api-cost-v1",
+      "originalCurrency": "JPY",
+      "jpyPerCurrency": "1",
+      "fxReferenceAt": "2026-12-01T00:00:00+09:00",
+      "billingActual": "UNRECONCILED",
+      "providerBalance": "UNKNOWN",
+      "stopReason": "EVALUATION_INVALID",
+      "resumeConditions": "なし"
+    },
+    "S1": {
+      "phase": "S1",
+      "status": "COMPLETED",
+      "apiCalls": 0,
+      "stageConfirmedJpyMicros": 0,
+      "cumulativeConfirmedJpyMicros": 0,
+      "uncertainCalls": 0,
+      "retainedJpyMicros": 0,
+      "limitJpyMicros": 1000000000,
+      "availableJpyMicros": 1000000000,
+      "limitOrigin": "provisional_default",
+      "priceVersion": "synthetic-zero-api-cost-v1",
+      "originalCurrency": "JPY",
+      "jpyPerCurrency": "1",
+      "fxReferenceAt": "2026-12-01T00:00:00+09:00",
+      "billingActual": "UNRECONCILED",
+      "providerBalance": "UNKNOWN",
+      "stopReason": null,
+      "resumeConditions": "なし"
+    },
+    "S2": {
+      "phase": "S2",
+      "status": "COMPLETED",
+      "apiCalls": 0,
+      "stageConfirmedJpyMicros": 0,
+      "cumulativeConfirmedJpyMicros": 0,
+      "uncertainCalls": 0,
+      "retainedJpyMicros": 0,
+      "limitJpyMicros": 1000000000,
+      "availableJpyMicros": 1000000000,
+      "limitOrigin": "provisional_default",
+      "priceVersion": "synthetic-zero-api-cost-v1",
+      "originalCurrency": "JPY",
+      "jpyPerCurrency": "1",
+      "fxReferenceAt": "2026-12-01T00:00:00+09:00",
+      "billingActual": "UNRECONCILED",
+      "providerBalance": "UNKNOWN",
+      "stopReason": null,
+      "resumeConditions": "なし"
+    },
+    "S3": {
+      "phase": "S3",
+      "status": "COMPLETED",
+      "apiCalls": 0,
+      "stageConfirmedJpyMicros": 0,
+      "cumulativeConfirmedJpyMicros": 0,
+      "uncertainCalls": 0,
+      "retainedJpyMicros": 0,
+      "limitJpyMicros": 1000000000,
+      "availableJpyMicros": 1000000000,
+      "limitOrigin": "provisional_default",
+      "priceVersion": "synthetic-zero-api-cost-v1",
+      "originalCurrency": "JPY",
+      "jpyPerCurrency": "1",
+      "fxReferenceAt": "2026-12-01T00:00:00+09:00",
+      "billingActual": "UNRECONCILED",
+      "providerBalance": "UNKNOWN",
+      "stopReason": null,
+      "resumeConditions": "設定変更なし。事前固定条件を維持。"
+    },
+    "S4": {
+      "phase": "S4",
+      "status": "COMPLETED",
+      "apiCalls": 0,
+      "stageConfirmedJpyMicros": 0,
+      "cumulativeConfirmedJpyMicros": 0,
+      "uncertainCalls": 0,
+      "retainedJpyMicros": 0,
+      "limitJpyMicros": 1000000000,
+      "availableJpyMicros": 1000000000,
+      "limitOrigin": "provisional_default",
+      "priceVersion": "synthetic-zero-api-cost-v1",
+      "originalCurrency": "JPY",
+      "jpyPerCurrency": "1",
+      "fxReferenceAt": "2026-12-01T00:00:00+09:00",
+      "billingActual": "UNRECONCILED",
+      "providerBalance": "UNKNOWN",
+      "stopReason": null,
+      "resumeConditions": "なし"
+    }
+  },
+  "rawEvidenceRoot": "/workspace/work/mem3c-evaluation/synthetic",
+  "globalBudgetManifest": "work/mem3c-global-ledger/synthetic/evaluation.json",
+  "history": [
+    {
+      "root": "work/mem3c/synthetic",
+      "status": "evaluation_invalid_before_provider",
+      "reason": "Source-tree Vault boundary; corrected plan preflight and dedicated external output root without changing product protection",
+      "apiCalls": 0
+    }
+  ],
+  "qualityCaveat": "Synthetic responses are deliberately non-semantic. All106 semantic verdicts remain REVIEW_REQUIRED. Real lexical retrieval is observable; mock dense vectors do not establish live hybrid quality. No real cost or break-even conclusion."
+}

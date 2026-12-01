@@ -1,0 +1,41 @@
+{
+  "schema": "MEM3-INDEPENDENT-ARTIFACT-AUDIT:1",
+  "recordedAt": "2026-12-01T11:32:03.459690+09:00",
+  "planHash": "b007e7b2f1eb04095938403f156141e5a9331e0443b00a4bc26c4b3af99039b7",
+  "codeCommit": "bbc96f02855b5286f480c63a180ed42a136a8299",
+  "planned": 106,
+  "artifactsChecked": 106,
+  "statuses": {
+    "COMPLETED": 106
+  },
+  "checks": {
+    "providerInputsGoldSchemaChecked": 126,
+    "searchWireRangesChecked": 110,
+    "historyWireRangesChecked": 1132,
+    "diagnosticRunParityChecked": 80,
+    "summaryWireBodiesChecked": 23,
+    "summaryFactCompressedNotRawChecked": 54,
+    "summaryCheckpointActionsChecked": 18,
+    "independentFixedInputPairsChecked": 18
+  },
+  "issues": [],
+  "externalCallsByAudit": 0,
+  "semanticQuality": "not assessed; synthetic outputs only",
+  "evidenceRoot": "/workspace/work/mem3c-evaluation/synthetic",
+  "auditScript": "work/mem3c/audit-synthetic.py",
+  "auditScriptSha256": "9b3362f6f219924ce90a0c4d64de0e837d9431c13b003015353e9ec61a015722",
+  "coverage": [
+    "All 106 saved trials completed; exact answer hashes match saved outputs.",
+    "All 18 fixed-prefix off/auto pairs share normalized selected raw-history digest, model and thinking, and use independent DB/Vault.",
+    "All 18 auto checkpoints show initial/reuse/correction Provider-call pattern 1/0/1; corrected checkpoints retain invalidated original summaries.",
+    "All 54 required facts across 18 auto checkpoints have original SourceRefs inside supplied compressed blocks; none are supplied as protected raw history.",
+    "All 80 diagnostic runs retain the accepted main-run actor, Room, turn, request, reference time and limits; holds are RELEASED and future seq cannot enter ranked results.",
+    "Actual Provider wire envelopes match 110 search excerpt ranges, 1,132 raw-history spans and 23 Summary bodies.",
+    "Gold-only poison exclusion and strict-versus-approximate date boundaries additionally pass test/mem3-eval-observation.test.ts (2 tests)."
+  ],
+  "limitations": [
+    "Structural/provenance verification only. No synthetic result is treated as model semantic quality or live provider Usage.",
+    "Provider-input schema checks supplement code review and Gold-poison regression; they do not classify semantic answers.",
+    "RawHistoryDigest normalizes generated IDs; exact wire-input digests remain in each saved artifact."
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "version": "mem3-validation-v1",
+  "measuredExecutionCommit": "bbc96f02855b5286f480c63a180ed42a136a8299",
+  "date": "2026-12-01",
+  "timeZone": "Asia/Tokyo",
+  "apiCalls": 0,
+  "checks": {
+    "typecheck": "PASS",
+    "build": "PASS",
+    "npmTest": {
+      "passed": 2614,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "durationMs": 662998.001841,
+      "note": "Started while evaluator tests were being added; all final evaluator tests additionally run below."
+    },
+    "mem3EvaluatorTests": {
+      "passed": 70,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "durationMs": 22145.851006
+    },
+    "syntheticCampaign": {
+      "planned": 106,
+      "completed": 106,
+      "failed": 0,
+      "semanticPending": 106
+    },
+    "browserIntegrationEntrypoints": 5,
+    "macpPassed": 9,
+    "notificationMacpPassed": 8,
+    "registeredSecretOccurrences": 0,
+    "diffCheck": "PASS"
+  },
+  "reaggregation": {
+    "trials": 106,
+    "fetchCalls": 0,
+    "scoreHashBefore": "7a3d27b6d9ec92e805fc79bac20faccfdc640592c710dbd6f8ddf2e59f0d464f",
+    "scoreHashAfter": "7a3d27b6d9ec92e805fc79bac20faccfdc640592c710dbd6f8ddf2e59f0d464f",
+    "identical": true
+  },
+  "evidenceIndexSha256": "6f78155f2bc7048e32eb8ac7cf37cc0a42663a9d191751e0b470e3dc78613aca",
+  "liveStatus": "user_paused",
+  "livePhysicalCalls": 0,
+  "liveConfirmedJPY": 0,
+  "liveUncertainCalls": 0,
+  "liveRetainedJPY": 0,
+  "budgetJPY": 1000,
+  "budgetSource": "provisional_default",
+  "providerBalance": "UNKNOWN",
+  "billingActual": "UNRECONCILED"
+}
