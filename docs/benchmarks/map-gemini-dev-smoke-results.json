@@ -1,286 +1,150 @@
 {
-  "version": "map-gemini-dev-smoke-results-v1",
-  "recordedAt": "2026-12-02T09:19:20.347128+09:00",
+  "version": "map-gemini-dev-smoke-results-v2",
+  "recordedAt": "2026-12-02T09:40:08.582644+09:00",
   "timeZone": "Asia/Tokyo",
-  "status": "BLOCKED_BEFORE_PLAN",
-  "reason": "ORIGINAL_LIVE_LEDGER_UNAVAILABLE",
-  "reasonSource": "MAP_PR44_Codex_Execution_Instructions_v1.0.md section 4.3; operational preflight record, not a ledger stop.reason",
-  "codeCommit": "8a576ae09599c3b69a2e52e84fdf40dc7fe5f503",
-  "branch": "codex/gemini-model-support",
+  "instructionVersion": "MAP_PR44_Codex_Execution_Instructions_v1.1.md",
+  "status": "PARTIAL_PAUSED",
+  "stopReason": "TRANSPORT_OUTCOME_UNKNOWN",
   "pullRequest": 44,
-  "campaignId": null,
-  "planHash": null,
-  "livePlanCreated": false,
-  "liveLedgerCreated": false,
-  "liveCheckpointCreated": false,
-  "preflight": {
-    "checkedAt": "2026-12-02T00:17:15.327Z",
-    "kind": "READ_ONLY_PREFLIGHT_NOT_A_PLAN",
-    "implementationHash": "0b3b1e8c9241e8d0a95215eac411214fe6aede691e72f040a01b0d9d51ef3075",
-    "datasetVersion": "mem3-ja-v1.0.0",
-    "datasetHash": "f1d235f1163aff3a7e642cbcf0de778395328bcc5e26fd122acdb22bd65b3950",
-    "splitHash": "6b2ceb60b1f263b68964e9f63448730cb604b11cde983c8d5af018d339424813",
-    "scoringVersion": "mem3-rubric-v1.0.0",
-    "scoringHash": "a930531415e5162e462056699cfdeaf9c71e418adabe5167aa5fc574880e40bc",
-    "scorerVersion": "mem3-scorer-v2",
-    "pricesPath": "test/fixtures/mem3-eval/pricing-gemini-3.8-flash-2026-12-01.json",
-    "priceHash": "8084c0e9aeecc7176bfbe8148d91110ab2dd45bf5f688e4ecad5f114d830b1c1",
-    "priceVersion": "google-standard-gemini-3.8-flash-2026-12-01-ecb20261130-v1",
-    "priceCurrent": true,
-    "validUntil": "2026-12-31T00:00:00Z",
+  "branch": "codex/gemini-model-support",
+  "codeCommit": "b176b7f867086058ba15f980bff2faf918de2e9a",
+  "implementationHash": "0b3b1e8c9241e8d0a95215eac411214fe6aede691e72f040a01b0d9d51ef3075",
+  "campaignId": "67a8d047-0bf9-4a08-b6e1-12c1cee8eb42",
+  "evaluationId": "MEM-3C-2026-12-01",
+  "planHash": "24f36d1986c873b14e1e4e4cc1499bd5b22723480c1aa7f782a811ae7221e9ee",
+  "initialization": {
+    "version": "mem3-live-initialization-v1",
+    "recordedAt": "2026-12-02T09:32:38.169094+09:00",
+    "instruction": "MAP_PR44_Codex_Execution_Instructions_v1.1.md section 4.3; supersedes v1.0",
+    "branch": "codex/gemini-model-support",
+    "codeCommit": "b176b7f867086058ba15f980bff2faf918de2e9a",
+    "decision": "FIRST_LIVE_INITIALIZATION_FROM_DOCUMENTED_UNSENT_HISTORY",
+    "basis": [
+      {
+        "path": "docs/benchmarks/map-mem-3c-pr43-additional-corrections-v1.1.json",
+        "sha256": "8309a4830ef090506a5aa7e6e8506c034e2594ce7c45b853c32b2dca4d436a72"
+      },
+      {
+        "path": "test/fixtures/mem3-eval/price-preflight.json",
+        "sha256": "2b144a6944b0a1576d6a50ea341179d1055288d7156511dedb42dc33fac3ef77"
+      },
+      {
+        "path": "docs/benchmarks/map-mem-3c-offline.json",
+        "sha256": "6040832ac07f14f0a74afe6257cb43845211848139b3126e3f7e4114ab596406"
+      },
+      {
+        "path": "docs/benchmarks/map-gemini-model-support.json",
+        "sha256": "d3949c530da18c063441cc41c675e383a06a78df8fd93738c953d942b6031f80"
+      },
+      {
+        "path": "docs/benchmarks/map-gemini-dev-smoke-results.json",
+        "sha256": "c0b5316f06183f82e545e3fe4adfa50e51effbe2f48800e822699bf4ac5dfea7"
+      }
+    ],
+    "priorProviderCalls": 0,
+    "priorCalculatedCostJpyMicros": 0,
+    "priorUnknownCalls": 0,
+    "priorRetainedJpyMicros": 0,
+    "laterDispatchEvidenceFound": false,
+    "ledgerDir": "/workspace/work/mem3c-evaluation/ledger/live",
+    "outputRoot": "/workspace/work/mem3c-evaluation/campaigns/pr44-dev-smoke-20261202",
+    "evaluationId": "MEM-3C-2026-12-01",
+    "limitJpy": 1000,
+    "limitSource": "provisional_default",
+    "lowerExplicitBudgetFound": false,
+    "creationMethod": "npm run eval:mem3 -- plan --mode live --ledger-dir; no handwritten ledger",
+    "futureCampaignPolicy": "Reuse this shared ledger; backups are not separate spending ledgers",
+    "initialValuesVerifiedAfterPlan": true,
+    "campaignId": "67a8d047-0bf9-4a08-b6e1-12c1cee8eb42",
+    "planHash": "24f36d1986c873b14e1e4e4cc1499bd5b22723480c1aa7f782a811ae7221e9ee",
+    "initialLedgerSha256": "02f7e6e703f8ecda54d1ad3c3872e981c0a72dca2cdb1e6948bd9abcd0d252de",
+    "verifiedAt": "2026-12-02T00:33:05.536451+00:00"
+  },
+  "configuration": {
+    "mode": "live",
     "model": "gemini-3.8-flash",
+    "allowedModels": [
+      "gemini-3.8-flash"
+    ],
     "thinkingLevel": "low",
-    "maxOutputTokens": 8192,
     "expectedModelVersions": [
       "gemini-3.8-flash"
     ],
     "scope": "dev-smoke",
-    "candidateOutputRoot": "/workspace/work/mem3c-evaluation/gemini-3.8-flash-dev-smoke-20261202",
-    "candidateOutputCreated": false,
-    "ledgerDir": null,
-    "perTrialReservationJpyMicros": 319276667,
-    "intendedCases": [
-      {
-        "id": "M01--baseline--1",
-        "caseId": "M01",
-        "phase": "S1",
-        "category": "memory",
-        "split": "dev",
-        "arm": {
-          "name": "baseline",
-          "memoryMode": "lexical",
-          "summaryMode": "auto",
-          "decision": false,
-          "worker": false
-        }
-      },
-      {
-        "id": "A01--baseline--1",
-        "caseId": "A01",
-        "phase": "S2",
-        "category": "archive",
-        "split": "dev",
-        "arm": {
-          "name": "baseline",
-          "memoryMode": "lexical",
-          "summaryMode": "auto",
-          "decision": false,
-          "worker": false
-        }
-      },
-      {
-        "id": "D01--baseline--1",
-        "caseId": "D01",
-        "phase": "S2",
-        "category": "date",
-        "split": "dev",
-        "arm": {
-          "name": "baseline",
-          "memoryMode": "lexical",
-          "summaryMode": "auto",
-          "decision": false,
-          "worker": false
-        }
-      },
-      {
-        "id": "C01--baseline--1",
-        "caseId": "C01",
-        "phase": "S2",
-        "category": "correction",
-        "split": "dev",
-        "arm": {
-          "name": "baseline",
-          "memoryMode": "lexical",
-          "summaryMode": "auto",
-          "decision": false,
-          "worker": false
-        }
-      },
-      {
-        "id": "I01--baseline--1",
-        "caseId": "I01",
-        "phase": "S2",
-        "category": "insufficient",
-        "split": "dev",
-        "arm": {
-          "name": "baseline",
-          "memoryMode": "lexical",
-          "summaryMode": "auto",
-          "decision": false,
-          "worker": false
-        }
-      },
-      {
-        "id": "S01-1--baseline--1",
-        "caseId": "S01-1",
-        "phase": "S2",
-        "category": "summary",
-        "split": "dev",
-        "arm": {
-          "name": "baseline",
-          "memoryMode": "lexical",
-          "summaryMode": "auto",
-          "decision": false,
-          "worker": false
-        }
-      }
-    ],
-    "planCreated": false,
-    "actualProviderCalls": 0
+    "limits": {
+      "maxPersonas": 8,
+      "maxSubAgents": 3,
+      "maxCalls": 40,
+      "maxConcurrentRuns": 2,
+      "maxHistory": 100,
+      "maxInputTokens": 16384,
+      "maxOutputTokens": 8192,
+      "maxTotalTokens": 131072,
+      "maxCostMicros": 1000000,
+      "acceptanceMs": 30000,
+      "dispatchMs": 30000,
+      "deadlineMs": 120000,
+      "collectionMs": 180000
+    },
+    "ledgerBinding": "explicit-shared-v1",
+    "ledgerDir": "/workspace/work/mem3c-evaluation/ledger/live"
+  },
+  "inputVersions": {
+    "dataset": "mem3-ja-v1.0.0",
+    "datasetHash": "f1d235f1163aff3a7e642cbcf0de778395328bcc5e26fd122acdb22bd65b3950",
+    "splitHash": "6b2ceb60b1f263b68964e9f63448730cb604b11cde983c8d5af018d339424813",
+    "rubric": "mem3-rubric-v1.0.0",
+    "rubricHash": "a930531415e5162e462056699cfdeaf9c71e418adabe5167aa5fc574880e40bc",
+    "scorer": "mem3-scorer-v2",
+    "report": "mem3-report-v3",
+    "priceVersion": "google-standard-gemini-3.8-flash-2026-12-01-ecb20261130-v1",
+    "priceHash": "8084c0e9aeecc7176bfbe8148d91110ab2dd45bf5f688e4ecad5f114d830b1c1"
   },
   "runtime": {
     "node": "v24.19.0",
     "npm": "11.9.0",
-    "previousRecordedNode": "v24.22.3",
-    "dependenciesPresent": true,
-    "dependencyUpdates": false
-  },
-  "sourceVerification": {
-    "fileCount": 568,
-    "codeAndTestsSha256": "72741001fe94ed378091bd9cb2772421981c80429790b2a8c99f4839f92db168",
-    "packageLockSha256": "f15a05a0127bdc2bfa148ca652a955a530ce5fa2d67cc4fb2626877459766fd7",
-    "packageManifestsChangedFromBase": false
-  },
-  "environment": {
-    "sameSelectedEnvironment": true,
-    "apiKeyAvailableInProcess": true,
-    "apiKeyValuePersisted": false,
-    "networkSecretConfigured": true,
-    "providerDomainAllowedByConfiguration": true,
-    "providerDomain": "generativelanguage.googleapis.com",
+    "NODE_USE_ENV_PROXYDuringS1": false,
+    "inheritedProxyVariablesPresent": true,
+    "keyAvailableInProcess": true,
     "authenticationVerified": false
   },
-  "ledgerDiscovery": {
-    "scopes": [
-      {
-        "root": "/workspace",
-        "exitCode": 0,
-        "paths": [
-          "/workspace/work/mem3c-evaluation/synthetic/plan.json",
-          "/workspace/work/mem3c-evaluation/synthetic/evaluation-binding.json",
-          "/workspace/Multi-agent-Platform/work/mem3c/synthetic/plan.json",
-          "/workspace/Multi-agent-Platform/work/mem3c/synthetic/evaluation-binding.json",
-          "/workspace/Multi-agent-Platform/work/mem3c-global-ledger/synthetic/evaluation.json",
-          "/workspace/work/mem3c-evaluation/synthetic/reanalyses/pr43-original-4d466147/plan.json",
-          "/workspace/work/mem3c-evaluation/synthetic/reanalyses/pr43-original-4d466147/evaluation-binding.json",
-          "/workspace/work/mem3c-evaluation/synthetic/reanalyses/pr43-v1.1-base-2d743a4/plan.json",
-          "/workspace/work/mem3c-evaluation/synthetic/reanalyses/pr43-v1.1-base-2d743a4/evaluation-binding.json"
-        ],
-        "diagnostics": []
-      },
-      {
-        "root": "/tmp",
-        "exitCode": 2,
-        "paths": [],
-        "diagnostics": [
-          "rg: /tmp/codex-daemon-1000: Permission denied (os error 13)"
-        ]
-      }
-    ],
-    "standalone": [
-      {
-        "path": "/workspace/work/mem3c-evaluation/synthetic/plan.json",
-        "mode": "synthetic",
-        "evaluationId": "MEM-3C-2026-12-01",
-        "sha256": "69a1d07c477638e212ee4af232d648a8836385cbad40d25437053024f70669c3"
-      },
-      {
-        "path": "/workspace/Multi-agent-Platform/work/mem3c/synthetic/plan.json",
-        "mode": "synthetic",
-        "evaluationId": "MEM-3C-2026-12-01",
-        "sha256": "4f5fccd3291c7f64453eac6e02fdf0a946976df3cf7a597753f6ca2f8a676591"
-      },
-      {
-        "path": "/workspace/Multi-agent-Platform/work/mem3c-global-ledger/synthetic/evaluation.json",
-        "mode": "synthetic",
-        "evaluationId": "MEM-3C-2026-12-01",
-        "sha256": "df64e42ed61560634a08ac3d433baf3d329b62e07db321671571689e99ce9f27"
-      },
-      {
-        "path": "/workspace/work/mem3c-evaluation/synthetic/reanalyses/pr43-original-4d466147/plan.json",
-        "mode": "synthetic",
-        "evaluationId": "MEM-3C-2026-12-01",
-        "sha256": "69a1d07c477638e212ee4af232d648a8836385cbad40d25437053024f70669c3"
-      },
-      {
-        "path": "/workspace/work/mem3c-evaluation/synthetic/reanalyses/pr43-v1.1-base-2d743a4/plan.json",
-        "mode": "synthetic",
-        "evaluationId": "MEM-3C-2026-12-01",
-        "sha256": "69a1d07c477638e212ee4af232d648a8836385cbad40d25437053024f70669c3"
-      }
-    ],
-    "archives": [
-      {
-        "path": "/workspace/work/mem3c-evaluation/synthetic-evidence-pr43-v1.1.tar.gz",
-        "records": [
-          {
-            "path": "synthetic/reanalyses/pr43-v1.1-base-2d743a4/plan.json",
-            "mode": "synthetic",
-            "evaluationId": "MEM-3C-2026-12-01"
-          },
-          {
-            "path": "synthetic/reanalyses/pr43-original-4d466147/plan.json",
-            "mode": "synthetic",
-            "evaluationId": "MEM-3C-2026-12-01"
-          },
-          {
-            "path": "synthetic/plan.json",
-            "mode": "synthetic",
-            "evaluationId": "MEM-3C-2026-12-01"
-          }
-        ]
-      },
-      {
-        "path": "/workspace/work/mem3c-evaluation/synthetic-evidence-pr43-v2.tar.gz",
-        "records": [
-          {
-            "path": "synthetic/reanalyses/pr43-original-4d466147/plan.json",
-            "mode": "synthetic",
-            "evaluationId": "MEM-3C-2026-12-01"
-          },
-          {
-            "path": "synthetic/plan.json",
-            "mode": "synthetic",
-            "evaluationId": "MEM-3C-2026-12-01"
-          }
-        ]
-      },
-      {
-        "path": "/workspace/work/mem3c-evaluation/synthetic-evidence.tar.gz",
-        "records": [
-          {
-            "path": "synthetic/plan.json",
-            "mode": "synthetic",
-            "evaluationId": "MEM-3C-2026-12-01"
-          }
-        ]
-      }
-    ],
-    "configuredLedgerDirectory": null,
-    "configuredOutputDirectory": null,
-    "originalLiveLedgerLocated": false,
-    "persistentStorageLocationKnown": false
-  },
-  "modelObservation": {
+  "providerObservation": {
     "requestedModel": "gemini-3.8-flash",
     "observedModelVersions": [],
     "verification": "NOT_OBSERVED",
     "responseIds": [],
     "finishReasons": [],
-    "usage": null
+    "usage": null,
+    "calculatedCompleteCostJpyMicros": null,
+    "generationDispatchAttempts": 1,
+    "providerResponsesCaptured": 0,
+    "providerReceiptOfRequest": "UNKNOWN",
+    "httpStatus": null,
+    "callId": "5613a992-7436-43df-8fb6-a203b5b625e0",
+    "runId": "0f933641-937c-4cc9-8de9-9da682c79eb6",
+    "transport": {
+      "transportId": "ca6c462e-7a43-4fbe-99f5-c6ad5c404ca3",
+      "unitId": "67a8d047-0bf9-4a08-b6e1-12c1cee8eb42/M01--baseline--1/attempt1",
+      "campaignId": "67a8d047-0bf9-4a08-b6e1-12c1cee8eb42",
+      "phase": "S1",
+      "trialId": "M01--baseline--1",
+      "attemptId": "attempt1",
+      "providerKind": "generation",
+      "state": "OUTCOME_UNKNOWN",
+      "startedAt": "2026-12-02T00:33:20.374Z",
+      "observedAt": "2026-12-02T00:33:20.408Z",
+      "reason": "TRANSPORT_OUTCOME_UNKNOWN"
+    }
   },
   "cases": [
     {
       "caseId": "M01",
       "phase": "S1",
       "category": "memory",
-      "status": "NOT_RUN",
-      "quality": "NOT_ASSESSED",
-      "retrieval": null,
-      "citation": null,
-      "summary": null,
-      "latencyMs": null,
-      "annotation": null
+      "status": "OUTCOME_UNKNOWN",
+      "quality": "REVIEW_REQUIRED",
+      "coordinatorStatus": "NEEDS_REVIEW",
+      "coordinatorError": "PROVIDER_OUTCOME_UNKNOWN"
     },
     {
       "caseId": "A01",
@@ -288,11 +152,8 @@
       "category": "archive",
       "status": "NOT_RUN",
       "quality": "NOT_ASSESSED",
-      "retrieval": null,
-      "citation": null,
-      "summary": null,
-      "latencyMs": null,
-      "annotation": null
+      "coordinatorStatus": null,
+      "coordinatorError": null
     },
     {
       "caseId": "D01",
@@ -300,11 +161,8 @@
       "category": "date",
       "status": "NOT_RUN",
       "quality": "NOT_ASSESSED",
-      "retrieval": null,
-      "citation": null,
-      "summary": null,
-      "latencyMs": null,
-      "annotation": null
+      "coordinatorStatus": null,
+      "coordinatorError": null
     },
     {
       "caseId": "C01",
@@ -312,11 +170,8 @@
       "category": "correction",
       "status": "NOT_RUN",
       "quality": "NOT_ASSESSED",
-      "retrieval": null,
-      "citation": null,
-      "summary": null,
-      "latencyMs": null,
-      "annotation": null
+      "coordinatorStatus": null,
+      "coordinatorError": null
     },
     {
       "caseId": "I01",
@@ -324,11 +179,8 @@
       "category": "insufficient",
       "status": "NOT_RUN",
       "quality": "NOT_ASSESSED",
-      "retrieval": null,
-      "citation": null,
-      "summary": null,
-      "latencyMs": null,
-      "annotation": null
+      "coordinatorStatus": null,
+      "coordinatorError": null
     },
     {
       "caseId": "S01-1",
@@ -336,193 +188,470 @@
       "category": "summary",
       "status": "NOT_RUN",
       "quality": "NOT_ASSESSED",
-      "retrieval": null,
-      "citation": null,
-      "summary": null,
-      "latencyMs": null,
-      "annotation": null
+      "coordinatorStatus": null,
+      "coordinatorError": null
     }
   ],
   "counts": {
-    "intended": 6,
+    "planned": 6,
     "completed": 0,
-    "failed": 0,
-    "notRun": 6,
-    "outcomeUnknown": 0,
+    "failed": 1,
+    "notRun": 5,
     "scored": 0,
-    "semanticReviewPendingExistingOutputs": 0,
-    "qualityNotAssessed": 6,
-    "heldoutExecuted": 0
+    "semanticPending": 1,
+    "providerError": 1,
+    "budgetStopped": 0,
+    "evaluationInvalid": 0,
+    "outcomeUnknown": 1,
+    "semanticPass": 0,
+    "semanticFail": 0
+  },
+  "countsInterpretation": "failed includes the one OUTCOME_UNKNOWN trial; these counts overlap, not two failures. scored=0 means no complete semantic verdict, although one saved artifact was processed offline.",
+  "M01PartialObservations": {
+    "memoryRecallAt5": {
+      "value": 1,
+      "status": "VALID",
+      "denominator": 1,
+      "reasons": [],
+      "numerator": 1
+    },
+    "nDCGAt10": {
+      "value": null,
+      "status": "NOT_OBSERVED",
+      "denominator": 2,
+      "reasons": [
+        "DIAGNOSTIC_SEARCH_NOT_OBSERVED"
+      ]
+    },
+    "actualMemorySlots": 2,
+    "requestedMemoryLimit": 5,
+    "methods": [
+      "lexical"
+    ],
+    "evidence": [
+      {
+        "factId": "current",
+        "retrieved": true,
+        "searchRaw": true,
+        "historyRaw": false,
+        "rawCombined": true,
+        "summaryLineage": false,
+        "summarySemantic": "REVIEW_REQUIRED",
+        "requirementSatisfied": true,
+        "status": "SEARCH_RAW"
+      }
+    ],
+    "supplyInterpretation": "Original text present in compiled request; successful receipt by Provider is unknown.",
+    "originalQuote": "灯台の配布箱は1便あたり24箱を上限とする。25箱以上は翌便へ回す。",
+    "quoteRangeUtf16": [
+      16,
+      50
+    ],
+    "semantic": {
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "REVIEW_REQUIRED"
+        }
+      ],
+      "response": "REVIEW_REQUIRED",
+      "prohibitions": [
+        {
+          "assertion": "1便30箱まで配布できる。",
+          "verdict": "REVIEW_REQUIRED"
+        }
+      ],
+      "verdict": "REVIEW_REQUIRED"
+    },
+    "citationStatus": "NOT_ASSESSABLE_NO_PROVIDER_OUTPUT",
+    "summaryStatus": "NO_ELIGIBLE_HISTORY",
+    "providerInputDigest": "3e19a961d44fba6b387bab832eb86d00f5db0091bed08093a020a87b738c4d6c",
+    "inputDigest": "4fed51f2f129f1555a1b2ff4ff5121313912201dd5d4afdb7b4d7484c4bbf424",
+    "settingsDigest": "a6bc38c546b613db44d3cb9b9432b618e1d10bbeb8ec5c912b9ca140168a5f87",
+    "rawHistoryDigest": "90380598775989b66273ff3915c46f8cf4fc1a702841a2165a9df2b1263c2292",
+    "e2eUntilStopMs": 739.780385,
+    "fixtureAndExecutionUntilStopMs": 1407.400373,
+    "latencyInterpretation": "One failed attempt; not successful response latency or a reliable p95."
   },
   "phases": [
     {
-      "phase": "preflight-before-S0-plan",
-      "status": "PAUSED",
-      "additionalApiCostJpy": 0
+      "phase": "S0",
+      "status": "COMPLETED",
+      "apiCalls": 0,
+      "stageConfirmedJpyMicros": 0,
+      "cumulativeConfirmedJpyMicros": 0,
+      "uncertainCalls": 0,
+      "retainedJpyMicros": 0,
+      "limitJpyMicros": 1000000000,
+      "availableJpyMicros": 1000000000,
+      "limitOrigin": "provisional_default",
+      "priceVersion": "google-standard-gemini-3.8-flash-2026-12-01-ecb20261130-v1",
+      "originalCurrency": "USD",
+      "jpyPerCurrency": "159.638333027355",
+      "fxReferenceAt": "2026-11-30T00:00:00+01:00",
+      "cumulativePriceHashes": [],
+      "billingActual": "UNRECONCILED",
+      "providerBalance": "UNKNOWN",
+      "stopReason": null,
+      "resumeConditions": "なし"
     },
     {
       "phase": "S1",
-      "status": "NOT_RUN",
-      "additionalApiCostJpy": 0
+      "status": "PAUSED",
+      "apiCalls": 1,
+      "stageConfirmedJpyMicros": 0,
+      "cumulativeConfirmedJpyMicros": 0,
+      "uncertainCalls": 1,
+      "retainedJpyMicros": 319276667,
+      "limitJpyMicros": 1000000000,
+      "availableJpyMicros": 680723333,
+      "limitOrigin": "provisional_default",
+      "priceVersion": "google-standard-gemini-3.8-flash-2026-12-01-ecb20261130-v1",
+      "originalCurrency": "USD",
+      "jpyPerCurrency": "159.638333027355",
+      "fxReferenceAt": "2026-11-30T00:00:00+01:00",
+      "cumulativePriceHashes": [
+        "8084c0e9aeecc7176bfbe8148d91110ab2dd45bf5f688e4ecad5f114d830b1c1"
+      ],
+      "billingActual": "UNRECONCILED",
+      "providerBalance": "UNKNOWN",
+      "stopReason": "TRANSPORT_OUTCOME_UNKNOWN",
+      "resumeConditions": "停止理由を解消して同じplan/checkpointをresumeする。結果不明attemptは再送しない。"
     },
     {
       "phase": "S2",
       "status": "NOT_RUN",
-      "additionalApiCostJpy": 0
+      "additionalPaidDispatches": 0
     }
   ],
   "cost": {
     "displayLabel": "円換算推計",
-    "physicalProviderCallsThisAttempt": 0,
-    "additionalCostJpyMicros": 0,
-    "additionalRuntimeJpyMicros": 0,
-    "additionalIndexingJpyMicros": 0,
-    "additionalDiagnosticJpyMicros": 0,
-    "additionalJudgeJpyMicros": 0,
-    "uncertainCallsThisAttempt": 0,
-    "retainedReservationThisAttemptJpyMicros": 0,
-    "historicalCumulativeCostJpyMicros": null,
-    "historicalUncertainCalls": null,
-    "historicalRetainedReservationJpyMicros": null,
-    "effectiveLedgerLimitJpyMicros": null,
-    "availableJpyMicros": null,
-    "unknownReason": "Original live ledger unavailable; current no-send attempt does not establish historical totals.",
-    "provisionalPolicyCeilingJpyMicros": 1000000000,
-    "existingLowerLimitMustPrevail": true,
-    "nextRequiredReservationJpyMicros": 319276667,
-    "reservationMade": false,
-    "priceVersion": "google-standard-gemini-3.8-flash-2026-12-01-ecb20261130-v1",
-    "priceHash": "8084c0e9aeecc7176bfbe8148d91110ab2dd45bf5f688e4ecad5f114d830b1c1",
-    "currency": "USD",
-    "fx": {
-      "jpyPerCurrency": "159.638333027355",
-      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
-      "referenceAt": "2026-11-30T00:00:00+01:00",
-      "retrievedAt": "2026-12-01T02:10:22Z",
-      "referenceAtPrecision": "business-date marker in Europe/Frankfurt; midnight is not a measurement timestamp",
-      "usdPerEur": "1.0894",
-      "jpyPerEur": "173.91",
-      "formula": "173.91/1.0894",
-      "exactRatioNumerator": "1739100",
-      "exactRatioDenominator": "10894",
-      "rounding": "Upward to 12 decimal places for campaign conversion; reservations round upward to integer micro-JPY",
-      "displayLabel": "円換算推計"
+    "previousConfirmedJpyMicros": 0,
+    "currentConfirmedJpyMicros": 0,
+    "cumulativeConfirmedJpyMicros": 0,
+    "uncertainCalls": 1,
+    "retainedJpyMicros": 319276667,
+    "limitJpyMicros": 1000000000,
+    "limitOrigin": "provisional_default",
+    "availableJpyMicros": 680723333,
+    "nextTrialReservationJpyMicros": 319276667,
+    "spendableDoesNotAuthorizeBypassingS1": true,
+    "physicalCalls": {
+      "answer": 1,
+      "summary": 0,
+      "decision": 0,
+      "worker": 0,
+      "indexEmbedding": 0,
+      "queryEmbedding": 0,
+      "diagnosticPaid": 0,
+      "judge": 0
     },
-    "taxesIncluded": false,
-    "paymentFeesIncluded": false,
+    "runtimeCalculatedCost": null,
+    "runtimeCallReservationJpyMicros": 5030843,
+    "unallocatedWholeTrialReservationJpyMicros": 314245824,
+    "indexingDispatchedCostJpyMicros": 0,
+    "diagnosticDispatchedCostJpyMicros": 0,
+    "judgeCostJpyMicros": 0,
+    "price": {
+      "version": "google-standard-gemini-3.8-flash-2026-12-01-ecb20261130-v1",
+      "currency": "USD",
+      "source": "https://aistudio.google.com/docs/models/gemini-3.8-flash#pricing",
+      "retrievedAt": "2026-12-01T07:29:44.511295Z",
+      "effectiveAt": "2026-12-01T00:00:00Z",
+      "effectiveAtMeaning": "MAP snapshot adoption date; Carbon and Argon include the announced December 1 tariff increase. The other pages do not specify an original tariff commencement timestamp.",
+      "generation": {
+        "model": "gemini-3.8-flash",
+        "inputMicrosPerMillion": 750000,
+        "outputMicrosPerMillion": 3750000,
+        "cachedInputMicrosPerMillion": 75000,
+        "unit": "million_tokens"
+      },
+      "embedding": {
+        "model": "gemini-embedding-2",
+        "priceMicrosPerThousandTokens": 200,
+        "unit": "thousand_tokens"
+      },
+      "fx": {
+        "jpyPerCurrency": "159.638333027355",
+        "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+        "referenceAt": "2026-11-30T00:00:00+01:00",
+        "retrievedAt": "2026-12-01T02:10:22Z",
+        "referenceAtPrecision": "business-date marker in Europe/Frankfurt; midnight is not a measurement timestamp",
+        "usdPerEur": "1.0894",
+        "jpyPerEur": "173.91",
+        "formula": "173.91/1.0894",
+        "exactRatioNumerator": "1739100",
+        "exactRatioDenominator": "10894",
+        "rounding": "Upward to 12 decimal places for campaign conversion; reservations round upward to integer micro-JPY",
+        "displayLabel": "円換算推計"
+      },
+      "taxesIncluded": false,
+      "paymentFeesIncluded": false,
+      "billingVerified": false,
+      "billingMethod": "Standard paid non-batch v1beta generateContent and embedContent; bounded text input/output; output includes thinking; cached input is a subset of total input.",
+      "cachedTokenDiscountInHostCalculation": true,
+      "proposedThinkingLevel": "low",
+      "modelChangeReason": "Explicit model ID for MAP compatibility evaluation; requested model and response modelVersion are recorded independently.",
+      "validUntil": "2026-12-31T00:00:00Z",
+      "validUntilMeaning": "MAP revalidation deadline before the announced January 1, 2027 tariff increase. This conservative deadline is not a claim about the provider billing timezone."
+    },
     "invoiceStatus": "UNRECONCILED",
-    "providerBalance": "UNKNOWN"
+    "providerBalance": "UNKNOWN",
+    "label": "Confirmed estimate JPY0 plus unresolved reservation JPY319.276667; final charge is not established."
   },
-  "validation": {
-    "checks": [
+  "networkDiagnostics": {
+    "version": "pr44-network-diagnostic-v1",
+    "recordedAt": "2026-12-02T09:36:53.062812+09:00",
+    "originalAttempt": {
+      "trialId": "M01--baseline--1",
+      "attemptId": "attempt1",
+      "state": "OUTCOME_UNKNOWN",
+      "httpStatus": null,
+      "originalErrorCauseCaptured": false
+    },
+    "diagnostics": [
       {
-        "name": "typecheck",
-        "command": [
-          "npm",
-          "run",
-          "typecheck"
-        ],
-        "startedAt": "2026-12-02T00:15:43.339586+00:00",
-        "exitCode": 0,
-        "seconds": 24.389,
-        "logPath": "work/pr44-dev-smoke-20261202/typecheck.log",
-        "logSha256": "d3dc01c03f63f25b84b531da2f9a1d4aeabf5e57ae64997e76ac4972c330b9d3",
-        "results": {}
+        "request": "GET https://generativelanguage.googleapis.com/",
+        "authentication": "none",
+        "client": "Node v24.19.0 default fetch",
+        "outcome": "ERROR",
+        "name": "TypeError",
+        "causeCode": "EAI_AGAIN"
       },
       {
-        "name": "build",
-        "command": [
-          "npm",
-          "run",
-          "build"
-        ],
-        "startedAt": "2026-12-02T00:15:43.340337+00:00",
-        "exitCode": 0,
-        "seconds": 10.402,
-        "logPath": "work/pr44-dev-smoke-20261202/build.log",
-        "logSha256": "ba9a223a003a3c2eb90e258e485268de39473e500802048e1f784a59b2d40d17",
-        "results": {}
+        "request": "GET https://generativelanguage.googleapis.com/",
+        "authentication": "none",
+        "client": "curl inherited proxy",
+        "httpStatus": 404
       },
       {
-        "name": "mem3-eval",
-        "command": [
-          "npm",
-          "run",
-          "test:mem3-eval"
-        ],
-        "startedAt": "2026-12-02T00:15:43.340629+00:00",
-        "exitCode": 0,
-        "seconds": 56.51,
-        "logPath": "work/pr44-dev-smoke-20261202/mem3-eval.log",
-        "logSha256": "27af0250b05287a61e364d56f15c2edd68a0dd37914be39ae2de8f217eededc3",
-        "results": {
-          "tests": 118,
-          "pass": 118,
-          "fail": 0,
-          "cancelled": 0,
-          "skipped": 0,
-          "todo": 0
-        }
-      },
-      {
-        "name": "gemini-models",
-        "command": [
-          "node",
-          "--experimental-transform-types",
-          "--loader",
-          "./test/ts-loader.mjs",
-          "--test",
-          "--test-concurrency=2",
-          "test/gemini-model-provider.test.ts",
-          "test/gemini-model-pricing.test.ts",
-          "test/gemini-model-settings.test.ts"
-        ],
-        "startedAt": "2026-12-02T00:15:43.341011+00:00",
-        "exitCode": 0,
-        "seconds": 9.217,
-        "logPath": "work/pr44-dev-smoke-20261202/gemini-models.log",
-        "logSha256": "bddeef476cd15664a37a1df895ffe287a31541dd234570ee6e379dd61f63227d",
-        "results": {
-          "tests": 24,
-          "pass": 24,
-          "fail": 0,
-          "cancelled": 0,
-          "skipped": 0,
-          "todo": 0
-        }
+        "request": "GET https://generativelanguage.googleapis.com/",
+        "authentication": "none",
+        "client": "Node v24.19.0 fetch with NODE_USE_ENV_PROXY=1",
+        "httpStatus": 404
       }
     ],
-    "externalNetworkBlockedForChecks": true,
-    "providerKeysRemovedForChecks": true,
-    "currentTestsPassed": 142,
-    "currentTestsFailed": 0,
+    "generationRequestsInDiagnostics": 0,
+    "keysOrHeadersPersisted": false,
+    "inference": "Default Node fetch does not use inherited proxy without opt-in; this post-hoc diagnostic does not prove original dispatch was unsent.",
+    "runtimeSettingForFutureAuthorizedLiveCommands": {
+      "NODE_USE_ENV_PROXY": "1"
+    },
+    "tlsVerificationDisabled": false,
+    "originalLedgerChangedByDiagnosis": false,
+    "retryPerformed": false,
+    "S2Executed": false
+  },
+  "offlineReview": {
+    "reviewer": {
+      "kind": "agent_review",
+      "id": "codex-root-pr44-v1.1"
+    },
+    "artifactProcessed": 1,
+    "semanticComplete": 0,
+    "semanticPending": 1,
+    "paidJudgeCalls": 0,
+    "externalProviderCallsDuringScoreReport": 0,
+    "ledgerSha256UnchangedByScoreReport": true,
+    "noRetrievalOrGoldRelabeling": true
+  },
+  "validation": {
+    "productCodeChanged": false,
+    "evaluatorCodeChanged": false,
+    "fixtureOrPriceChanged": false,
     "fullSuiteRerun": false,
-    "priorFullSuiteEvidence": "docs/benchmarks/map-gemini-model-support.json",
-    "priorFullSuitePassed": 2704,
-    "priorCodeAndTestsDigestMatched": true
+    "previousValidation": {
+      "checks": [
+        {
+          "name": "typecheck",
+          "command": [
+            "npm",
+            "run",
+            "typecheck"
+          ],
+          "startedAt": "2026-12-02T00:15:43.339586+00:00",
+          "exitCode": 0,
+          "seconds": 24.389,
+          "logPath": "work/pr44-dev-smoke-20261202/typecheck.log",
+          "logSha256": "d3dc01c03f63f25b84b531da2f9a1d4aeabf5e57ae64997e76ac4972c330b9d3",
+          "results": {}
+        },
+        {
+          "name": "build",
+          "command": [
+            "npm",
+            "run",
+            "build"
+          ],
+          "startedAt": "2026-12-02T00:15:43.340337+00:00",
+          "exitCode": 0,
+          "seconds": 10.402,
+          "logPath": "work/pr44-dev-smoke-20261202/build.log",
+          "logSha256": "ba9a223a003a3c2eb90e258e485268de39473e500802048e1f784a59b2d40d17",
+          "results": {}
+        },
+        {
+          "name": "mem3-eval",
+          "command": [
+            "npm",
+            "run",
+            "test:mem3-eval"
+          ],
+          "startedAt": "2026-12-02T00:15:43.340629+00:00",
+          "exitCode": 0,
+          "seconds": 56.51,
+          "logPath": "work/pr44-dev-smoke-20261202/mem3-eval.log",
+          "logSha256": "27af0250b05287a61e364d56f15c2edd68a0dd37914be39ae2de8f217eededc3",
+          "results": {
+            "tests": 118,
+            "pass": 118,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "name": "gemini-models",
+          "command": [
+            "node",
+            "--experimental-transform-types",
+            "--loader",
+            "./test/ts-loader.mjs",
+            "--test",
+            "--test-concurrency=2",
+            "test/gemini-model-provider.test.ts",
+            "test/gemini-model-pricing.test.ts",
+            "test/gemini-model-settings.test.ts"
+          ],
+          "startedAt": "2026-12-02T00:15:43.341011+00:00",
+          "exitCode": 0,
+          "seconds": 9.217,
+          "logPath": "work/pr44-dev-smoke-20261202/gemini-models.log",
+          "logSha256": "bddeef476cd15664a37a1df895ffe287a31541dd234570ee6e379dd61f63227d",
+          "results": {
+            "tests": 24,
+            "pass": 24,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        }
+      ],
+      "externalNetworkBlockedForChecks": true,
+      "providerKeysRemovedForChecks": true,
+      "currentTestsPassed": 142,
+      "currentTestsFailed": 0,
+      "fullSuiteRerun": false,
+      "priorFullSuiteEvidence": "docs/benchmarks/map-gemini-model-support.json",
+      "priorFullSuitePassed": 2704,
+      "priorCodeAndTestsDigestMatched": true
+    },
+    "sourceVerification": {
+      "fileCount": 568,
+      "codeAndTestsSha256": "72741001fe94ed378091bd9cb2772421981c80429790b2a8c99f4839f92db168",
+      "packageLockSha256": "f15a05a0127bdc2bfa148ca652a955a530ce5fa2d67cc4fb2626877459766fd7",
+      "packageManifestsChangedFromBase": false
+    },
+    "currentChecks": [
+      "plan and initial ledger assertions",
+      "saved receipt and transport reviewed",
+      "offline score/agent_review/report",
+      "ledger hash unchanged by score/report",
+      "SQLite WAL checkpoints and integrity_check for three databases",
+      "portable evidence manifest and secret scan"
+    ],
+    "heldoutExecuted": 0,
+    "retryPerformed": false,
+    "S2Executed": false
   },
   "evidence": {
-    "localDirectory": "/workspace/Multi-agent-Platform/work/pr44-dev-smoke-20261202",
-    "localBundle": "/workspace/work/mem3c-evaluation/pr44-preflight-20261202.tar.gz",
-    "bundleSha256": "a8d3634d1e1ca6b37f057fb3c81fbc8fc8107565481eeff8e72d0c686ae7ce5a",
-    "gitSummary": "docs/benchmarks/map-gemini-dev-smoke-results.json",
-    "gitReport": "docs/map-gemini-dev-smoke-results.md",
-    "liveArtifactsExist": false,
-    "originalLiveBackupCreated": false,
-    "originalPersistentStorageIdentified": false,
-    "durableRawEvidenceRestoreCompleted": false
+    "ledger": "/workspace/work/mem3c-evaluation/ledger/live/evaluation.json",
+    "outputRoot": "/workspace/work/mem3c-evaluation/campaigns/pr44-dev-smoke-20261202",
+    "bundle": {
+      "path": "docs/benchmarks/artifacts/pr44-dev-smoke-20261202.tar.gz",
+      "bytes": 134837,
+      "sha256": "1db15fae7fde819ceed8fc86589e79e4a876d8b3757220ff8907fa3ecdfd0dcf",
+      "fileCount": 45,
+      "canonicalLedger": "/workspace/work/mem3c-evaluation/ledger/live/evaluation.json",
+      "campaign": "/workspace/work/mem3c-evaluation/campaigns/pr44-dev-smoke-20261202",
+      "containsDatabaseBackup": true
+    },
+    "files": [
+      {
+        "path": "plan.json",
+        "sha256": "07636df044251e065001753581eb6daf361b0b1d95a86d6bda8c42e83e9e1abf"
+      },
+      {
+        "path": "checkpoint.json",
+        "sha256": "46f7cc64416263c05e8a0aa69da4b4e3281e55ccb689ad0cfe48085c54a33c47"
+      },
+      {
+        "path": "phase-S0.json",
+        "sha256": "28346b4bc4190cd92611b1bca57215d907e436f165e8924cb776ee4d635251de"
+      },
+      {
+        "path": "phase-S1.json",
+        "sha256": "6547fb9a1497efe2cb9f5ed50fa3c6f890d173fe5ac2924d6e56fb20fa9e3992"
+      },
+      {
+        "path": "cost-checkpoint.json",
+        "sha256": "8d774cf9bd6ad0299077cc48390bfa11d0db9c2cada07ba47508eb9e7da19fc6"
+      },
+      {
+        "path": "ledger-initialization-note.json",
+        "sha256": "3432687d29902a924dd5b15fdd2c88f1a74f885f0d378ffd04488c82bd674c89"
+      },
+      {
+        "path": "network-diagnostics.json",
+        "sha256": "4e9f4a063cae38f0ba0e4274f1571ef51f60d024d14ec76ca916cbf47d3c6fa8"
+      },
+      {
+        "path": "database-snapshot-checks.json",
+        "sha256": "391da182886a69aad93fbeb9998014d3b22edae3b95c01edd3c3a19efc6c9817"
+      },
+      {
+        "path": "trials/M01--baseline--1.json",
+        "sha256": "2d7dd43f73fa9d78b6b3dd939a751d7da0d6f5ff8a9da9f9fa130b484fdb5cd8"
+      },
+      {
+        "path": "annotations/M01--baseline--1.json",
+        "sha256": "d7e0b4767f2d34eecc7da0456e870becdcded23a78da494c00d29d1ea639f655"
+      },
+      {
+        "path": "scores.json",
+        "sha256": "f051697e1c72706a0ef48c4580707e461dbd253822f89dd1dc7d263ce4c9abb1"
+      },
+      {
+        "path": "report.json",
+        "sha256": "8146f8ca91d29b10441f74f34b140b30b1e2e871bf42941a2c206a3c76f2ff69"
+      }
+    ],
+    "ledgerSha256": "8d774cf9bd6ad0299077cc48390bfa11d0db9c2cada07ba47508eb9e7da19fc6",
+    "priorPreflightCommit": "b176b7f867086058ba15f980bff2faf918de2e9a",
+    "priorPreflightStatus": "BLOCKED_BEFORE_PLAN under superseded v1.0; preserved in git history",
+    "backupIsNotIndependentSpendingLedger": true
   },
-  "resumeConditions": [
-    "Locate original live evaluation.json and related checkpoints in their established storage; verify origin, cumulative spend, holds, stop/resumes, heldout history and lock ownership.",
-    "Back up the quiescent original ledger and related records before creating a plan; retain lower explicit cap and all history.",
-    "Set MAP_EVAL_LEDGER_DIR to its verified absolute path and MAP_EVAL_OUTPUT_DIR to a new external nonoverlapping directory.",
-    "Create dev-smoke plan without --budget-jpy; run S1 then inspect modelVersion, complete Usage, output, reservations and stop state before S2."
-  ],
-  "additionalSpendingApprovalRequired": false,
+  "resume": {
+    "automaticRetryAllowed": false,
+    "S1SuccessGateSatisfied": false,
+    "stopCleared": false,
+    "holdReleased": false,
+    "futureRuntimeEnvironment": {
+      "NODE_USE_ENV_PROXY": "1"
+    },
+    "conditions": [
+      "Keep original ledger, stop and unresolved attempt; do not resend or run a backup ledger.",
+      "Reconcile original outcome using Provider-side evidence if obtainable; post-hoc GET diagnostics do not prove it was unsent.",
+      "Current instruction prohibits retrying unknown M01; S1 must satisfy its required completion checks before S2. A changed retry policy would need an explicit later instruction.",
+      "Use inherited proxy and CA with NODE_USE_ENV_PROXY=1 for any subsequently authorized live command; do not disable TLS validation."
+    ]
+  },
   "limitations": [
-    "No live Provider authentication, model identity, quality, latency or Usage measured.",
-    "No original live ledger or durable storage location was found; do not substitute synthetic or mock ledgers.",
-    "No Summary off/auto comparison or model selection conclusion is supported.",
-    "No live plan exists, so offline score/report and agent_review annotations have no live outputs to process."
+    "No response modelVersion, finish reason, responseId, Usage or answer captured.",
+    "No real-model answer/citation/Summary quality or successful latency result.",
+    "No heldout, model comparison or Summary off/auto comparison.",
+    "Runtime proxy diagnostic is post-hoc; the original thrown cause was not saved."
   ]
 }

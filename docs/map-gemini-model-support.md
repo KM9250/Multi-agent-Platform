@@ -6,7 +6,7 @@
 
 Gemini 3.8 Flashと、一般のGemini Developer APIで公開されているGemini 4のHydrogen／Neon／Carbon／Argonを追加した。対象は既存のGenerateContentによる、上限付きのPersona回答・Decision・固定Worker・Memory・Rolling Summaryである。モデル選択UI、設定保存、Context manifest、Provider、モデル別料金、MEM-3C評価器を同じ能力定義へ接続した。
 
-新しい実装はmock transportで検証する。PR作成時点では `GEMINI_API_KEY` と元の共有実測台帳を参照できず、実Provider送信は未実施だった。12月2日の実行準備ではキーのプロセス内参照を確認したが、元live台帳は見つからず、指示書4.3に従ってplan作成前に停止した。[実測開始前の確認結果](map-gemini-dev-smoke-results.md)を参照。今回追加のAPI費用は0円で、過去からの累積・保持予約・残予算は元live台帳未確認のため不明。実際の応答モデル版・レイテンシ・品質・請求額は未測定であり、既存106件のsynthetic結果を実モデルの成績へ読み替えない。
+新しい実装はmock transportで検証した。12月2日は指示書v1.1に従って未送信の証跡から初回live台帳を作成し、S1のM01を実行した。回答生成の送信1件が `TRANSPORT_OUTCOME_UNKNOWN` となり、S2へ進まず停止している。確認済み費用推計0円＋未確定予約319.276667円、利用可能予算680.723333円であり、請求実額は未確定。[実測結果と復旧用証跡](map-gemini-dev-smoke-results.md)を参照。実応答モデル版・回答品質・成功時レイテンシは未測定で、既存106件のsynthetic結果を実モデルの成績へ読み替えない。
 
 ユーザーの最新指示により、対象1モデルの設定と通常の事前確認が整えば、追加の再開承認なしで既存予算内の小規模dev実測へ進む。過去の `user_paused` は履歴として保持する。実行環境への接続不足を承認待ちに読み替えない。PRのマージは利用者が行う。
 
@@ -68,9 +68,13 @@ export MAP_MAX_OUTPUT_TOKENS=8192
 
 ## 小規模dev実測
 
-元の共有live台帳とキーを参照できる環境で実行する。最初は3.8 Flash／lowとし、devのMemory・Archive・日付・訂正・情報不足・Summary各1件、計6件へ限定する。Summaryはinitialだけを選び、heldoutは使用しない。
+共通live台帳とキーを参照できる環境で実行する。最初は3.8 Flash／lowとし、devのMemory・Archive・日付・訂正・情報不足・Summary各1件、計6件へ限定する。Summaryはinitialだけを選び、heldoutは使用しない。
 
-`MAP_EVAL_LEDGER_DIR` は既存の共有live台帳の**実際の絶対パス**、`MAP_EVAL_OUTPUT_DIR` はcheckout外の新しいcampaign保存先へ設定する。ここで新しい台帳を用意して過去の支出・保持予約を消してはいけない。
+`MAP_EVAL_LEDGER_DIR` は共通live台帳の**実際の絶対パス**、`MAP_EVAL_OUTPUT_DIR` はcheckout外かつ台帳と包含関係のないcampaign保存先へ設定する。既存台帳があれば引き継ぎ、未送信・費用0・不明0・保持予約0の証跡がある初回は、判断根拠を保存して通常のplanに初期化させる。手書きJSONやsynthetic/mock台帳の転用はしない。過去に実送信があるのに台帳がない場合は復旧が必要で、空台帳で支出・保持予約を消してはいけない。
+
+今回の初回作成は完了し、共通パスは `/workspace/work/mem3c-evaluation/ledger/live` に固定した。現在は不明attemptと停止を保持しているため、以下の一般手順を使って新planの作り直しや再送をしない。まず[今回の再開条件](map-gemini-dev-smoke-results.md#再集計と再開条件)を確認する。
+
+Cloudの既存HTTP(S) proxyをNodeのfetchで使う場合、今回のNode v24.19.0では `NODE_USE_ENV_PROXY=1` が必要だった。環境のproxy変数とCAを継承し、TLS検証を維持する。認証不要のHTTP接続確認はモデル・キーの利用成功を保証しない。
 
 ```bash
 npm run eval:mem3 -- plan \
