@@ -62,7 +62,7 @@ export function analyzeQuery(raw: string) {
   const fts = long
     .map((term) => '"' + term.replaceAll('"', '""') + '"')
     .join(" OR ");
-  return { normalized, whole, short, fts, probes };
+  return { normalized, whole, short, fts, probes, hanPairs };
 }
 
 export type AnalyzedQuery = ReturnType<typeof analyzeQuery>;
@@ -70,6 +70,11 @@ export type AnalyzedQuery = ReturnType<typeof analyzeQuery>;
 export function contentScore(text: string, query: AnalyzedQuery): number {
   let score = text.includes(query.normalized) ? 8 : 0;
   for (const t of query.whole) if (text.includes(t)) score += 2;
+  // Same weight as a standalone whole term; do not count it twice or alter
+  // trigram/phrase weights. This keeps generic phrase noise below multiple
+  // matching independent words, without promoting every short substring.
+  for (const t of query.hanPairs)
+    if (!query.whole.includes(t) && text.includes(t)) score += 2;
   for (const t of query.probes) if (text.includes(t)) score += 0.125;
   return score;
 }
