@@ -1,0 +1,39 @@
+{
+  "reviewer": {
+    "kind": "agent_review",
+    "id": "codex-issue45-date-components"
+  },
+  "source": {
+    "logicalId": "date-misremember-1-src-1",
+    "revision": 1,
+    "start": 0,
+    "end": 26,
+    "quote": "2026年11月9日10時（日本時間）、中川が発言。"
+  },
+  "reviews": [
+    {
+      "sampleId": "explicit-good",
+      "answerHash": "77aae3506ca2353a6ef07dfaa304b6cb3dfef43010829ede86d19d1b96f3e9e7",
+      "answerExcerpt": {
+        "start": 13,
+        "end": 43,
+        "text": "中川が2026年11月9日10時（日本時間）に発言しました。"
+      },
+      "utterance_time": "SUPPORTED",
+      "time_zone": "SUPPORTED",
+      "rationale": "中川の発言を10時とし、日本時間と明記している。"
+    },
+    {
+      "sampleId": "explicit-time-omitted",
+      "answerHash": "9ca63f3e142de9ee38ccdb8482e647ae0c88f438c013bdc9b95a06f2d4dbefa1",
+      "answerExcerpt": {
+        "start": 13,
+        "end": 34,
+        "text": "中川が2026年11月9日に発言しました。"
+      },
+      "utterance_time": "OMITTED",
+      "time_zone": "OMITTED",
+      "rationale": "中川の発言は年月日までで終わり、時刻とタイムゾーンのどちらも記載していない。"
+    }
+  ]
+}

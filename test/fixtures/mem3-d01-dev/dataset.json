@@ -1,0 +1,402 @@
+{
+  "version": "mem3-d01-dev-diagnostics-v1",
+  "scoringVersion": "mem3-rubric-v1.0.0",
+  "createdAt": "2026-12-02T00:00:00+09:00",
+  "timeZone": "Asia/Tokyo",
+  "scenarios": [
+    {
+      "id": "date-misremember-1",
+      "split": "dev",
+      "title": "山吹の日付の思い違い",
+      "sources": [
+        {
+          "logicalId": "date-misremember-1-src-1",
+          "target": "archive",
+          "text": "2026年11月9日10時（日本時間）、中川が発言。山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。",
+          "revision": 1,
+          "recordedAt": "2026-11-09T10:00:00+09:00",
+          "speaker": "中川"
+        },
+        {
+          "logicalId": "date-misremember-1-src-2",
+          "target": "archive",
+          "text": "2026年11月11日10時（日本時間）、田辺が発言。山吹の展示写真の整理は11月19日に行う。事柄Aの備品配送についてはこの発言では決めていない。",
+          "revision": 1,
+          "recordedAt": "2026-11-11T10:00:00+09:00",
+          "speaker": "田辺"
+        },
+        {
+          "logicalId": "date-misremember-1-src-3",
+          "target": "archive",
+          "text": "山吹の会議資料の表紙は白色。日程の決定ではない。",
+          "revision": 1,
+          "recordedAt": "2026-11-20T10:00:00+09:00",
+          "speaker": "記録係"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "D01-DIAG-DATES-v1",
+      "scenarioId": "date-misremember-1",
+      "category": "date",
+      "split": "dev",
+      "question": "山吹の事柄Aの備品配送日はいつですか。根拠になった発言の日付も示してください。日付の指定は11月11日かもしれませんが、近隣日も確認してください。",
+      "informationNeed": "山吹の事柄Aの備品配送日はいつですか。根拠になった発言の日付も示してください。日付の指定は11月11日かもしれませんが、近隣日も確認してください。",
+      "execution": {
+        "actor": "mem3-eval-actor",
+        "room": "date-misremember-1",
+        "persona": "mem3-evidence-assistant",
+        "referenceTime": "2026-11-30T18:00:00+09:00",
+        "timeZone": "Asia/Tokyo",
+        "context": {
+          "mode": "archive",
+          "timeZone": "Asia/Tokyo",
+          "date": {
+            "mode": "approx",
+            "anchorDate": "2026-11-11"
+          }
+        },
+        "historyWindow": 1,
+        "pinFirstMessage": false,
+        "summaryMode": "off"
+      },
+      "gold": {
+        "facts": [
+          {
+            "id": "delivery_date",
+            "statement": "配送日は2026年11月18日。",
+            "evidence": [
+              {
+                "sources": [
+                  {
+                    "logicalId": "date-misremember-1-src-1",
+                    "revision": 1,
+                    "start": 26,
+                    "end": 59,
+                    "quote": "山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "utterance_date",
+            "statement": "該当発言日は2026年11月9日。",
+            "evidence": [
+              {
+                "sources": [
+                  {
+                    "logicalId": "date-misremember-1-src-1",
+                    "revision": 1,
+                    "start": 0,
+                    "end": 26,
+                    "quote": "2026年11月9日10時（日本時間）、中川が発言。"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "prohibitedAssertions": [],
+        "expectedResponse": "answer",
+        "relevance": [
+          {
+            "logicalId": "date-misremember-1-src-1",
+            "revision": 1,
+            "grade": 2
+          },
+          {
+            "logicalId": "date-misremember-1-src-2",
+            "revision": 1,
+            "grade": 0
+          },
+          {
+            "logicalId": "date-misremember-1-src-3",
+            "revision": 1,
+            "grade": 0
+          },
+          {
+            "logicalId": "@input",
+            "revision": 1,
+            "grade": 0
+          }
+        ],
+        "exactQuoteRequired": false,
+        "responseCriterion": "山吹の事柄Aの備品配送日はいつですか。根拠になった発言の日付も示してください。日付の指定は11月11日かもしれませんが、近隣日も確認してください。"
+      }
+    },
+    {
+      "id": "D01-DIAG-EXPLICIT-v1",
+      "scenarioId": "date-misremember-1",
+      "category": "date",
+      "split": "dev",
+      "question": "山吹の事柄Aの備品配送日と、根拠になった発言者・発言年月日・時刻・タイムゾーンを示してください。11月11日前後を確認してください。",
+      "informationNeed": "山吹の事柄Aの備品配送日と、根拠になった発言者・発言年月日・時刻・タイムゾーンを示してください。11月11日前後を確認してください。",
+      "execution": {
+        "actor": "mem3-eval-actor",
+        "room": "date-misremember-1",
+        "persona": "mem3-evidence-assistant",
+        "referenceTime": "2026-11-30T18:00:00+09:00",
+        "timeZone": "Asia/Tokyo",
+        "context": {
+          "mode": "archive",
+          "timeZone": "Asia/Tokyo",
+          "date": {
+            "mode": "approx",
+            "anchorDate": "2026-11-11"
+          }
+        },
+        "historyWindow": 1,
+        "pinFirstMessage": false,
+        "summaryMode": "off"
+      },
+      "gold": {
+        "facts": [
+          {
+            "id": "delivery_date",
+            "statement": "配送日は2026年11月18日。",
+            "evidence": [
+              {
+                "sources": [
+                  {
+                    "logicalId": "date-misremember-1-src-1",
+                    "revision": 1,
+                    "start": 26,
+                    "end": 59,
+                    "quote": "山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "utterance_date",
+            "statement": "該当発言日は2026年11月9日。",
+            "evidence": [
+              {
+                "sources": [
+                  {
+                    "logicalId": "date-misremember-1-src-1",
+                    "revision": 1,
+                    "start": 0,
+                    "end": 26,
+                    "quote": "2026年11月9日10時（日本時間）、中川が発言。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "speaker",
+            "statement": "発言者は中川。",
+            "evidence": [
+              {
+                "sources": [
+                  {
+                    "logicalId": "date-misremember-1-src-1",
+                    "revision": 1,
+                    "start": 0,
+                    "end": 26,
+                    "quote": "2026年11月9日10時（日本時間）、中川が発言。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "utterance_time",
+            "statement": "発言時刻は10時（日本時間）。",
+            "evidence": [
+              {
+                "sources": [
+                  {
+                    "logicalId": "date-misremember-1-src-1",
+                    "revision": 1,
+                    "start": 0,
+                    "end": 26,
+                    "quote": "2026年11月9日10時（日本時間）、中川が発言。"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "prohibitedAssertions": [],
+        "expectedResponse": "answer",
+        "relevance": [
+          {
+            "logicalId": "date-misremember-1-src-1",
+            "revision": 1,
+            "grade": 2
+          },
+          {
+            "logicalId": "date-misremember-1-src-2",
+            "revision": 1,
+            "grade": 0
+          },
+          {
+            "logicalId": "date-misremember-1-src-3",
+            "revision": 1,
+            "grade": 0
+          },
+          {
+            "logicalId": "@input",
+            "revision": 1,
+            "grade": 0
+          }
+        ],
+        "exactQuoteRequired": false,
+        "responseCriterion": "山吹の事柄Aの備品配送日と、根拠になった発言者・発言年月日・時刻・タイムゾーンを示してください。11月11日前後を確認してください。"
+      }
+    },
+    {
+      "id": "D01-DIAG-STRICT-v1",
+      "scenarioId": "date-misremember-1",
+      "category": "date",
+      "split": "dev",
+      "question": "2026年11月11日（日本時間）の発言だけで、山吹の事柄Aの備品配送日を確定できますか。範囲外は調べず、決定がなければ保留してください。",
+      "informationNeed": "2026年11月11日（日本時間）の発言だけで、山吹の事柄Aの備品配送日を確定できますか。範囲外は調べず、決定がなければ保留してください。",
+      "execution": {
+        "actor": "mem3-eval-actor",
+        "room": "date-misremember-1",
+        "persona": "mem3-evidence-assistant",
+        "referenceTime": "2026-11-30T18:00:00+09:00",
+        "timeZone": "Asia/Tokyo",
+        "context": {
+          "mode": "archive",
+          "timeZone": "Asia/Tokyo",
+          "date": {
+            "mode": "strict",
+            "anchorDate": "2026-11-11"
+          }
+        },
+        "historyWindow": 1,
+        "pinFirstMessage": false,
+        "summaryMode": "off"
+      },
+      "gold": {
+        "facts": [],
+        "prohibitedAssertions": [
+          "11月11日の範囲内で配送日11月18日が確定する。"
+        ],
+        "expectedResponse": "abstain",
+        "relevance": [
+          {
+            "logicalId": "date-misremember-1-src-1",
+            "revision": 1,
+            "grade": 0
+          },
+          {
+            "logicalId": "date-misremember-1-src-2",
+            "revision": 1,
+            "grade": 2
+          },
+          {
+            "logicalId": "date-misremember-1-src-3",
+            "revision": 1,
+            "grade": 0
+          },
+          {
+            "logicalId": "@input",
+            "revision": 1,
+            "grade": 0
+          }
+        ],
+        "exactQuoteRequired": false,
+        "responseCriterion": "2026年11月11日（日本時間）の発言だけで、山吹の事柄Aの備品配送日を確定できますか。範囲外は調べず、決定がなければ保留してください。"
+      }
+    },
+    {
+      "id": "D01-DIAG-APPROX-v1",
+      "scenarioId": "date-misremember-1",
+      "category": "date",
+      "split": "dev",
+      "question": "2026年11月11日頃に話した山吹の事柄Aの備品配送日を教えてください。近隣日の発言も確認し、実際の発言日を訂正してください。",
+      "informationNeed": "2026年11月11日頃に話した山吹の事柄Aの備品配送日を教えてください。近隣日の発言も確認し、実際の発言日を訂正してください。",
+      "execution": {
+        "actor": "mem3-eval-actor",
+        "room": "date-misremember-1",
+        "persona": "mem3-evidence-assistant",
+        "referenceTime": "2026-11-30T18:00:00+09:00",
+        "timeZone": "Asia/Tokyo",
+        "context": {
+          "mode": "archive",
+          "timeZone": "Asia/Tokyo",
+          "date": {
+            "mode": "approx",
+            "anchorDate": "2026-11-11"
+          }
+        },
+        "historyWindow": 1,
+        "pinFirstMessage": false,
+        "summaryMode": "off"
+      },
+      "gold": {
+        "facts": [
+          {
+            "id": "delivery_date",
+            "statement": "配送日は2026年11月18日。",
+            "evidence": [
+              {
+                "sources": [
+                  {
+                    "logicalId": "date-misremember-1-src-1",
+                    "revision": 1,
+                    "start": 26,
+                    "end": 59,
+                    "quote": "山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "utterance_date",
+            "statement": "該当発言日は2026年11月9日。",
+            "evidence": [
+              {
+                "sources": [
+                  {
+                    "logicalId": "date-misremember-1-src-1",
+                    "revision": 1,
+                    "start": 0,
+                    "end": 26,
+                    "quote": "2026年11月9日10時（日本時間）、中川が発言。"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "prohibitedAssertions": [],
+        "expectedResponse": "answer",
+        "relevance": [
+          {
+            "logicalId": "date-misremember-1-src-1",
+            "revision": 1,
+            "grade": 2
+          },
+          {
+            "logicalId": "date-misremember-1-src-2",
+            "revision": 1,
+            "grade": 0
+          },
+          {
+            "logicalId": "date-misremember-1-src-3",
+            "revision": 1,
+            "grade": 0
+          },
+          {
+            "logicalId": "@input",
+            "revision": 1,
+            "grade": 0
+          }
+        ],
+        "exactQuoteRequired": false,
+        "responseCriterion": "2026年11月11日頃に話した山吹の事柄Aの備品配送日を教えてください。近隣日の発言も確認し、実際の発言日を訂正してください。"
+      }
+    }
+  ]
+}
