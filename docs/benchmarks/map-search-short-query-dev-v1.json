@@ -1,14 +1,14 @@
 {
   "version": "issue46-short-query-report-v1",
-  "recordedAt": "2026-12-02T05:25:10.627418+00:00",
+  "recordedAt": "2026-12-02T05:45:36.416173+00:00",
   "timeZone": "Asia/Tokyo",
   "baseCommit": "b91d3c4f57dddd9af5fbd750124c2685dc1bbd56",
-  "implementationCommit": "f142e60",
-  "diagnosticHarnessCommit": "8a2f4a3",
+  "implementationCommit": "f142e60861a36cde9976bc92b125975057075d63",
+  "diagnosticHarnessCommit": "5f1c700dd7eae78e6913b2bda59ed521d4d07036",
   "queryVersion": "trigram-bounded-han2-v1",
   "indexAnalyzerVersion": "trigram-shortpostings-id-v1",
-  "fixtureVersion": "issue46-short-query-dev-v1",
-  "fixtureHash": "1225e2ccfabb30bfbd2c90798bdd967bce384591ecaf742f361c5b7495dbdc89",
+  "fixtureVersion": "issue46-short-query-dev-v2",
+  "fixtureHash": "51aab728da7bac6e2cf520d99fb64c1799f09d138c4d307be6694c8abeaf918d",
   "lexicalHash": "b8f92bad7faa4ffa0835ab31c6504d066f60f2ee17cd3be563ea34d27b719f32",
   "paidCalls": 0,
   "providerCostJPY": 0,
@@ -17,7 +17,7 @@
     {
       "case": "C01-dev",
       "query": "菖蒲について古い会議記録とMemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
-      "inputDigest": "94fee429e529b69311db0b80c7fa474276f981e2c5fa3adae938fdbc2062bd94",
+      "inputDigest": "19d0f27b1c1da79eaaa7cd9dae4518dafd6223ededb6137f9fa1ac1a1440969a",
       "baseline": {
         "correctCandidate": false,
         "rank": null,
@@ -28,13 +28,15 @@
         "rawMatchedSources": 3,
         "candidates": 3,
         "unnecessaryCandidates": 2,
+        "sqliteEligibilityChecksPerQuery": 6,
+        "referenceEligibilityChecks": 4,
         "timing": {
-          "firstQueryMs": 9.386784000000034,
+          "firstQueryMs": 8.850324,
           "warmSamples": 30,
-          "p50Ms": 1.4332850000000121,
-          "p95Ms": 3.471934000000033,
-          "cpuUserMs": 65.082,
-          "cpuSystemMs": 2.901
+          "p50Ms": 1.7160420000000158,
+          "p95Ms": 10.77875499999999,
+          "cpuUserMs": 87.266,
+          "cpuSystemMs": 17.246
         },
         "indexBytes": 86016,
         "queryFileGrowthBytes": 0,
@@ -109,13 +111,15 @@
         "rawMatchedSources": 4,
         "candidates": 4,
         "unnecessaryCandidates": 2,
+        "sqliteEligibilityChecksPerQuery": 8,
+        "referenceEligibilityChecks": 4,
         "timing": {
-          "firstQueryMs": 6.449641999999983,
+          "firstQueryMs": 8.378324999999961,
           "warmSamples": 30,
-          "p50Ms": 1.2894019999999955,
-          "p95Ms": 1.7693859999999972,
-          "cpuUserMs": 79.269,
-          "cpuSystemMs": 18.962
+          "p50Ms": 1.5967049999999858,
+          "p95Ms": 3.3705420000000004,
+          "cpuUserMs": 67.193,
+          "cpuSystemMs": 0
         },
         "indexBytes": 86016,
         "queryFileGrowthBytes": 0,
@@ -201,7 +205,7 @@
     {
       "case": "C01-noise-dev",
       "query": "菖蒲について古い会議記録とMemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
-      "inputDigest": "a000637890b0b6a364ccfc040cb6c8aafc724355ced1b661592e8d424322b5f4",
+      "inputDigest": "9823fb4a75e6ba19c0ad5ec48cfaa83947b0797cee2c1a502b6be0ed2c6c1cb3",
       "baseline": {
         "correctCandidate": false,
         "rank": null,
@@ -212,13 +216,15 @@
         "rawMatchedSources": 73,
         "candidates": 73,
         "unnecessaryCandidates": 72,
+        "sqliteEligibilityChecksPerQuery": 146,
+        "referenceEligibilityChecks": 144,
         "timing": {
-          "firstQueryMs": 3.1466310000000135,
+          "firstQueryMs": 5.406811000000005,
           "warmSamples": 30,
-          "p50Ms": 3.5665050000000065,
-          "p95Ms": 8.417906000000016,
-          "cpuUserMs": 127.807,
-          "cpuSystemMs": 16.461
+          "p50Ms": 3.2596829999999954,
+          "p95Ms": 5.838954999999999,
+          "cpuUserMs": 120.923,
+          "cpuSystemMs": 8.003
         },
         "indexBytes": 364544,
         "queryFileGrowthBytes": 0,
@@ -360,13 +366,15 @@
         "rawMatchedSources": 144,
         "candidates": 100,
         "unnecessaryCandidates": 98,
+        "sqliteEligibilityChecksPerQuery": 245,
+        "referenceEligibilityChecks": 144,
         "timing": {
-          "firstQueryMs": 6.511267000000032,
+          "firstQueryMs": 7.497950000000003,
           "warmSamples": 30,
-          "p50Ms": 3.1882280000000947,
-          "p95Ms": 6.367156999999963,
-          "cpuUserMs": 109.254,
-          "cpuSystemMs": 13.612
+          "p50Ms": 3.6197460000000774,
+          "p95Ms": 6.2514529999999695,
+          "cpuUserMs": 139.476,
+          "cpuSystemMs": 1.127
         },
         "indexBytes": 364544,
         "queryFileGrowthBytes": 0,
@@ -522,7 +530,7 @@
     {
       "case": "name-桔梗",
       "query": "桔梗について教えてください。",
-      "inputDigest": "b6686d5dfed46d24524fe87e34d2e92ee2b045cd61249337d16062306467a40b",
+      "inputDigest": "efa0343a4857d7ea1d8e8c5f272b7d932dabeee97b9c45a6c241078d9aaccb7d",
       "baseline": {
         "correctCandidate": false,
         "rank": null,
@@ -533,12 +541,14 @@
         "rawMatchedSources": 0,
         "candidates": 0,
         "unnecessaryCandidates": 0,
+        "sqliteEligibilityChecksPerQuery": 0,
+        "referenceEligibilityChecks": 2,
         "timing": {
-          "firstQueryMs": 0.2734299999999621,
+          "firstQueryMs": 0.37372899999991205,
           "warmSamples": 30,
-          "p50Ms": 0.17279199999995853,
-          "p95Ms": 0.5997590000000628,
-          "cpuUserMs": 7.061,
+          "p50Ms": 0.13864599999999427,
+          "p95Ms": 0.23284699999999248,
+          "cpuUserMs": 5.201,
           "cpuSystemMs": 0
         },
         "indexBytes": 86016,
@@ -555,13 +565,15 @@
         "rawMatchedSources": 1,
         "candidates": 1,
         "unnecessaryCandidates": 0,
+        "sqliteEligibilityChecksPerQuery": 2,
+        "referenceEligibilityChecks": 2,
         "timing": {
-          "firstQueryMs": 0.38012099999991733,
+          "firstQueryMs": 0.49773100000004433,
           "warmSamples": 30,
-          "p50Ms": 0.22618899999997666,
-          "p95Ms": 0.290243999999916,
-          "cpuUserMs": 3.241,
-          "cpuSystemMs": 4.194
+          "p50Ms": 0.24651800000003732,
+          "p95Ms": 0.8310650000000805,
+          "cpuUserMs": 10.72,
+          "cpuSystemMs": 0
         },
         "indexBytes": 86016,
         "queryFileGrowthBytes": 0,
@@ -579,7 +591,7 @@
     {
       "case": "name-牡丹",
       "query": "牡丹について教えてください。",
-      "inputDigest": "c48ca12fcfdc704f968d0b574313b93245cad3f516dfbcecc432e7f5d1056efd",
+      "inputDigest": "d93283c487134b84343800289b6d3462b195cb9844e810d8e84450fb45922533",
       "baseline": {
         "correctCandidate": false,
         "rank": null,
@@ -590,13 +602,15 @@
         "rawMatchedSources": 0,
         "candidates": 0,
         "unnecessaryCandidates": 0,
+        "sqliteEligibilityChecksPerQuery": 0,
+        "referenceEligibilityChecks": 2,
         "timing": {
-          "firstQueryMs": 0.2772410000000036,
+          "firstQueryMs": 0.3726289999999608,
           "warmSamples": 30,
-          "p50Ms": 0.18434000000002015,
-          "p95Ms": 2.005777999999964,
-          "cpuUserMs": 10.865,
-          "cpuSystemMs": 0.31
+          "p50Ms": 0.13893799999993917,
+          "p95Ms": 0.2931029999999737,
+          "cpuUserMs": 5.946,
+          "cpuSystemMs": 0
         },
         "indexBytes": 86016,
         "queryFileGrowthBytes": 0,
@@ -612,13 +626,15 @@
         "rawMatchedSources": 1,
         "candidates": 1,
         "unnecessaryCandidates": 0,
+        "sqliteEligibilityChecksPerQuery": 2,
+        "referenceEligibilityChecks": 2,
         "timing": {
-          "firstQueryMs": 0.3478090000000975,
+          "firstQueryMs": 0.38880700000004254,
           "warmSamples": 30,
-          "p50Ms": 0.22429699999997865,
-          "p95Ms": 0.3170279999999366,
-          "cpuUserMs": 7.363,
-          "cpuSystemMs": 0
+          "p50Ms": 0.24477999999999156,
+          "p95Ms": 0.3148429999999962,
+          "cpuUserMs": 8.16,
+          "cpuSystemMs": 1.938
         },
         "indexBytes": 86016,
         "queryFileGrowthBytes": 0,
@@ -636,7 +652,7 @@
     {
       "case": "name-芙蓉",
       "query": "芙蓉について教えてください。",
-      "inputDigest": "c13de5919e2405fc080648c64a60bbad716923d80bb51dfc3f52bf65be82116d",
+      "inputDigest": "d82f39672476f5ad17310bf93c5de86f3d6dd1b61d6029f75efa1a1a51fa51a9",
       "baseline": {
         "correctCandidate": false,
         "rank": null,
@@ -647,12 +663,14 @@
         "rawMatchedSources": 0,
         "candidates": 0,
         "unnecessaryCandidates": 0,
+        "sqliteEligibilityChecksPerQuery": 0,
+        "referenceEligibilityChecks": 2,
         "timing": {
-          "firstQueryMs": 0.28398300000003474,
+          "firstQueryMs": 0.36393500000008316,
           "warmSamples": 30,
-          "p50Ms": 0.2017559999999321,
-          "p95Ms": 0.6754339999999956,
-          "cpuUserMs": 8.113,
+          "p50Ms": 0.14202500000010332,
+          "p95Ms": 0.2938609999999926,
+          "cpuUserMs": 5.837,
           "cpuSystemMs": 0
         },
         "indexBytes": 86016,
@@ -669,13 +687,15 @@
         "rawMatchedSources": 1,
         "candidates": 1,
         "unnecessaryCandidates": 0,
+        "sqliteEligibilityChecksPerQuery": 2,
+        "referenceEligibilityChecks": 2,
         "timing": {
-          "firstQueryMs": 0.38053100000001905,
+          "firstQueryMs": 0.3914960000000747,
           "warmSamples": 30,
-          "p50Ms": 0.22584899999992558,
-          "p95Ms": 0.2968980000000556,
-          "cpuUserMs": 7.435,
-          "cpuSystemMs": 0
+          "p50Ms": 0.26857699999993656,
+          "p95Ms": 1.03908899999999,
+          "cpuUserMs": 8.185,
+          "cpuSystemMs": 3.701
         },
         "indexBytes": 86016,
         "queryFileGrowthBytes": 0,
@@ -693,7 +713,7 @@
     {
       "case": "name-山茶花",
       "query": "山茶花について教えてください。",
-      "inputDigest": "52daf716b360067d1bf7c606c16e074b993565fb072b3b44d6db41018328c631",
+      "inputDigest": "14a57e8debb54f52d7d7f8e6971779d7df67cc526a2c9affd24cceab41e4865c",
       "baseline": {
         "correctCandidate": true,
         "rank": 1,
@@ -704,13 +724,15 @@
         "rawMatchedSources": 1,
         "candidates": 1,
         "unnecessaryCandidates": 0,
+        "sqliteEligibilityChecksPerQuery": 2,
+        "referenceEligibilityChecks": 2,
         "timing": {
-          "firstQueryMs": 0.5870489999999791,
+          "firstQueryMs": 0.4049049999999852,
           "warmSamples": 30,
-          "p50Ms": 0.2914739999999938,
-          "p95Ms": 0.494122999999945,
-          "cpuUserMs": 6.33,
-          "cpuSystemMs": 3.786
+          "p50Ms": 0.24714000000005854,
+          "p95Ms": 1.0276029999999992,
+          "cpuUserMs": 12.448,
+          "cpuSystemMs": 0
         },
         "indexBytes": 86016,
         "queryFileGrowthBytes": 0,
@@ -734,13 +756,15 @@
         "rawMatchedSources": 1,
         "candidates": 1,
         "unnecessaryCandidates": 0,
+        "sqliteEligibilityChecksPerQuery": 2,
+        "referenceEligibilityChecks": 2,
         "timing": {
-          "firstQueryMs": 0.421559000000002,
+          "firstQueryMs": 0.4925140000000283,
           "warmSamples": 30,
-          "p50Ms": 0.2531010000000151,
-          "p95Ms": 0.3050499999999374,
-          "cpuUserMs": 8.412,
-          "cpuSystemMs": 0
+          "p50Ms": 0.3046359999999595,
+          "p95Ms": 0.832320999999979,
+          "cpuUserMs": 12.44,
+          "cpuSystemMs": 0.097
         },
         "indexBytes": 86016,
         "queryFileGrowthBytes": 0,
@@ -769,13 +793,15 @@
         "rawMatchedSources": 1,
         "candidates": 1,
         "unnecessaryCandidates": 0,
+        "sqliteEligibilityChecksPerQuery": 2,
+        "referenceEligibilityChecks": 1,
         "timing": {
-          "firstQueryMs": 0.44869200000005094,
+          "firstQueryMs": 0.446179999999913,
           "warmSamples": 30,
-          "p50Ms": 0.28392199999996137,
-          "p95Ms": 1.0599680000000262,
-          "cpuUserMs": 12.616,
-          "cpuSystemMs": 0
+          "p50Ms": 0.2521629999999959,
+          "p95Ms": 0.42990899999995236,
+          "cpuUserMs": 9.743,
+          "cpuSystemMs": 0.091
         },
         "indexBytes": 86016,
         "queryFileGrowthBytes": 0,
@@ -802,12 +828,14 @@
         "rawMatchedSources": 1,
         "candidates": 1,
         "unnecessaryCandidates": 0,
+        "sqliteEligibilityChecksPerQuery": 2,
+        "referenceEligibilityChecks": 1,
         "timing": {
-          "firstQueryMs": 0.3666440000000648,
+          "firstQueryMs": 0.5837910000000193,
           "warmSamples": 30,
-          "p50Ms": 0.20986600000003364,
-          "p95Ms": 0.3434140000000525,
-          "cpuUserMs": 8.218,
+          "p50Ms": 0.23380099999997128,
+          "p95Ms": 0.4132720000000063,
+          "cpuUserMs": 8.712,
           "cpuSystemMs": 0
         },
         "indexBytes": 86016,
@@ -840,13 +868,15 @@
         "rawMatchedSources": 1,
         "candidates": 1,
         "unnecessaryCandidates": 0,
+        "sqliteEligibilityChecksPerQuery": 2,
+        "referenceEligibilityChecks": 1,
         "timing": {
-          "firstQueryMs": 0.2867159999999558,
+          "firstQueryMs": 0.3317939999999453,
           "warmSamples": 30,
-          "p50Ms": 0.11259499999994205,
-          "p95Ms": 0.2002629999999499,
-          "cpuUserMs": 4.244,
-          "cpuSystemMs": 0
+          "p50Ms": 0.1140139999999974,
+          "p95Ms": 0.3170509999999922,
+          "cpuUserMs": 5.646,
+          "cpuSystemMs": 0.694
         },
         "indexBytes": 86016,
         "queryFileGrowthBytes": 0,
@@ -870,12 +900,14 @@
         "rawMatchedSources": 1,
         "candidates": 1,
         "unnecessaryCandidates": 0,
+        "sqliteEligibilityChecksPerQuery": 2,
+        "referenceEligibilityChecks": 1,
         "timing": {
-          "firstQueryMs": 0.2605360000000019,
+          "firstQueryMs": 0.5886189999999942,
           "warmSamples": 30,
-          "p50Ms": 0.1137340000000222,
-          "p95Ms": 0.2147860000000037,
-          "cpuUserMs": 4.857,
+          "p50Ms": 0.14427999999998065,
+          "p95Ms": 0.39413200000001325,
+          "cpuUserMs": 8.701,
           "cpuSystemMs": 0
         },
         "indexBytes": 86016,
@@ -905,13 +937,15 @@
         "rawMatchedSources": 1,
         "candidates": 1,
         "unnecessaryCandidates": 0,
+        "sqliteEligibilityChecksPerQuery": 2,
+        "referenceEligibilityChecks": 1,
         "timing": {
-          "firstQueryMs": 0.8299250000000029,
+          "firstQueryMs": 0.8453750000001037,
           "warmSamples": 30,
-          "p50Ms": 0.14937499999996362,
-          "p95Ms": 0.3310840000000326,
-          "cpuUserMs": 5.935,
-          "cpuSystemMs": 0.377
+          "p50Ms": 0.15853900000001886,
+          "p95Ms": 0.30501200000003337,
+          "cpuUserMs": 8.458,
+          "cpuSystemMs": 0.014
         },
         "indexBytes": 86016,
         "queryFileGrowthBytes": 0,
@@ -933,12 +967,14 @@
         "rawMatchedSources": 1,
         "candidates": 1,
         "unnecessaryCandidates": 0,
+        "sqliteEligibilityChecksPerQuery": 2,
+        "referenceEligibilityChecks": 1,
         "timing": {
-          "firstQueryMs": 0.822689999999966,
+          "firstQueryMs": 0.9155220000000099,
           "warmSamples": 30,
-          "p50Ms": 0.12826499999994212,
-          "p95Ms": 0.21742700000004334,
-          "cpuUserMs": 5.302,
+          "p50Ms": 0.17127499999992324,
+          "p95Ms": 0.45390999999995074,
+          "cpuUserMs": 7.142,
           "cpuSystemMs": 0
         },
         "indexBytes": 86016,
@@ -966,13 +1002,15 @@
         "rawMatchedSources": 0,
         "candidates": 0,
         "unnecessaryCandidates": 0,
+        "sqliteEligibilityChecksPerQuery": 0,
+        "referenceEligibilityChecks": 1,
         "timing": {
-          "firstQueryMs": 0.5110540000000583,
+          "firstQueryMs": 0.4808779999999615,
           "warmSamples": 30,
-          "p50Ms": 0.35940500000003794,
-          "p95Ms": 0.8960619999999153,
-          "cpuUserMs": 14.235,
-          "cpuSystemMs": 0.597
+          "p50Ms": 0.3553590000000213,
+          "p95Ms": 0.936286999999993,
+          "cpuUserMs": 11.857,
+          "cpuSystemMs": 3.135
         },
         "indexBytes": 86016,
         "queryFileGrowthBytes": 0,
@@ -988,12 +1026,14 @@
         "rawMatchedSources": 1,
         "candidates": 1,
         "unnecessaryCandidates": 0,
+        "sqliteEligibilityChecksPerQuery": 2,
+        "referenceEligibilityChecks": 1,
         "timing": {
-          "firstQueryMs": 0.5519259999999804,
+          "firstQueryMs": 0.5438679999999749,
           "warmSamples": 30,
-          "p50Ms": 0.3846019999999726,
-          "p95Ms": 0.5490800000000036,
-          "cpuUserMs": 14.467,
+          "p50Ms": 0.4267040000000861,
+          "p95Ms": 1.6732540000000427,
+          "cpuUserMs": 24.423,
           "cpuSystemMs": 0
         },
         "indexBytes": 86016,
@@ -1375,7 +1415,587 @@
       "generationId": "6cf6ad7c-4aac-4159-968e-54416314f0a6"
     }
   },
-  "noise10000": {
+  "search100000": {
+    "baseline": {
+      "benchmark": "isolated-derived-sqlite",
+      "environment": {
+        "platform": "linux",
+        "kernel": "6.18.64",
+        "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "logicalCpus": 5,
+        "totalRAMBytes": 18882637824,
+        "node": "v24.19.0",
+        "sqliteVersion": "3.53.3"
+      },
+      "messages": 100000,
+      "corpus": {
+        "historical": 5000,
+        "private": 15000,
+        "public": 90000,
+        "utf16Units": 2811360,
+        "segments": 105000,
+        "meanUtf16Units": 26.774857142857144
+      },
+      "trials": 30,
+      "buildMs": 34479,
+      "validationMs": 3521,
+      "deltaMs": 2.26,
+      "derivedDBBytes": 260468736,
+      "maxRSSBytes": 256126976,
+      "lexical": {
+        "allDatesMixed": {
+          "samples": 30,
+          "p50Ms": 352.42,
+          "p95Ms": 470.12
+        },
+        "strict": {
+          "samples": 30,
+          "p50Ms": 18.98,
+          "p95Ms": 22.83
+        },
+        "approx": {
+          "samples": 30,
+          "p50Ms": 331.88,
+          "p95Ms": 355.12
+        },
+        "exactId": {
+          "samples": 30,
+          "p50Ms": 0.25,
+          "p95Ms": 1.25
+        }
+      },
+      "syntheticLexicalQuality": [
+        {
+          "query": "月面 基地 予備電源",
+          "recallAt10": 1
+        },
+        {
+          "query": "白猫の避難所",
+          "recallAt10": 1
+        },
+        {
+          "query": "ＰＲ３９レビュー",
+          "recallAt10": 1
+        }
+      ],
+      "externalCalls": 0,
+      "usage": "no external operations",
+      "originFileReads": "outside isolated benchmark",
+      "workerWaitAndSave": "measured separately by search-coexist"
+    },
+    "bounded4": {
+      "benchmark": "isolated-derived-sqlite",
+      "environment": {
+        "platform": "linux",
+        "kernel": "6.18.64",
+        "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "logicalCpus": 5,
+        "totalRAMBytes": 18882637824,
+        "node": "v24.19.0",
+        "sqliteVersion": "3.53.3"
+      },
+      "messages": 100000,
+      "corpus": {
+        "historical": 5000,
+        "private": 15000,
+        "public": 90000,
+        "utf16Units": 2811360,
+        "segments": 105000,
+        "meanUtf16Units": 26.774857142857144
+      },
+      "trials": 30,
+      "buildMs": 33323,
+      "validationMs": 3490,
+      "deltaMs": 2.6,
+      "derivedDBBytes": 260468736,
+      "maxRSSBytes": 261496832,
+      "lexical": {
+        "allDatesMixed": {
+          "samples": 30,
+          "p50Ms": 359.09,
+          "p95Ms": 480.08
+        },
+        "strict": {
+          "samples": 30,
+          "p50Ms": 18.11,
+          "p95Ms": 20.68
+        },
+        "approx": {
+          "samples": 30,
+          "p50Ms": 315.89,
+          "p95Ms": 327.49
+        },
+        "exactId": {
+          "samples": 30,
+          "p50Ms": 0.25,
+          "p95Ms": 1.69
+        }
+      },
+      "syntheticLexicalQuality": [
+        {
+          "query": "月面 基地 予備電源",
+          "recallAt10": 1
+        },
+        {
+          "query": "白猫の避難所",
+          "recallAt10": 1
+        },
+        {
+          "query": "ＰＲ３９レビュー",
+          "recallAt10": 1
+        }
+      ],
+      "externalCalls": 0,
+      "usage": "no external operations",
+      "originFileReads": "outside isolated benchmark",
+      "workerWaitAndSave": "measured separately by search-coexist"
+    },
+    "lengthDistribution": {
+      "min": 7,
+      "median": 28,
+      "p95": 28,
+      "max": 28,
+      "unit": "UTF-16 code units",
+      "segments": 105000,
+      "total": 2811360
+    }
+  },
+  "machine": {
+    "platform": "linux",
+    "release": "6.18.64",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "cpus": 5,
+    "node": "v24.19.0"
+  },
+  "preservation": {
+    "verifiedFiles": 1100,
+    "changedFiles": [],
+    "manifestHash": "ceefd05730c4129ee7289f254a2916c0196ed658ff00ddae5722d3aa6f023f84",
+    "liveLedgerHash": "3bd72115eba5e2c78c4f6c1c17babea7455ad72aee3f9320f5131615b9b73ce1",
+    "verifiedAt": "2026-12-02T05:45:36.395433+00:00"
+  },
+  "evidenceRoot": "/workspace/work/mem3-issue46",
+  "evidenceFiles": [
+    {
+      "file": "backend-baseline-10k.json",
+      "sha256": "e0292f929af3c9ece087955bc1bb4b7f9656a0c2998a5291038a7d8c53c668ad"
+    },
+    {
+      "file": "backend-baseline-10k.log",
+      "sha256": "706edbe200c0f6a5682a0bb10a9efea25f4759a10d890c79235b690c603525e7"
+    },
+    {
+      "file": "backend-baseline.json",
+      "sha256": "4806b03dbd0ecb233eaba4dca3ad8fff7946537bbcbcb7080a4573ac8875f76f"
+    },
+    {
+      "file": "backend-baseline.log",
+      "sha256": "7934643f058d9321ce10621ad4099ca62cc01cdfe9b7db09e52efc11064d8638"
+    },
+    {
+      "file": "backend-bounded4-10k.json",
+      "sha256": "5adf1e7c08be3a6d14f784208e82dafb7ffcbb689491c7579cb41bc1c06ce987"
+    },
+    {
+      "file": "backend-bounded4-10k.log",
+      "sha256": "9aa9f3409ff954fd544ead855d6033242b1e07ac04760c19b1dfc73eb524d664"
+    },
+    {
+      "file": "backend-bounded4.json",
+      "sha256": "c33b7f296aac56de846bfd17582a8de7138e39b7420c0c77cf86dfa423264136"
+    },
+    {
+      "file": "backend-bounded4.log",
+      "sha256": "00e3922280e0875c2b3a9db2ffdead5950c8c0d0a8dbff17e534d163cd129ca4"
+    },
+    {
+      "file": "backend-candidates-only.json",
+      "sha256": "b8a7955b12deb6dd28c6867976d3b493739fd2b1b5a16defd804a1764eeb332b"
+    },
+    {
+      "file": "backend-candidates-only.log",
+      "sha256": "79b77f156c2b76733a1b1bf1abbab26039a2bcb218d41da998af865d57e39baa"
+    },
+    {
+      "file": "backend-weighted-10k.json",
+      "sha256": "8d38b2b00cb036745c231818b87455ab139bf040ddf33512910710e9bcddd969"
+    },
+    {
+      "file": "backend-weighted-10k.log",
+      "sha256": "4a5696d21eddc91dadfc3c996b040d3108b7137fa73ab807a5d30e08095372c0"
+    },
+    {
+      "file": "backend-weighted.json",
+      "sha256": "15384a0e3fb84cfe56b5510718013a8d97d2dd9c866108dcf5565f458c0f4056"
+    },
+    {
+      "file": "backend-weighted.log",
+      "sha256": "9db447b2ddf92595ea17db34d6315eb59d1802310978161594a32c3535e05f51"
+    },
+    {
+      "file": "c01-baseline-v2/diagnosis.json",
+      "sha256": "dd46c175753873446edbe51f0f8f31136ae7bc112ef1905cc2652e5db820f4d6"
+    },
+    {
+      "file": "c01-baseline-v2.log",
+      "sha256": "f9ecd26bbcd38e6d5f66900af4432452f6254f9adca9168d136b8be93814cb9f"
+    },
+    {
+      "file": "c01-baseline.json",
+      "sha256": "baa28548d48f42fc7e1d1e9adc0a9dba63336117423eaf686ff90136dc74ba72"
+    },
+    {
+      "file": "c01-baseline.log",
+      "sha256": "db8dcc7819d046b290abd2241c9c7f55fc29edfeeeb7b9fbac4ca74efe54abee"
+    },
+    {
+      "file": "c01-bounded4-v2/diagnosis.json",
+      "sha256": "3f536971786c9392391d8255f020743194102be1091c89dbeec8e5f77fa3dec4"
+    },
+    {
+      "file": "c01-bounded4-v2.log",
+      "sha256": "919bd5121bfffede5222e041a18f5f119915a1ee56f33a5531e92b85d259f99e"
+    },
+    {
+      "file": "c01-weighted-v2/diagnosis.json",
+      "sha256": "2377c276ec0361bb22c38933e7b31f693e1ec76c3d02c884998a80a68422a137"
+    },
+    {
+      "file": "c01-weighted-v2.log",
+      "sha256": "298ec554bd35c497ef3a52cbc657e71dc2415539641e79b913062545c8492b9b"
+    },
+    {
+      "file": "full-suite-failure.txt",
+      "sha256": "660fc65d38af8d712a4c22be1d1d74e17cc9ace2039c2fb78fa88b49092d7ec2"
+    },
+    {
+      "file": "new-tests-2.log",
+      "sha256": "5e2e809d8aada6edcc2aee1eb3c9af652754e19ba6710c076d7938e00e30da1c"
+    },
+    {
+      "file": "new-tests.log",
+      "sha256": "22433da7c5b8c0f146c12c7b930ba665fee27c16d5cbd8ba53d5c50c4edd93ad"
+    },
+    {
+      "file": "post-final-new-tests.log",
+      "sha256": "636809293560455d4a392333ae2d72a1ce18704fdbe6e58c39259b971a53f380"
+    },
+    {
+      "file": "post-final-typecheck.log",
+      "sha256": "d3dc01c03f63f25b84b531da2f9a1d4aeabf5e57ae64997e76ac4972c330b9d3"
+    },
+    {
+      "file": "post-pr35-base.log",
+      "sha256": "193e6aa6dfad76c06f89957e17345604b4899340eec08ca81a2ec9f68a5a33bf"
+    },
+    {
+      "file": "post-pr35-current.log",
+      "sha256": "6d8dbaf6c044ec1b4c8681572e5b295a6c0eb42c0da7c511ca58643b462459c7"
+    },
+    {
+      "file": "post-v2-baseline-10000.log",
+      "sha256": "45174eaa95727651508a00f921153d0687e5cf876a38a9bf772b58880aea71b8"
+    },
+    {
+      "file": "post-v2-baseline-140.log",
+      "sha256": "811ac03ea529c21d5c6027845f3d8f6d3f8dffcfa550ae623a4d98712ea4f7a9"
+    },
+    {
+      "file": "post-v2-bounded4-10000.log",
+      "sha256": "f1972e5796e5986c51cc9b0be47663e567120670baeb2a56cedd50e99a5c637b"
+    },
+    {
+      "file": "post-v2-bounded4-140.log",
+      "sha256": "ad75c37d0d4d9abcfa65055b580c41e2977400b281c9fa0db340d1d0a1ff69e6"
+    },
+    {
+      "file": "postvalidation-progress.log",
+      "sha256": "fcd1f06cdc9f3788885501b972a0e8b799d26070942ee102dff6f155e44322ef"
+    },
+    {
+      "file": "postvalidation.json",
+      "sha256": "a4c3b4c33c0fe9fd278e8a48036b85050ff7e525afb6b9fc43cf1af2282afd71"
+    },
+    {
+      "file": "preservation-check.json",
+      "sha256": "4cac894c5ef306ebec3845424ce938ea5ea5523494813917eeebaf7a25a81f90"
+    },
+    {
+      "file": "preservation-final.json",
+      "sha256": "64e714d0d3c70bd0474584935c3b8e4621324836bcf642da9c09760b246debc7"
+    },
+    {
+      "file": "programs/backend-v1/lexical.ts",
+      "sha256": "b8f92bad7faa4ffa0835ab31c6504d066f60f2ee17cd3be563ea34d27b719f32"
+    },
+    {
+      "file": "programs/backend-v1/search.bench.ts",
+      "sha256": "4e24235f3040572d0f6bf833cd4bad31afacea1f57864aec007f77bb325e1ca8"
+    },
+    {
+      "file": "programs/base/lexical.ts",
+      "sha256": "e99e4782cd6fb279c58aa0bd2f4211c83e251e4223847a78b35bb31df47d03b7"
+    },
+    {
+      "file": "programs/base/search.bench.ts",
+      "sha256": "4e24235f3040572d0f6bf833cd4bad31afacea1f57864aec007f77bb325e1ca8"
+    },
+    {
+      "file": "programs/baseline-v1-harness/search-short-query-c01.bench.ts",
+      "sha256": "06ad6f571d0c5f7af16ba1e0101e650a31971b007ea0be95e9337dabdd989ae5"
+    },
+    {
+      "file": "programs/baseline-v1-harness/search-short-query-fixture.ts",
+      "sha256": "77271844141e19632118dee96e18a72d6c7be74ed5bb506145b5e9eb341bc81f"
+    },
+    {
+      "file": "programs/baseline-v1-harness/search-short-query.bench.ts",
+      "sha256": "21e2b658dc0fc640c097f06ca09078ae2ea6624c620717879d348018eb8aa10d"
+    },
+    {
+      "file": "programs/bounded4/lexical.ts",
+      "sha256": "b8f92bad7faa4ffa0835ab31c6504d066f60f2ee17cd3be563ea34d27b719f32"
+    },
+    {
+      "file": "programs/bounded4/search.bench.ts",
+      "sha256": "4e24235f3040572d0f6bf833cd4bad31afacea1f57864aec007f77bb325e1ca8"
+    },
+    {
+      "file": "programs/bounded4-v1-harness/search-short-query-c01.bench.ts",
+      "sha256": "62eba597f3e133da9f8f24ee0ffeacb94a2bdbc18ac3ee9d55215babe28b1728"
+    },
+    {
+      "file": "programs/bounded4-v1-harness/search-short-query-fixture.ts",
+      "sha256": "77271844141e19632118dee96e18a72d6c7be74ed5bb506145b5e9eb341bc81f"
+    },
+    {
+      "file": "programs/bounded4-v1-harness/search-short-query.bench.ts",
+      "sha256": "10d42d4a2e7033e99729ba398af25281922b76644d3a9d39053f8ff9f76bdabf"
+    },
+    {
+      "file": "programs/candidates-only/lexical.ts",
+      "sha256": "7686da58733506d6bb4f46a43ea8fdfca73d5f55f1b89272f52c72dce2288b7d"
+    },
+    {
+      "file": "programs/candidates-only/search.bench.ts",
+      "sha256": "4e24235f3040572d0f6bf833cd4bad31afacea1f57864aec007f77bb325e1ca8"
+    },
+    {
+      "file": "programs/weighted8/lexical.ts",
+      "sha256": "ab157c05db893dfd97a1ffaba3fa70c3fe0ad991a962ce2f6163a652f460b8a9"
+    },
+    {
+      "file": "programs/weighted8/search.bench.ts",
+      "sha256": "4e24235f3040572d0f6bf833cd4bad31afacea1f57864aec007f77bb325e1ca8"
+    },
+    {
+      "file": "relocated-derived-indexes.json",
+      "sha256": "8a649596cf9819cd7aa49b1658998e04da19b0e19bbf1ee3c98b51bb608cddae"
+    },
+    {
+      "file": "search-100k-baseline.log",
+      "sha256": "5ba05891809180d25da503c488bb397d6bdb670cf7e07e9ffc5cf301c1f0fd4f"
+    },
+    {
+      "file": "search-100k-bounded4.log",
+      "sha256": "9af81532baef8831da782e22099843713611f4b8ac72effe1456022e09eed48f"
+    },
+    {
+      "file": "search-100k-weighted.log",
+      "sha256": "b4283a483e321c54838944ad7e0f4e59f0417a5cecd6573b4a7c090adf42f6fb"
+    },
+    {
+      "file": "typecheck-2.log",
+      "sha256": "60b335cfb56ce10eea22e8db50910cf4668410f31080b1be0f7a61a3ced7b837"
+    },
+    {
+      "file": "typecheck.log",
+      "sha256": "d3dc01c03f63f25b84b531da2f9a1d4aeabf5e57ae64997e76ac4972c330b9d3"
+    },
+    {
+      "file": "v2-baseline-10000.json",
+      "sha256": "8c92bbbcdbb94d9fe383e621aab0e4303b003003986615d2b760eff40053885e"
+    },
+    {
+      "file": "v2-baseline-140.json",
+      "sha256": "e592ad6866047ae4bf8f99f3e1007343d84548a4b39eebadc28042b0a0dcc82b"
+    },
+    {
+      "file": "v2-bounded4-10000.json",
+      "sha256": "e9df1dbc33558c63d3f5b5cb8c9a359d2fdb2522db23283da0501309eabe047a"
+    },
+    {
+      "file": "v2-bounded4-140.json",
+      "sha256": "e79fc4d021a297d8ed6c5902a2caa7e158d75bb3f6480b3dee3ecebd282e8f54"
+    },
+    {
+      "file": "validation-all.log",
+      "sha256": "d358c30ef616651eb9b532af3a952391d541dab72e466010336387d907bc213d"
+    },
+    {
+      "file": "validation-build.log",
+      "sha256": "8b5161ac54a8feca565585e3b8b5402ec0cdd2d22616e4ce5dbe9c877d598a7b"
+    },
+    {
+      "file": "validation-mem3.log",
+      "sha256": "b354baec780f8a07faef33ab4813b0f6687a91272d40142b59fb9253c0d9ec96"
+    },
+    {
+      "file": "validation-memory.log",
+      "sha256": "f026ca99350012f638e3988cafb557c866f0e87000f5585c8239ff022839c34e"
+    },
+    {
+      "file": "validation-progress.log",
+      "sha256": "7f55c97f52e536cff32ccd00175648aabdb3170bbfa87d39244362730874f08c"
+    },
+    {
+      "file": "validation-search.log",
+      "sha256": "aa9ac6cef6daa34f09e9fe4b89c926bdcc447eecd12ff942762082d190fd54d6"
+    },
+    {
+      "file": "validation-typecheck.log",
+      "sha256": "d3dc01c03f63f25b84b531da2f9a1d4aeabf5e57ae64997e76ac4972c330b9d3"
+    },
+    {
+      "file": "validation.json",
+      "sha256": "1a354fb8d468154a9b72c021ab5ccb61a57e55cee0665294f42ce218d510b77f"
+    }
+  ],
+  "validation": [
+    {
+      "stage": "typecheck",
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "seconds": 14.339475631713867,
+      "log": "validation-typecheck.log",
+      "logSha256": "d3dc01c03f63f25b84b531da2f9a1d4aeabf5e57ae64997e76ac4972c330b9d3",
+      "counts": {}
+    },
+    {
+      "stage": "build",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "exitCode": 0,
+      "seconds": 4.492914199829102,
+      "log": "validation-build.log",
+      "logSha256": "8b5161ac54a8feca565585e3b8b5402ec0cdd2d22616e4ce5dbe9c877d598a7b",
+      "counts": {}
+    },
+    {
+      "stage": "search",
+      "command": [
+        "npm",
+        "run",
+        "test:search"
+      ],
+      "exitCode": 0,
+      "seconds": 66.72139978408813,
+      "log": "validation-search.log",
+      "logSha256": "aa9ac6cef6daa34f09e9fe4b89c926bdcc447eecd12ff942762082d190fd54d6",
+      "counts": {
+        "tests": 62,
+        "suites": 0,
+        "pass": 62,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "stage": "memory",
+      "command": [
+        "npm",
+        "run",
+        "test:memory"
+      ],
+      "exitCode": 0,
+      "seconds": 147.99977469444275,
+      "log": "validation-memory.log",
+      "logSha256": "f026ca99350012f638e3988cafb557c866f0e87000f5585c8239ff022839c34e",
+      "counts": {
+        "tests": 111,
+        "suites": 0,
+        "pass": 111,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "stage": "mem3",
+      "command": [
+        "npm",
+        "run",
+        "test:mem3-eval"
+      ],
+      "exitCode": 0,
+      "seconds": 45.3782172203064,
+      "log": "validation-mem3.log",
+      "logSha256": "b354baec780f8a07faef33ab4813b0f6687a91272d40142b59fb9253c0d9ec96",
+      "counts": {
+        "tests": 118,
+        "suites": 0,
+        "pass": 118,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "stage": "all",
+      "command": [
+        "npm",
+        "test"
+      ],
+      "exitCode": 1,
+      "seconds": 956.0839145183563,
+      "log": "validation-all.log",
+      "logSha256": "d358c30ef616651eb9b532af3a952391d541dab72e466010336387d907bc213d",
+      "counts": {
+        "tests": 2711,
+        "suites": 0,
+        "pass": 2710,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    }
+  ],
+  "limitations": [
+    "No new Provider answer, citation or Summary quality measurement",
+    "Original MEM-3 106 trials and used heldout are unchanged",
+    "Benchmark eligible counters are synthetic; real AI original checks are reported separately",
+    "One/two-point substring posting can return unrelated same-name documents",
+    "First four unique Han runs only; later short names are not added",
+    "10000-noise CPU/time increase remains; cap reduction bounds expansion, not proven acceleration"
+  ],
+  "measurementNotes": [
+    "Older raw backend eligibleChecksPerQuery mixed SQLite and Reference predicate calls. It is excluded from this report. The harness now records each separately. Real AI verification.checked is unaffected.",
+    "First-query samples are not OS-cache-cold. Each warm set has 30 samples.",
+    "Only the candidate-only intermediate measurement overlapped an index build; its timing is not used for comparisons."
+  ],
+  "devRevisionHistory": [
+    {
+      "version": "issue46-short-query-dev-v1",
+      "purpose": "Bounded candidate/scoring development. All other fixture sources intentionally irrelevant."
+    },
+    {
+      "version": "issue46-short-query-dev-v2",
+      "purpose": "Make every existing grade-0 judgment explicit; reject unjudged or wrong-revision/digest results; split SQLite/Reference predicate counters. No text/query/ref/grade or quality metric changed. Primary backend measurement repeated on both code revisions."
+    }
+  ],
+  "noise10000History": {
     "baseline-10k": {
       "case": "C01-noise-dev",
       "query": "菖蒲について古い会議記録とMemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
@@ -2085,315 +2705,602 @@
       "queryFileGrowthBytes": 0
     }
   },
-  "search100000": {
+  "noise10000": {
     "baseline": {
-      "benchmark": "isolated-derived-sqlite",
-      "environment": {
-        "platform": "linux",
-        "kernel": "6.18.64",
-        "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
-        "logicalCpus": 5,
-        "totalRAMBytes": 18882637824,
-        "node": "v24.19.0",
-        "sqliteVersion": "3.53.3"
+      "case": "C01-noise-dev",
+      "query": "菖蒲について古い会議記録とMemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+      "sources": 10004,
+      "inputDigest": "5b07f773ee661c2f776014907aedf6f1fd67df5ff15f5e3b68e4b8ccfd62f74b",
+      "correctCandidate": false,
+      "rank": null,
+      "recall5": 0,
+      "ndcg10": 0,
+      "coverage": "ready",
+      "verificationExcluded": 0,
+      "verificationKind": "synthetic eligible predicate; real AI resolution measured separately",
+      "rawMatchedSources": 5003,
+      "candidates": 100,
+      "limited": true,
+      "unnecessaryCandidates": 100,
+      "sqliteEligibilityChecksPerQuery": 5104,
+      "referenceEligibilityChecks": 10004,
+      "analysis": {
+        "normalized": "菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+        "whole": [
+          "菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+          "菖蒲について古い会議記録と",
+          "memory",
+          "が違います",
+          "現行の決定と",
+          "撤回された内容を区別して教えてください"
+        ],
+        "short": [],
+        "fts": "\"菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。\" OR \"菖蒲について古い会議記録と\" OR \"memory\" OR \"が違います\" OR \"現行の決定と\" OR \"撤回された内容を区別して教えてください\" OR \"菖蒲に\" OR \"蒲につ\" OR \"につい\" OR \"ついて\" OR \"いて古\" OR \"て古い\" OR \"古い会\" OR \"い会議\" OR \"会議記\" OR \"議記録\" OR \"記録と\" OR \"違いま\" OR \"います\" OR \"現行の\" OR \"行の決\" OR \"の決定\" OR \"決定と\" OR \"撤回さ\" OR \"回され\" OR \"された\" OR \"れた内\" OR \"内容を\" OR \"容を区\" OR \"を区別\" OR \"区別し\" OR \"別して\" OR \"して教\" OR \"て教え\" OR \"教えて\" OR \"えてく\" OR \"てくだ\" OR \"ださい\"",
+        "probes": [
+          "菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+          "菖蒲について古い会議記録と",
+          "memory",
+          "が違います",
+          "現行の決定と",
+          "撤回された内容を区別して教えてください",
+          "菖蒲に",
+          "蒲につ",
+          "につい",
+          "ついて",
+          "いて古",
+          "て古い",
+          "古い会",
+          "い会議",
+          "会議記",
+          "議記録",
+          "記録と",
+          "違いま",
+          "います",
+          "現行の",
+          "行の決",
+          "の決定",
+          "決定と",
+          "撤回さ",
+          "回され",
+          "された",
+          "れた内",
+          "内容を",
+          "容を区",
+          "を区別",
+          "区別し",
+          "別して",
+          "して教",
+          "て教え",
+          "教えて",
+          "えてく",
+          "てくだ",
+          "ださい"
+        ]
       },
-      "messages": 100000,
-      "corpus": {
-        "historical": 5000,
-        "private": 15000,
-        "public": 90000,
-        "utf16Units": 2811360,
-        "segments": 105000,
-        "meanUtf16Units": 26.774857142857144
-      },
-      "trials": 30,
-      "buildMs": 34479,
-      "validationMs": 3521,
-      "deltaMs": 2.26,
-      "derivedDBBytes": 260468736,
-      "maxRSSBytes": 256126976,
-      "lexical": {
-        "allDatesMixed": {
-          "samples": 30,
-          "p50Ms": 352.42,
-          "p95Ms": 470.12
-        },
-        "strict": {
-          "samples": 30,
-          "p50Ms": 18.98,
-          "p95Ms": 22.83
-        },
-        "approx": {
-          "samples": 30,
-          "p50Ms": 331.88,
-          "p95Ms": 355.12
-        },
-        "exactId": {
-          "samples": 30,
-          "p50Ms": 0.25,
-          "p95Ms": 1.25
-        }
-      },
-      "syntheticLexicalQuality": [
+      "top10": [
         {
-          "query": "月面 基地 予備電源",
-          "recallAt10": 1
+          "id": "input",
+          "score": 24.75,
+          "matchingProbes": [
+            "菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+            "菖蒲について古い会議記録と",
+            "memory",
+            "が違います",
+            "現行の決定と",
+            "撤回された内容を区別して教えてください",
+            "菖蒲に",
+            "蒲につ",
+            "につい",
+            "ついて",
+            "いて古",
+            "て古い",
+            "古い会",
+            "い会議",
+            "会議記",
+            "議記録",
+            "記録と",
+            "違いま",
+            "います",
+            "現行の",
+            "行の決",
+            "の決定",
+            "決定と",
+            "撤回さ",
+            "回され",
+            "された",
+            "れた内",
+            "内容を",
+            "容を区",
+            "を区別",
+            "区別し",
+            "別して",
+            "して教",
+            "て教え",
+            "教えて",
+            "えてく",
+            "てくだ",
+            "ださい"
+          ]
         },
         {
-          "query": "白猫の避難所",
-          "recallAt10": 1
+          "id": "noise-8045",
+          "score": 0.375,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定"
+          ]
         },
         {
-          "query": "ＰＲ３９レビュー",
-          "recallAt10": 1
+          "id": "noise-6699",
+          "score": 0.375,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定"
+          ]
+        },
+        {
+          "id": "noise-2703",
+          "score": 0.375,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定"
+          ]
+        },
+        {
+          "id": "noise-1987",
+          "score": 0.375,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定"
+          ]
+        },
+        {
+          "id": "noise-7815",
+          "score": 0.375,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定"
+          ]
+        },
+        {
+          "id": "noise-1415",
+          "score": 0.375,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定"
+          ]
+        },
+        {
+          "id": "noise-8307",
+          "score": 0.375,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定"
+          ]
+        },
+        {
+          "id": "noise-4015",
+          "score": 0.375,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定"
+          ]
+        },
+        {
+          "id": "noise-7095",
+          "score": 0.375,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定"
+          ]
         }
       ],
-      "externalCalls": 0,
-      "usage": "no external operations",
-      "originFileReads": "outside isolated benchmark",
-      "workerWaitAndSave": "measured separately by search-coexist"
+      "goldScore": 0,
+      "timing": {
+        "firstQueryMs": 54.98244399999976,
+        "warmSamples": 30,
+        "p50Ms": 41.29485100000011,
+        "p95Ms": 63.49385499999971,
+        "cpuUserMs": 1261.434,
+        "cpuSystemMs": 125.187
+      },
+      "indexBytes": 19505152,
+      "queryFileGrowthBytes": 0
     },
     "bounded4": {
-      "benchmark": "isolated-derived-sqlite",
-      "environment": {
-        "platform": "linux",
-        "kernel": "6.18.64",
-        "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
-        "logicalCpus": 5,
-        "totalRAMBytes": 18882637824,
-        "node": "v24.19.0",
-        "sqliteVersion": "3.53.3"
+      "case": "C01-noise-dev",
+      "query": "菖蒲について古い会議記録とMemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+      "sources": 10004,
+      "inputDigest": "5b07f773ee661c2f776014907aedf6f1fd67df5ff15f5e3b68e4b8ccfd62f74b",
+      "correctCandidate": true,
+      "rank": 2,
+      "recall5": 1,
+      "ndcg10": 0.52129602861432,
+      "coverage": "ready",
+      "verificationExcluded": 0,
+      "verificationKind": "synthetic eligible predicate; real AI resolution measured separately",
+      "rawMatchedSources": 10004,
+      "candidates": 100,
+      "limited": true,
+      "unnecessaryCandidates": 99,
+      "sqliteEligibilityChecksPerQuery": 10105,
+      "referenceEligibilityChecks": 10004,
+      "analysis": {
+        "normalized": "菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+        "whole": [
+          "菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+          "菖蒲について古い会議記録と",
+          "memory",
+          "が違います",
+          "現行の決定と",
+          "撤回された内容を区別して教えてください"
+        ],
+        "short": [
+          "菖蒲",
+          "現行",
+          "決定",
+          "撤回"
+        ],
+        "fts": "\"菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。\" OR \"菖蒲について古い会議記録と\" OR \"memory\" OR \"が違います\" OR \"現行の決定と\" OR \"撤回された内容を区別して教えてください\" OR \"菖蒲に\" OR \"蒲につ\" OR \"につい\" OR \"ついて\" OR \"いて古\" OR \"て古い\" OR \"古い会\" OR \"い会議\" OR \"会議記\" OR \"議記録\" OR \"記録と\" OR \"違いま\" OR \"います\" OR \"現行の\" OR \"行の決\" OR \"の決定\" OR \"決定と\" OR \"撤回さ\" OR \"回され\" OR \"された\" OR \"れた内\" OR \"内容を\" OR \"容を区\" OR \"を区別\" OR \"区別し\" OR \"別して\" OR \"して教\" OR \"て教え\" OR \"教えて\" OR \"えてく\" OR \"てくだ\" OR \"ださい\"",
+        "probes": [
+          "菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+          "菖蒲について古い会議記録と",
+          "memory",
+          "が違います",
+          "現行の決定と",
+          "撤回された内容を区別して教えてください",
+          "菖蒲に",
+          "蒲につ",
+          "につい",
+          "ついて",
+          "いて古",
+          "て古い",
+          "古い会",
+          "い会議",
+          "会議記",
+          "議記録",
+          "記録と",
+          "違いま",
+          "います",
+          "現行の",
+          "行の決",
+          "の決定",
+          "決定と",
+          "撤回さ",
+          "回され",
+          "された",
+          "れた内",
+          "内容を",
+          "容を区",
+          "を区別",
+          "区別し",
+          "別して",
+          "して教",
+          "て教え",
+          "教えて",
+          "えてく",
+          "てくだ",
+          "ださい",
+          "菖蒲",
+          "現行",
+          "決定",
+          "撤回"
+        ],
+        "hanPairs": [
+          "菖蒲",
+          "現行",
+          "決定",
+          "撤回"
+        ],
+        "scoredHanPairs": [
+          "菖蒲",
+          "現行",
+          "決定",
+          "撤回"
+        ]
       },
-      "messages": 100000,
-      "corpus": {
-        "historical": 5000,
-        "private": 15000,
-        "public": 90000,
-        "utf16Units": 2811360,
-        "segments": 105000,
-        "meanUtf16Units": 26.774857142857144
-      },
-      "trials": 30,
-      "buildMs": 33323,
-      "validationMs": 3490,
-      "deltaMs": 2.6,
-      "derivedDBBytes": 260468736,
-      "maxRSSBytes": 261496832,
-      "lexical": {
-        "allDatesMixed": {
-          "samples": 30,
-          "p50Ms": 359.09,
-          "p95Ms": 480.08
-        },
-        "strict": {
-          "samples": 30,
-          "p50Ms": 18.11,
-          "p95Ms": 20.68
-        },
-        "approx": {
-          "samples": 30,
-          "p50Ms": 315.89,
-          "p95Ms": 327.49
-        },
-        "exactId": {
-          "samples": 30,
-          "p50Ms": 0.25,
-          "p95Ms": 1.69
-        }
-      },
-      "syntheticLexicalQuality": [
+      "top10": [
         {
-          "query": "月面 基地 予備電源",
-          "recallAt10": 1
+          "id": "input",
+          "score": 33.25,
+          "matchingProbes": [
+            "菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+            "菖蒲について古い会議記録と",
+            "memory",
+            "が違います",
+            "現行の決定と",
+            "撤回された内容を区別して教えてください",
+            "菖蒲に",
+            "蒲につ",
+            "につい",
+            "ついて",
+            "いて古",
+            "て古い",
+            "古い会",
+            "い会議",
+            "会議記",
+            "議記録",
+            "記録と",
+            "違いま",
+            "います",
+            "現行の",
+            "行の決",
+            "の決定",
+            "決定と",
+            "撤回さ",
+            "回され",
+            "された",
+            "れた内",
+            "内容を",
+            "容を区",
+            "を区別",
+            "区別し",
+            "別して",
+            "して教",
+            "て教え",
+            "教えて",
+            "えてく",
+            "てくだ",
+            "ださい",
+            "菖蒲",
+            "現行",
+            "決定",
+            "撤回"
+          ]
         },
         {
-          "query": "白猫の避難所",
-          "recallAt10": 1
+          "id": "correct",
+          "score": 6.375,
+          "matchingProbes": [
+            "菖蒲",
+            "決定",
+            "撤回"
+          ]
         },
         {
-          "query": "ＰＲ３９レビュー",
-          "recallAt10": 1
+          "id": "noise-8045",
+          "score": 4.625,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定",
+            "現行",
+            "決定"
+          ]
+        },
+        {
+          "id": "noise-6699",
+          "score": 4.625,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定",
+            "現行",
+            "決定"
+          ]
+        },
+        {
+          "id": "noise-2703",
+          "score": 4.625,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定",
+            "現行",
+            "決定"
+          ]
+        },
+        {
+          "id": "noise-1987",
+          "score": 4.625,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定",
+            "現行",
+            "決定"
+          ]
+        },
+        {
+          "id": "noise-7815",
+          "score": 4.625,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定",
+            "現行",
+            "決定"
+          ]
+        },
+        {
+          "id": "noise-1415",
+          "score": 4.625,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定",
+            "現行",
+            "決定"
+          ]
+        },
+        {
+          "id": "noise-8307",
+          "score": 4.625,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定",
+            "現行",
+            "決定"
+          ]
+        },
+        {
+          "id": "noise-4015",
+          "score": 4.625,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定",
+            "現行",
+            "決定"
+          ]
         }
       ],
-      "externalCalls": 0,
-      "usage": "no external operations",
-      "originFileReads": "outside isolated benchmark",
-      "workerWaitAndSave": "measured separately by search-coexist"
-    },
-    "lengthDistribution": {
-      "min": 7,
-      "median": 28,
-      "p95": 28,
-      "max": 28,
-      "unit": "UTF-16 code units",
-      "segments": 105000,
-      "total": 2811360
+      "goldScore": 6.375,
+      "timing": {
+        "firstQueryMs": 127.34598599999981,
+        "warmSamples": 30,
+        "p50Ms": 67.72648100000015,
+        "p95Ms": 113.02299399999993,
+        "cpuUserMs": 2139.538,
+        "cpuSystemMs": 224.982
+      },
+      "indexBytes": 19505152,
+      "queryFileGrowthBytes": 0
     }
   },
-  "machine": {
-    "platform": "linux",
-    "release": "6.18.64",
-    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
-    "cpus": 5,
-    "node": "v24.19.0"
-  },
-  "preservation": {
-    "verifiedFiles": 1100,
-    "changedFiles": [],
-    "manifestHash": "ceefd05730c4129ee7289f254a2916c0196ed658ff00ddae5722d3aa6f023f84",
-    "liveLedgerHash": "3bd72115eba5e2c78c4f6c1c17babea7455ad72aee3f9320f5131615b9b73ce1"
-  },
-  "evidenceRoot": "/workspace/work/mem3-issue46",
-  "evidenceFiles": [
+  "postvalidation": [
     {
-      "file": "backend-baseline-10k.json",
-      "sha256": "e0292f929af3c9ece087955bc1bb4b7f9656a0c2998a5291038a7d8c53c668ad"
+      "stage": "final-typecheck",
+      "exitCode": 0,
+      "seconds": 14.943069219589233,
+      "log": "post-final-typecheck.log",
+      "logSha256": "d3dc01c03f63f25b84b531da2f9a1d4aeabf5e57ae64997e76ac4972c330b9d3",
+      "counts": {}
     },
     {
-      "file": "backend-baseline-10k.log",
-      "sha256": "706edbe200c0f6a5682a0bb10a9efea25f4759a10d890c79235b690c603525e7"
+      "stage": "final-new-tests",
+      "exitCode": 0,
+      "seconds": 4.489966154098511,
+      "log": "post-final-new-tests.log",
+      "logSha256": "636809293560455d4a392333ae2d72a1ce18704fdbe6e58c39259b971a53f380",
+      "counts": {
+        "tests": 7,
+        "suites": 0,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
     },
     {
-      "file": "backend-baseline.json",
-      "sha256": "4806b03dbd0ecb233eaba4dca3ad8fff7946537bbcbcb7080a4573ac8875f76f"
+      "stage": "pr35-base",
+      "exitCode": 0,
+      "seconds": 1.7968802452087402,
+      "log": "post-pr35-base.log",
+      "logSha256": "193e6aa6dfad76c06f89957e17345604b4899340eec08ca81a2ec9f68a5a33bf",
+      "counts": {
+        "tests": 1,
+        "suites": 0,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
     },
     {
-      "file": "backend-baseline.log",
-      "sha256": "7934643f058d9321ce10621ad4099ca62cc01cdfe9b7db09e52efc11064d8638"
+      "stage": "pr35-current",
+      "exitCode": 0,
+      "seconds": 1.4931707382202148,
+      "log": "post-pr35-current.log",
+      "logSha256": "6d8dbaf6c044ec1b4c8681572e5b295a6c0eb42c0da7c511ca58643b462459c7",
+      "counts": {
+        "tests": 1,
+        "suites": 0,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
     },
     {
-      "file": "backend-bounded4-10k.json",
-      "sha256": "5adf1e7c08be3a6d14f784208e82dafb7ffcbb689491c7579cb41bc1c06ce987"
+      "stage": "v2-baseline-140",
+      "exitCode": 0,
+      "seconds": 0.8149826526641846,
+      "log": "post-v2-baseline-140.log",
+      "logSha256": "811ac03ea529c21d5c6027845f3d8f6d3f8dffcfa550ae623a4d98712ea4f7a9",
+      "counts": {}
     },
     {
-      "file": "backend-bounded4-10k.log",
-      "sha256": "9aa9f3409ff954fd544ead855d6033242b1e07ac04760c19b1dfc73eb524d664"
+      "stage": "v2-bounded4-140",
+      "exitCode": 0,
+      "seconds": 0.8991661071777344,
+      "log": "post-v2-bounded4-140.log",
+      "logSha256": "ad75c37d0d4d9abcfa65055b580c41e2977400b281c9fa0db340d1d0a1ff69e6",
+      "counts": {}
     },
     {
-      "file": "backend-bounded4.json",
-      "sha256": "c33b7f296aac56de846bfd17582a8de7138e39b7420c0c77cf86dfa423264136"
+      "stage": "v2-baseline-10000",
+      "exitCode": 0,
+      "seconds": 4.751449346542358,
+      "log": "post-v2-baseline-10000.log",
+      "logSha256": "45174eaa95727651508a00f921153d0687e5cf876a38a9bf772b58880aea71b8",
+      "counts": {}
     },
     {
-      "file": "backend-bounded4.log",
-      "sha256": "00e3922280e0875c2b3a9db2ffdead5950c8c0d0a8dbff17e534d163cd129ca4"
-    },
-    {
-      "file": "backend-candidates-only.json",
-      "sha256": "b8a7955b12deb6dd28c6867976d3b493739fd2b1b5a16defd804a1764eeb332b"
-    },
-    {
-      "file": "backend-candidates-only.log",
-      "sha256": "79b77f156c2b76733a1b1bf1abbab26039a2bcb218d41da998af865d57e39baa"
-    },
-    {
-      "file": "backend-weighted-10k.json",
-      "sha256": "8d38b2b00cb036745c231818b87455ab139bf040ddf33512910710e9bcddd969"
-    },
-    {
-      "file": "backend-weighted-10k.log",
-      "sha256": "4a5696d21eddc91dadfc3c996b040d3108b7137fa73ab807a5d30e08095372c0"
-    },
-    {
-      "file": "backend-weighted.json",
-      "sha256": "15384a0e3fb84cfe56b5510718013a8d97d2dd9c866108dcf5565f458c0f4056"
-    },
-    {
-      "file": "backend-weighted.log",
-      "sha256": "9db447b2ddf92595ea17db34d6315eb59d1802310978161594a32c3535e05f51"
-    },
-    {
-      "file": "c01-baseline-v2/diagnosis.json",
-      "sha256": "dd46c175753873446edbe51f0f8f31136ae7bc112ef1905cc2652e5db820f4d6"
-    },
-    {
-      "file": "c01-baseline-v2.log",
-      "sha256": "f9ecd26bbcd38e6d5f66900af4432452f6254f9adca9168d136b8be93814cb9f"
-    },
-    {
-      "file": "c01-baseline.json",
-      "sha256": "baa28548d48f42fc7e1d1e9adc0a9dba63336117423eaf686ff90136dc74ba72"
-    },
-    {
-      "file": "c01-baseline.log",
-      "sha256": "db8dcc7819d046b290abd2241c9c7f55fc29edfeeeb7b9fbac4ca74efe54abee"
-    },
-    {
-      "file": "c01-bounded4-v2/diagnosis.json",
-      "sha256": "3f536971786c9392391d8255f020743194102be1091c89dbeec8e5f77fa3dec4"
-    },
-    {
-      "file": "c01-bounded4-v2.log",
-      "sha256": "919bd5121bfffede5222e041a18f5f119915a1ee56f33a5531e92b85d259f99e"
-    },
-    {
-      "file": "c01-weighted-v2/diagnosis.json",
-      "sha256": "2377c276ec0361bb22c38933e7b31f693e1ec76c3d02c884998a80a68422a137"
-    },
-    {
-      "file": "c01-weighted-v2.log",
-      "sha256": "298ec554bd35c497ef3a52cbc657e71dc2415539641e79b913062545c8492b9b"
-    },
-    {
-      "file": "new-tests-2.log",
-      "sha256": "5e2e809d8aada6edcc2aee1eb3c9af652754e19ba6710c076d7938e00e30da1c"
-    },
-    {
-      "file": "new-tests.log",
-      "sha256": "22433da7c5b8c0f146c12c7b930ba665fee27c16d5cbd8ba53d5c50c4edd93ad"
-    },
-    {
-      "file": "search-100k-baseline.log",
-      "sha256": "5ba05891809180d25da503c488bb397d6bdb670cf7e07e9ffc5cf301c1f0fd4f"
-    },
-    {
-      "file": "search-100k-bounded4.log",
-      "sha256": "9af81532baef8831da782e22099843713611f4b8ac72effe1456022e09eed48f"
-    },
-    {
-      "file": "search-100k-weighted.log",
-      "sha256": "b4283a483e321c54838944ad7e0f4e59f0417a5cecd6573b4a7c090adf42f6fb"
-    },
-    {
-      "file": "typecheck-2.log",
-      "sha256": "60b335cfb56ce10eea22e8db50910cf4668410f31080b1be0f7a61a3ced7b837"
-    },
-    {
-      "file": "typecheck.log",
-      "sha256": "d3dc01c03f63f25b84b531da2f9a1d4aeabf5e57ae64997e76ac4972c330b9d3"
-    },
-    {
-      "file": "validation-build.log",
-      "sha256": "8b5161ac54a8feca565585e3b8b5402ec0cdd2d22616e4ce5dbe9c877d598a7b"
-    },
-    {
-      "file": "validation-progress.log",
-      "sha256": "003f32ee2cd3f115bc6246156050f500a892bf811d409d4b3aeeae6349130a84"
-    },
-    {
-      "file": "validation-search.log",
-      "sha256": "6aece70d7921dc2e4b062e0f78f60c250ca11417afce1a8df81e176474bd9b1c"
-    },
-    {
-      "file": "validation-typecheck.log",
-      "sha256": "d3dc01c03f63f25b84b531da2f9a1d4aeabf5e57ae64997e76ac4972c330b9d3"
-    },
-    {
-      "file": "validation.json",
-      "sha256": "13c01f2a9d60d8d0b98d30a2d7ce15ebe5e70239e5dcdea7ac11777aa68afd5a"
+      "stage": "v2-bounded4-10000",
+      "exitCode": 0,
+      "seconds": 5.6360180377960205,
+      "log": "post-v2-bounded4-10000.log",
+      "logSha256": "f1972e5796e5986c51cc9b0be47663e567120670baeb2a56cedd50e99a5c637b",
+      "counts": {}
     }
   ],
-  "validation": "IN_PROGRESS",
-  "limitations": [
-    "No new Provider answer, citation or Summary quality measurement",
-    "Original MEM-3 106 trials and used heldout are unchanged",
-    "Benchmark eligible counters are synthetic; real AI original checks are reported separately",
-    "One/two-point substring posting can return unrelated same-name documents",
-    "First four unique Han runs only; later short names are not added",
-    "10000-noise CPU/time increase remains; cap reduction bounds expansion, not proven acceleration"
-  ],
-  "measurementNotes": [
-    "Older raw backend eligibleChecksPerQuery mixed SQLite and Reference predicate calls. It is excluded from this report. The harness now records each separately. Real AI verification.checked is unaffected.",
-    "First-query samples are not OS-cache-cold. Each warm set has 30 samples.",
-    "Only the candidate-only intermediate measurement overlapped an index build; its timing is not used for comparisons."
-  ]
+  "fullSuiteFailure": {
+    "name": "PR35 F-01: deadline during the final permission check prevents external entry",
+    "details": "✖ failing tests:\n\ntest at test/coordination-pr35-audit-regressions.test.ts:184:52\n✖ PR35 F-01: deadline during the final permission check prevents external entry (409.97811ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (/workspace/Multi-agent-Platform/test/coordination-pr35-audit-regressions.test.ts:197:10)\n      at async Test.run (node:internal/test_runner/test:1389:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+    "modifiedByThisPR": false,
+    "G1_08": "PASS in full suite",
+    "baselineIsolated": {
+      "stage": "pr35-base",
+      "exitCode": 0,
+      "seconds": 1.7968802452087402,
+      "log": "post-pr35-base.log",
+      "logSha256": "193e6aa6dfad76c06f89957e17345604b4899340eec08ca81a2ec9f68a5a33bf",
+      "counts": {
+        "tests": 1,
+        "suites": 0,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "currentIsolated": {
+      "stage": "pr35-current",
+      "exitCode": 0,
+      "seconds": 1.4931707382202148,
+      "log": "post-pr35-current.log",
+      "logSha256": "6d8dbaf6c044ec1b4c8681572e5b295a6c0eb42c0da7c511ca58643b462459c7",
+      "counts": {
+        "tests": 1,
+        "suites": 0,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    }
+  },
+  "status": "IMPLEMENTED_AND_OFFLINE_VALIDATED_WITH_ONE_FULL_SUITE_FAILURE",
+  "evidenceArchive": {
+    "path": "/workspace/work/mem3-issue46-evidence.tar.gz",
+    "bytes": 26142540,
+    "sha256": "96662906eee797d3b9f50bdb72b9390d176484b5d24a7444529729cad4aa1d4d",
+    "manifestSha256": "77d7984f97852c43b606f3ecc184736a7724bdee2addc5c2b9d102d03e2daed3"
+  }
 }

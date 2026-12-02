@@ -24,7 +24,7 @@
 
 ## 固定入力による結果
 
-[機械可読集計](benchmarks/map-search-short-query-dev-v1.json) に全文query、入力hash、旧／新候補、Top10、score、coverage、verification、時刻・実行commit・コードhashを保存した。fixtureは `issue46-short-query-dev-v1`。旧版と新版のfixture hashは同一。Sourceの一致は実AI診断ではSourceRefの識別情報・revision・digestで判定する。
+[機械可読集計](benchmarks/map-search-short-query-dev-v1.json) に全文query、入力hash、旧／新候補、Top10、score、coverage、verification、時刻・実行commit・コードhashを保存した。最終fixtureは `issue46-short-query-dev-v2`。旧コードと新コードへ同じfixture hashを使用した。v1からは既存の無関係Sourceのgrade 0を全件明示し、未判定Sourceを拒否するようにした。原文・質問・SourceRef・判定値は変更せず、全10ケースの品質指標がv1と一致することを再照合した。順位採点前にSourceRefの識別情報・revision・digest・原文範囲も検証する。fixtureのcase digestには事前の関連度判定も含むが、検索関数へ渡すのは原資料と検索条件だけである。
 
 | devケース／query概要 | 旧→新：正解候補／rank | Recall@5 旧→新 | nDCG@10 旧→新 | coverage／原文検証除外 | 不要候補数 旧→新 |
 | --- | --- | --- | --- | --- | --- |
@@ -32,7 +32,7 @@
 | 同文面の独立C01-dev | 無→有／対象外→2 | 0/1→1/1 | 0.173765→0.659002 | 固定索引ready／合成predicate | 2→2 |
 | C01＋140件の一般語・同名別案件 | 無→有／対象外→2 | 0/1→1/1 | 0→0.521296 | 同上 | 72→98 |
 | 桔梗／牡丹／芙蓉「について教えてください」各1件 | 無→有／対象外→1 | 各0/1→1/1 | 各0→1 | 同上 | 各0→0 |
-| 山茶花「について教えてください」 | 有→有／1→1 | 1/1→1/1 | 1→1 | 同上 | 0→0 |
+| 山茶花「について教えてください」（新規dev文面） | 有→有／1→1 | 1/1→1/1 | 1→1 | 同上 | 0→0 |
 | 設計ＤＢ・ＰＲ３９・🙂混在 | 有→有／1→1 | 1/1→1/1 | 1→1 | 同上 | 0→0 |
 | 1漢字「猫」／exact ID 各1件 | 有→有／1→1 | 各1/1→1/1 | 各1→1 | 同上 | 各0→0 |
 | 菖蒲を先頭に含む約500ポイント質問 | 無→有／対象外→1 | 0/1→1/1 | 0→1 | 同上 | 0→0 |
@@ -69,14 +69,17 @@ Cloud Linux 6.18.64、Intel Xeon Platinum 8573C、論理CPU 5、Node 24.19.0、S
 | 対象 | 旧p50／p95 ms | 新p50／p95 ms | 候補・検証等 |
 | --- | ---: | ---: | --- |
 | 保存C01・実AI worker＋原文検証 | 526／633 | 521／628 | 原文検証3→4、除外各0。検索E2E、生成なし |
-| 独立C01 backend | 1.43／3.47 | 1.29／1.77 | 一致Source 3→4 |
-| C01＋1万件ノイズ backend | 45.06／80.55 | 71.73／112.55 | 一致Source 5,003→10,004、返却候補100→100、正解対象外→2位 |
+| 独立C01 backend（最終dev-v2） | 1.72／10.78 | 1.60／3.37 | 一致Source 3→4 |
+| C01＋140件ノイズ backend（同） | 3.26／5.84 | 3.62／6.25 | 一致Source 73→144、正解対象外→2位 |
+| C01＋1万件ノイズ backend（同） | 41.29／63.49 | 67.73／113.02 | 一致Source 5,003→10,004、返却候補100→100、正解対象外→2位 |
 | 10万Message・mixed検索 | 352.42／470.12 | 359.09／480.08 | 既存ベンチマーク |
 | 同・strict | 18.98／22.83 | 18.11／20.68 | 同上 |
 | 同・approx | 331.88／355.12 | 315.89／327.49 | 同上 |
 | 同・exact ID | 0.25／1.25 | 0.25／1.69 | 同上 |
 
-1万件ノイズの31検索（first＋warm）CPU user／systemは旧1,364.96／155.56ms、新2,233.67／302.87ms。不要候補数は100→99だが、順位付け前の一致Sourceは倍増する。最大4語に縮小してもこのケースの一致件数は変わらず、追加検索の費用が残る。100候補上限はSQLが順位計算する行数の上限ではない。高頻度語・同名案件が非常に多い実データでのCPU増加は残る制約として明示する。
+1万件ノイズの31検索（first＋warm）CPU user／systemは旧1,261.43／125.19ms、新2,139.54／224.98ms。不要候補数は100→99だが、順位付け前の一致Sourceは倍増する。最大4語に縮小してもこのケースの一致件数は変わらず、追加検索の費用が残る。100候補上限はSQLが順位計算する行数の上限ではない。高頻度語・同名案件が非常に多い実データでのCPU増加は残る制約として明示する。
+
+この合成backend比較のSQLite eligible predicate呼出しは1検索あたり5,104→10,105回、Referenceは双方10,004回。原文を読む処理ではないため、上表の実AI検索の原文検証件数3→4とは区別する。途中版のraw `eligibleChecksPerQuery` は両backendの呼出しを混ぜた平均だったため採用せず、最終harnessで分離して再測定した。品質・順位・実AIの `verification.checked` には影響していない。
 
 保存C01のparent CPUは旧user 1,502.93／system 300.98ms、新1,450.51／293.61ms（30検索合計）。別processのquery-worker CPUを含まないため、backendのCPUと合算してE2E CPUと呼ばない。
 
@@ -110,10 +113,26 @@ node test/bench/offline.mjs node --experimental-transform-types --loader ./test/
 
 旧版比較には基準mainの別worktreeへ同じdev fixtureとbenchmarkプログラムだけをコピーし、同じNodeと依存関係で実行する。元C01 snapshotがない環境でも、自己完結した新規fixtureの自動試験・benchmarkは実行できる。既存出力への上書きはbenchmarkが拒否する。
 
-計測に影響する最終製品コードは `f142e60`、その後の `8a2f4a3` は試験・query版表示の追加のみ。各実行の実commitと `lexical.ts` hashをraw JSONに残した。既存100kプログラムのstdout、全Top5／Top10、専用Runとholdを含む診断DB、途中案、検証ログは `/workspace/work/mem3-issue46/` に保存する。Gitには小集計と再現コードを含める。集計の数値を確認するだけなら保存JSONを読むことで再検索も外部通信も不要。
+計測に影響する最終製品コードは `f142e60861a36cde9976bc92b125975057075d63`、最終診断harnessは `5f1c700dd7eae78e6913b2bda59ed521d4d07036`。各実行の実commitと `lexical.ts` hashをraw JSONに残した。既存100kプログラムのstdout、全Top5／Top10、専用Runとholdを含む診断DB、途中案、検証ログは `/workspace/work/mem3-issue46/` に保存する。初期の閉じたderived DBを同じ出力先へ移した対応表も保持する。Gitには小集計と再現コードを含める。集計の数値を確認するだけなら保存JSONを読むことで再検索も外部通信も不要。
 
 元campaign、dataset、旧benchmarks、共有live ledgerの1,100ファイルを開始時hashと照合し、不変を確認した。manifestは `work/issue46/preserved-before.json`、検証結果は専用証跡と小集計に保存する。live ledger hashは `3bd72115eba5e2c78c4f6c1c17babea7455ad72aee3f9320f5131615b9b73ce1` のまま。旧不明送信の予約を解放・再送・リセットしていない。
 
+大きい証跡は `/workspace/work/mem3-issue46-evidence.tar.gz`（26,142,540 bytes）にまとめ、Gitには追加しない。SHA-256は `96662906eee797d3b9f50bdb72b9390d176484b5d24a7444529729cad4aa1d4d`。内部の `evidence-manifest.json` に226ファイルのサイズとhashを保存し、各段階の解析器・harnessの実物も保持した。APIキー、認証ヘッダー、課金アカウント情報は収録していない。
+
 ## 検証結果
 
-最終チェック実行中。完了後に成功・失敗・skip・分母とログhashをこの節と小集計へ記録する。既知のG1-08フレークが出た場合も失敗を残し、Issue #48へ分離したまま扱う。
+| 操作 | 成功 | 失敗 | skip | 結果 |
+| --- | ---: | ---: | ---: | --- |
+| `npm run typecheck` | — | — | — | 成功。harness最終更新後も成功 |
+| `npm run build` | — | — | — | 成功 |
+| `npm run test:search` | 62 | 0 | 0 | 成功 |
+| `npm run test:memory` | 111 | 0 | 0 | 成功 |
+| `npm run test:mem3-eval` | 118 | 0 | 0 | 成功 |
+| `npm test` | 2,710 | 1 | 0 | **全体成功とはしない**。計2,711件、955.42秒 |
+| 新規7試験・最終fixture後の再確認 | 7 | 0 | 0 | 成功 |
+| PR35期限テスト単独・基準main | 1 | 0 | 0 | 成功 |
+| 同・本ブランチ | 1 | 0 | 0 | 成功 |
+
+全体回帰の唯一の失敗は、変更していない `test/coordination-pr35-audit-regressions.test.ts:197` の `checked === true`。50ms期限の最終permission checkに到達したことを要求する試験で、フラグがfalseとなり、意図した200ms同期ブロックの区間へ到達していない。Provider件数等の後続assertionはその実行では評価されていない。基準mainと本ブランチの単独実行は双方成功した。負荷／時刻依存の疑いはあるが、原因を確定済みとはしない。検索変更に合わせて期限やassertionを緩めず、全体失敗ログ・分母を保持する。
+
+G1-08は今回の全体回帰で成功した。PR35の失敗をG1-08と同一の失敗として付け替えず、Issue #48の修正もこのPRには追加しない。既存Context／Summary、F-01・F-02、索引のatomic切替などは全体回帰に含まれ、上記以外の失敗はなかった。全体回帰開始後の追加変更は診断harnessの観測項目・明示gradeのみで、製品コード／検索query／原文は不変。最終型チェックと影響する7試験を再実行した。
