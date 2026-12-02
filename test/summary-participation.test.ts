@@ -39,18 +39,21 @@ function assertUsage(f: ReturnType<typeof fixture>, result: Awaited<ReturnType<R
   assert.deepEqual(f.provider.calls.map(call => call.purpose), purposes);
   assert.deepEqual(result.calls.map(call => call.purpose), purposes);
   const visiblePurposes = purposes.filter(purpose => purpose !== "subagent");
+  const recordedUsage = { ...usage, costBasis: "TOKEN_USAGE_ESTIMATE",
+    modelProvenance: { requestedModel: "synthetic", modelVersion: null, responseId: null, providerFinishReason: null },
+    pricingSnapshot: { version: "synthetic-summary-meter-v1", currency: "USD", inputMicrosPerMillion: 1_000_000, outputMicrosPerMillion: 2_000_000 } };
   assert.equal(result.receipt.callCount, visiblePurposes.length);
   assert.deepEqual(result.receipt.usage.map((call: any) => call.purpose), visiblePurposes);
   for (const call of result.receipt.usage) {
     assert.equal(call.state, "COMPLETED");
     assert.equal(call.completeness, "COMPLETE");
-    assert.deepEqual(call.usage, usage);
+    assert.deepEqual(call.usage, recordedUsage);
     assert.equal(call.actualCostMicros, 16);
   }
   for (const call of result.calls) {
     assert.equal(call.state, "COMPLETED");
     assert.equal(call.usage_state, "COMPLETE");
-    assert.deepEqual(JSON.parse(String(call.usage_json)), usage);
+    assert.deepEqual(JSON.parse(String(call.usage_json)), recordedUsage);
     assert.equal(call.actual_cost_micros, 16);
   }
   assert.equal(result.calls.reduce((sum, call) => sum + JSON.parse(String(call.usage_json)).totalTokens, 0), purposes.length * 12);

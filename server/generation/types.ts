@@ -75,12 +75,18 @@ export const DEFAULT_GENERATION_LIMITS: Readonly<GenerationLimits> =
     deadlineMs: 120000,
     collectionMs: 180000,
   });
+/** Explicit host/evaluation opt-in; the default remains 2,048 total output tokens. */
+export const MAX_GENERATION_OUTPUT_TOKENS = 65_536;
 export interface Pricing {
   version: string;
   /** Host currency code. Paid context retrieval requires an explicitly matching search currency. */
   currency?: string;
   inputMicrosPerMillion: number;
   outputMicrosPerMillion: number;
+  /** When absent, cached input is conservatively charged at the ordinary rate. */
+  cachedInputMicrosPerMillion?: number;
+  validFrom?: string;
+  validUntil?: string;
 }
 export interface CoordinatorOptions {
   provider: ProviderAdapter;
@@ -100,6 +106,8 @@ export interface CoordinatorOptions {
   };
   limits?: Partial<GenerationLimits>;
   pricing?: Pricing;
+  /** Explicit model-bound schedules. When present, missing models fail closed. */
+  pricingByModel?: Record<string, Pricing>;
   /** Internal dependency injection; never accepted from a public request. */
   searchEmbeddingProvider?: EmbeddingProvider;
   hooks?: {

@@ -26,7 +26,7 @@ export async function executeSubAgentTask(definition: SubAgentDefinition, task: 
   try { provider = options.provider ?? (options.registry ?? subAgentProviderRegistry).getProvider(definition.provider); }
   catch (error) { return failed(task, error instanceof ProviderNotConfiguredError ? error.code : 'PROVIDER_ERROR', error instanceof Error ? error.message : String(error)); }
   try {
-    const response = await provider.generate({ model: definition.model, systemInstruction: definition.systemInstruction, prompt: buildSubAgentPrompt(task), thinkingBudget: definition.thinkingBudget, maxOutputTokens: definition.maxOutputTokens, signal: options.signal });
+    const response = await provider.generate({ model: definition.model, systemInstruction: definition.systemInstruction, prompt: buildSubAgentPrompt(task), thinkingBudget: definition.thinkingBudget, thinkingLevel: definition.thinkingLevel, maxOutputTokens: definition.maxOutputTokens, signal: options.signal });
     if (options.signal?.aborted) return aborted(task);
     if (response.provider !== provider.id || response.model !== definition.model || !Number.isFinite(response.latencyMs) || response.latencyMs < 0) {
       return failed(task, 'PROVIDER_RESPONSE_MISMATCH', 'Provider response identity, model, or latency does not match the configured execution');

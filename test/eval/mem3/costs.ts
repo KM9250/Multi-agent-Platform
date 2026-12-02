@@ -8,7 +8,9 @@ export interface PriceSnapshot {
   source: string;
   retrievedAt: string;
   effectiveAt: string;
-  generation: { model: string; inputMicrosPerMillion: number; outputMicrosPerMillion: number; unit: "million_tokens" };
+  /** Exclusive tariff cutoff; old snapshots without a published cutoff remain readable. */
+  validUntil?: string;
+  generation: { model: string; inputMicrosPerMillion: number; outputMicrosPerMillion: number; cachedInputMicrosPerMillion?: number; unit: "million_tokens" };
   embedding: { model: string; priceMicrosPerThousandTokens: number; unit: "thousand_tokens" };
   fx: { jpyPerCurrency: string; source: string; referenceAt: string; retrievedAt: string };
   taxesIncluded: boolean;
@@ -58,8 +60,11 @@ export function generationCostMicros(usage: ProviderUsage, price: PriceSnapshot[
   const output = integer(usage.outputTokens, "OUTPUT");
   const thoughts = integer(usage.thoughtsTokens ?? 0, "THOUGHTS");
   if (usage.totalTokens !== undefined && integer(usage.totalTokens, "TOTAL") !== input + output + thoughts) throw new Error("USAGE_TOTAL_MISMATCH");
-  if (usage.cachedInputTokens !== undefined && integer(usage.cachedInputTokens, "CACHED") > input) throw new Error("USAGE_CACHED_MISMATCH");
-  return safe(ceilDivide(input * inputPrice + (output + thoughts) * outputPrice, 1_000_000n));
+  const cached = integer(usage.cachedInputTokens ?? 0, "CACHED");
+  if (cached > input) throw new Error("USAGE_CACHED_MISMATCH");
+  const cachedPrice = price.cachedInputMicrosPerMillion === undefined ? inputPrice : integer(price.cachedInputMicrosPerMillion, "CACHED_PRICE");
+  if (cachedPrice > inputPrice) throw new Error("INVALID_COST_CACHED_PRICE");
+  return safe(ceilDivide((input - cached) * inputPrice + cached * cachedPrice + (output + thoughts) * outputPrice, 1_000_000n));
 }
 export function embeddingCostMicros(usage: { completeness: string; quantity?: number; unit: string }, price: PriceSnapshot["embedding"]): number | null {
   if (price.unit !== "thousand_tokens" || usage.unit !== "input_token") throw new Error("EMBEDDING_PRICE_UNIT");
@@ -85,10 +90,17 @@ export function validatePriceSnapshot(snapshot: PriceSnapshot): void {
   for (const date of [snapshot.retrievedAt, snapshot.effectiveAt, snapshot.fx.referenceAt, snapshot.fx.retrievedAt]) {
     if (!/(?:Z|[+-]\d\d:\d\d)$/.test(date) || !Number.isFinite(Date.parse(date))) throw new Error("PRICE_TIMEZONE_REQUIRED");
   }
+  if (snapshot.validUntil !== undefined && (!/(?:Z|[+-]\d\d:\d\d)$/.test(snapshot.validUntil) || !Number.isFinite(Date.parse(snapshot.validUntil)) || Date.parse(snapshot.validUntil) <= Date.parse(snapshot.effectiveAt))) throw new Error("INVALID_PRICE_VALID_UNTIL");
   if (typeof snapshot.taxesIncluded !== "boolean" || typeof snapshot.paymentFeesIncluded !== "boolean") throw new Error("PRICE_TAX_SCOPE_REQUIRED");
   generationCostMicros({ completeness: "COMPLETE", inputTokens: 0, outputTokens: 0, semantics: "validation" }, snapshot.generation);
   embeddingCostMicros({ completeness: "COMPLETE", quantity: 0, unit: "input_token" }, snapshot.embedding);
   nativeMicrosToJpyMicros(0, snapshot);
+}
+/** Rechecked immediately before every physical dispatch; never silently use an expired tariff. */
+export function assertPriceSnapshotCurrent(snapshot: PriceSnapshot, now = Date.now()): void {
+  validatePriceSnapshot(snapshot);
+  if (now < Date.parse(snapshot.effectiveAt)) throw new Error("PRICE_SNAPSHOT_NOT_EFFECTIVE");
+  if (snapshot.validUntil && now >= Date.parse(snapshot.validUntil)) throw new Error("PRICE_SNAPSHOT_EXPIRED");
 }
 export function priceSnapshotHash(snapshot: PriceSnapshot): string {
   validatePriceSnapshot(snapshot);

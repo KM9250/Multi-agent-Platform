@@ -1,6 +1,12 @@
 import type { ContextMode } from "./shared/context-contracts";
+import type { GeminiThinkingLevel } from "./shared/model-capabilities";
 
 export enum ModelType {
+  GEMINI_3_8_FLASH = "gemini-3.8-flash",
+  GEMINI_4_HYDROGEN = "gemini-4-hydrogen",
+  GEMINI_4_NEON = "gemini-4-neon",
+  GEMINI_4_CARBON = "gemini-4-carbon",
+  GEMINI_4_ARGON = "gemini-4-argon",
   // --- Gemini 3 Series ---
   GEMINI_3_PRO = 'gemini-3.1-pro-preview', // Preview model ID per Gemini API
   GEMINI_3_PRO_IMAGE = 'gemini-3-pro-image', // GA since 2026-05-28 (preview retires 2026-06-25)
@@ -44,6 +50,7 @@ export interface SubAgentDefinition {
   capabilities?: string[];
   isEnabled: boolean;
   thinkingBudget?: number;
+  thinkingLevel?: GeminiThinkingLevel;
   maxOutputTokens?: number;
   maxCallsPerTurn?: number;
 }
@@ -88,7 +95,8 @@ export interface Agent {
   avatar: string; // Emoji char or Base64 Image string
   avatarType?: 'emoji' | 'image'; // Distinguish between types
   isEnabled: boolean;
-  thinkingBudget: number; // 0 to disable
+  thinkingBudget?: number; // Numeric controls for legacy models only.
+  thinkingLevel?: GeminiThinkingLevel;
   historyWindow?: number; // Max recent messages sent to the API; 0/undefined = unlimited
   contextMode?: ContextMode;
   summaryMode?: "off" | "auto";

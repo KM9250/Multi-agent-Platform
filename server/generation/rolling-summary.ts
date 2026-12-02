@@ -1,3 +1,4 @@
+import { getGeminiModelCapability } from "../../shared/model-capabilities.ts";
 import { readSummaryLineageRecord, Unverifiable } from "../memory/lineage.ts";
 import { validateSummaryRef } from "./context-manifest.ts";
 import { randomUUID } from "node:crypto";
@@ -27,7 +28,8 @@ export interface SummaryValidation { body?: SummaryBody; bodyJson?: string; body
 export const estimateSummaryTokens = (value: string) => Math.ceil(Buffer.byteLength(value, "utf8") / 3);
 export function summarySettingsDigest(maxOutputTokens: number, provider: string, model: string): string {
   return digest(stable({ policyVersion: SUMMARY_POLICY_VERSION, promptVersion: SUMMARY_PROMPT_VERSION, formatVersion: SUMMARY_FORMAT_VERSION,
-    estimatorVersion: SUMMARY_ESTIMATOR_VERSION, maxOutputTokens, provider, model }));
+    estimatorVersion: SUMMARY_ESTIMATOR_VERSION, maxOutputTokens, provider, model,
+    ...(getGeminiModelCapability(model) ? { thinkingLevel: "low", thinkingPolicyVersion: "map-model-purpose-thinking-v1" } : {}) }));
 }
 export function sourceFromHistory(app: AppDatabasePort, actor: Actor, roomId: string, message: any): SummarySource | undefined {
   const segments = app.db.prepare(`SELECT segment_id,channel,visibility,content,digest FROM message_segments

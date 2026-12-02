@@ -85,7 +85,8 @@ function displayAgent(persona: PersonaDTO, roomId: string): Agent {
         : "🤖",
     avatarType: persona.avatarAttachmentId ? "image" : "emoji",
     isEnabled: persona.isEnabled !== false,
-    thinkingBudget: Number(persona.thinkingBudget ?? 0),
+    ...(persona.thinkingBudget === undefined ? {} : { thinkingBudget: persona.thinkingBudget }),
+    ...(persona.thinkingLevel === undefined ? {} : { thinkingLevel: persona.thinkingLevel }),
     historyWindow: Number(persona.historyWindow ?? 0),
     pinFirstMessage: persona.pinFirstMessage !== false,
     contextMode: persona.contextMode,
@@ -498,6 +499,8 @@ export default function App() {
       } = agent;
       const body = {
         ...settings,
+        thinkingBudget: agent.thinkingBudget ?? null,
+        thinkingLevel: agent.thinkingLevel ?? null,
         contextMode: agent.contextMode ?? null,
         summaryMode: agent.summaryMode ?? null,
         avatar: agent.avatarType === "image" ? "" : agent.avatar,

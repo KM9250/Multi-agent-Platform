@@ -1,8 +1,10 @@
+import type { GeminiThinkingLevel } from "../../../shared/model-capabilities";
 export interface SubAgentProviderRequest {
   model: string;
   systemInstruction: string;
   prompt: string;
   thinkingBudget?: number;
+  thinkingLevel?: GeminiThinkingLevel;
   maxOutputTokens?: number;
   signal?: AbortSignal;
 }

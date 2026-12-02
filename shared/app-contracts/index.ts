@@ -1,4 +1,5 @@
 import type { ContextMode } from "../context-contracts.ts";
+import type { GeminiThinkingLevel } from "../model-capabilities.ts";
 import type { AnswerContextDTO } from "../context-citations.ts";
 /** Browser-safe DATA-1 wire contracts. No server dependencies or credentials. */
 export const APP_CONTRACT = "MAP-DATA-1:SERVER_CONVERSATION:1" as const;
@@ -85,7 +86,8 @@ export interface PersonaDTO {
   avatarType?: "emoji" | "image";
   avatarAttachmentId?: string;
   isEnabled: boolean;
-  thinkingBudget: number;
+  thinkingBudget?: number;
+  thinkingLevel?: GeminiThinkingLevel;
   historyWindow?: number;
   pinFirstMessage?: boolean;
   contextMode?: ContextMode;

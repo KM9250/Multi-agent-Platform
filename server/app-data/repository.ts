@@ -1,3 +1,4 @@
+import { getGeminiModelCapability, validateGeminiThinking } from "../../shared/model-capabilities.ts";
 import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 import {
   AppError,
@@ -52,6 +53,7 @@ const PERSONA_KEYS = [
   "avatarAttachmentId",
   "isEnabled",
   "thinkingBudget",
+  "thinkingLevel",
   "historyWindow",
   "pinFirstMessage",
   "contextMode",
@@ -404,13 +406,12 @@ export class ConversationRepository {
         name: "Persona",
         description: "",
         systemInstruction: "",
-        model: "",
+        model: "gemini-3.8-flash",
         framework: "standard",
         color: "#6366f1",
         avatar: "🤖",
         avatarType: "emoji",
         isEnabled: true,
-        thinkingBudget: 0,
         historyWindow: 50,
         pinFirstMessage: true,
         groups: [],
@@ -473,9 +474,20 @@ export class ConversationRepository {
     }
     for (const key of ["isEnabled", "pinFirstMessage"])
       if (x[key] !== undefined) cfg[key] = bool(x[key]);
-    for (const key of ["thinkingBudget", "historyWindow"])
-      if (x[key] !== undefined)
-        cfg[key] = integer(x[key], 0, key === "historyWindow" ? 200 : 32768);
+    if (x.thinkingBudget === null) delete cfg.thinkingBudget;
+    else if (x.thinkingBudget !== undefined) cfg.thinkingBudget = integer(x.thinkingBudget, 0, 32768);
+    if (x.thinkingLevel === null) delete cfg.thinkingLevel;
+    else if (x.thinkingLevel !== undefined) cfg.thinkingLevel = string(x.thinkingLevel, 16);
+    const capability = getGeminiModelCapability(cfg.model);
+    if (!previous && capability) {
+      if (x.thinkingBudget === undefined) delete cfg.thinkingBudget;
+      if (x.thinkingLevel === undefined) cfg.thinkingLevel = capability.defaultThinkingLevel;
+    } else if (!previous && x.thinkingBudget === undefined && x.thinkingLevel === undefined) cfg.thinkingBudget = 0;
+    if (capability || cfg.thinkingLevel !== undefined) {
+      try { validateGeminiThinking(cfg.model, cfg); }
+      catch { throw new AppError("INVALID_INPUT"); }
+    }
+    if (x.historyWindow !== undefined) cfg.historyWindow = integer(x.historyWindow, 0, 200);
     for (const key of ["groups", "contextAttachmentIds"])
       if (x[key] !== undefined) {
         if (!Array.isArray(x[key]) || x[key].length > 16)
@@ -501,6 +513,7 @@ export class ConversationRepository {
           "systemInstruction",
           "isEnabled",
           "thinkingBudget",
+          "thinkingLevel",
           "maxOutputTokens",
           "maxCallsPerTurn",
           "capabilities",
@@ -521,7 +534,14 @@ export class ConversationRepository {
         if (s.maxCallsPerTurn !== undefined) integer(s.maxCallsPerTurn, 1, 1);
         if (s.maxOutputTokens !== undefined)
           integer(s.maxOutputTokens, 1, 8192);
-        if (s.thinkingBudget !== undefined) integer(s.thinkingBudget, 0, 32768);
+        if (s.thinkingBudget === null) delete s.thinkingBudget;
+        else if (s.thinkingBudget !== undefined) integer(s.thinkingBudget, 0, 32768);
+        if (s.thinkingLevel === null) delete s.thinkingLevel;
+        else if (s.thinkingLevel !== undefined) string(s.thinkingLevel, 16);
+        if (getGeminiModelCapability(s.model) || s.thinkingLevel !== undefined) {
+          try { validateGeminiThinking(s.model, s); }
+          catch { throw new AppError("INVALID_INPUT"); }
+        }
         if (s.capabilities !== undefined) {
           if (!Array.isArray(s.capabilities) || s.capabilities.length > 8)
             throw new AppError("INVALID_INPUT");

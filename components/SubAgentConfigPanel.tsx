@@ -1,3 +1,4 @@
+import { getGeminiModelCapability, type GeminiThinkingLevel } from "../shared/model-capabilities";
 import React from "react";
 import type { SubAgentDefinition, SubAgentExecutionPolicy } from "../types";
 import {
@@ -26,10 +27,12 @@ export default function SubAgentConfigPanel({
 }) {
   const add = (worker: SubAgentDefinition) => {
     if (workers.length >= 4) return;
-    onWorkersChange([
-      ...workers,
-      { ...worker, model: allowedModels?.[0] ?? worker.model },
-    ]);
+    const model = !allowedModels || allowedModels.includes(worker.model) ? worker.model : allowedModels[0] ?? worker.model;
+    const capability = getGeminiModelCapability(model);
+    const { thinkingBudget: _budget, thinkingLevel: _level, ...rest } = worker;
+    onWorkersChange([...workers, { ...rest, model, ...(capability
+      ? { thinkingLevel: worker.thinkingLevel && capability.thinkingLevels.includes(worker.thinkingLevel) ? worker.thinkingLevel : capability.defaultThinkingLevel }
+      : { thinkingBudget: model === "gemini-2.5-pro" ? 128 : 0 }) }]);
   };
   const modelChoices = allowedModels ?? GOOGLE_SUBAGENT_MODELS;
   const update = (index: number, patch: Partial<SubAgentDefinition>) =>
@@ -144,7 +147,11 @@ export default function SubAgentConfigPanel({
               <select
                 className="w-full bg-slate-800 p-2"
                 value={worker.model}
-                onChange={(e) => update(index, { model: e.target.value })}
+                onChange={(e) => {
+                  const model = e.target.value, capability = getGeminiModelCapability(model);
+                  update(index, { model, thinkingBudget: capability ? undefined : model === "gemini-2.5-pro" ? 128 : 0,
+                    thinkingLevel: capability?.defaultThinkingLevel });
+                }}
               >
                 {!modelChoices.includes(worker.model) && (
                   <option value={worker.model}>
@@ -175,21 +182,17 @@ export default function SubAgentConfigPanel({
           />
           <div className="grid grid-cols-2 gap-2">
             <label>
-              Thinking budget
-              <input
-                type="number"
-                className="w-full bg-slate-800 p-2"
-                value={worker.thinkingBudget ?? ""}
-                placeholder="Provider default"
-                onChange={(e) =>
-                  update(index, {
-                    thinkingBudget:
-                      e.target.value === ""
-                        ? undefined
-                        : Number(e.target.value),
-                  })
-                }
-              />
+              {getGeminiModelCapability(worker.model) ? "Thinking level" : "Thinking budget"}
+              {getGeminiModelCapability(worker.model) ? (
+                <select aria-label={`Thinking level for ${worker.name}`} className="w-full bg-slate-800 p-2"
+                  value={worker.thinkingLevel ?? getGeminiModelCapability(worker.model)!.defaultThinkingLevel}
+                  onChange={(e) => update(index, { thinkingLevel: e.target.value as GeminiThinkingLevel, thinkingBudget: undefined })}>
+                  {getGeminiModelCapability(worker.model)!.thinkingLevels.map(level => <option key={level} value={level}>{level}</option>)}
+                </select>
+              ) : (
+                <input type="number" className="w-full bg-slate-800 p-2" value={worker.thinkingBudget ?? ""} placeholder="Provider default"
+                  onChange={(e) => update(index, { thinkingBudget: e.target.value === "" ? undefined : Number(e.target.value), thinkingLevel: undefined })} />
+              )}
             </label>
             <label>
               Max output tokens

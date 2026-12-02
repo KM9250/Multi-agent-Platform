@@ -1,3 +1,4 @@
+import { getGeminiModelCapability, validateGeminiThinking } from "../shared/model-capabilities";
 import { GoogleGenAI } from "@google/genai";
 import type { Content, Part } from "@google/genai";
 import { ModelType } from "../types";
@@ -158,6 +159,7 @@ export const getCombinedSystemInstruction = (agent: Agent, roomSystemInstruction
 };
 
 export const resolveModel = (selectedModel: string): string => {
+  if (getGeminiModelCapability(selectedModel)) return selectedModel;
   switch (selectedModel) {
     case ModelType.GEMINI_3_PRO:
     case ModelType.GEMINI_3_FLASH:
@@ -301,7 +303,7 @@ export const evaluateShouldRespond = async (
     recipient: { type: 'auto', isExplicitRecipient: false, isExplicitlyTargeted: false },
   }
 ): Promise<ResponseDecision> => {
-    const decisionModel = ModelType.GEMINI_2_5_FLASH;
+    const decisionModel = ModelType.GEMINI_3_8_FLASH;
     const startedAt = performance.now();
     const latency = () => Math.round(performance.now() - startedAt);
 
@@ -326,9 +328,8 @@ export const evaluateShouldRespond = async (
             ],
             config: {
                 systemInstruction: systemPrompt,
-                temperature: 0.1,
-                maxOutputTokens: 16,
-                thinkingConfig: { thinkingBudget: 0 },
+                maxOutputTokens: 2048,
+                thinkingConfig: { thinkingLevel: "low" as any },
                 abortSignal: options?.signal
             }
         });
@@ -398,17 +399,17 @@ export const streamAgentResponse = async (
       abortSignal: signal,
     };
 
-    if (agent.model === ModelType.GPT_O1 || agent.model === ModelType.GPT_O1_MINI || agent.model === ModelType.GEMINI_2_5_FLASH_THINKING) {
-       const thinkingBudget = Math.max(agent.thinkingBudget || 0, 4096);
-       // Gemini 2.5 and 3.0 series both support thinkingConfig
-       if (actualModel.includes('gemini-2.5') || actualModel.includes('gemini-3')) {
-          config.thinkingConfig = { thinkingBudget };
-       }
-    } else if (agent.thinkingBudget > 0) {
-       // Gemini 2.5 and 3.0 series both support thinkingConfig
-       if (actualModel.includes('gemini-2.5') || actualModel.includes('gemini-3')) {
-          config.thinkingConfig = { thinkingBudget: agent.thinkingBudget };
-       }
+    const capability = getGeminiModelCapability(actualModel);
+    if (capability) {
+      validateGeminiThinking(actualModel, agent);
+      config.thinkingConfig = { thinkingLevel: agent.thinkingLevel ?? capability.defaultThinkingLevel };
+      config.maxOutputTokens = Math.min(2048, capability.maxOutputTokens);
+    } else {
+      const forcedThinking = agent.model === ModelType.GPT_O1 || agent.model === ModelType.GPT_O1_MINI || agent.model === ModelType.GEMINI_2_5_FLASH_THINKING;
+      const thinkingBudget = forcedThinking ? Math.max(agent.thinkingBudget ?? 0, 4096) : agent.thinkingBudget;
+      validateGeminiThinking(actualModel, { thinkingBudget, thinkingLevel: agent.thinkingLevel });
+      if (thinkingBudget !== undefined && /^gemini-2\.5-(?:flash(?:-lite)?|pro)$/.test(actualModel))
+        config.thinkingConfig = { thinkingBudget };
     }
 
     const startedAt = performance.now();

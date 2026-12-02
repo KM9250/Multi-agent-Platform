@@ -10,6 +10,7 @@ import {
 } from "./context";
 import {
   DEFAULT_GENERATION_LIMITS,
+  MAX_GENERATION_OUTPUT_TOKENS,
   GenerationError,
   stable,
   exact,
@@ -20,9 +21,12 @@ import {
   type RepositoryPort,
   type CoordinatorOptions,
   type GenerationLimits,
+  type Pricing,
   type TurnRequest,
 } from "./types";
 import type { ProviderRequest, ProviderResult } from "./provider";
+import { getGeminiModelCapability, type GeminiThinkingLevel } from "../../shared/model-capabilities.ts";
+import { validateGenerationPricing, reserveGenerationCost, confirmedGenerationCost } from "./pricing.ts";
 import { applyInitialUserTurnFallback } from "../../utils/responseFallback";
 import {
   normalizeTurnContext,
@@ -188,23 +192,25 @@ export class GenerationCoordinator {
       if (
         !Number.isSafeInteger(value) ||
         value <= 0 ||
-        value > (DEFAULT_GENERATION_LIMITS as any)[key]
+        value > (key === "maxOutputTokens" ? MAX_GENERATION_OUTPUT_TOKENS : (DEFAULT_GENERATION_LIMITS as any)[key])
       )
         throw new GenerationError("INVALID_LIMIT_CONFIGURATION");
     }
     if (!options.provider.supports(options.defaultModel))
       throw new GenerationError("MODEL_NOT_ALLOWED");
-    if (
-      options.pricing &&
-      (!options.pricing.version ||
-        (options.pricing.currency !== undefined &&
-          !/^[A-Z]{3}$/.test(options.pricing.currency)) ||
-        ![
-          options.pricing.inputMicrosPerMillion,
-          options.pricing.outputMicrosPerMillion,
-        ].every((v) => Number.isFinite(v) && v >= 0))
-    )
-      throw new GenerationError("INVALID_PRICING");
+    try {
+      const schedules = Object.values(options.pricingByModel ?? {});
+      for (const price of [...(options.pricing ? [options.pricing] : []), ...schedules])
+        validateGenerationPricing(price);
+      if (options.pricingByModel && (!Object.hasOwn(options.pricingByModel, options.defaultModel) ||
+          new Set(schedules.map(price => price.currency ?? "")).size !== 1))
+        throw new Error("INVALID_PRICING");
+      // A call keeps its selected schedule even if a caller later mutates its configuration object.
+      this.options = { ...options,
+        ...(options.pricing ? { pricing: Object.freeze({ ...options.pricing }) } : {}),
+        ...(options.pricingByModel ? { pricingByModel: Object.freeze(Object.fromEntries(
+          Object.entries(options.pricingByModel).map(([model, price]) => [model, Object.freeze({ ...price })]))) } : {}) };
+    } catch { throw new GenerationError("INVALID_PRICING"); }
     this.wall = options.now ?? Date.now;
     this.mono = options.monotonic ?? (() => performance.now());
     this.compiler = new ContextCompiler(
@@ -1013,11 +1019,22 @@ export class GenerationCoordinator {
       throw new GenerationError("DEADLINE_EXCEEDED", 409);
     this.assert(actor, "GENERATE", run.room_id);
   }
-  private pricing() {
-    if (this.options.provider.name !== "synthetic" && !this.options.pricing)
+  private pricing(model = this.options.defaultModel): Pricing {
+    const price = this.options.pricingByModel
+      ? (Object.hasOwn(this.options.pricingByModel, model) ? this.options.pricingByModel[model] : undefined)
+      : this.options.pricing;
+    if (this.options.pricingByModel && !price)
+      throw new GenerationError("MODEL_PRICING_REQUIRED");
+    if (!this.options.pricingByModel && model !== this.options.defaultModel &&
+        (getGeminiModelCapability(model) || getGeminiModelCapability(this.options.defaultModel)))
+      throw new GenerationError("MODEL_PRICING_REQUIRED");
+    if (this.options.provider.name !== "synthetic" && !price)
       throw new GenerationError("PRICING_REQUIRED");
+    if (price && ((price.validFrom && this.wall() < Date.parse(price.validFrom)) ||
+        (price.validUntil && this.wall() >= Date.parse(price.validUntil))))
+      throw new GenerationError("PRICE_SNAPSHOT_EXPIRED");
     return (
-      this.options.pricing ?? {
+      price ?? {
         version: "synthetic-v1",
         inputMicrosPerMillion: 0,
         outputMicrosPerMillion: 0,
@@ -1041,7 +1058,7 @@ export class GenerationCoordinator {
     const model = worker?.model || persona.model || this.options.defaultModel;
     if (!this.options.provider.supports(model))
       throw new GenerationError("MODEL_NOT_ALLOWED");
-    this.pricing();
+    this.pricing(model);
     const accepted = JSON.parse(run.request_json);
     const binding = {
       ...accepted.inputBinding,
@@ -1071,12 +1088,21 @@ export class GenerationCoordinator {
       throw new GenerationError("CONFIGURATION_REVISION_CHANGED", 409);
     const budget = context.manifest.thinkingBudget;
     try {
-      if (this.options.provider.validateThinkingBudget)
+      if (this.options.provider.validateGenerationSettings)
+        this.options.provider.validateGenerationSettings(model, {
+          thinkingBudget: budget, thinkingLevel: context.manifest.thinkingLevel,
+          maxOutputTokens: context.manifest.maxOutputTokens,
+        });
+      else if (context.manifest.thinkingLevel !== undefined)
+        throw new Error("THINKING_LEVEL_UNSUPPORTED");
+      else if (this.options.provider.validateThinkingBudget)
         this.options.provider.validateThinkingBudget(model, budget);
       else if (budget !== undefined && budget > 0)
         throw new Error("unsupported");
-    } catch {
-      throw new GenerationError("THINKING_BUDGET_UNSUPPORTED", 409);
+    } catch (error) {
+      const code = error instanceof Error && ["THINKING_LEVEL_UNSUPPORTED", "THINKING_CONFIGURATION_CONFLICT", "MODEL_OUTPUT_LIMIT"].includes(error.message)
+        ? error.message : "THINKING_BUDGET_UNSUPPORTED";
+      throw new GenerationError(code, 409);
     }
     this.active(run, actor, start);
     return { context, binding, model };
@@ -1093,44 +1119,53 @@ export class GenerationCoordinator {
    * worker settings and limits are validated only once its Persona must respond. */
   private summaryMandatoryBudget(run: any, personas: any[]) {
     const request = JSON.parse(run.request_json);
-    const pricing = this.pricing();
     let calls = 0, tokens = 0, costMicros = 0;
-    const reserve = (output = this.limits.maxOutputTokens) => {
+    const reserve = (model: string, output = this.limits.maxOutputTokens) => {
+      const pricing = this.pricing(model);
       output = Math.min(output, this.limits.maxOutputTokens);
       calls++;
       tokens += this.limits.maxInputTokens + output;
-      costMicros += Math.ceil((this.limits.maxInputTokens * pricing.inputMicrosPerMillion +
-        output * pricing.outputMicrosPerMillion) / 1_000_000);
+      costMicros += reserveGenerationCost(this.limits.maxInputTokens, output, pricing);
     };
     for (const persona of personas) {
       // Even an undecided Persona may respond; protect its answer and fixed workers.
-      reserve();
+      const model = persona.model || this.options.defaultModel;
+      reserve(model);
       const workers = persona.subAgentPolicy?.mode === "fixed_serial"
         ? (persona.subAgents ?? []).filter((worker: any) => worker.isEnabled !== false) : [];
-      for (const worker of workers) reserve(worker.maxOutputTokens);
-      if (this.requiresDecision(run, request, persona)) reserve();
+      for (const worker of workers) reserve(worker.model || model, worker.maxOutputTokens);
+      if (this.requiresDecision(run, request, persona)) reserve(model);
     }
     return { calls, tokens, costMicros };
   }
   private validateSummaryMandatorySettings(run: any, personas: any[]): void {
     const request = JSON.parse(run.request_json);
-    const check = (model: string, budget: number | undefined,
+    const check = (model: string, budget: number | undefined, level: GeminiThinkingLevel | undefined,
       maxOutputTokens = this.limits.maxOutputTokens) => {
       if (!this.options.provider.supports(model)) throw new GenerationError("MODEL_NOT_ALLOWED");
+      this.pricing(model);
       if (budget !== undefined &&
           (!Number.isSafeInteger(budget) || budget < 0 || budget > maxOutputTokens))
         throw new GenerationError("THINKING_BUDGET_LIMIT", 409);
       try {
-        if (this.options.provider.validateThinkingBudget) this.options.provider.validateThinkingBudget(model, budget);
+        if (this.options.provider.validateGenerationSettings) this.options.provider.validateGenerationSettings(model,
+          { thinkingBudget: budget, thinkingLevel: level, maxOutputTokens });
+        else if (level !== undefined) throw new Error("THINKING_LEVEL_UNSUPPORTED");
+        else if (this.options.provider.validateThinkingBudget) this.options.provider.validateThinkingBudget(model, budget);
         else if (budget !== undefined && budget > 0) throw new Error("unsupported");
-      } catch { throw new GenerationError("THINKING_BUDGET_UNSUPPORTED", 409); }
+      } catch (error) {
+        const code = error instanceof Error && ["THINKING_LEVEL_UNSUPPORTED", "THINKING_CONFIGURATION_CONFLICT", "MODEL_OUTPUT_LIMIT"].includes(error.message)
+          ? error.message : "THINKING_BUDGET_UNSUPPORTED";
+        throw new GenerationError(code, 409);
+      }
     };
     for (const persona of personas) {
       const requiresDecision = this.requiresDecision(run, request, persona);
       // Decision calls do not use answer Thinking. Validate it only when the
       // answer is already mandatory; undecided answers still pass preflight later.
       check(persona.model || this.options.defaultModel,
-        requiresDecision ? undefined : persona.thinkingBudget);
+        requiresDecision ? undefined : persona.thinkingBudget,
+        requiresDecision ? (getGeminiModelCapability(persona.model || this.options.defaultModel) ? "low" : undefined) : persona.thinkingLevel);
       // An undecided Persona may IGNORE or STAMP. Its unused workers must not
       // reject the turn; actual responders still pass the normal worker preflight.
       if (requiresDecision) continue;
@@ -1144,7 +1179,7 @@ export class GenerationCoordinator {
         const maxOutputTokens = Math.min(this.limits.maxOutputTokens,
           worker.maxOutputTokens ?? this.limits.maxOutputTokens);
         check(worker.model || persona.model || this.options.defaultModel,
-          worker.thinkingBudget, maxOutputTokens);
+          worker.thinkingBudget, worker.thinkingLevel, maxOutputTokens);
       }
     }
   }
@@ -1391,7 +1426,7 @@ export class GenerationCoordinator {
           answerPlans.set(agent.id, planId);
           preflights.push({ agent, baseline, planId });
         }
-        const pricing = this.pricing();
+        const searchCurrency = preflights.length ? this.pricing(preflights[0].baseline.model).currency : undefined;
         let paidSearchPossible = false;
         let optionalQueryCalls = 0;
         let optionalQueryCost = 0;
@@ -1403,8 +1438,8 @@ export class GenerationCoordinator {
           ).contextMode;
           paidSearchPossible =
             !!profile?.aiContext?.queryEmbedding &&
-            !!pricing.currency &&
-            profile.aiContext.currency === pricing.currency &&
+            !!searchCurrency &&
+            profile.aiContext.currency === searchCurrency &&
             profile.purposes.includes("QUERY_EMBEDDING") &&
             profile.scopes.includes("room_shared") &&
             responding.some(({ agent }) => {
@@ -1445,6 +1480,7 @@ export class GenerationCoordinator {
           if (paidSearchPossible)
             this.app.transaction(() => {
               for (const { agent, baseline, planId } of preflights) {
+                const answerPricing = this.pricing(baseline.model);
                 const binding = createAiSearchBinding(
                   this.app as any,
                   this.searchPolicy,
@@ -1462,41 +1498,27 @@ export class GenerationCoordinator {
                   reservedInputTokens: this.limits.maxInputTokens,
                   reservedOutputTokens:
                     baseline.context.manifest.maxOutputTokens,
-                  reservedCostMicros: Math.ceil(
-                    (this.limits.maxInputTokens *
-                      pricing.inputMicrosPerMillion +
-                      baseline.context.manifest.maxOutputTokens *
-                        pricing.outputMicrosPerMillion) /
-                      1_000_000,
-                  ),
-                  pricingVersion: pricing.version,
-                  currency: pricing.currency,
+                  reservedCostMicros: reserveGenerationCost(this.limits.maxInputTokens,
+                    baseline.context.manifest.maxOutputTokens, answerPricing),
+                  pricingVersion: answerPricing.version,
+                  currency: answerPricing.currency,
                   now: this.wall(),
                 });
               }
               // Holds must also leave room for every mandatory fixed worker that precedes answers.
-              const workers = responding.reduce(
-                (count, { agent }) =>
-                  count +
-                  (agent.subAgentPolicy?.mode === "fixed_serial"
-                    ? (agent.subAgents ?? []).filter(
-                        (worker: any) => worker.isEnabled !== false,
-                      ).length
-                    : 0),
-                0,
-              );
+              const workerSettings = responding.flatMap(({ agent }) =>
+                agent.subAgentPolicy?.mode === "fixed_serial"
+                  ? (agent.subAgents ?? []).filter((worker: any) => worker.isEnabled !== false)
+                    .map((worker: any) => ({ ...worker, model: worker.model || agent.model || this.options.defaultModel }))
+                  : []);
+              const workers = workerSettings.length;
               const reserved = runBudgetStatus(this.app, runId);
-              const workerTokens =
-                workers *
-                (this.limits.maxInputTokens + this.limits.maxOutputTokens);
-              const workerCost =
-                workers *
-                Math.ceil(
-                  (this.limits.maxInputTokens * pricing.inputMicrosPerMillion +
-                    this.limits.maxOutputTokens *
-                      pricing.outputMicrosPerMillion) /
-                    1_000_000,
-                );
+              const workerTokens = workerSettings.reduce((total, worker) => total + this.limits.maxInputTokens +
+                Math.min(this.limits.maxOutputTokens, worker.maxOutputTokens ?? this.limits.maxOutputTokens), 0);
+              const workerCost = workerSettings.reduce((total, worker) => total + reserveGenerationCost(
+                this.limits.maxInputTokens,
+                Math.min(this.limits.maxOutputTokens, worker.maxOutputTokens ?? this.limits.maxOutputTokens),
+                this.pricing(worker.model)), 0);
               if (
                 reserved.calls + workers + (workers ? optionalQueryCalls : 0) >
                   this.limits.maxCalls ||
@@ -1715,12 +1737,9 @@ export class GenerationCoordinator {
     }
     this.options.hooks?.afterContext?.();
     const callId = randomUUID();
-    const pricing = this.pricing();
-    const reserveCost = Math.ceil(
-      (context.manifest.estimatedInputTokens * pricing.inputMicrosPerMillion +
-        context.manifest.maxOutputTokens * pricing.outputMicrosPerMillion) /
-        1_000_000,
-    );
+    const pricing = this.pricing(model);
+    const reserveCost = reserveGenerationCost(context.manifest.estimatedInputTokens,
+      context.manifest.maxOutputTokens, pricing);
     this.app.transaction(() => {
       this.active(run, actor, start);
       if (summary && this.app.db.prepare(`SELECT 1 FROM app_provider_calls
@@ -1812,6 +1831,7 @@ export class GenerationCoordinator {
           if (this.policy.revision(actor) !== context.manifest.aclRevision)
             throw new GenerationError("AUTHORIZATION_CHANGED", 409);
           this.verifyManifest(actor, context);
+          this.pricing(model);
           const result = this.app.db
             .prepare(
               "UPDATE app_provider_calls SET state='DISPATCH_INTENT',dispatched_at=? WHERE call_id=? AND state='RESERVED' AND owner_id=?",
@@ -1847,6 +1867,7 @@ export class GenerationCoordinator {
           if (this.policy.revision(actor) !== context.manifest.aclRevision)
             throw new GenerationError("AUTHORIZATION_CHANGED");
           this.verifyManifest(actor, context);
+          this.pricing(model);
           let sendPermit = true;
           if (!sendPermit) throw new GenerationError("SEND_NOT_AUTHORIZED");
           sendPermit = false;
@@ -1861,6 +1882,9 @@ export class GenerationCoordinator {
                 maxOutputTokens: context.manifest.maxOutputTokens,
                 ...(context.manifest.thinkingBudget !== undefined
                   ? { thinkingBudget: context.manifest.thinkingBudget }
+                  : {}),
+                ...(context.manifest.thinkingLevel !== undefined
+                  ? { thinkingLevel: context.manifest.thinkingLevel }
                   : {}),
                 structured:
                   purpose === "summary" ||
@@ -1976,17 +2000,22 @@ export class GenerationCoordinator {
         usage: { completeness: "UNKNOWN", semantics: "invalid-provider-usage" },
       };
     }
-    const actual =
-      result.usage.completeness === "COMPLETE" &&
-      result.usage.inputTokens !== undefined &&
-      result.usage.outputTokens !== undefined
-        ? Math.ceil(
-            (result.usage.inputTokens * pricing.inputMicrosPerMillion +
-              (result.usage.outputTokens + (result.usage.thoughtsTokens ?? 0)) *
-                pricing.outputMicrosPerMillion) /
-              1_000_000,
-          )
-        : null;
+    const actual = confirmedGenerationCost(result.usage, pricing);
+    if (actual === null && result.usage.completeness === "COMPLETE")
+      result = { ...result, usage: { ...result.usage, completeness: "PARTIAL" } };
+    // Preserve provider observations in the existing JSON receipt; old rows stay unknown.
+    // No schema change or fabricated backfill is needed for additional receipt metadata.
+    const recordedUsage = { ...result.usage,
+      modelProvenance: {
+        requestedModel: model,
+        modelVersion: result.modelVersion ?? null,
+        responseId: result.responseId ?? null,
+        providerFinishReason: result.providerFinishReason ?? null,
+      },
+      pricingSnapshot: pricing,
+      costBasis: result.usage.cachedInputTokens && pricing.cachedInputMicrosPerMillion === undefined
+        ? "CONSERVATIVE_CACHE_UNDISCOUNTED" : "TOKEN_USAGE_ESTIMATE",
+    };
     let privateSource: PrivateReportRef | undefined;
     let summaryRef: SummaryRef | undefined;
     let summaryReason = summaryValidation?.reason;
@@ -2083,7 +2112,7 @@ export class GenerationCoordinator {
                   : "INVALID"
               : "COMPLETED",
             result.usage.completeness,
-            stable(result.usage),
+            stable(recordedUsage),
             actual,
             failure ?? null,
             this.wall(),

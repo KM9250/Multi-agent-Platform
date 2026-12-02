@@ -6,7 +6,8 @@ import { fileURLToPath } from "node:url";
 import type { EvalDataset, EvalCase } from "./types.ts";
 import { datasetHashes } from "./dataset.ts";
 import { validatePriceSnapshot, priceSnapshotHash, type PriceSnapshot } from "./costs.ts";
-import { DEFAULT_GENERATION_LIMITS, type GenerationLimits } from "../../../server/generation/types.ts";
+import { getGeminiModelCapability, type GeminiThinkingLevel } from "../../../shared/model-capabilities.ts";
+import { DEFAULT_GENERATION_LIMITS, MAX_GENERATION_OUTPUT_TOKENS, type GenerationLimits } from "../../../server/generation/types.ts";
 
 export const PLAN_VERSION = "mem3-plan-v1";
 export const EVALUATION_ID = "MEM-3C-2026-12-01";
@@ -30,7 +31,11 @@ export interface EvalPlan {
   outputRoot: string; ledgerDir: string; codeCommit: string; implementationHash: string;
   dataset: EvalDataset; datasetHash: string; splitHash: string; scoringVersion: string; scoringHash: string;
   price: PriceSnapshot; priceHash: string;
-  model: string; allowedModels: string[]; thinkingBudget: number;
+  model: string; allowedModels: string[]; thinkingBudget?: number; thinkingLevel?: GeminiThinkingLevel;
+  /** New live campaigns bind the shared ledger explicitly, including across worktrees. */
+  ledgerBinding?: "explicit-shared-v1";
+  expectedModelVersions?: string[];
+  scope?: "full" | "dev-smoke";
   budgetJpy: number; budgetSource: "provisional_default" | "explicit_configuration";
   limits: GenerationLimits; matrix: PlannedTrial[];
   comparison: { kind: "fixed-input-and-continuation"; seed: "unsupported"; temperature: "unsupported"; heldoutUse: "unused" | "previously_used" };
@@ -89,7 +94,8 @@ export function makeMatrix(dataset: EvalDataset): PlannedTrial[] {
   matrix.sort((a,b) => phases[a.phase]-phases[b.phase] || a.sequence-b.sequence);
   return matrix.map((t, sequence) => ({ ...t, sequence }));
 }
-export function makePlan(options: { dataset: EvalDataset; mode: "synthetic" | "live"; outputRoot: string; price: PriceSnapshot; model: string; allowedModels: string[]; budgetJpy?: number; repo?: string }): EvalPlan {
+export function makePlan(options: { dataset: EvalDataset; mode: "synthetic" | "live"; outputRoot: string; price: PriceSnapshot; model: string; allowedModels: string[]; budgetJpy?: number; repo?: string;
+  thinkingBudget?: number; thinkingLevel?: GeminiThinkingLevel; expectedModelVersions?: string[]; ledgerDir?: string; scope?: "full" | "dev-smoke"; maxOutputTokens?: number }): EvalPlan {
   const sourceRoot=resolve(fileURLToPath(new URL("../../../",import.meta.url))),outputRoot=resolve(options.outputRoot);
   if(outputRoot===sourceRoot||outputRoot.startsWith(sourceRoot+"/")||sourceRoot.startsWith(outputRoot+"/"))throw new Error("EVALUATION_OUTPUT_MUST_BE_OUTSIDE_SOURCE_TREE");
   validatePriceSnapshot(options.price);
@@ -98,16 +104,30 @@ export function makePlan(options: { dataset: EvalDataset; mode: "synthetic" | "l
   const repo = realpathSync(options.repo ?? process.cwd());
   const budgetJpy = options.budgetJpy ?? 1000;
   if (!Number.isFinite(budgetJpy) || budgetJpy <= 0 || budgetJpy > 1000) throw new Error("BUDGET_MUST_NOT_EXCEED_PROVISIONAL_1000_JPY");
-  // Intentionally anchored to the repository, never to the trial/campaign output root.
-  const ledgerDir = resolve(repo, "work", "mem3c-global-ledger", options.mode);
+  // A named shared live ledger is required; moving a checkout must not reset spend.
+  if (options.mode === "live" && !options.ledgerDir) throw new Error("EXPLICIT_SHARED_LEDGER_DIR_REQUIRED");
+  const ledgerDir = resolve(options.ledgerDir ?? resolve(repo, "work", "mem3c-global-ledger", options.mode));
+  if (ledgerDir === outputRoot || ledgerDir.startsWith(outputRoot + "/") || outputRoot.startsWith(ledgerDir + "/")) throw new Error("LEDGER_MUST_BE_SEPARATE_FROM_CAMPAIGN_OUTPUT");
+  const capability = getGeminiModelCapability(options.model);
+  const thinking: {thinkingBudget?: number; thinkingLevel?: GeminiThinkingLevel} = capability ? { thinkingLevel: options.thinkingLevel ?? "low" as GeminiThinkingLevel } : { thinkingBudget: options.thinkingBudget ?? 0 };
+  if (capability && (options.thinkingBudget !== undefined || !capability.thinkingLevels.includes(thinking.thinkingLevel!))) throw new Error("THINKING_CONFIGURATION_UNSUPPORTED");
+  if (!capability && options.thinkingLevel !== undefined) throw new Error("THINKING_CONFIGURATION_UNSUPPORTED");
+  const expectedModelVersions = options.expectedModelVersions ?? (capability && options.mode === "live" ? [options.model] : undefined);
+  if (expectedModelVersions && (!expectedModelVersions.length || expectedModelVersions.length > 16 || new Set(expectedModelVersions).size !== expectedModelVersions.length || expectedModelVersions.some(id => !/^gemini-[A-Za-z0-9._-]{1,120}$/.test(id)))) throw new Error("INVALID_EXPECTED_MODEL_VERSIONS");
+  if (options.scope !== undefined && !["full", "dev-smoke"].includes(options.scope)) throw new Error("INVALID_EVALUATION_SCOPE");
   const priorLedger = existsSync(resolve(ledgerDir,"evaluation.json")) ? JSON.parse(readFileSync(resolve(ledgerDir,"evaluation.json"),"utf8")) : undefined;
-  const limits = { ...DEFAULT_GENERATION_LIMITS };
+  const limits = { ...DEFAULT_GENERATION_LIMITS, ...(capability ? {maxOutputTokens:8192} : {}), ...(options.maxOutputTokens === undefined ? {} : { maxOutputTokens: options.maxOutputTokens }) };
+  if (!Number.isSafeInteger(limits.maxOutputTokens) || limits.maxOutputTokens <= 0 || limits.maxOutputTokens > Math.min(MAX_GENERATION_OUTPUT_TOKENS, capability?.maxOutputTokens ?? MAX_GENERATION_OUTPUT_TOKENS)) throw new Error("OUTPUT_TOKEN_LIMIT_UNSUPPORTED");
+  const matrix = makeMatrix(options.dataset);
+  const selected = options.scope === "dev-smoke" ? matrix.filter(t => t.arm.name === "baseline" && t.split === "dev" && (!options.dataset.cases.find(c => c.id === t.caseId)!.checkpoint || options.dataset.cases.find(c => c.id === t.caseId)!.checkpoint === "initial"))
+    .filter((t, i, all) => all.findIndex(other => other.category === t.category) === i).map((t, sequence) => ({ ...t, sequence })) : matrix;
   const plan: EvalPlan = { version: PLAN_VERSION, evaluationId: EVALUATION_ID, campaignId: randomUUID(), createdAt: new Date().toISOString(), timeZone: "Asia/Tokyo",
     mode: options.mode, outputRoot, ledgerDir, codeCommit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: repo, encoding: "utf8" }).trim(), implementationHash: implementationHash(repo),
     dataset: options.dataset, ...datasetHashes(options.dataset),
     price: options.price, priceHash: priceSnapshotHash(options.price), model: options.model, allowedModels: options.allowedModels,
-    thinkingBudget: 0, budgetJpy, budgetSource: options.budgetJpy === undefined ? "provisional_default" : "explicit_configuration",
-    limits, matrix: makeMatrix(options.dataset), comparison: { kind: "fixed-input-and-continuation", seed: "unsupported", temperature: "unsupported", heldoutUse: priorLedger?.heldoutHistory?.length ? "previously_used" : "unused" }, planHash: "" };
+    ...thinking, ...(options.ledgerDir ? { ledgerBinding: "explicit-shared-v1" as const } : {}),
+    ...(expectedModelVersions ? { expectedModelVersions } : {}), ...(options.scope ? { scope: options.scope } : {}), budgetJpy, budgetSource: options.budgetJpy === undefined ? "provisional_default" : "explicit_configuration",
+    limits, matrix: selected, comparison: { kind: "fixed-input-and-continuation", seed: "unsupported", temperature: "unsupported", heldoutUse: priorLedger?.heldoutHistory?.length ? "previously_used" : "unused" }, planHash: "" };
   plan.planHash = digest({ ...plan, planHash: undefined });
   return plan;
 }

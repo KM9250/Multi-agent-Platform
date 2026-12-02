@@ -1,3 +1,4 @@
+import { getGeminiModelCapability, type GeminiThinkingLevel } from "../shared/model-capabilities";
 import React, { useState, useEffect, useRef } from "react";
 import {
   X,
@@ -53,7 +54,7 @@ const AgentModal: React.FC<AgentModalProps> = ({
   const [saveError, setSaveError] = useState(false);
   const [description, setDescription] = useState("");
   const [systemInstruction, setSystemInstruction] = useState("");
-  const [model, setModel] = useState<string>(ModelType.GEMINI_2_5_FLASH);
+  const [model, setModel] = useState<string>(ModelType.GEMINI_3_8_FLASH);
   const [framework, setFramework] = useState<AgentFramework>("standard");
 
   const [additionalContextFiles, setAdditionalContextFiles] = useState<
@@ -67,7 +68,9 @@ const AgentModal: React.FC<AgentModalProps> = ({
   const [imageAvatar, setImageAvatar] = useState<string>("");
 
   const [color, setColor] = useState(AVATAR_COLORS[0]);
-  const [thinkingBudget, setThinkingBudget] = useState<number>(0);
+  const [thinkingBudget, setThinkingBudget] = useState<number | undefined>();
+  const [thinkingLevel, setThinkingLevel] = useState<GeminiThinkingLevel | undefined>("medium");
+  const modelCapability = getGeminiModelCapability(model);
   const [contextMode, setContextMode] = useState<ContextMode | "">("");
   const [summaryMode, setSummaryMode] = useState<"off" | "auto" | "">("");
   const [historyWindow, setHistoryWindow] = useState<number>(0);
@@ -95,6 +98,7 @@ const AgentModal: React.FC<AgentModalProps> = ({
       setFramework(editingAgent.framework || "standard");
       setColor(editingAgent.color);
       setThinkingBudget(editingAgent.thinkingBudget);
+      setThinkingLevel(editingAgent.thinkingLevel);
       setContextMode(editingAgent.contextMode ?? "");
       setSummaryMode(editingAgent.summaryMode ?? "");
       setHistoryWindow(editingAgent.historyWindow ?? 0);
@@ -124,13 +128,17 @@ const AgentModal: React.FC<AgentModalProps> = ({
     setSystemInstruction("You are a helpful AI assistant.");
     setAdditionalContextFiles([]);
     setContextUploadErrors([]);
-    setModel(allowedModels?.[0] ?? "");
+    const selected = !allowedModels || allowedModels.includes(ModelType.GEMINI_3_8_FLASH)
+      ? ModelType.GEMINI_3_8_FLASH : allowedModels[0] ?? "";
+    setModel(selected);
+    const capability = getGeminiModelCapability(selected);
+    setThinkingLevel(capability?.defaultThinkingLevel);
+    setThinkingBudget(capability ? undefined : selected === ModelType.GEMINI_2_5_PRO ? 128 : 0);
     setFramework("standard");
     setAvatarType("emoji");
     setEmojiAvatar("🤖");
     setImageAvatar("");
     setColor(AVATAR_COLORS[Math.floor(Math.random() * AVATAR_COLORS.length)]);
-    setThinkingBudget(0);
     setContextMode("");
     setSummaryMode("");
     setHistoryWindow(0);
@@ -174,7 +182,9 @@ const AgentModal: React.FC<AgentModalProps> = ({
         avatar: effectiveAvatarType === "image" ? imageAvatar : emojiAvatar,
         avatarType: effectiveAvatarType,
         isEnabled: editingAgent ? editingAgent.isEnabled : true,
-        thinkingBudget,
+        ...(modelCapability
+          ? { thinkingLevel: thinkingLevel ?? modelCapability.defaultThinkingLevel }
+          : thinkingBudget === undefined ? {} : { thinkingBudget }),
         historyWindow,
         pinFirstMessage,
         subAgents,
@@ -496,7 +506,13 @@ const AgentModal: React.FC<AgentModalProps> = ({
                 <select
                   aria-label="Model"
                   value={model}
-                  onChange={(e) => setModel(e.target.value)}
+                  onChange={(e) => {
+                    const selected = e.target.value;
+                    const capability = getGeminiModelCapability(selected);
+                    setModel(selected);
+                    setThinkingLevel(capability?.defaultThinkingLevel);
+                    setThinkingBudget(capability ? undefined : selected === ModelType.GEMINI_2_5_PRO ? 128 : 0);
+                  }}
                   className="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 appearance-none"
                 >
                   {(allowedModels
@@ -517,33 +533,28 @@ const AgentModal: React.FC<AgentModalProps> = ({
             </div>
 
             <div className="border border-zinc-800 rounded-lg p-3 bg-zinc-900/50">
-              <div className="flex items-center justify-between mb-2">
-                <label className="flex items-center gap-2 text-sm font-medium text-zinc-300">
-                  <Brain className="w-4 h-4 text-purple-400" />
-                  Reasoning (Budget)
-                </label>
-                <span className="text-xs font-mono text-zinc-500">
-                  {thinkingBudget > 0
-                    ? `${thinkingBudget} tokens`
-                    : "0 (model dependent)"}
-                </span>
-              </div>
-              <input
-                type="range"
-                min="0"
-                max="8192"
-                step="1024"
-                value={thinkingBudget}
-                onChange={(e) => setThinkingBudget(Number(e.target.value))}
-                className="w-full h-1 bg-zinc-700 rounded-lg appearance-none cursor-pointer accent-purple-500"
-              />
-              <p className="text-[10px] text-zinc-500 mt-1">
-                Numeric budgets require supported Gemini 2.5 models and must fit
-                the output cap (2048 tokens or less). Zero disables Flash
-                thinking; Pro requires a positive budget. Other models use their
-                default at zero or reject numeric controls. Unsupported values
-                fail generation.
-              </p>
+              <label className="flex items-center gap-2 text-sm font-medium text-zinc-300 mb-2">
+                <Brain className="w-4 h-4 text-purple-400" />
+                {modelCapability ? "Reasoning level" : "Reasoning budget"}
+              </label>
+              {modelCapability ? (
+                <>
+                  <select aria-label="Reasoning level" className="w-full bg-zinc-950 border border-zinc-700 rounded p-2"
+                    value={thinkingLevel ?? modelCapability.defaultThinkingLevel}
+                    onChange={(e) => setThinkingLevel(e.target.value as GeminiThinkingLevel)}>
+                    {modelCapability.thinkingLevels.map((level) => <option key={level} value={level}>{level}</option>)}
+                  </select>
+                  <p className="text-[10px] text-zinc-500 mt-1">Default: {modelCapability.defaultThinkingLevel}. Low reduces reasoning; it does not disable it.</p>
+                </>
+              ) : (
+                <>
+                  <input aria-label="Reasoning budget" type="number" min="0" max="32768"
+                    value={thinkingBudget ?? ""} placeholder="Provider default"
+                    onChange={(e) => setThinkingBudget(e.target.value === "" ? undefined : Number(e.target.value))}
+                    className="w-full bg-zinc-950 border border-zinc-700 rounded p-2" />
+                  <p className="text-[10px] text-zinc-500 mt-1">Numeric controls require a compatible Gemini 2.5 model and must fit the output cap. Leave blank to use the provider default.</p>
+                </>
+              )}
             </div>
           </div>
 

@@ -1,3 +1,4 @@
+import { getGeminiModelCapability, validateGeminiThinking } from "../../shared/model-capabilities.ts";
 import { createHash } from "node:crypto";
 import { SUMMARY_CONTRACT, SUMMARY_CONTEXT_CONTRACT, SUMMARY_POLICY_VERSION, SUMMARY_PROMPT_VERSION, SUMMARY_FORMAT_VERSION, SUMMARY_ESTIMATOR_VERSION, type SummarySource, type SummaryRef, type SummaryGeneration } from "../../shared/summary-contracts.ts";
 import type { ContextPlan, ContextSource } from "../../shared/context-contracts.ts";
@@ -149,12 +150,18 @@ export function readContextManifest(value: unknown): ContextManifest {
     }
     safeInput(value);
     const manifest = value as ContextManifest;
-    object(manifest, ["contract", "roomId", "roomRevision", "personaId", "personaRevision", "messages", "attachments", "purpose", "audience", "provider", "model", "aclRevision", "estimatedInputTokens", "maxOutputTokens", "thinkingBudget", "retrieval", "payloadDigest", "summaries", "summaryGeneration"]);
+    object(manifest, ["contract", "roomId", "roomRevision", "personaId", "personaRevision", "messages", "attachments", "purpose", "audience", "provider", "model", "aclRevision", "estimatedInputTokens", "maxOutputTokens", "thinkingBudget", "thinkingLevel", "retrieval", "payloadDigest", "summaries", "summaryGeneration"]);
     requireFact(["MAP-DATA-1:SERVER_CONVERSATION:1", "MAP-MEM-3:CONTEXT:1", SUMMARY_CONTEXT_CONTRACT, SUMMARY_CONTRACT].includes(manifest.contract));
     requireFact([manifest.roomId, manifest.personaId, manifest.provider, manifest.model].every(item => isText(item)));
     requireFact(integer(manifest.roomRevision, 1) && integer(manifest.personaRevision, 1) && integer(manifest.aclRevision, 1) && integer(manifest.estimatedInputTokens) && integer(manifest.maxOutputTokens, 1));
     requireFact(["decision", "answer", "memory", "subagent", "summary"].includes(manifest.purpose) && ["room", "private"].includes(manifest.audience));
     requireFact(manifest.thinkingBudget === undefined || integer(manifest.thinkingBudget, 0, manifest.maxOutputTokens));
+    const capability = getGeminiModelCapability(manifest.model);
+    if (capability || manifest.thinkingLevel !== undefined) {
+      try { validateGeminiThinking(manifest.model, manifest); } catch { invalid(); }
+      requireFact(!capability || manifest.thinkingLevel !== undefined);
+      if (manifest.purpose === "decision" || manifest.purpose === "summary") requireFact(manifest.thinkingLevel === "low");
+    }
     requireFact(Array.isArray(manifest.messages) && manifest.messages.length <= 103 && Array.isArray(manifest.attachments) && manifest.attachments.length <= 1616);
     for (const message of manifest.messages) {
       object(message, ["id", "revision", "revisionId", "segments", "speaker"]);
@@ -206,6 +213,7 @@ export function readContextManifest(value: unknown): ContextManifest {
         policyVersion: generation.policyVersion, promptVersion: generation.promptVersion,
         formatVersion: generation.formatVersion, estimatorVersion: generation.estimatorVersion,
         maxOutputTokens: manifest.maxOutputTokens, provider: manifest.provider, model: manifest.model,
+        ...(capability ? { thinkingLevel: "low", thinkingPolicyVersion: "map-model-purpose-thinking-v1" } : {}),
       })).digest("hex"));
       requireFact(stable(manifest.messages) === stable(generation.sources.map(source => ({
         id: source.id, revision: source.revision, revisionId: source.revisionId,

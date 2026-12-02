@@ -102,7 +102,7 @@ test("MEM-3C F4-T4 CLI persists real Coordinator query 429 independently of unkn
   let externalCalls = 0;
   t.mock.method(globalThis, "fetch", async () => { externalCalls++; throw new Error("EXTERNAL_PROVIDER_CALL_FORBIDDEN"); });
   const plan = makePlan({ dataset: loadDataset(), mode: "live", outputRoot: join(dir, "campaign"),
-    price, model: price.generation.model, allowedModels: [price.generation.model], budgetJpy: 10 });
+    price, model: price.generation.model, allowedModels: [price.generation.model], budgetJpy: 10, ledgerDir });
   // A one-trial mock-transport plan focuses on the already-defined hybrid arm.
   const hybrid = plan.matrix.find(trial => trial.arm.name === "memory-hybrid" && trial.split === "dev")!;
   plan.matrix = [{ ...hybrid, phase: "S1", sequence: 0 }];
@@ -163,7 +163,7 @@ test("MEM-3C R2-T1/T3 completed answer retains diagnostic 429 uncertainty throug
   let externalCalls = 0;
   t.mock.method(globalThis, "fetch", async () => { externalCalls++; throw new Error("EXTERNAL_PROVIDER_CALL_FORBIDDEN"); });
   const plan = makePlan({ dataset: loadDataset(), mode: "live", outputRoot: join(dir, "campaign"),
-    price, model: price.generation.model, allowedModels: [price.generation.model], budgetJpy: 10 });
+    price, model: price.generation.model, allowedModels: [price.generation.model], budgetJpy: 10, ledgerDir });
   const hybrid = plan.matrix.find(trial => trial.arm.name === "memory-hybrid" && trial.split === "dev")!;
   plan.matrix = [{ ...hybrid, phase: "S1", sequence: 0 }];
   plan.planHash = digest({ ...plan, planHash: undefined });

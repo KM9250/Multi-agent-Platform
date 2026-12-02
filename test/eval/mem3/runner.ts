@@ -21,6 +21,7 @@ import { releaseAnswerHolds, reserveAnswerHold } from "../../../server/generatio
 import { SearchSources } from "../../../server/search/sources.ts";
 import { registerHandwrittenNote, scanVault, MEMORY_SETTLE_MS } from "../../../server/memory/importer.ts";
 import { registerVault, setVaultPaused } from "../../../server/memory/vault.ts";
+import { getGeminiModelCapability, type GeminiThinkingLevel } from "../../../shared/model-capabilities.ts";
 import type { SourceRef, SearchCitation } from "../../../shared/search-sources.ts";
 import type { EvalCase, EvalScenario, ResolvedFixtureSource, ResolvedGold } from "./types.ts";
 import { resolveGold } from "./dataset.ts";
@@ -33,12 +34,13 @@ export interface TrialArm { memoryMode: "lexical" | "hybrid"; summaryMode: "off"
 export interface TrialOptions {
   case: EvalCase; scenario: EvalScenario; trialId: string; scenarioRoot: string;
   mode: "synthetic" | "live"; model: string; pricing: Pricing;
-  arm: TrialArm; thinkingBudget?: number; limits?: Partial<GenerationLimits>;
+  arm: TrialArm; thinkingBudget?: number; thinkingLevel?: GeminiThinkingLevel; expectedModelVersions?: string[]; limits?: Partial<GenerationLimits>;
   fetch?: typeof fetch; provider?: ProviderAdapter; embeddingProvider?: EmbeddingProvider;
   embeddingPriceMicrosPerThousandTokens?: number;
   /** Stop gate is checked before any new operation, including diagnostic fallback. */
   assertCanDispatch?: () => void;
   onProviderError?: (reason: "TRANSPORT_OUTCOME_UNKNOWN") => void;
+  onModelIdentityError?: (reason: "MODEL_VERSION_MISSING" | "MODEL_VERSION_MISMATCH") => void;
   /** Primary comparison removes only generated turn messages using ordinary delete semantics. */
   continuedConversation?: boolean;
   diagnostics?: boolean;
@@ -51,7 +53,7 @@ export interface TrialSupply {
 export interface TrialArtifact {
   contract: "mem3-trial-v1"; trialId: string; caseId: string; scenarioId: string;
   category: EvalCase["category"]; split: EvalCase["split"]; mode: "synthetic" | "live";
-  arm: TrialArm; model: string; thinkingBudget?: number; referenceTime: string; timeZone: string;
+  arm: TrialArm; model: string; thinkingBudget?: number; thinkingLevel?: GeminiThinkingLevel; referenceTime: string; timeZone: string;
   status: string; errorCode?: string; runId: string; answer: string; answerHash: string;
   inputDigest: string; inputDigestKind: "fixture-prefix-v1"; rawHistoryDigest: string;
   settingsDigest: string; comparison: "fixed_prefix" | "continued_conversation";
@@ -62,7 +64,7 @@ export interface TrialArtifact {
     binding: Omit<ContextSearchObservation["binding"], "signature"> }>;
   supplied: TrialSupply[];
   providerInputs: Array<Omit<ProviderRequest, "signal"> & { digest: string }>;
-  providerOutputs: Array<{ purpose: string; text: string; finish: string }>;
+  providerOutputs: Array<ProviderResult & { purpose: string; requestedModel: string; modelVerification?: "MATCH" | "MISSING" | "MISMATCH" }>;
   providerCalls: any[]; generationReceipts: any[]; searchOperations: any[];
   diagnosticOperationIds: string[]; indexOperationIds: string[];
   summaryRows: any[]; receipt: any;
@@ -125,7 +127,7 @@ async function setup(options: TrialOptions) {
   const prior: EnvironmentState | undefined = existsSync(statePath) ? JSON.parse(readFileSync(statePath, "utf8")) : undefined;
   if (!prior && readdirSync(root).length) throw new Error("EVALUATION_ENVIRONMENT_ALREADY_EXISTS");
   const settingsDigest = hash(JSON.stringify({ model: options.model, mode: options.mode, arm: options.arm,
-    thinkingBudget: options.thinkingBudget, pricing: options.pricing, embeddingPrice: options.embeddingPriceMicrosPerThousandTokens,
+    thinkingBudget: options.thinkingBudget, thinkingLevel: options.thinkingLevel, expectedModelVersions: options.expectedModelVersions, pricing: options.pricing, embeddingPrice: options.embeddingPriceMicrosPerThousandTokens,
     limits: options.limits, historyWindow: options.case.execution.historyWindow, pinFirstMessage: options.case.execution.pinFirstMessage,
     persona: options.case.execution.persona, contextMode: options.case.execution.context.mode }));
   if (prior && (prior.contract !== "mem3-isolated-environment-v1" || prior.scenarioDigest !== hash(JSON.stringify(options.scenario)) ||
@@ -144,8 +146,9 @@ async function setup(options: TrialOptions) {
     contextMode: options.case.execution.context.mode ?? "auto", summaryMode: options.arm.summaryMode,
     historyWindow: options.case.execution.historyWindow, pinFirstMessage: options.case.execution.pinFirstMessage,
     ...(options.thinkingBudget === undefined ? {} : { thinkingBudget: options.thinkingBudget }),
+    ...(options.thinkingLevel === undefined ? {} : { thinkingLevel: options.thinkingLevel }),
     ...(options.arm.worker ? { subAgentPolicy: { mode: "fixed_serial" }, subAgents: [{ id: "eval-worker", name: "根拠確認担当", provider: options.mode === "synthetic" ? "synthetic" : "google", model: options.model,
-      systemInstruction: "資料の否定、例外、期限を確認してください。", isEnabled: true, ...(options.thinkingBudget === undefined ? {} : { thinkingBudget: options.thinkingBudget }) }] } : {}),
+      systemInstruction: "資料の否定、例外、期限を確認してください。", isEnabled: true, ...(options.thinkingBudget === undefined ? {} : { thinkingBudget: options.thinkingBudget }), ...(options.thinkingLevel === undefined ? {} : { thinkingLevel: options.thinkingLevel }) }] } : {}),
   }, { personaId: "persona-" + safeId(options.scenario.id) });
   const scope = { roomId: room.id, personaId: persona.id, visibility: "room_shared" };
   for (const operation of ["READ_MEMORY", "REVIEW_MEMORY", "PUBLISH_MEMORY", "RETRACT_MEMORY", "CHANGE_MEMORY_SCOPE"]) policy.grant(actor.actorId, actor.workspaceId, operation, scope);
@@ -207,6 +210,10 @@ export async function executeTrial(options: TrialOptions): Promise<TrialArtifact
   const priorCallIds = new Set(app.db.prepare("SELECT call_id FROM app_provider_calls").all().map(r => String(r.call_id)));
   const priorOperationIds = new Set(app.db.prepare("SELECT operation_id FROM search_operations").all().map(r => String(r.operation_id)));
   let generation: GenerationCoordinator | undefined;
+  const providerInputs: TrialArtifact["providerInputs"] = [], providerOutputs: TrialArtifact["providerOutputs"] = [];
+  let identityFailure: "MODEL_VERSION_MISSING" | "MODEL_VERSION_MISMATCH" | undefined;
+  const expectedVersions = options.expectedModelVersions ?? (options.mode === "live" && getGeminiModelCapability(options.model) ? [options.model] : undefined);
+  const assertDispatch = () => { if (identityFailure) throw new Error(identityFailure); options.assertCanDispatch?.(); };
   try {
     if (state.completedTrials[options.trialId]) return JSON.parse(readFileSync(state.completedTrials[options.trialId], "utf8"));
     if (options.case.checkpoint === "initial" && Object.keys(state.completedTrials).length) throw new Error("SUMMARY_INITIAL_ENVIRONMENT_NOT_EMPTY");
@@ -220,25 +227,31 @@ export async function executeTrial(options: TrialOptions): Promise<TrialArtifact
         throw new Error("FIXTURE_CORRECTION_STATE_MISMATCH");
       state.corrected = true; save(f.statePath, state);
     }
-    const providerInputs: TrialArtifact["providerInputs"] = [], providerOutputs: TrialArtifact["providerOutputs"] = [];
     const inner: ProviderAdapter = options.provider ?? (options.mode === "synthetic" ? new FakeProvider(syntheticResponse)
       : new GeminiProvider({ apiKey: process.env.GEMINI_API_KEY!, allowedModels: [options.model], fetch: options.fetch }));
     if (!inner.supports(options.model)) throw new Error("MODEL_NOT_ALLOWED");
-    inner.validateThinkingBudget?.(options.model, options.thinkingBudget);
+    if(inner.validateGenerationSettings)inner.validateGenerationSettings(options.model,{thinkingBudget:options.thinkingBudget,thinkingLevel:options.thinkingLevel,maxOutputTokens:options.limits?.maxOutputTokens??DEFAULT_GENERATION_LIMITS.maxOutputTokens});
+    else inner.validateThinkingBudget?.(options.model, options.thinkingBudget);
     const provider: ProviderAdapter = { name: inner.name, available: inner.available, supports: inner.supports.bind(inner),
-      validateThinkingBudget: inner.validateThinkingBudget?.bind(inner), async generate(request) {
-        options.assertCanDispatch?.();
+      validateThinkingBudget: inner.validateThinkingBudget?.bind(inner), validateGenerationSettings: inner.validateGenerationSettings?.bind(inner), async generate(request) {
+        assertDispatch();
         const { signal, ...input } = request;
         providerInputs.push({ ...copy(input), digest: hash(JSON.stringify(input)) });
         let output: ProviderResult;
         try { output = await inner.generate(request); }
         catch (error) { options.onProviderError?.("TRANSPORT_OUTCOME_UNKNOWN"); throw error; }
-        providerOutputs.push({ purpose: request.purpose, text: output.text, finish: output.finish }); return output;
+        const modelVerification = expectedVersions ? !output.modelVersion ? "MISSING" as const : expectedVersions.includes(output.modelVersion) ? "MATCH" as const : "MISMATCH" as const : undefined;
+        providerOutputs.push({ ...copy(output), purpose: request.purpose, requestedModel: request.model, ...(modelVerification ? { modelVerification } : {}) });
+        if (output.finish !== "REJECTED" && modelVerification && modelVerification !== "MATCH") {
+          identityFailure = modelVerification === "MISSING" ? "MODEL_VERSION_MISSING" : "MODEL_VERSION_MISMATCH";
+          options.onModelIdentityError?.(identityFailure);
+        }
+        return output;
       } };
     const embeddingInner = options.embeddingProvider ?? (options.mode === "synthetic" ? syntheticEmbedding()
       : new GoogleEmbeddingProvider(process.env.GEMINI_API_KEY!, options.fetch));
     const embedding: EmbeddingProvider = { spaceId: embeddingInner.spaceId, async embed(request) {
-      options.assertCanDispatch?.();
+      assertDispatch();
       try { return await embeddingInner.embed(request); }
       catch (error) { options.onProviderError?.("TRANSPORT_OUTCOME_UNKNOWN"); throw error; }
     } };
@@ -348,12 +361,12 @@ export async function executeTrial(options: TrialOptions): Promise<TrialArtifact
       .all(s.diagnosticRunId).map(r => String(r.operation_id)) : []);
     const artifact: TrialArtifact = { contract: "mem3-trial-v1", trialId: options.trialId, caseId: options.case.id, scenarioId: options.scenario.id,
       category: options.case.category, split: options.case.split, mode: options.mode, arm: options.arm, model: options.model,
-      ...(options.thinkingBudget === undefined ? {} : { thinkingBudget: options.thinkingBudget }), referenceTime: options.case.execution.referenceTime, timeZone: options.case.execution.timeZone,
-      status: receipt.status, ...(receipt.errorCode ? { errorCode: receipt.errorCode } : {}), runId: accepted.runId, answer, answerHash: hash(answer),
+      ...(options.thinkingBudget === undefined ? {} : { thinkingBudget: options.thinkingBudget }), ...(options.thinkingLevel === undefined ? {} : { thinkingLevel: options.thinkingLevel }), referenceTime: options.case.execution.referenceTime, timeZone: options.case.execution.timeZone,
+      status: identityFailure ? "EVALUATION_INVALID" : receipt.status, ...(identityFailure ? { errorCode: identityFailure } : receipt.errorCode ? { errorCode: receipt.errorCode } : {}), runId: accepted.runId, answer, answerHash: hash(answer),
       inputDigest: hash(JSON.stringify({ sources: options.scenario.sources.map(s => ({ ...s, ...(state.corrected && s.logicalId === options.scenario.correction?.logicalId ? { text: options.scenario.correction.text, revision: options.scenario.correction.toRevision } : {}) })),
         question: options.case.question, referenceTime: options.case.execution.referenceTime })),
       inputDigestKind: "fixture-prefix-v1", rawHistoryDigest,
-      settingsDigest: hash(JSON.stringify({ arm: options.arm, model: options.model, thinkingBudget: options.thinkingBudget, limits, execution: options.case.execution })),
+      settingsDigest: hash(JSON.stringify({ arm: options.arm, model: options.model, thinkingBudget: options.thinkingBudget, thinkingLevel: options.thinkingLevel, expectedModelVersions: options.expectedModelVersions, limits, execution: options.case.execution })),
       comparison: options.continuedConversation ? "continued_conversation" : "fixed_prefix", resolvedSources, resolvedGold, searches, supplied, providerInputs, providerOutputs, providerCalls, generationReceipts,
       searchOperations, diagnosticOperationIds, indexOperationIds,
       summaryRows: app.db.prepare("SELECT * FROM app_rolling_summaries ORDER BY created_at,summary_id").all().map(row => ({ ...row,
@@ -376,7 +389,9 @@ export async function executeTrial(options: TrialOptions): Promise<TrialArtifact
     // keeps the reservation until it can reconcile this bounded failure evidence.
     const artifact = {
       contract: "mem3-failed-trial-v1", trialId: options.trialId, caseId: options.case.id, scenarioId: options.scenario.id,
-      status: "FAILED", errorCode: safeError(error), mode: options.mode, arm: options.arm,
+      providerInputs, providerOutputs, model: options.model, ...(options.thinkingLevel ? {thinkingLevel:options.thinkingLevel} : {}),
+      status: identityFailure ? "EVALUATION_INVALID" : "FAILED", errorCode: identityFailure ?? safeError(error),
+      ...(identityFailure ? { modelIdentityError: identityFailure, executionErrorCode: safeError(error) } : {}), mode: options.mode, arm: options.arm,
       providerCalls: app.db.prepare("SELECT * FROM app_provider_calls ORDER BY reserved_at,ordinal").all().filter(r => !priorCallIds.has(String(r.call_id))),
       searchOperations: app.db.prepare("SELECT * FROM search_operations ORDER BY created_at,operation_id").all().filter(r => !priorOperationIds.has(String(r.operation_id))),
       diagnosticOperationIds: [], indexOperationIds: app.db.prepare("SELECT operation_id FROM search_operations WHERE purpose='DOCUMENT_EMBEDDING'").all().filter(r => !priorOperationIds.has(String(r.operation_id))).map(r => String(r.operation_id)),
@@ -384,7 +399,7 @@ export async function executeTrial(options: TrialOptions): Promise<TrialArtifact
       environment: { root: f.root, database: app.path, vault: f.vault }, completedAt: new Date().toISOString(),
     };
     save(join(f.root, "failed-" + safeId(options.trialId) + ".json"), artifact);
-    const failure = new Error(safeError(error)) as Error & { artifact: typeof artifact }; failure.artifact = artifact; throw failure;
+    const failure = new Error(identityFailure ?? safeError(error)) as Error & { artifact: typeof artifact }; failure.artifact = artifact; throw failure;
   } finally {
     await generation?.shutdown(); await shutdownIndexWorkers(app);
     app.db.exec("PRAGMA wal_checkpoint(TRUNCATE)"); app.close();

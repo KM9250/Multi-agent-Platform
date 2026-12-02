@@ -6,8 +6,9 @@ import { resolve, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { makePlan, readPlan, saveJson, implementationHash, digest, type EvalPlan, type PlannedTrial } from "./plan.ts";
 import { EvaluationLedger, EvaluationControlError, formatPhaseReport, type EvaluationCheckpoint, type StopReason } from "./budget.ts";
-import { nativeMicrosToJpyMicros, type PriceSnapshot, costsFromArtifact, costBreakdownFromUnit, runtimeComparisonCost } from "./costs.ts";
+import { assertPriceSnapshotCurrent, nativeMicrosToJpyMicros, type PriceSnapshot, costsFromArtifact, costBreakdownFromUnit, runtimeComparisonCost } from "./costs.ts";
 import { createObservedFetch } from "./transport.ts";
+import type { GeminiThinkingLevel } from "../../../shared/model-capabilities.ts";
 import { GeminiProvider } from "../../../server/generation/provider.ts";
 import { annotationTemplate, SCORER_VERSION, type TrialAnnotation } from "./annotations.ts";
 import { scoreTrial, type TrialScore } from "./scoring.ts";
@@ -45,7 +46,8 @@ function syntheticPrice(): PriceSnapshot {
 }
 function openLedger(plan: EvalPlan) {
   const expected = resolve("work/mem3c-global-ledger", plan.mode);
-  if (resolve(plan.ledgerDir) !== expected) throw new Error("GLOBAL_LEDGER_PATH_CHANGED");
+  if (plan.ledgerBinding !== "explicit-shared-v1" && resolve(plan.ledgerDir) !== expected) throw new Error("GLOBAL_LEDGER_PATH_CHANGED");
+  if (plan.ledgerBinding === "explicit-shared-v1" && resolve(plan.ledgerDir) !== plan.ledgerDir) throw new Error("GLOBAL_LEDGER_PATH_CHANGED");
   return EvaluationLedger.open({ ledgerDir: plan.ledgerDir, evaluationId: plan.evaluationId, mode: plan.mode,
     ...(plan.budgetSource === "explicit_configuration" ? { limitJpy: plan.budgetJpy } : {}), priceSnapshot: plan.price });
 }
@@ -80,6 +82,13 @@ function reservationFailure(error: unknown): { reason: string; evaluationStopRea
   return { reason:code, evaluationStopReason: code === "EVALUATION_BUDGET" ? "EVALUATION_BUDGET" :
     /STORAGE|LOCK/.test(code) || !(error instanceof EvaluationControlError) ? "STORAGE_FAILURE" : "EVALUATION_INVALID" };
 }
+/** Postprocessing failures must not erase the observed model/tariff uncertainty. */
+function unverifiedModelIdentity(artifact: any): boolean {
+  const codes = ["MODEL_VERSION_MISSING", "MODEL_VERSION_MISMATCH"];
+  return codes.includes(artifact?.errorCode) || codes.includes(artifact?.modelIdentityError) ||
+    (Array.isArray(artifact?.providerOutputs) && artifact.providerOutputs.some((output: any) =>
+      output?.finish !== "REJECTED" && ["MISSING", "MISMATCH"].includes(output?.modelVerification)));
+}
 /** Dependencies are internal test injection only; the CLI exposes no bypass of preflight or send controls. */
 export async function executePlan(plan: EvalPlan, options: { resume: boolean; mode: string; through: string; ack?: string }, dependencies: {
   openLedger?: typeof openLedger; executeTrial?: typeof import("./runner.ts").executeTrial; fetch?: typeof fetch;
@@ -97,7 +106,8 @@ export async function executePlan(plan: EvalPlan, options: { resume: boolean; mo
     if (plan.mode === "live") {
       if (!process.env.GEMINI_API_KEY) { ledger.pause("KEY_UNAVAILABLE"); saveStage(plan,cp,ledger,"S1","PAUSED","GEMINI_API_KEYを同じ実行プロセスへ設定しresumeする。"); return; }
       const provider = new GeminiProvider({ apiKey: process.env.GEMINI_API_KEY, allowedModels: plan.allowedModels });
-      provider.validateThinkingBudget(plan.model,plan.thinkingBudget);
+      provider.validateGenerationSettings(plan.model,{thinkingBudget:plan.thinkingBudget,thinkingLevel:plan.thinkingLevel,maxOutputTokens:plan.limits.maxOutputTokens});
+      assertPriceSnapshotCurrent(plan.price);
     }
     const executeTrial = dependencies.executeTrial ?? (await import("./runner.ts")).executeTrial;
     let activePhase = "S1";
@@ -124,7 +134,7 @@ export async function executePlan(plan: EvalPlan, options: { resume: boolean; mo
       }
       if (trial.split === "heldout" && !cp.heldoutHistory.length) {
         const exposure=ledger.recordHeldoutUse({campaignId:plan.campaignId,datasetHash:plan.datasetHash,splitHash:plan.splitHash,scoringHash:plan.scoringHash,
-          settingsHash:digest({model:plan.model,thinkingBudget:plan.thinkingBudget,limits:plan.limits,matrix:plan.matrix}),implementationHash:plan.implementationHash,codeCommit:plan.codeCommit});
+          settingsHash:digest({model:plan.model,thinkingBudget:plan.thinkingBudget,thinkingLevel:plan.thinkingLevel,expectedModelVersions:plan.expectedModelVersions,limits:plan.limits,matrix:plan.matrix}),implementationHash:plan.implementationHash,codeCommit:plan.codeCommit});
         cp.heldoutHistory.push({at:new Date().toISOString(),action:exposure.previousExposure?"previously_exposed_no_fresh_final_claim":"first_final_evaluation_no_tuning",planHash:plan.planHash});saveJson(checkpointPath(plan),cp);
       }
       const unitId = `${plan.campaignId}/${trial.id}/attempt1`;
@@ -148,9 +158,11 @@ export async function executePlan(plan: EvalPlan, options: { resume: boolean; mo
         const artifact = await executeTrial({
           case: plan.dataset.cases.find(c=>c.id===trial.caseId)!, scenario: plan.dataset.scenarios.find(s=>s.id===trial.scenarioId)!,
           trialId:trial.id, scenarioRoot:join(plan.outputRoot,"environments",trial.environmentKey), mode:plan.mode,
-          model:plan.model, pricing:{ version:plan.price.version,currency:plan.price.currency,...plan.price.generation },
+          model:plan.model, pricing:{ version:plan.price.version,currency:plan.price.currency,validFrom:plan.price.effectiveAt,...(plan.price.validUntil?{validUntil:plan.price.validUntil}:{}),...plan.price.generation },
           limits:plan.limits, arm:trial.arm, fetch:plan.mode === "live" ? createObservedFetch({ledger,unitId,fetch:dependencies.fetch}) : undefined,
-          thinkingBudget:plan.thinkingBudget,assertCanDispatch:()=>ledger.assertCanDispatch(),continuedConversation:trial.continuedConversation??false,
+          thinkingBudget:plan.thinkingBudget,thinkingLevel:plan.thinkingLevel,expectedModelVersions:plan.expectedModelVersions,
+          assertCanDispatch:()=>{ledger.assertCanDispatch();if(plan.mode==="live")try{assertPriceSnapshotCurrent(plan.price);}catch(error){ledger.pause("EVALUATION_INVALID");throw error;}},continuedConversation:trial.continuedConversation??false,
+          onModelIdentityError:()=>{cp.trials[trial.id].evaluationStopReason="EVALUATION_INVALID";ledger.pause("EVALUATION_INVALID");},
           onProviderError:()=>{cp.trials[trial.id].evaluationStopReason="TRANSPORT_OUTCOME_UNKNOWN";if(!ledger.checkpoint().stop)ledger.pause("TRANSPORT_OUTCOME_UNKNOWN");},
           embeddingPriceMicrosPerThousandTokens:plan.mode==="synthetic"?1:plan.price.embedding.priceMicrosPerThousandTokens,
           phase:trial.phase, datasetVersion:plan.dataset.version,datasetHash:plan.datasetHash,
@@ -158,7 +170,7 @@ export async function executePlan(plan: EvalPlan, options: { resume: boolean; mo
         const artifactPath = join(plan.outputRoot,"trials",`${trial.id}.json`); saveJson(artifactPath,artifact);
         // Synthetic Host pricing remains in the artifact; no mock call is an actual paid physical call.
         const calls = plan.mode==="synthetic"?[]:costsFromArtifact(artifact,{phase:trial.phase,trialId:trial.id,origin:artifact.environment.root});
-        const unknown = calls.some((c:any)=>c.dispatched && (c.state === "OUTCOME_UNKNOWN" || c.state === "DISPATCH_INTENT"));
+        const unknown = unverifiedModelIdentity(artifact) || calls.some((c:any)=>c.dispatched && (c.state === "OUTCOME_UNKNOWN" || c.state === "DISPATCH_INTENT"));
         ledger.settle(unitId,{outcome:unknown?"OUTCOME_UNKNOWN":artifact.status === "COMPLETED"?"COMPLETED":"FAILED",calls});
         if (unknown && !ledger.checkpoint().stop) ledger.pause("TRANSPORT_OUTCOME_UNKNOWN");
         cp.trials[trial.id] = { ...cp.trials[trial.id], ...trialStopReasons(ledger.checkpoint(),unitId),
@@ -173,13 +185,14 @@ export async function executePlan(plan: EvalPlan, options: { resume: boolean; mo
         if(failure)saveJson(artifactPath!,failure);
         const calls=failure&&plan.mode==="live"?costsFromArtifact(failure,{phase:trial.phase,trialId:trial.id,origin:failure.environment.root}):[];
         const transports=ledger.checkpoint().transports.filter(t=>t.unitId===unitId);
-        const unknown=sent&&(transports.some(t=>t.state!=="RESPONSE_OBSERVED")||transports.length>calls.filter(c=>c.dispatched).length||calls.some(c=>c.dispatched&&(c.calculatedCostMicros===null||c.usage?.completeness!=="COMPLETE")));
+        const modelUnverified=unverifiedModelIdentity(failure);
+        const unknown=modelUnverified || sent&&(transports.some(t=>t.state!=="RESPONSE_OBSERVED")||transports.length>calls.filter(c=>c.dispatched).length||calls.some(c=>c.dispatched&&(c.calculatedCostMicros===null||c.usage?.completeness!=="COMPLETE")));
         if(["RESERVED","DISPATCH_INTENT"].includes(ledger.checkpoint().units[unitId]?.status))ledger.settle(unitId,{outcome:unknown?"OUTCOME_UNKNOWN":sent?"FAILED":"UNSENT",calls});
         const reasons=trialStopReasons(ledger.checkpoint(),unitId);
-        const evaluationStopReason=unknown?"TRANSPORT_OUTCOME_UNKNOWN":"EVALUATION_INVALID";
+        const evaluationStopReason=modelUnverified?"EVALUATION_INVALID":unknown?"TRANSPORT_OUTCOME_UNKNOWN":"EVALUATION_INVALID";
         ledger.pause(evaluationStopReason);
         cp.trials[trial.id] = {...cp.trials[trial.id],...reasons,evaluationStopReason,
-          reservationState:reservationState(ledger.checkpoint(),unitId),status:unknown?"OUTCOME_UNKNOWN":"EVALUATION_INVALID",
+          reservationState:reservationState(ledger.checkpoint(),unitId),status:modelUnverified?"EVALUATION_INVALID":unknown?"OUTCOME_UNKNOWN":"EVALUATION_INVALID",
           ...(artifactPath?{artifact:artifactPath}:{}),...(failure?.errorCode?{coordinatorErrorCode:failure.errorCode}:{}),
           reason:failure?.errorCode??"RUNNER_FAILED_REQUIRES_REVIEW",completedAt:new Date().toISOString()};
       }
@@ -272,16 +285,23 @@ export async function main(argv=process.argv.slice(2)) {
     const price=mode==="synthetic"?syntheticPrice():json<PriceSnapshot>(required(flags,"prices"));
     const model=mode==="synthetic"?"synthetic":required(flags,"model");
     if(["gemini-2.5-flash","gemini-2.5-pro"].includes(model)) throw new Error("MODEL_AUTO_ROUTED_REQUIRES_EXPLICIT_NEW_MODEL_CONFIGURATION");
-    if(mode==="live")new GeminiProvider({apiKey:"preflight-only-no-fetch",allowedModels:[model]}).validateThinkingBudget(model,0);
     const outputRoot=resolve(required(flags,"output")); if(existsSync(join(outputRoot,"plan.json")))throw new Error("PLAN_ALREADY_EXISTS_USE_RESUME");
-    const plan=makePlan({dataset,mode:mode as any,price,model,allowedModels:[model],outputRoot,...(flags["budget-jpy"]?{budgetJpy:Number(flags["budget-jpy"])}:{})});
+    const plan=makePlan({dataset,mode:mode as any,price,model,allowedModels:[model],outputRoot,
+      ...(mode==="live"?{ledgerDir:required(flags,"ledger-dir")}:flags["ledger-dir"]?{ledgerDir:flags["ledger-dir"]}:{}),
+      ...(flags["thinking-level"]?{thinkingLevel:flags["thinking-level"] as GeminiThinkingLevel}:{}),
+      ...(flags["thinking-budget"]?{thinkingBudget:Number(flags["thinking-budget"])}:{}),
+      ...(flags["expected-model-versions"]?{expectedModelVersions:flags["expected-model-versions"].split(",")}:{}),
+      ...(flags.scope?{scope:flags.scope as "full"|"dev-smoke"}:{}),
+      ...(flags["max-output-tokens"]?{maxOutputTokens:Number(flags["max-output-tokens"])}:{}),
+      ...(flags["budget-jpy"]?{budgetJpy:Number(flags["budget-jpy"])}:{})});
+    if(mode==="live")new GeminiProvider({apiKey:"preflight-only-no-fetch",allowedModels:[model]}).validateGenerationSettings(model,{thinkingBudget:plan.thinkingBudget,thinkingLevel:plan.thinkingLevel,maxOutputTokens:plan.limits.maxOutputTokens});
     mkdirSync(outputRoot,{recursive:true,mode:0o700}); saveJson(join(outputRoot,"plan.json"),plan);
     const ledger=openLedger(plan); try {ledger.registerCampaign(plan.campaignId,outputRoot);saveStage(plan,checkpoint(plan),ledger,"S0","COMPLETED");} finally{ledger.releaseLock();}
     console.log(JSON.stringify({plan:join(outputRoot,"plan.json"),planned:plan.matrix.length,datasetHash:plan.datasetHash,planHash:plan.planHash,apiCalls:0})); return;
   }
   if(!["run","resume","score","report"].includes(command))throw new Error("COMMAND_MUST_BE_PLAN_RUN_RESUME_SCORE_REPORT");
   const plan=readPlan(required(flags,"plan"));
-  if(command==="run"||command==="resume")await executePlan(plan,{resume:command==="resume",mode:required(flags,"mode"),through:flags.through??"S4",ack:flags.ack});
+  if(command==="run"||command==="resume")await executePlan(plan,{resume:command==="resume",mode:required(flags,"mode"),through:flags.through??(plan.mode==="live"?"S1":"S4"),ack:flags.ack});
   else if(command==="score")await score(plan,flags.annotations);
   else report(plan);
 }
