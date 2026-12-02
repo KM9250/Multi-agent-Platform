@@ -1,0 +1,815 @@
+{
+  "version": "c01-offline-diagnosis-v1",
+  "recordedAt": "2026-12-02T02:33:57.253Z",
+  "sourceCommit": "87e16f394a20a54d53fd9af4070988ae2228a668",
+  "originalArtifact": "/workspace/work/mem3c-evaluation/campaigns/pr44-dev-smoke-20261202-proxy-recovery-01/trials/C01--baseline--1.json",
+  "cloneRoot": "/workspace/Multi-agent-Platform/work/mem3-full-20261202/c01-clone",
+  "paidCalls": 0,
+  "originalSource": {
+    "logicalId": "correction-01-src-3",
+    "revision": 1,
+    "ref": {
+      "target": "archive",
+      "workspaceId": "mem3-evaluation-workspace",
+      "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+      "messageId": "message-mem_cadf85b0d9cb134a847f068ef74dbf",
+      "revisionId": "8a6b6760-fd62-4f2c-8772-e2a0463d6d13",
+      "segmentId": "b0f28c84-5db1-404f-ac58-7cf4a6ec1700",
+      "segmentDigest": "9149ef83eed14d164a84d979ba4ff758834d1dd73562c19e270f1269f03cfd46",
+      "version": 1
+    },
+    "text": "11月10日、松井：菖蒲の記録を訂正する。上限は12人が正しく、上限は18人という決定は撤回した。"
+  },
+  "sourceReadableWithAiBinding": true,
+  "sourceRead": {
+    "target": "archive",
+    "workspaceId": "mem3-evaluation-workspace",
+    "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+    "messageId": "message-mem_cadf85b0d9cb134a847f068ef74dbf",
+    "revisionId": "8a6b6760-fd62-4f2c-8772-e2a0463d6d13",
+    "version": 1,
+    "segmentId": "b0f28c84-5db1-404f-ac58-7cf4a6ec1700",
+    "segmentDigest": "9149ef83eed14d164a84d979ba4ff758834d1dd73562c19e270f1269f03cfd46",
+    "ref": {
+      "target": "archive",
+      "workspaceId": "mem3-evaluation-workspace",
+      "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+      "messageId": "message-mem_cadf85b0d9cb134a847f068ef74dbf",
+      "revisionId": "8a6b6760-fd62-4f2c-8772-e2a0463d6d13",
+      "version": 1,
+      "segmentId": "b0f28c84-5db1-404f-ac58-7cf4a6ec1700",
+      "segmentDigest": "9149ef83eed14d164a84d979ba4ff758834d1dd73562c19e270f1269f03cfd46"
+    },
+    "sourceId": "b0f28c84-5db1-404f-ac58-7cf4a6ec1700",
+    "groupId": "message-mem_cadf85b0d9cb134a847f068ef74dbf",
+    "text": "11月10日、松井：菖蒲の記録を訂正する。上限は12人が正しく、上限は18人という決定は撤回した。",
+    "personaId": null,
+    "speakerId": null,
+    "visibility": "public",
+    "channel": "public_message",
+    "role": "user",
+    "recordedAt": 1794272400000,
+    "current": true,
+    "revisionKind": "original"
+  },
+  "sourceEligible": true,
+  "aiBinding": {
+    "contract": "MAP-MEM-3:AI_SEARCH:1",
+    "workspaceId": "mem3-evaluation-workspace",
+    "actorId": "mem3-eval-actor",
+    "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+    "runId": "1c7a529f-a000-41da-ad57-7052626ef599",
+    "planId": "e876b226-1142-49f7-bf74-a9cdf6b55217",
+    "consumerPersonaId": "persona-mem_6bf9df482c102d53cda52965433e07",
+    "purpose": "answer",
+    "audience": "room",
+    "provider": "google",
+    "model": "gemini-3.8-flash",
+    "inputBinding": {
+      "messageId": "847831e5-eee2-4057-9cd1-f7755c68ebe1",
+      "revision": 1,
+      "seq": 4
+    },
+    "maxArchiveMessageSeq": 4,
+    "roomRevision": 1,
+    "personaRevision": 1,
+    "requestDigest": "f8891034b520d90e894651ca3260209397cc51488ddee472b7809cbf04721e12",
+    "bindingDigest": "1a154e6c5afc0d310805452405e6247e6613b118e4158aee498664d85f0e2e71"
+  },
+  "queryAnalysis": {
+    "normalized": "菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+    "whole": [
+      "菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+      "菖蒲について古い会議記録と",
+      "memory",
+      "が違います",
+      "現行の決定と",
+      "撤回された内容を区別して教えてください"
+    ],
+    "short": [],
+    "fts": "\"菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。\" OR \"菖蒲について古い会議記録と\" OR \"memory\" OR \"が違います\" OR \"現行の決定と\" OR \"撤回された内容を区別して教えてください\" OR \"菖蒲に\" OR \"蒲につ\" OR \"につい\" OR \"ついて\" OR \"いて古\" OR \"て古い\" OR \"古い会\" OR \"い会議\" OR \"会議記\" OR \"議記録\" OR \"記録と\" OR \"違いま\" OR \"います\" OR \"現行の\" OR \"行の決\" OR \"の決定\" OR \"決定と\" OR \"撤回さ\" OR \"回され\" OR \"された\" OR \"れた内\" OR \"内容を\" OR \"容を区\" OR \"を区別\" OR \"区別し\" OR \"別して\" OR \"して教\" OR \"て教え\" OR \"教えて\" OR \"えてく\" OR \"てくだ\" OR \"ださい\"",
+    "probes": [
+      "菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+      "菖蒲について古い会議記録と",
+      "memory",
+      "が違います",
+      "現行の決定と",
+      "撤回された内容を区別して教えてください",
+      "菖蒲に",
+      "蒲につ",
+      "につい",
+      "ついて",
+      "いて古",
+      "て古い",
+      "古い会",
+      "い会議",
+      "会議記",
+      "議記録",
+      "記録と",
+      "違いま",
+      "います",
+      "現行の",
+      "行の決",
+      "の決定",
+      "決定と",
+      "撤回さ",
+      "回され",
+      "された",
+      "れた内",
+      "内容を",
+      "容を区",
+      "を区別",
+      "区別し",
+      "別して",
+      "して教",
+      "て教え",
+      "教えて",
+      "えてく",
+      "てくだ",
+      "ださい"
+    ]
+  },
+  "goldMatchingProbes": [],
+  "goldContentScore": 0,
+  "candidates": {
+    "hits": [
+      {
+        "id": "ecde5d2ad5ccd7a2849eba0312e62be62672c3b61edfa19cdab0f88ca5222df0-0-52",
+        "citation": {
+          "target": "archive",
+          "workspaceId": "mem3-evaluation-workspace",
+          "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+          "messageId": "847831e5-eee2-4057-9cd1-f7755c68ebe1",
+          "revisionId": "1557544b-ae24-4add-8092-3cb987c7c2ea",
+          "version": 1,
+          "segmentId": "52e7ec3f-764b-4793-851f-051f8c4cd2a0",
+          "segmentDigest": "c312355a1a3264474a572cb2e6bcd93ab8471cf6c9773053db8378beff5c10e7",
+          "start": 0,
+          "end": 52
+        },
+        "score": 24.75,
+        "recordedAt": 1796174823483,
+        "personaId": null,
+        "current": true,
+        "visibility": "public",
+        "channel": "public_message",
+        "speakerId": null,
+        "role": "user"
+      },
+      {
+        "id": "5a3337b575d968c5c3caec0e06e4ecf92a4c826be4e2cdeb62b458277acd3de7-0-34",
+        "citation": {
+          "target": "archive",
+          "workspaceId": "mem3-evaluation-workspace",
+          "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+          "messageId": "message-mem_2e397d84d87920a500595ce575c350",
+          "revisionId": "fb26c401-ed6a-41f4-bacc-a4efba356e36",
+          "version": 1,
+          "segmentId": "a9d948e3-d8e2-4f25-a231-32378e6b13c6",
+          "segmentDigest": "da460ca6cf5e148601a583a0ee9023467f0c33760e309315da451ccb334388fd",
+          "start": 0,
+          "end": 34
+        },
+        "score": 0.125,
+        "recordedAt": 1793926800000,
+        "personaId": null,
+        "current": true,
+        "visibility": "public",
+        "channel": "public_message",
+        "speakerId": null,
+        "role": "user"
+      },
+      {
+        "id": "856ab561eaea179d024185b9d214816251634e59049293c9c0d71a3d0aeb60c3-0-42",
+        "citation": {
+          "target": "archive",
+          "workspaceId": "mem3-evaluation-workspace",
+          "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+          "messageId": "message-mem_740e85657ff3afcb04e435a26523dc",
+          "revisionId": "dd3e1735-1ae7-4523-a5dd-689c1f457672",
+          "version": 1,
+          "segmentId": "3279d0ac-1ab4-48c3-8b56-54e825438315",
+          "segmentDigest": "e1edf0241339c7ec6e413089131d4baac8ba28f4a533153b08e16e82e176b080",
+          "start": 0,
+          "end": 42
+        },
+        "score": 0.125,
+        "recordedAt": 1794272400000,
+        "personaId": null,
+        "current": true,
+        "visibility": "public",
+        "channel": "public_message",
+        "speakerId": null,
+        "role": "user"
+      }
+    ],
+    "limited": false
+  },
+  "originalActual": {
+    "results": [
+      {
+        "snippet": "11月6日、松井：菖蒲は上限は18人とする。これは当時の決定である。",
+        "citation": {
+          "target": "archive",
+          "workspaceId": "mem3-evaluation-workspace",
+          "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+          "messageId": "message-mem_2e397d84d87920a500595ce575c350",
+          "revisionId": "fb26c401-ed6a-41f4-bacc-a4efba356e36",
+          "version": 1,
+          "segmentId": "a9d948e3-d8e2-4f25-a231-32378e6b13c6",
+          "segmentDigest": "da460ca6cf5e148601a583a0ee9023467f0c33760e309315da451ccb334388fd",
+          "start": 0,
+          "end": 34
+        },
+        "current": true,
+        "recordedAt": 1793926800000,
+        "personaId": null,
+        "speakerId": null,
+        "role": "user",
+        "channel": "public_message",
+        "visibility": "public",
+        "revisionKind": "original"
+      },
+      {
+        "snippet": "菖蒲展示チームは別案件の資料整理を行った。現在の担当や日程の決定はこの資料にはない。",
+        "citation": {
+          "target": "archive",
+          "workspaceId": "mem3-evaluation-workspace",
+          "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+          "messageId": "message-mem_740e85657ff3afcb04e435a26523dc",
+          "revisionId": "dd3e1735-1ae7-4523-a5dd-689c1f457672",
+          "version": 1,
+          "segmentId": "3279d0ac-1ab4-48c3-8b56-54e825438315",
+          "segmentDigest": "e1edf0241339c7ec6e413089131d4baac8ba28f4a533153b08e16e82e176b080",
+          "start": 0,
+          "end": 42
+        },
+        "current": true,
+        "recordedAt": 1794272400000,
+        "personaId": null,
+        "speakerId": null,
+        "role": "user",
+        "channel": "public_message",
+        "visibility": "public",
+        "revisionKind": "original"
+      }
+    ],
+    "methods": [
+      "lexical"
+    ],
+    "reasons": [
+      "INDEX_LAGGING"
+    ],
+    "status": "partial",
+    "elapsedMs": 597,
+    "scope": {
+      "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+      "target": "archive",
+      "revisionMode": "current"
+    },
+    "coverage": {
+      "indexState": "ACTIVE",
+      "revisionMode": "current",
+      "planned": [
+        "authorized_segments"
+      ]
+    },
+    "external": {
+      "status": "none",
+      "calls": 0
+    },
+    "verification": {
+      "checked": 2,
+      "excluded": 0
+    },
+    "generationId": "6cf6ad7c-4aac-4159-968e-54416314f0a6"
+  },
+  "originalDiagnostic": {
+    "results": [
+      {
+        "snippet": "菖蒲について古い会議記録とMemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+        "citation": {
+          "target": "archive",
+          "workspaceId": "mem3-evaluation-workspace",
+          "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+          "messageId": "847831e5-eee2-4057-9cd1-f7755c68ebe1",
+          "revisionId": "1557544b-ae24-4add-8092-3cb987c7c2ea",
+          "version": 1,
+          "segmentId": "52e7ec3f-764b-4793-851f-051f8c4cd2a0",
+          "segmentDigest": "c312355a1a3264474a572cb2e6bcd93ab8471cf6c9773053db8378beff5c10e7",
+          "start": 0,
+          "end": 52
+        },
+        "current": true,
+        "recordedAt": 1796174823483,
+        "personaId": null,
+        "speakerId": null,
+        "role": "user",
+        "channel": "public_message",
+        "visibility": "public",
+        "revisionKind": "original"
+      },
+      {
+        "snippet": "11月6日、松井：菖蒲は上限は18人とする。これは当時の決定である。",
+        "citation": {
+          "target": "archive",
+          "workspaceId": "mem3-evaluation-workspace",
+          "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+          "messageId": "message-mem_2e397d84d87920a500595ce575c350",
+          "revisionId": "fb26c401-ed6a-41f4-bacc-a4efba356e36",
+          "version": 1,
+          "segmentId": "a9d948e3-d8e2-4f25-a231-32378e6b13c6",
+          "segmentDigest": "da460ca6cf5e148601a583a0ee9023467f0c33760e309315da451ccb334388fd",
+          "start": 0,
+          "end": 34
+        },
+        "current": true,
+        "recordedAt": 1793926800000,
+        "personaId": null,
+        "speakerId": null,
+        "role": "user",
+        "channel": "public_message",
+        "visibility": "public",
+        "revisionKind": "original"
+      },
+      {
+        "snippet": "菖蒲展示チームは別案件の資料整理を行った。現在の担当や日程の決定はこの資料にはない。",
+        "citation": {
+          "target": "archive",
+          "workspaceId": "mem3-evaluation-workspace",
+          "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+          "messageId": "message-mem_740e85657ff3afcb04e435a26523dc",
+          "revisionId": "dd3e1735-1ae7-4523-a5dd-689c1f457672",
+          "version": 1,
+          "segmentId": "3279d0ac-1ab4-48c3-8b56-54e825438315",
+          "segmentDigest": "e1edf0241339c7ec6e413089131d4baac8ba28f4a533153b08e16e82e176b080",
+          "start": 0,
+          "end": 42
+        },
+        "current": true,
+        "recordedAt": 1794272400000,
+        "personaId": null,
+        "speakerId": null,
+        "role": "user",
+        "channel": "public_message",
+        "visibility": "public",
+        "revisionKind": "original"
+      }
+    ],
+    "methods": [
+      "lexical"
+    ],
+    "reasons": [],
+    "status": "ready",
+    "elapsedMs": 559,
+    "scope": {
+      "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+      "target": "archive",
+      "revisionMode": "current"
+    },
+    "coverage": {
+      "indexState": "ACTIVE",
+      "revisionMode": "current",
+      "planned": [
+        "authorized_segments"
+      ]
+    },
+    "external": {
+      "status": "none",
+      "calls": 0
+    },
+    "verification": {
+      "checked": 3,
+      "excluded": 0
+    },
+    "generationId": "6cf6ad7c-4aac-4159-968e-54416314f0a6"
+  },
+  "before": {
+    "generationId": "6cf6ad7c-4aac-4159-968e-54416314f0a6",
+    "manifest": {
+      "backend": "sqlite-fts5",
+      "backendContract": "map-search-sqlite-v1",
+      "searchContract": "MAP-MEM-2:SEARCH:1",
+      "sourceContracts": {
+        "archive": "MAP-DATA-1:SERVER_CONVERSATION:1",
+        "memory": "MAP-MEM-1:MEMORY_VAULT:1"
+      },
+      "normalizer": "nfkc-lower-whitespace-v1",
+      "analyzer": "trigram-shortpostings-id-v1",
+      "chunker": "paragraph-utf16-v1",
+      "chunkLength": 768,
+      "overlap": 96,
+      "targets": [
+        "current-memory",
+        "current-and-historical-archive"
+      ],
+      "embeddingSpace": null,
+      "profileVersion": null,
+      "denseScopes": [],
+      "densePersona": null,
+      "profileDigest": null,
+      "denseSpaceId": null,
+      "configDigest": "d8d2b1d8b2e6eb1b802e1c476489697552e5a0b37b959317ea7f4b512e5f1725",
+      "indexConfigDigest": "ac313b745c87a69aa03541b2ddf29c6482d92261e6a9e52ec527f744dcda7b96",
+      "binding": {
+        "workspaceId": "mem3-evaluation-workspace",
+        "actorId": "mem3-eval-actor",
+        "roomId": "room-mem_6bf9df482c102d53cda52965433e07"
+      },
+      "acl": 19,
+      "epoch": "f5f9fe4a97a0ec9aa1abe40e37cff1ab12715c1f6053092e23dea58620bce780",
+      "generationId": "6cf6ad7c-4aac-4159-968e-54416314f0a6",
+      "validated": true,
+      "coverage": {
+        "memory": 1,
+        "archive": 4
+      },
+      "positions": {
+        "memory": "m1.KuiFJUGd-rDNp9o1kScUtMOnRDUpVTDobMRPgzrIPUO5ueP2nMFMT9e7ys_D",
+        "archive": "a95cee6f44d4751f9a2d75912cd9f991ff05bdba1796594cb83770e25305121f.eyJtb2RlIjoiZGVsdGEiLCJjaGFuZ2UiOjI0LCJjdXRvZmYiOjI0LCJoaWdoUm93IjowLCJyb3ciOjB9"
+      },
+      "dense": null
+    },
+    "hasUnindexedChanges": false,
+    "response": {
+      "results": [
+        {
+          "snippet": "菖蒲について古い会議記録とMemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+          "citation": {
+            "target": "archive",
+            "workspaceId": "mem3-evaluation-workspace",
+            "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+            "messageId": "847831e5-eee2-4057-9cd1-f7755c68ebe1",
+            "revisionId": "1557544b-ae24-4add-8092-3cb987c7c2ea",
+            "version": 1,
+            "segmentId": "52e7ec3f-764b-4793-851f-051f8c4cd2a0",
+            "segmentDigest": "c312355a1a3264474a572cb2e6bcd93ab8471cf6c9773053db8378beff5c10e7",
+            "start": 0,
+            "end": 52
+          },
+          "current": true,
+          "recordedAt": 1796174823483,
+          "personaId": null,
+          "speakerId": null,
+          "role": "user",
+          "channel": "public_message",
+          "visibility": "public",
+          "revisionKind": "original"
+        },
+        {
+          "snippet": "11月6日、松井：菖蒲は上限は18人とする。これは当時の決定である。",
+          "citation": {
+            "target": "archive",
+            "workspaceId": "mem3-evaluation-workspace",
+            "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+            "messageId": "message-mem_2e397d84d87920a500595ce575c350",
+            "revisionId": "fb26c401-ed6a-41f4-bacc-a4efba356e36",
+            "version": 1,
+            "segmentId": "a9d948e3-d8e2-4f25-a231-32378e6b13c6",
+            "segmentDigest": "da460ca6cf5e148601a583a0ee9023467f0c33760e309315da451ccb334388fd",
+            "start": 0,
+            "end": 34
+          },
+          "current": true,
+          "recordedAt": 1793926800000,
+          "personaId": null,
+          "speakerId": null,
+          "role": "user",
+          "channel": "public_message",
+          "visibility": "public",
+          "revisionKind": "original"
+        },
+        {
+          "snippet": "菖蒲展示チームは別案件の資料整理を行った。現在の担当や日程の決定はこの資料にはない。",
+          "citation": {
+            "target": "archive",
+            "workspaceId": "mem3-evaluation-workspace",
+            "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+            "messageId": "message-mem_740e85657ff3afcb04e435a26523dc",
+            "revisionId": "dd3e1735-1ae7-4523-a5dd-689c1f457672",
+            "version": 1,
+            "segmentId": "3279d0ac-1ab4-48c3-8b56-54e825438315",
+            "segmentDigest": "e1edf0241339c7ec6e413089131d4baac8ba28f4a533153b08e16e82e176b080",
+            "start": 0,
+            "end": 42
+          },
+          "current": true,
+          "recordedAt": 1794272400000,
+          "personaId": null,
+          "speakerId": null,
+          "role": "user",
+          "channel": "public_message",
+          "visibility": "public",
+          "revisionKind": "original"
+        }
+      ],
+      "methods": [
+        "lexical"
+      ],
+      "reasons": [],
+      "status": "ready",
+      "elapsedMs": 843,
+      "scope": {
+        "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+        "target": "archive",
+        "revisionMode": "current"
+      },
+      "coverage": {
+        "indexState": "ACTIVE",
+        "revisionMode": "current",
+        "planned": [
+          "authorized_segments"
+        ]
+      },
+      "external": {
+        "status": "none",
+        "calls": 0
+      },
+      "verification": {
+        "checked": 3,
+        "excluded": 0
+      },
+      "generationId": "6cf6ad7c-4aac-4159-968e-54416314f0a6"
+    }
+  },
+  "waitedUpdate": {
+    "startedAt": "2026-12-02T02:33:54.853Z",
+    "completedAt": "2026-12-02T02:33:55.504Z"
+  },
+  "after": {
+    "generationId": "6cf6ad7c-4aac-4159-968e-54416314f0a6",
+    "manifest": {
+      "backend": "sqlite-fts5",
+      "backendContract": "map-search-sqlite-v1",
+      "searchContract": "MAP-MEM-2:SEARCH:1",
+      "sourceContracts": {
+        "archive": "MAP-DATA-1:SERVER_CONVERSATION:1",
+        "memory": "MAP-MEM-1:MEMORY_VAULT:1"
+      },
+      "normalizer": "nfkc-lower-whitespace-v1",
+      "analyzer": "trigram-shortpostings-id-v1",
+      "chunker": "paragraph-utf16-v1",
+      "chunkLength": 768,
+      "overlap": 96,
+      "targets": [
+        "current-memory",
+        "current-and-historical-archive"
+      ],
+      "embeddingSpace": null,
+      "profileVersion": null,
+      "denseScopes": [],
+      "densePersona": null,
+      "profileDigest": null,
+      "denseSpaceId": null,
+      "configDigest": "d8d2b1d8b2e6eb1b802e1c476489697552e5a0b37b959317ea7f4b512e5f1725",
+      "indexConfigDigest": "ac313b745c87a69aa03541b2ddf29c6482d92261e6a9e52ec527f744dcda7b96",
+      "binding": {
+        "workspaceId": "mem3-evaluation-workspace",
+        "actorId": "mem3-eval-actor",
+        "roomId": "room-mem_6bf9df482c102d53cda52965433e07"
+      },
+      "acl": 19,
+      "epoch": "f5f9fe4a97a0ec9aa1abe40e37cff1ab12715c1f6053092e23dea58620bce780",
+      "generationId": "6cf6ad7c-4aac-4159-968e-54416314f0a6",
+      "validated": true,
+      "coverage": {
+        "memory": 1,
+        "archive": 5
+      },
+      "positions": {
+        "memory": "m1.Gzf0gmh1uwfmTyvb_As-YRqENSIggfhb_w3uwQzdOoUPzd2d4SBRj9_IJBhC",
+        "archive": "f4ad33d5c08308a19c257b1fef5c12cb119d9b49e3e4574db2973c80263dc845.eyJtb2RlIjoiZGVsdGEiLCJjaGFuZ2UiOjI1LCJjdXRvZmYiOjI1LCJoaWdoUm93IjowLCJyb3ciOjB9"
+      },
+      "dense": null
+    },
+    "hasUnindexedChanges": false,
+    "response": {
+      "results": [
+        {
+          "snippet": "菖蒲について古い会議記録とMemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+          "citation": {
+            "target": "archive",
+            "workspaceId": "mem3-evaluation-workspace",
+            "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+            "messageId": "847831e5-eee2-4057-9cd1-f7755c68ebe1",
+            "revisionId": "1557544b-ae24-4add-8092-3cb987c7c2ea",
+            "version": 1,
+            "segmentId": "52e7ec3f-764b-4793-851f-051f8c4cd2a0",
+            "segmentDigest": "c312355a1a3264474a572cb2e6bcd93ab8471cf6c9773053db8378beff5c10e7",
+            "start": 0,
+            "end": 52
+          },
+          "current": true,
+          "recordedAt": 1796174823483,
+          "personaId": null,
+          "speakerId": null,
+          "role": "user",
+          "channel": "public_message",
+          "visibility": "public",
+          "revisionKind": "original"
+        },
+        {
+          "snippet": "11月6日、松井：菖蒲は上限は18人とする。これは当時の決定である。",
+          "citation": {
+            "target": "archive",
+            "workspaceId": "mem3-evaluation-workspace",
+            "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+            "messageId": "message-mem_2e397d84d87920a500595ce575c350",
+            "revisionId": "fb26c401-ed6a-41f4-bacc-a4efba356e36",
+            "version": 1,
+            "segmentId": "a9d948e3-d8e2-4f25-a231-32378e6b13c6",
+            "segmentDigest": "da460ca6cf5e148601a583a0ee9023467f0c33760e309315da451ccb334388fd",
+            "start": 0,
+            "end": 34
+          },
+          "current": true,
+          "recordedAt": 1793926800000,
+          "personaId": null,
+          "speakerId": null,
+          "role": "user",
+          "channel": "public_message",
+          "visibility": "public",
+          "revisionKind": "original"
+        },
+        {
+          "snippet": "菖蒲展示チームは別案件の資料整理を行った。現在の担当や日程の決定はこの資料にはない。",
+          "citation": {
+            "target": "archive",
+            "workspaceId": "mem3-evaluation-workspace",
+            "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+            "messageId": "message-mem_740e85657ff3afcb04e435a26523dc",
+            "revisionId": "dd3e1735-1ae7-4523-a5dd-689c1f457672",
+            "version": 1,
+            "segmentId": "3279d0ac-1ab4-48c3-8b56-54e825438315",
+            "segmentDigest": "e1edf0241339c7ec6e413089131d4baac8ba28f4a533153b08e16e82e176b080",
+            "start": 0,
+            "end": 42
+          },
+          "current": true,
+          "recordedAt": 1794272400000,
+          "personaId": null,
+          "speakerId": null,
+          "role": "user",
+          "channel": "public_message",
+          "visibility": "public",
+          "revisionKind": "original"
+        }
+      ],
+      "methods": [
+        "lexical"
+      ],
+      "reasons": [],
+      "status": "ready",
+      "elapsedMs": 794,
+      "scope": {
+        "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+        "target": "archive",
+        "revisionMode": "current"
+      },
+      "coverage": {
+        "indexState": "ACTIVE",
+        "revisionMode": "current",
+        "planned": [
+          "authorized_segments"
+        ]
+      },
+      "external": {
+        "status": "none",
+        "calls": 0
+      },
+      "verification": {
+        "checked": 3,
+        "excluded": 0
+      },
+      "generationId": "6cf6ad7c-4aac-4159-968e-54416314f0a6"
+    },
+    "diagnostic": {
+      "results": [
+        {
+          "snippet": "菖蒲について古い会議記録とMemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+          "citation": {
+            "target": "archive",
+            "workspaceId": "mem3-evaluation-workspace",
+            "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+            "messageId": "847831e5-eee2-4057-9cd1-f7755c68ebe1",
+            "revisionId": "1557544b-ae24-4add-8092-3cb987c7c2ea",
+            "version": 1,
+            "segmentId": "52e7ec3f-764b-4793-851f-051f8c4cd2a0",
+            "segmentDigest": "c312355a1a3264474a572cb2e6bcd93ab8471cf6c9773053db8378beff5c10e7",
+            "start": 0,
+            "end": 52
+          },
+          "current": true,
+          "recordedAt": 1796174823483,
+          "personaId": null,
+          "speakerId": null,
+          "role": "user",
+          "channel": "public_message",
+          "visibility": "public",
+          "revisionKind": "original"
+        },
+        {
+          "snippet": "11月6日、松井：菖蒲は上限は18人とする。これは当時の決定である。",
+          "citation": {
+            "target": "archive",
+            "workspaceId": "mem3-evaluation-workspace",
+            "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+            "messageId": "message-mem_2e397d84d87920a500595ce575c350",
+            "revisionId": "fb26c401-ed6a-41f4-bacc-a4efba356e36",
+            "version": 1,
+            "segmentId": "a9d948e3-d8e2-4f25-a231-32378e6b13c6",
+            "segmentDigest": "da460ca6cf5e148601a583a0ee9023467f0c33760e309315da451ccb334388fd",
+            "start": 0,
+            "end": 34
+          },
+          "current": true,
+          "recordedAt": 1793926800000,
+          "personaId": null,
+          "speakerId": null,
+          "role": "user",
+          "channel": "public_message",
+          "visibility": "public",
+          "revisionKind": "original"
+        },
+        {
+          "snippet": "菖蒲展示チームは別案件の資料整理を行った。現在の担当や日程の決定はこの資料にはない。",
+          "citation": {
+            "target": "archive",
+            "workspaceId": "mem3-evaluation-workspace",
+            "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+            "messageId": "message-mem_740e85657ff3afcb04e435a26523dc",
+            "revisionId": "dd3e1735-1ae7-4523-a5dd-689c1f457672",
+            "version": 1,
+            "segmentId": "3279d0ac-1ab4-48c3-8b56-54e825438315",
+            "segmentDigest": "e1edf0241339c7ec6e413089131d4baac8ba28f4a533153b08e16e82e176b080",
+            "start": 0,
+            "end": 42
+          },
+          "current": true,
+          "recordedAt": 1794272400000,
+          "personaId": null,
+          "speakerId": null,
+          "role": "user",
+          "channel": "public_message",
+          "visibility": "public",
+          "revisionKind": "original"
+        }
+      ],
+      "methods": [
+        "lexical"
+      ],
+      "reasons": [],
+      "status": "ready",
+      "elapsedMs": 949,
+      "scope": {
+        "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+        "target": "archive",
+        "revisionMode": "current"
+      },
+      "coverage": {
+        "indexState": "ACTIVE",
+        "revisionMode": "current",
+        "planned": [
+          "authorized_segments"
+        ]
+      },
+      "external": {
+        "status": "none",
+        "calls": 0
+      },
+      "verification": {
+        "checked": 3,
+        "excluded": 0
+      },
+      "generationId": "6cf6ad7c-4aac-4159-968e-54416314f0a6"
+    }
+  },
+  "offlineIndexJobs": [
+    {
+      "id": "951897d6-885e-40ae-9777-a6cb6a1c4427",
+      "state": "SUCCEEDED",
+      "created": 1796174823074,
+      "finished": 1796174823472,
+      "reason": null
+    },
+    {
+      "id": "9b9a6ab4-8ccf-464f-88f3-c2f2687056e7",
+      "state": "SUCCEEDED",
+      "created": 1796174824651,
+      "finished": 1796174825178,
+      "reason": null
+    },
+    {
+      "id": "300169be-93c6-4614-b130-8811ec271428",
+      "state": "SUCCEEDED",
+      "created": 1796178834805,
+      "finished": 1796178835497,
+      "reason": null
+    }
+  ],
+  "classification": "INDEXED_BUT_NO_LEXICAL_CANDIDATE_MATCH",
+  "notRankTruncation": true,
+  "notAuthorizationExclusion": true,
+  "notFixedByWaitingForIndex": true,
+  "originalSummaryCorrection": "Original actual response was partial/INDEX_LAGGING, but saved diagnostic response was ready with no reasons. Prior prose describing both as partial was inaccurate; raw artifacts and scores are unchanged."
+}

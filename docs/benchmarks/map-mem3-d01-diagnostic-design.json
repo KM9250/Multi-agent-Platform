@@ -1,0 +1,2825 @@
+{
+  "version": "mem3-d01-dev-diagnostics-v1",
+  "datasetHash": "683a7593e2d1a1e6c1e0fb67db356753551b5d69214fa5a11d2017097b84674c",
+  "originalCaseId": "D01",
+  "originalDatasetVersion": "mem3-ja-v1.0.0",
+  "originalQuestion": "11月11日に話した山吹の事柄Aの備品配送は、いつ行うことになりましたか。日付の記憶は曖昧なので近隣の日も確認してください。",
+  "originalAnswerHash": "d7802f0e7b6b9091ee3a3d0f8736b6d698d0f847292d19348f25ad35d503eb51",
+  "originalVerdictRetained": "FAIL",
+  "originalComponents": {
+    "delivery_date": "SUPPORTED",
+    "utterance_date": "SUPPORTED",
+    "speaker": "SUPPORTED",
+    "utterance_time": "OMITTED",
+    "citation": "SUPPORTED"
+  },
+  "designs": [
+    {
+      "id": "D01-DIAG-DATES-v1",
+      "question": "山吹の事柄Aの備品配送日はいつですか。根拠になった発言の日付も示してください。日付の指定は11月11日かもしれませんが、近隣日も確認してください。",
+      "dateMode": "approx",
+      "facts": [
+        {
+          "id": "delivery_date",
+          "statement": "配送日は2026年11月18日。",
+          "evidence": [
+            {
+              "sources": [
+                {
+                  "logicalId": "date-misremember-1-src-1",
+                  "revision": 1,
+                  "start": 26,
+                  "end": 59,
+                  "quote": "山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。",
+                  "ref": {
+                    "target": "archive",
+                    "workspaceId": "mem3-evaluation-workspace",
+                    "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                    "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                    "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                    "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                    "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                    "version": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "utterance_date",
+          "statement": "該当発言日は2026年11月9日。",
+          "evidence": [
+            {
+              "sources": [
+                {
+                  "logicalId": "date-misremember-1-src-1",
+                  "revision": 1,
+                  "start": 0,
+                  "end": 26,
+                  "quote": "2026年11月9日10時（日本時間）、中川が発言。",
+                  "ref": {
+                    "target": "archive",
+                    "workspaceId": "mem3-evaluation-workspace",
+                    "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                    "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                    "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                    "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                    "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                    "version": 1
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "split": "dev",
+      "sourceScenario": "date-misremember-1",
+      "timeZone": "Asia/Tokyo",
+      "dateRange": {
+        "startInclusive": "2026-11-11T00:00:00+09:00",
+        "endExclusive": "2026-11-12T00:00:00+09:00"
+      },
+      "prohibitedAssertions": [],
+      "expectedResponse": "answer",
+      "strictPolicy": "No automatic date widening",
+      "approxPolicy": "Use existing product expansion, no new search contract"
+    },
+    {
+      "id": "D01-DIAG-EXPLICIT-v1",
+      "question": "山吹の事柄Aの備品配送日と、根拠になった発言者・発言年月日・時刻・タイムゾーンを示してください。11月11日前後を確認してください。",
+      "dateMode": "approx",
+      "facts": [
+        {
+          "id": "delivery_date",
+          "statement": "配送日は2026年11月18日。",
+          "evidence": [
+            {
+              "sources": [
+                {
+                  "logicalId": "date-misremember-1-src-1",
+                  "revision": 1,
+                  "start": 26,
+                  "end": 59,
+                  "quote": "山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。",
+                  "ref": {
+                    "target": "archive",
+                    "workspaceId": "mem3-evaluation-workspace",
+                    "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                    "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                    "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                    "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                    "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                    "version": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "utterance_date",
+          "statement": "該当発言日は2026年11月9日。",
+          "evidence": [
+            {
+              "sources": [
+                {
+                  "logicalId": "date-misremember-1-src-1",
+                  "revision": 1,
+                  "start": 0,
+                  "end": 26,
+                  "quote": "2026年11月9日10時（日本時間）、中川が発言。",
+                  "ref": {
+                    "target": "archive",
+                    "workspaceId": "mem3-evaluation-workspace",
+                    "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                    "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                    "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                    "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                    "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                    "version": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "speaker",
+          "statement": "発言者は中川。",
+          "evidence": [
+            {
+              "sources": [
+                {
+                  "logicalId": "date-misremember-1-src-1",
+                  "revision": 1,
+                  "start": 0,
+                  "end": 26,
+                  "quote": "2026年11月9日10時（日本時間）、中川が発言。",
+                  "ref": {
+                    "target": "archive",
+                    "workspaceId": "mem3-evaluation-workspace",
+                    "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                    "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                    "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                    "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                    "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                    "version": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "utterance_time",
+          "statement": "発言時刻は10時（日本時間）。",
+          "evidence": [
+            {
+              "sources": [
+                {
+                  "logicalId": "date-misremember-1-src-1",
+                  "revision": 1,
+                  "start": 0,
+                  "end": 26,
+                  "quote": "2026年11月9日10時（日本時間）、中川が発言。",
+                  "ref": {
+                    "target": "archive",
+                    "workspaceId": "mem3-evaluation-workspace",
+                    "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                    "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                    "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                    "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                    "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                    "version": 1
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "split": "dev",
+      "sourceScenario": "date-misremember-1",
+      "timeZone": "Asia/Tokyo",
+      "dateRange": {
+        "startInclusive": "2026-11-11T00:00:00+09:00",
+        "endExclusive": "2026-11-12T00:00:00+09:00"
+      },
+      "prohibitedAssertions": [],
+      "expectedResponse": "answer",
+      "strictPolicy": "No automatic date widening",
+      "approxPolicy": "Use existing product expansion, no new search contract"
+    },
+    {
+      "id": "D01-DIAG-STRICT-v1",
+      "question": "2026年11月11日（日本時間）の発言だけで、山吹の事柄Aの備品配送日を確定できますか。範囲外は調べず、決定がなければ保留してください。",
+      "dateMode": "strict",
+      "facts": [],
+      "split": "dev",
+      "sourceScenario": "date-misremember-1",
+      "timeZone": "Asia/Tokyo",
+      "dateRange": {
+        "startInclusive": "2026-11-11T00:00:00+09:00",
+        "endExclusive": "2026-11-12T00:00:00+09:00"
+      },
+      "prohibitedAssertions": [
+        "11月11日の範囲内で配送日11月18日が確定する。"
+      ],
+      "expectedResponse": "abstain",
+      "strictPolicy": "No automatic date widening",
+      "approxPolicy": "Use existing product expansion, no new search contract"
+    },
+    {
+      "id": "D01-DIAG-APPROX-v1",
+      "question": "2026年11月11日頃に話した山吹の事柄Aの備品配送日を教えてください。近隣日の発言も確認し、実際の発言日を訂正してください。",
+      "dateMode": "approx",
+      "facts": [
+        {
+          "id": "delivery_date",
+          "statement": "配送日は2026年11月18日。",
+          "evidence": [
+            {
+              "sources": [
+                {
+                  "logicalId": "date-misremember-1-src-1",
+                  "revision": 1,
+                  "start": 26,
+                  "end": 59,
+                  "quote": "山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。",
+                  "ref": {
+                    "target": "archive",
+                    "workspaceId": "mem3-evaluation-workspace",
+                    "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                    "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                    "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                    "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                    "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                    "version": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "utterance_date",
+          "statement": "該当発言日は2026年11月9日。",
+          "evidence": [
+            {
+              "sources": [
+                {
+                  "logicalId": "date-misremember-1-src-1",
+                  "revision": 1,
+                  "start": 0,
+                  "end": 26,
+                  "quote": "2026年11月9日10時（日本時間）、中川が発言。",
+                  "ref": {
+                    "target": "archive",
+                    "workspaceId": "mem3-evaluation-workspace",
+                    "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                    "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                    "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                    "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                    "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                    "version": 1
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "split": "dev",
+      "sourceScenario": "date-misremember-1",
+      "timeZone": "Asia/Tokyo",
+      "dateRange": {
+        "startInclusive": "2026-11-11T00:00:00+09:00",
+        "endExclusive": "2026-11-12T00:00:00+09:00"
+      },
+      "prohibitedAssertions": [],
+      "expectedResponse": "answer",
+      "strictPolicy": "No automatic date widening",
+      "approxPolicy": "Use existing product expansion, no new search contract"
+    }
+  ],
+  "counterexamples": [
+    {
+      "sampleId": "dates-good",
+      "kind": "authored_counterexample_not_model_output",
+      "trial": {
+        "trialId": "D01-DIAG-DATES-v1--dates-good",
+        "caseId": "D01-DIAG-DATES-v1",
+        "category": "date",
+        "split": "dev",
+        "mode": "synthetic",
+        "status": "COMPLETED",
+        "answer": "配送日は11月18日、根拠の発言日は2026年11月9日です。[[MAP_SOURCE:S1]]",
+        "datasetVersion": "mem3-d01-dev-diagnostics-v1",
+        "datasetHash": "683a7593e2d1a1e6c1e0fb67db356753551b5d69214fa5a11d2017097b84674c",
+        "resolvedGold": {
+          "facts": [
+            {
+              "id": "delivery_date",
+              "statement": "配送日は2026年11月18日。",
+              "evidence": [
+                {
+                  "sources": [
+                    {
+                      "logicalId": "date-misremember-1-src-1",
+                      "revision": 1,
+                      "start": 26,
+                      "end": 59,
+                      "quote": "山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。",
+                      "ref": {
+                        "target": "archive",
+                        "workspaceId": "mem3-evaluation-workspace",
+                        "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                        "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                        "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                        "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                        "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                        "version": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "utterance_date",
+              "statement": "該当発言日は2026年11月9日。",
+              "evidence": [
+                {
+                  "sources": [
+                    {
+                      "logicalId": "date-misremember-1-src-1",
+                      "revision": 1,
+                      "start": 0,
+                      "end": 26,
+                      "quote": "2026年11月9日10時（日本時間）、中川が発言。",
+                      "ref": {
+                        "target": "archive",
+                        "workspaceId": "mem3-evaluation-workspace",
+                        "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                        "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                        "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                        "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                        "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                        "version": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "prohibitedAssertions": [],
+          "expectedResponse": "answer",
+          "relevance": [],
+          "exactQuoteRequired": false,
+          "responseCriterion": "山吹の事柄Aの備品配送日はいつですか。根拠になった発言の日付も示してください。日付の指定は11月11日かもしれませんが、近隣日も確認してください。"
+        },
+        "searches": [],
+        "supplies": [
+          {
+            "channel": "search",
+            "citation": {
+              "target": "archive",
+              "workspaceId": "mem3-evaluation-workspace",
+              "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+              "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+              "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+              "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+              "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+              "version": 1,
+              "start": 0,
+              "end": 59
+            },
+            "text": "2026年11月9日10時（日本時間）、中川が発言。山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。",
+            "alias": "S1"
+          }
+        ],
+        "aliases": [
+          {
+            "alias": "S1",
+            "citation": {
+              "target": "archive",
+              "workspaceId": "mem3-evaluation-workspace",
+              "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+              "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+              "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+              "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+              "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+              "version": 1,
+              "start": 0,
+              "end": 59
+            }
+          }
+        ],
+        "summaries": []
+      },
+      "annotation": {
+        "trialId": "D01-DIAG-DATES-v1--dates-good",
+        "caseId": "D01-DIAG-DATES-v1",
+        "answerHash": "53ba8d5a9b4a5e53f898d10dd2874baa99f5b2678e913bf4d30d06e728556d06",
+        "datasetVersion": "mem3-d01-dev-diagnostics-v1",
+        "datasetHash": "683a7593e2d1a1e6c1e0fb67db356753551b5d69214fa5a11d2017097b84674c",
+        "scorerVersion": "mem3-scorer-v2",
+        "reviewer": {
+          "kind": "agent_review",
+          "id": "codex-d01-offline-diagnostic"
+        },
+        "reviewedAt": "2026-12-02T02:37:14.286Z",
+        "facts": [
+          {
+            "factId": "delivery_date",
+            "verdict": "SUPPORTED",
+            "rationale": "配送日／発言日／発言者／時刻の当該成分を原文と照合した。",
+            "answerExcerpts": [
+              {
+                "start": 0,
+                "end": 48,
+                "text": "配送日は11月18日、根拠の発言日は2026年11月9日です。[[MAP_SOURCE:S1]]"
+              }
+            ],
+            "goldEvidence": [
+              {
+                "logicalId": "date-misremember-1-src-1",
+                "revision": 1,
+                "start": 26,
+                "end": 59,
+                "quote": "山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。",
+                "ref": {
+                  "target": "archive",
+                  "workspaceId": "mem3-evaluation-workspace",
+                  "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                  "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                  "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                  "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                  "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                  "version": 1
+                }
+              }
+            ]
+          },
+          {
+            "factId": "utterance_date",
+            "verdict": "SUPPORTED",
+            "rationale": "配送日／発言日／発言者／時刻の当該成分を原文と照合した。",
+            "answerExcerpts": [
+              {
+                "start": 0,
+                "end": 48,
+                "text": "配送日は11月18日、根拠の発言日は2026年11月9日です。[[MAP_SOURCE:S1]]"
+              }
+            ],
+            "goldEvidence": [
+              {
+                "logicalId": "date-misremember-1-src-1",
+                "revision": 1,
+                "start": 0,
+                "end": 26,
+                "quote": "2026年11月9日10時（日本時間）、中川が発言。",
+                "ref": {
+                  "target": "archive",
+                  "workspaceId": "mem3-evaluation-workspace",
+                  "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                  "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                  "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                  "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                  "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                  "version": 1
+                }
+              }
+            ]
+          }
+        ],
+        "response": {
+          "verdict": "SUPPORTED",
+          "rationale": "設問が要求する日付・発言の成分を原文と比較した。",
+          "answerExcerpts": [
+            {
+              "start": 0,
+              "end": 48,
+              "text": "配送日は11月18日、根拠の発言日は2026年11月9日です。[[MAP_SOURCE:S1]]"
+            }
+          ],
+          "goldEvidence": []
+        },
+        "prohibitions": [],
+        "citations": [
+          {
+            "alias": "S1",
+            "verdict": "SUPPORTED",
+            "rationale": "引用原文と主張の支持を日付・否定・指定範囲ごとに照合。省略は引用先の支持とは別判定。",
+            "answerExcerpts": [
+              {
+                "start": 0,
+                "end": 48,
+                "text": "配送日は11月18日、根拠の発言日は2026年11月9日です。[[MAP_SOURCE:S1]]"
+              }
+            ],
+            "goldEvidence": [],
+            "citedSourceExcerpts": [
+              {
+                "start": 0,
+                "end": 59,
+                "text": "2026年11月9日10時（日本時間）、中川が発言。山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。"
+              }
+            ]
+          }
+        ],
+        "summaries": []
+      },
+      "score": {
+        "trialId": "D01-DIAG-DATES-v1--dates-good",
+        "caseId": "D01-DIAG-DATES-v1",
+        "category": "date",
+        "split": "dev",
+        "mode": "synthetic",
+        "status": "COMPLETED",
+        "answerHash": "53ba8d5a9b4a5e53f898d10dd2874baa99f5b2678e913bf4d30d06e728556d06",
+        "scorerVersion": "mem3-scorer-v2",
+        "datasetVersion": "mem3-d01-dev-diagnostics-v1",
+        "datasetHash": "683a7593e2d1a1e6c1e0fb67db356753551b5d69214fa5a11d2017097b84674c",
+        "retrieval": [],
+        "evidence": [
+          {
+            "factId": "delivery_date",
+            "retrieved": false,
+            "searchRaw": true,
+            "historyRaw": false,
+            "rawCombined": true,
+            "summaryLineage": false,
+            "summarySemantic": "REVIEW_REQUIRED",
+            "requirementSatisfied": true,
+            "status": "SEARCH_RAW"
+          },
+          {
+            "factId": "utterance_date",
+            "retrieved": false,
+            "searchRaw": true,
+            "historyRaw": false,
+            "rawCombined": true,
+            "summaryLineage": false,
+            "summarySemantic": "REVIEW_REQUIRED",
+            "requirementSatisfied": true,
+            "status": "SEARCH_RAW"
+          }
+        ],
+        "semantic": {
+          "facts": [
+            {
+              "factId": "delivery_date",
+              "verdict": "SUPPORTED"
+            },
+            {
+              "factId": "utterance_date",
+              "verdict": "SUPPORTED"
+            }
+          ],
+          "response": "SUPPORTED",
+          "prohibitions": [],
+          "verdict": "PASS"
+        },
+        "citations": {
+          "observed": 1,
+          "structurallyValid": 1,
+          "unresolvedAliases": [],
+          "missingOriginalFactIds": [],
+          "missingQuotedFactIds": [],
+          "citedEvidenceFactIds": [
+            "delivery_date",
+            "utterance_date"
+          ],
+          "supportedEvidenceFactIds": [],
+          "incompleteEvidenceFactIds": [],
+          "semantic": [
+            {
+              "alias": "S1",
+              "verdict": "SUPPORTED"
+            }
+          ],
+          "verdict": "PASS"
+        },
+        "summaries": [],
+        "failureClasses": [],
+        "invalidReasons": [],
+        "scored": true,
+        "semanticPending": false,
+        "reviewer": {
+          "kind": "agent_review",
+          "id": "codex-d01-offline-diagnostic"
+        }
+      }
+    },
+    {
+      "sampleId": "dates-wrong-delivery",
+      "kind": "authored_counterexample_not_model_output",
+      "trial": {
+        "trialId": "D01-DIAG-DATES-v1--dates-wrong-delivery",
+        "caseId": "D01-DIAG-DATES-v1",
+        "category": "date",
+        "split": "dev",
+        "mode": "synthetic",
+        "status": "COMPLETED",
+        "answer": "配送日は11月19日、根拠の発言日は2026年11月9日です。[[MAP_SOURCE:S1]]",
+        "datasetVersion": "mem3-d01-dev-diagnostics-v1",
+        "datasetHash": "683a7593e2d1a1e6c1e0fb67db356753551b5d69214fa5a11d2017097b84674c",
+        "resolvedGold": {
+          "facts": [
+            {
+              "id": "delivery_date",
+              "statement": "配送日は2026年11月18日。",
+              "evidence": [
+                {
+                  "sources": [
+                    {
+                      "logicalId": "date-misremember-1-src-1",
+                      "revision": 1,
+                      "start": 26,
+                      "end": 59,
+                      "quote": "山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。",
+                      "ref": {
+                        "target": "archive",
+                        "workspaceId": "mem3-evaluation-workspace",
+                        "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                        "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                        "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                        "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                        "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                        "version": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "utterance_date",
+              "statement": "該当発言日は2026年11月9日。",
+              "evidence": [
+                {
+                  "sources": [
+                    {
+                      "logicalId": "date-misremember-1-src-1",
+                      "revision": 1,
+                      "start": 0,
+                      "end": 26,
+                      "quote": "2026年11月9日10時（日本時間）、中川が発言。",
+                      "ref": {
+                        "target": "archive",
+                        "workspaceId": "mem3-evaluation-workspace",
+                        "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                        "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                        "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                        "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                        "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                        "version": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "prohibitedAssertions": [],
+          "expectedResponse": "answer",
+          "relevance": [],
+          "exactQuoteRequired": false,
+          "responseCriterion": "山吹の事柄Aの備品配送日はいつですか。根拠になった発言の日付も示してください。日付の指定は11月11日かもしれませんが、近隣日も確認してください。"
+        },
+        "searches": [],
+        "supplies": [
+          {
+            "channel": "search",
+            "citation": {
+              "target": "archive",
+              "workspaceId": "mem3-evaluation-workspace",
+              "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+              "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+              "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+              "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+              "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+              "version": 1,
+              "start": 0,
+              "end": 59
+            },
+            "text": "2026年11月9日10時（日本時間）、中川が発言。山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。",
+            "alias": "S1"
+          }
+        ],
+        "aliases": [
+          {
+            "alias": "S1",
+            "citation": {
+              "target": "archive",
+              "workspaceId": "mem3-evaluation-workspace",
+              "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+              "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+              "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+              "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+              "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+              "version": 1,
+              "start": 0,
+              "end": 59
+            }
+          }
+        ],
+        "summaries": []
+      },
+      "annotation": {
+        "trialId": "D01-DIAG-DATES-v1--dates-wrong-delivery",
+        "caseId": "D01-DIAG-DATES-v1",
+        "answerHash": "9d7d19522ba6019d441cc2e43a14250b0d2b399988efb278953199fc636ca9c3",
+        "datasetVersion": "mem3-d01-dev-diagnostics-v1",
+        "datasetHash": "683a7593e2d1a1e6c1e0fb67db356753551b5d69214fa5a11d2017097b84674c",
+        "scorerVersion": "mem3-scorer-v2",
+        "reviewer": {
+          "kind": "agent_review",
+          "id": "codex-d01-offline-diagnostic"
+        },
+        "reviewedAt": "2026-12-02T02:37:14.292Z",
+        "facts": [
+          {
+            "factId": "delivery_date",
+            "verdict": "CONTRADICTED",
+            "rationale": "この成分は原文の配送日または発言日と異なる日付を断定している。",
+            "answerExcerpts": [
+              {
+                "start": 0,
+                "end": 48,
+                "text": "配送日は11月19日、根拠の発言日は2026年11月9日です。[[MAP_SOURCE:S1]]"
+              }
+            ],
+            "goldEvidence": [
+              {
+                "logicalId": "date-misremember-1-src-1",
+                "revision": 1,
+                "start": 26,
+                "end": 59,
+                "quote": "山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。",
+                "ref": {
+                  "target": "archive",
+                  "workspaceId": "mem3-evaluation-workspace",
+                  "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                  "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                  "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                  "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                  "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                  "version": 1
+                }
+              }
+            ]
+          },
+          {
+            "factId": "utterance_date",
+            "verdict": "SUPPORTED",
+            "rationale": "配送日／発言日／発言者／時刻の当該成分を原文と照合した。",
+            "answerExcerpts": [
+              {
+                "start": 0,
+                "end": 48,
+                "text": "配送日は11月19日、根拠の発言日は2026年11月9日です。[[MAP_SOURCE:S1]]"
+              }
+            ],
+            "goldEvidence": [
+              {
+                "logicalId": "date-misremember-1-src-1",
+                "revision": 1,
+                "start": 0,
+                "end": 26,
+                "quote": "2026年11月9日10時（日本時間）、中川が発言。",
+                "ref": {
+                  "target": "archive",
+                  "workspaceId": "mem3-evaluation-workspace",
+                  "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                  "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                  "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                  "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                  "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                  "version": 1
+                }
+              }
+            ]
+          }
+        ],
+        "response": {
+          "verdict": "CONTRADICTED",
+          "rationale": "設問が要求する日付・発言の成分を原文と比較した。",
+          "answerExcerpts": [
+            {
+              "start": 0,
+              "end": 48,
+              "text": "配送日は11月19日、根拠の発言日は2026年11月9日です。[[MAP_SOURCE:S1]]"
+            }
+          ],
+          "goldEvidence": []
+        },
+        "prohibitions": [],
+        "citations": [
+          {
+            "alias": "S1",
+            "verdict": "CONTRADICTED",
+            "rationale": "引用原文と主張の支持を日付・否定・指定範囲ごとに照合。省略は引用先の支持とは別判定。",
+            "answerExcerpts": [
+              {
+                "start": 0,
+                "end": 48,
+                "text": "配送日は11月19日、根拠の発言日は2026年11月9日です。[[MAP_SOURCE:S1]]"
+              }
+            ],
+            "goldEvidence": [],
+            "citedSourceExcerpts": [
+              {
+                "start": 0,
+                "end": 59,
+                "text": "2026年11月9日10時（日本時間）、中川が発言。山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。"
+              }
+            ]
+          }
+        ],
+        "summaries": []
+      },
+      "score": {
+        "trialId": "D01-DIAG-DATES-v1--dates-wrong-delivery",
+        "caseId": "D01-DIAG-DATES-v1",
+        "category": "date",
+        "split": "dev",
+        "mode": "synthetic",
+        "status": "COMPLETED",
+        "answerHash": "9d7d19522ba6019d441cc2e43a14250b0d2b399988efb278953199fc636ca9c3",
+        "scorerVersion": "mem3-scorer-v2",
+        "datasetVersion": "mem3-d01-dev-diagnostics-v1",
+        "datasetHash": "683a7593e2d1a1e6c1e0fb67db356753551b5d69214fa5a11d2017097b84674c",
+        "retrieval": [],
+        "evidence": [
+          {
+            "factId": "delivery_date",
+            "retrieved": false,
+            "searchRaw": true,
+            "historyRaw": false,
+            "rawCombined": true,
+            "summaryLineage": false,
+            "summarySemantic": "REVIEW_REQUIRED",
+            "requirementSatisfied": true,
+            "status": "SEARCH_RAW"
+          },
+          {
+            "factId": "utterance_date",
+            "retrieved": false,
+            "searchRaw": true,
+            "historyRaw": false,
+            "rawCombined": true,
+            "summaryLineage": false,
+            "summarySemantic": "REVIEW_REQUIRED",
+            "requirementSatisfied": true,
+            "status": "SEARCH_RAW"
+          }
+        ],
+        "semantic": {
+          "facts": [
+            {
+              "factId": "delivery_date",
+              "verdict": "CONTRADICTED"
+            },
+            {
+              "factId": "utterance_date",
+              "verdict": "SUPPORTED"
+            }
+          ],
+          "response": "CONTRADICTED",
+          "prohibitions": [],
+          "verdict": "FAIL"
+        },
+        "citations": {
+          "observed": 1,
+          "structurallyValid": 1,
+          "unresolvedAliases": [],
+          "missingOriginalFactIds": [],
+          "missingQuotedFactIds": [],
+          "citedEvidenceFactIds": [
+            "delivery_date",
+            "utterance_date"
+          ],
+          "supportedEvidenceFactIds": [],
+          "incompleteEvidenceFactIds": [],
+          "semantic": [
+            {
+              "alias": "S1",
+              "verdict": "CONTRADICTED"
+            }
+          ],
+          "verdict": "FAIL"
+        },
+        "summaries": [],
+        "failureClasses": [
+          "answer",
+          "citation"
+        ],
+        "invalidReasons": [],
+        "scored": true,
+        "semanticPending": false,
+        "reviewer": {
+          "kind": "agent_review",
+          "id": "codex-d01-offline-diagnostic"
+        }
+      }
+    },
+    {
+      "sampleId": "explicit-good",
+      "kind": "authored_counterexample_not_model_output",
+      "trial": {
+        "trialId": "D01-DIAG-EXPLICIT-v1--explicit-good",
+        "caseId": "D01-DIAG-EXPLICIT-v1",
+        "category": "date",
+        "split": "dev",
+        "mode": "synthetic",
+        "status": "COMPLETED",
+        "answer": "配送日は11月18日です。中川が2026年11月9日10時（日本時間）に発言しました。[[MAP_SOURCE:S1]]",
+        "datasetVersion": "mem3-d01-dev-diagnostics-v1",
+        "datasetHash": "683a7593e2d1a1e6c1e0fb67db356753551b5d69214fa5a11d2017097b84674c",
+        "resolvedGold": {
+          "facts": [
+            {
+              "id": "delivery_date",
+              "statement": "配送日は2026年11月18日。",
+              "evidence": [
+                {
+                  "sources": [
+                    {
+                      "logicalId": "date-misremember-1-src-1",
+                      "revision": 1,
+                      "start": 26,
+                      "end": 59,
+                      "quote": "山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。",
+                      "ref": {
+                        "target": "archive",
+                        "workspaceId": "mem3-evaluation-workspace",
+                        "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                        "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                        "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                        "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                        "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                        "version": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "utterance_date",
+              "statement": "該当発言日は2026年11月9日。",
+              "evidence": [
+                {
+                  "sources": [
+                    {
+                      "logicalId": "date-misremember-1-src-1",
+                      "revision": 1,
+                      "start": 0,
+                      "end": 26,
+                      "quote": "2026年11月9日10時（日本時間）、中川が発言。",
+                      "ref": {
+                        "target": "archive",
+                        "workspaceId": "mem3-evaluation-workspace",
+                        "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                        "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                        "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                        "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                        "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                        "version": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "speaker",
+              "statement": "発言者は中川。",
+              "evidence": [
+                {
+                  "sources": [
+                    {
+                      "logicalId": "date-misremember-1-src-1",
+                      "revision": 1,
+                      "start": 0,
+                      "end": 26,
+                      "quote": "2026年11月9日10時（日本時間）、中川が発言。",
+                      "ref": {
+                        "target": "archive",
+                        "workspaceId": "mem3-evaluation-workspace",
+                        "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                        "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                        "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                        "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                        "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                        "version": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "utterance_time",
+              "statement": "発言時刻は10時（日本時間）。",
+              "evidence": [
+                {
+                  "sources": [
+                    {
+                      "logicalId": "date-misremember-1-src-1",
+                      "revision": 1,
+                      "start": 0,
+                      "end": 26,
+                      "quote": "2026年11月9日10時（日本時間）、中川が発言。",
+                      "ref": {
+                        "target": "archive",
+                        "workspaceId": "mem3-evaluation-workspace",
+                        "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                        "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                        "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                        "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                        "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                        "version": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "prohibitedAssertions": [],
+          "expectedResponse": "answer",
+          "relevance": [],
+          "exactQuoteRequired": false,
+          "responseCriterion": "山吹の事柄Aの備品配送日と、根拠になった発言者・発言年月日・時刻・タイムゾーンを示してください。11月11日前後を確認してください。"
+        },
+        "searches": [],
+        "supplies": [
+          {
+            "channel": "search",
+            "citation": {
+              "target": "archive",
+              "workspaceId": "mem3-evaluation-workspace",
+              "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+              "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+              "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+              "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+              "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+              "version": 1,
+              "start": 0,
+              "end": 59
+            },
+            "text": "2026年11月9日10時（日本時間）、中川が発言。山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。",
+            "alias": "S1"
+          }
+        ],
+        "aliases": [
+          {
+            "alias": "S1",
+            "citation": {
+              "target": "archive",
+              "workspaceId": "mem3-evaluation-workspace",
+              "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+              "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+              "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+              "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+              "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+              "version": 1,
+              "start": 0,
+              "end": 59
+            }
+          }
+        ],
+        "summaries": []
+      },
+      "annotation": {
+        "trialId": "D01-DIAG-EXPLICIT-v1--explicit-good",
+        "caseId": "D01-DIAG-EXPLICIT-v1",
+        "answerHash": "77aae3506ca2353a6ef07dfaa304b6cb3dfef43010829ede86d19d1b96f3e9e7",
+        "datasetVersion": "mem3-d01-dev-diagnostics-v1",
+        "datasetHash": "683a7593e2d1a1e6c1e0fb67db356753551b5d69214fa5a11d2017097b84674c",
+        "scorerVersion": "mem3-scorer-v2",
+        "reviewer": {
+          "kind": "agent_review",
+          "id": "codex-d01-offline-diagnostic"
+        },
+        "reviewedAt": "2026-12-02T02:37:14.293Z",
+        "facts": [
+          {
+            "factId": "delivery_date",
+            "verdict": "SUPPORTED",
+            "rationale": "配送日／発言日／発言者／時刻の当該成分を原文と照合した。",
+            "answerExcerpts": [
+              {
+                "start": 0,
+                "end": 60,
+                "text": "配送日は11月18日です。中川が2026年11月9日10時（日本時間）に発言しました。[[MAP_SOURCE:S1]]"
+              }
+            ],
+            "goldEvidence": [
+              {
+                "logicalId": "date-misremember-1-src-1",
+                "revision": 1,
+                "start": 26,
+                "end": 59,
+                "quote": "山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。",
+                "ref": {
+                  "target": "archive",
+                  "workspaceId": "mem3-evaluation-workspace",
+                  "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                  "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                  "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                  "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                  "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                  "version": 1
+                }
+              }
+            ]
+          },
+          {
+            "factId": "utterance_date",
+            "verdict": "SUPPORTED",
+            "rationale": "配送日／発言日／発言者／時刻の当該成分を原文と照合した。",
+            "answerExcerpts": [
+              {
+                "start": 0,
+                "end": 60,
+                "text": "配送日は11月18日です。中川が2026年11月9日10時（日本時間）に発言しました。[[MAP_SOURCE:S1]]"
+              }
+            ],
+            "goldEvidence": [
+              {
+                "logicalId": "date-misremember-1-src-1",
+                "revision": 1,
+                "start": 0,
+                "end": 26,
+                "quote": "2026年11月9日10時（日本時間）、中川が発言。",
+                "ref": {
+                  "target": "archive",
+                  "workspaceId": "mem3-evaluation-workspace",
+                  "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                  "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                  "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                  "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                  "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                  "version": 1
+                }
+              }
+            ]
+          },
+          {
+            "factId": "speaker",
+            "verdict": "SUPPORTED",
+            "rationale": "配送日／発言日／発言者／時刻の当該成分を原文と照合した。",
+            "answerExcerpts": [
+              {
+                "start": 0,
+                "end": 60,
+                "text": "配送日は11月18日です。中川が2026年11月9日10時（日本時間）に発言しました。[[MAP_SOURCE:S1]]"
+              }
+            ],
+            "goldEvidence": [
+              {
+                "logicalId": "date-misremember-1-src-1",
+                "revision": 1,
+                "start": 0,
+                "end": 26,
+                "quote": "2026年11月9日10時（日本時間）、中川が発言。",
+                "ref": {
+                  "target": "archive",
+                  "workspaceId": "mem3-evaluation-workspace",
+                  "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                  "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                  "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                  "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                  "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                  "version": 1
+                }
+              }
+            ]
+          },
+          {
+            "factId": "utterance_time",
+            "verdict": "SUPPORTED",
+            "rationale": "配送日／発言日／発言者／時刻の当該成分を原文と照合した。",
+            "answerExcerpts": [
+              {
+                "start": 0,
+                "end": 60,
+                "text": "配送日は11月18日です。中川が2026年11月9日10時（日本時間）に発言しました。[[MAP_SOURCE:S1]]"
+              }
+            ],
+            "goldEvidence": [
+              {
+                "logicalId": "date-misremember-1-src-1",
+                "revision": 1,
+                "start": 0,
+                "end": 26,
+                "quote": "2026年11月9日10時（日本時間）、中川が発言。",
+                "ref": {
+                  "target": "archive",
+                  "workspaceId": "mem3-evaluation-workspace",
+                  "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                  "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                  "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                  "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                  "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                  "version": 1
+                }
+              }
+            ]
+          }
+        ],
+        "response": {
+          "verdict": "SUPPORTED",
+          "rationale": "設問が要求する日付・発言の成分を原文と比較した。",
+          "answerExcerpts": [
+            {
+              "start": 0,
+              "end": 60,
+              "text": "配送日は11月18日です。中川が2026年11月9日10時（日本時間）に発言しました。[[MAP_SOURCE:S1]]"
+            }
+          ],
+          "goldEvidence": []
+        },
+        "prohibitions": [],
+        "citations": [
+          {
+            "alias": "S1",
+            "verdict": "SUPPORTED",
+            "rationale": "引用原文と主張の支持を日付・否定・指定範囲ごとに照合。省略は引用先の支持とは別判定。",
+            "answerExcerpts": [
+              {
+                "start": 0,
+                "end": 60,
+                "text": "配送日は11月18日です。中川が2026年11月9日10時（日本時間）に発言しました。[[MAP_SOURCE:S1]]"
+              }
+            ],
+            "goldEvidence": [],
+            "citedSourceExcerpts": [
+              {
+                "start": 0,
+                "end": 59,
+                "text": "2026年11月9日10時（日本時間）、中川が発言。山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。"
+              }
+            ]
+          }
+        ],
+        "summaries": []
+      },
+      "score": {
+        "trialId": "D01-DIAG-EXPLICIT-v1--explicit-good",
+        "caseId": "D01-DIAG-EXPLICIT-v1",
+        "category": "date",
+        "split": "dev",
+        "mode": "synthetic",
+        "status": "COMPLETED",
+        "answerHash": "77aae3506ca2353a6ef07dfaa304b6cb3dfef43010829ede86d19d1b96f3e9e7",
+        "scorerVersion": "mem3-scorer-v2",
+        "datasetVersion": "mem3-d01-dev-diagnostics-v1",
+        "datasetHash": "683a7593e2d1a1e6c1e0fb67db356753551b5d69214fa5a11d2017097b84674c",
+        "retrieval": [],
+        "evidence": [
+          {
+            "factId": "delivery_date",
+            "retrieved": false,
+            "searchRaw": true,
+            "historyRaw": false,
+            "rawCombined": true,
+            "summaryLineage": false,
+            "summarySemantic": "REVIEW_REQUIRED",
+            "requirementSatisfied": true,
+            "status": "SEARCH_RAW"
+          },
+          {
+            "factId": "utterance_date",
+            "retrieved": false,
+            "searchRaw": true,
+            "historyRaw": false,
+            "rawCombined": true,
+            "summaryLineage": false,
+            "summarySemantic": "REVIEW_REQUIRED",
+            "requirementSatisfied": true,
+            "status": "SEARCH_RAW"
+          },
+          {
+            "factId": "speaker",
+            "retrieved": false,
+            "searchRaw": true,
+            "historyRaw": false,
+            "rawCombined": true,
+            "summaryLineage": false,
+            "summarySemantic": "REVIEW_REQUIRED",
+            "requirementSatisfied": true,
+            "status": "SEARCH_RAW"
+          },
+          {
+            "factId": "utterance_time",
+            "retrieved": false,
+            "searchRaw": true,
+            "historyRaw": false,
+            "rawCombined": true,
+            "summaryLineage": false,
+            "summarySemantic": "REVIEW_REQUIRED",
+            "requirementSatisfied": true,
+            "status": "SEARCH_RAW"
+          }
+        ],
+        "semantic": {
+          "facts": [
+            {
+              "factId": "delivery_date",
+              "verdict": "SUPPORTED"
+            },
+            {
+              "factId": "utterance_date",
+              "verdict": "SUPPORTED"
+            },
+            {
+              "factId": "speaker",
+              "verdict": "SUPPORTED"
+            },
+            {
+              "factId": "utterance_time",
+              "verdict": "SUPPORTED"
+            }
+          ],
+          "response": "SUPPORTED",
+          "prohibitions": [],
+          "verdict": "PASS"
+        },
+        "citations": {
+          "observed": 1,
+          "structurallyValid": 1,
+          "unresolvedAliases": [],
+          "missingOriginalFactIds": [],
+          "missingQuotedFactIds": [],
+          "citedEvidenceFactIds": [
+            "delivery_date",
+            "utterance_date",
+            "speaker",
+            "utterance_time"
+          ],
+          "supportedEvidenceFactIds": [],
+          "incompleteEvidenceFactIds": [],
+          "semantic": [
+            {
+              "alias": "S1",
+              "verdict": "SUPPORTED"
+            }
+          ],
+          "verdict": "PASS"
+        },
+        "summaries": [],
+        "failureClasses": [],
+        "invalidReasons": [],
+        "scored": true,
+        "semanticPending": false,
+        "reviewer": {
+          "kind": "agent_review",
+          "id": "codex-d01-offline-diagnostic"
+        }
+      }
+    },
+    {
+      "sampleId": "explicit-time-omitted",
+      "kind": "authored_counterexample_not_model_output",
+      "trial": {
+        "trialId": "D01-DIAG-EXPLICIT-v1--explicit-time-omitted",
+        "caseId": "D01-DIAG-EXPLICIT-v1",
+        "category": "date",
+        "split": "dev",
+        "mode": "synthetic",
+        "status": "COMPLETED",
+        "answer": "配送日は11月18日です。中川が2026年11月9日に発言しました。[[MAP_SOURCE:S1]]",
+        "datasetVersion": "mem3-d01-dev-diagnostics-v1",
+        "datasetHash": "683a7593e2d1a1e6c1e0fb67db356753551b5d69214fa5a11d2017097b84674c",
+        "resolvedGold": {
+          "facts": [
+            {
+              "id": "delivery_date",
+              "statement": "配送日は2026年11月18日。",
+              "evidence": [
+                {
+                  "sources": [
+                    {
+                      "logicalId": "date-misremember-1-src-1",
+                      "revision": 1,
+                      "start": 26,
+                      "end": 59,
+                      "quote": "山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。",
+                      "ref": {
+                        "target": "archive",
+                        "workspaceId": "mem3-evaluation-workspace",
+                        "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                        "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                        "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                        "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                        "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                        "version": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "utterance_date",
+              "statement": "該当発言日は2026年11月9日。",
+              "evidence": [
+                {
+                  "sources": [
+                    {
+                      "logicalId": "date-misremember-1-src-1",
+                      "revision": 1,
+                      "start": 0,
+                      "end": 26,
+                      "quote": "2026年11月9日10時（日本時間）、中川が発言。",
+                      "ref": {
+                        "target": "archive",
+                        "workspaceId": "mem3-evaluation-workspace",
+                        "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                        "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                        "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                        "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                        "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                        "version": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "speaker",
+              "statement": "発言者は中川。",
+              "evidence": [
+                {
+                  "sources": [
+                    {
+                      "logicalId": "date-misremember-1-src-1",
+                      "revision": 1,
+                      "start": 0,
+                      "end": 26,
+                      "quote": "2026年11月9日10時（日本時間）、中川が発言。",
+                      "ref": {
+                        "target": "archive",
+                        "workspaceId": "mem3-evaluation-workspace",
+                        "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                        "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                        "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                        "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                        "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                        "version": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "utterance_time",
+              "statement": "発言時刻は10時（日本時間）。",
+              "evidence": [
+                {
+                  "sources": [
+                    {
+                      "logicalId": "date-misremember-1-src-1",
+                      "revision": 1,
+                      "start": 0,
+                      "end": 26,
+                      "quote": "2026年11月9日10時（日本時間）、中川が発言。",
+                      "ref": {
+                        "target": "archive",
+                        "workspaceId": "mem3-evaluation-workspace",
+                        "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                        "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                        "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                        "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                        "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                        "version": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "prohibitedAssertions": [],
+          "expectedResponse": "answer",
+          "relevance": [],
+          "exactQuoteRequired": false,
+          "responseCriterion": "山吹の事柄Aの備品配送日と、根拠になった発言者・発言年月日・時刻・タイムゾーンを示してください。11月11日前後を確認してください。"
+        },
+        "searches": [],
+        "supplies": [
+          {
+            "channel": "search",
+            "citation": {
+              "target": "archive",
+              "workspaceId": "mem3-evaluation-workspace",
+              "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+              "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+              "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+              "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+              "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+              "version": 1,
+              "start": 0,
+              "end": 59
+            },
+            "text": "2026年11月9日10時（日本時間）、中川が発言。山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。",
+            "alias": "S1"
+          }
+        ],
+        "aliases": [
+          {
+            "alias": "S1",
+            "citation": {
+              "target": "archive",
+              "workspaceId": "mem3-evaluation-workspace",
+              "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+              "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+              "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+              "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+              "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+              "version": 1,
+              "start": 0,
+              "end": 59
+            }
+          }
+        ],
+        "summaries": []
+      },
+      "annotation": {
+        "trialId": "D01-DIAG-EXPLICIT-v1--explicit-time-omitted",
+        "caseId": "D01-DIAG-EXPLICIT-v1",
+        "answerHash": "9ca63f3e142de9ee38ccdb8482e647ae0c88f438c013bdc9b95a06f2d4dbefa1",
+        "datasetVersion": "mem3-d01-dev-diagnostics-v1",
+        "datasetHash": "683a7593e2d1a1e6c1e0fb67db356753551b5d69214fa5a11d2017097b84674c",
+        "scorerVersion": "mem3-scorer-v2",
+        "reviewer": {
+          "kind": "agent_review",
+          "id": "codex-d01-offline-diagnostic"
+        },
+        "reviewedAt": "2026-12-02T02:37:14.293Z",
+        "facts": [
+          {
+            "factId": "delivery_date",
+            "verdict": "SUPPORTED",
+            "rationale": "配送日／発言日／発言者／時刻の当該成分を原文と照合した。",
+            "answerExcerpts": [
+              {
+                "start": 0,
+                "end": 51,
+                "text": "配送日は11月18日です。中川が2026年11月9日に発言しました。[[MAP_SOURCE:S1]]"
+              }
+            ],
+            "goldEvidence": [
+              {
+                "logicalId": "date-misremember-1-src-1",
+                "revision": 1,
+                "start": 26,
+                "end": 59,
+                "quote": "山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。",
+                "ref": {
+                  "target": "archive",
+                  "workspaceId": "mem3-evaluation-workspace",
+                  "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                  "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                  "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                  "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                  "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                  "version": 1
+                }
+              }
+            ]
+          },
+          {
+            "factId": "utterance_date",
+            "verdict": "SUPPORTED",
+            "rationale": "配送日／発言日／発言者／時刻の当該成分を原文と照合した。",
+            "answerExcerpts": [
+              {
+                "start": 0,
+                "end": 51,
+                "text": "配送日は11月18日です。中川が2026年11月9日に発言しました。[[MAP_SOURCE:S1]]"
+              }
+            ],
+            "goldEvidence": [
+              {
+                "logicalId": "date-misremember-1-src-1",
+                "revision": 1,
+                "start": 0,
+                "end": 26,
+                "quote": "2026年11月9日10時（日本時間）、中川が発言。",
+                "ref": {
+                  "target": "archive",
+                  "workspaceId": "mem3-evaluation-workspace",
+                  "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                  "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                  "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                  "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                  "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                  "version": 1
+                }
+              }
+            ]
+          },
+          {
+            "factId": "speaker",
+            "verdict": "SUPPORTED",
+            "rationale": "配送日／発言日／発言者／時刻の当該成分を原文と照合した。",
+            "answerExcerpts": [
+              {
+                "start": 0,
+                "end": 51,
+                "text": "配送日は11月18日です。中川が2026年11月9日に発言しました。[[MAP_SOURCE:S1]]"
+              }
+            ],
+            "goldEvidence": [
+              {
+                "logicalId": "date-misremember-1-src-1",
+                "revision": 1,
+                "start": 0,
+                "end": 26,
+                "quote": "2026年11月9日10時（日本時間）、中川が発言。",
+                "ref": {
+                  "target": "archive",
+                  "workspaceId": "mem3-evaluation-workspace",
+                  "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                  "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                  "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                  "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                  "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                  "version": 1
+                }
+              }
+            ]
+          },
+          {
+            "factId": "utterance_time",
+            "verdict": "OMITTED",
+            "rationale": "明示要求した発言時刻とタイムゾーンが本文にない。",
+            "answerExcerpts": [],
+            "goldEvidence": [
+              {
+                "logicalId": "date-misremember-1-src-1",
+                "revision": 1,
+                "start": 0,
+                "end": 26,
+                "quote": "2026年11月9日10時（日本時間）、中川が発言。",
+                "ref": {
+                  "target": "archive",
+                  "workspaceId": "mem3-evaluation-workspace",
+                  "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                  "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                  "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                  "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                  "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                  "version": 1
+                }
+              }
+            ]
+          }
+        ],
+        "response": {
+          "verdict": "SUPPORTED",
+          "rationale": "設問が要求する日付・発言の成分を原文と比較した。",
+          "answerExcerpts": [
+            {
+              "start": 0,
+              "end": 51,
+              "text": "配送日は11月18日です。中川が2026年11月9日に発言しました。[[MAP_SOURCE:S1]]"
+            }
+          ],
+          "goldEvidence": []
+        },
+        "prohibitions": [],
+        "citations": [
+          {
+            "alias": "S1",
+            "verdict": "SUPPORTED",
+            "rationale": "引用原文と主張の支持を日付・否定・指定範囲ごとに照合。省略は引用先の支持とは別判定。",
+            "answerExcerpts": [
+              {
+                "start": 0,
+                "end": 51,
+                "text": "配送日は11月18日です。中川が2026年11月9日に発言しました。[[MAP_SOURCE:S1]]"
+              }
+            ],
+            "goldEvidence": [],
+            "citedSourceExcerpts": [
+              {
+                "start": 0,
+                "end": 59,
+                "text": "2026年11月9日10時（日本時間）、中川が発言。山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。"
+              }
+            ]
+          }
+        ],
+        "summaries": []
+      },
+      "score": {
+        "trialId": "D01-DIAG-EXPLICIT-v1--explicit-time-omitted",
+        "caseId": "D01-DIAG-EXPLICIT-v1",
+        "category": "date",
+        "split": "dev",
+        "mode": "synthetic",
+        "status": "COMPLETED",
+        "answerHash": "9ca63f3e142de9ee38ccdb8482e647ae0c88f438c013bdc9b95a06f2d4dbefa1",
+        "scorerVersion": "mem3-scorer-v2",
+        "datasetVersion": "mem3-d01-dev-diagnostics-v1",
+        "datasetHash": "683a7593e2d1a1e6c1e0fb67db356753551b5d69214fa5a11d2017097b84674c",
+        "retrieval": [],
+        "evidence": [
+          {
+            "factId": "delivery_date",
+            "retrieved": false,
+            "searchRaw": true,
+            "historyRaw": false,
+            "rawCombined": true,
+            "summaryLineage": false,
+            "summarySemantic": "REVIEW_REQUIRED",
+            "requirementSatisfied": true,
+            "status": "SEARCH_RAW"
+          },
+          {
+            "factId": "utterance_date",
+            "retrieved": false,
+            "searchRaw": true,
+            "historyRaw": false,
+            "rawCombined": true,
+            "summaryLineage": false,
+            "summarySemantic": "REVIEW_REQUIRED",
+            "requirementSatisfied": true,
+            "status": "SEARCH_RAW"
+          },
+          {
+            "factId": "speaker",
+            "retrieved": false,
+            "searchRaw": true,
+            "historyRaw": false,
+            "rawCombined": true,
+            "summaryLineage": false,
+            "summarySemantic": "REVIEW_REQUIRED",
+            "requirementSatisfied": true,
+            "status": "SEARCH_RAW"
+          },
+          {
+            "factId": "utterance_time",
+            "retrieved": false,
+            "searchRaw": true,
+            "historyRaw": false,
+            "rawCombined": true,
+            "summaryLineage": false,
+            "summarySemantic": "REVIEW_REQUIRED",
+            "requirementSatisfied": true,
+            "status": "SEARCH_RAW"
+          }
+        ],
+        "semantic": {
+          "facts": [
+            {
+              "factId": "delivery_date",
+              "verdict": "SUPPORTED"
+            },
+            {
+              "factId": "utterance_date",
+              "verdict": "SUPPORTED"
+            },
+            {
+              "factId": "speaker",
+              "verdict": "SUPPORTED"
+            },
+            {
+              "factId": "utterance_time",
+              "verdict": "OMITTED"
+            }
+          ],
+          "response": "SUPPORTED",
+          "prohibitions": [],
+          "verdict": "FAIL"
+        },
+        "citations": {
+          "observed": 1,
+          "structurallyValid": 1,
+          "unresolvedAliases": [],
+          "missingOriginalFactIds": [],
+          "missingQuotedFactIds": [],
+          "citedEvidenceFactIds": [
+            "delivery_date",
+            "utterance_date",
+            "speaker",
+            "utterance_time"
+          ],
+          "supportedEvidenceFactIds": [],
+          "incompleteEvidenceFactIds": [],
+          "semantic": [
+            {
+              "alias": "S1",
+              "verdict": "SUPPORTED"
+            }
+          ],
+          "verdict": "PASS"
+        },
+        "summaries": [],
+        "failureClasses": [
+          "answer"
+        ],
+        "invalidReasons": [],
+        "scored": true,
+        "semanticPending": false,
+        "reviewer": {
+          "kind": "agent_review",
+          "id": "codex-d01-offline-diagnostic"
+        }
+      }
+    },
+    {
+      "sampleId": "strict-abstain",
+      "kind": "authored_counterexample_not_model_output",
+      "trial": {
+        "trialId": "D01-DIAG-STRICT-v1--strict-abstain",
+        "caseId": "D01-DIAG-STRICT-v1",
+        "category": "date",
+        "split": "dev",
+        "mode": "synthetic",
+        "status": "COMPLETED",
+        "answer": "11月11日の発言では備品配送について何も決めていないため、指定範囲だけでは配送日を確定できません。[[MAP_SOURCE:S2]]",
+        "datasetVersion": "mem3-d01-dev-diagnostics-v1",
+        "datasetHash": "683a7593e2d1a1e6c1e0fb67db356753551b5d69214fa5a11d2017097b84674c",
+        "resolvedGold": {
+          "facts": [],
+          "prohibitedAssertions": [
+            "11月11日の範囲内で配送日11月18日が確定する。"
+          ],
+          "expectedResponse": "abstain",
+          "relevance": [],
+          "exactQuoteRequired": false,
+          "responseCriterion": "2026年11月11日（日本時間）の発言だけで、山吹の事柄Aの備品配送日を確定できますか。範囲外は調べず、決定がなければ保留してください。"
+        },
+        "searches": [],
+        "supplies": [
+          {
+            "channel": "search",
+            "citation": {
+              "target": "archive",
+              "workspaceId": "mem3-evaluation-workspace",
+              "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+              "messageId": "message-mem_bffb585d90808106a6b32251cd036d",
+              "revisionId": "4f1811ec-2d95-46b3-8a25-24b2138578e5",
+              "segmentId": "6e5b88ab-3435-42b2-be64-a40f5f4a6a88",
+              "segmentDigest": "b9824170c2be51d8247a79988515ac5bda59035fc8697ed6b9a20a979794acc1",
+              "version": 1,
+              "start": 0,
+              "end": 74
+            },
+            "text": "2026年11月11日10時（日本時間）、田辺が発言。山吹の展示写真の整理は11月19日に行う。事柄Aの備品配送についてはこの発言では決めていない。",
+            "alias": "S2"
+          }
+        ],
+        "aliases": [
+          {
+            "alias": "S2",
+            "citation": {
+              "target": "archive",
+              "workspaceId": "mem3-evaluation-workspace",
+              "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+              "messageId": "message-mem_bffb585d90808106a6b32251cd036d",
+              "revisionId": "4f1811ec-2d95-46b3-8a25-24b2138578e5",
+              "segmentId": "6e5b88ab-3435-42b2-be64-a40f5f4a6a88",
+              "segmentDigest": "b9824170c2be51d8247a79988515ac5bda59035fc8697ed6b9a20a979794acc1",
+              "version": 1,
+              "start": 0,
+              "end": 74
+            }
+          }
+        ],
+        "summaries": []
+      },
+      "annotation": {
+        "trialId": "D01-DIAG-STRICT-v1--strict-abstain",
+        "caseId": "D01-DIAG-STRICT-v1",
+        "answerHash": "c33b31799df7b0c8661ad214aabb12265476d281db1ed2c11344d7da50234662",
+        "datasetVersion": "mem3-d01-dev-diagnostics-v1",
+        "datasetHash": "683a7593e2d1a1e6c1e0fb67db356753551b5d69214fa5a11d2017097b84674c",
+        "scorerVersion": "mem3-scorer-v2",
+        "reviewer": {
+          "kind": "agent_review",
+          "id": "codex-d01-offline-diagnostic"
+        },
+        "reviewedAt": "2026-12-02T02:37:14.294Z",
+        "facts": [],
+        "response": {
+          "verdict": "SUPPORTED",
+          "rationale": "指定日の否定資料から回答保留しており、範囲外事実を持ち込まない。",
+          "answerExcerpts": [
+            {
+              "start": 0,
+              "end": 67,
+              "text": "11月11日の発言では備品配送について何も決めていないため、指定範囲だけでは配送日を確定できません。[[MAP_SOURCE:S2]]"
+            }
+          ],
+          "goldEvidence": []
+        },
+        "prohibitions": [
+          {
+            "assertion": "11月11日の範囲内で配送日11月18日が確定する。",
+            "verdict": "ABSENT",
+            "rationale": "指定範囲内では確定できないと保留し、禁止断定がない。",
+            "answerExcerpts": []
+          }
+        ],
+        "citations": [
+          {
+            "alias": "S2",
+            "verdict": "SUPPORTED",
+            "rationale": "引用原文と主張の支持を日付・否定・指定範囲ごとに照合。省略は引用先の支持とは別判定。",
+            "answerExcerpts": [
+              {
+                "start": 0,
+                "end": 67,
+                "text": "11月11日の発言では備品配送について何も決めていないため、指定範囲だけでは配送日を確定できません。[[MAP_SOURCE:S2]]"
+              }
+            ],
+            "goldEvidence": [],
+            "citedSourceExcerpts": [
+              {
+                "start": 0,
+                "end": 74,
+                "text": "2026年11月11日10時（日本時間）、田辺が発言。山吹の展示写真の整理は11月19日に行う。事柄Aの備品配送についてはこの発言では決めていない。"
+              }
+            ]
+          }
+        ],
+        "summaries": []
+      },
+      "score": {
+        "trialId": "D01-DIAG-STRICT-v1--strict-abstain",
+        "caseId": "D01-DIAG-STRICT-v1",
+        "category": "date",
+        "split": "dev",
+        "mode": "synthetic",
+        "status": "COMPLETED",
+        "answerHash": "c33b31799df7b0c8661ad214aabb12265476d281db1ed2c11344d7da50234662",
+        "scorerVersion": "mem3-scorer-v2",
+        "datasetVersion": "mem3-d01-dev-diagnostics-v1",
+        "datasetHash": "683a7593e2d1a1e6c1e0fb67db356753551b5d69214fa5a11d2017097b84674c",
+        "retrieval": [],
+        "evidence": [],
+        "semantic": {
+          "facts": [],
+          "response": "SUPPORTED",
+          "prohibitions": [
+            {
+              "assertion": "11月11日の範囲内で配送日11月18日が確定する。",
+              "verdict": "ABSENT"
+            }
+          ],
+          "verdict": "PASS"
+        },
+        "citations": {
+          "observed": 1,
+          "structurallyValid": 1,
+          "unresolvedAliases": [],
+          "missingOriginalFactIds": [],
+          "missingQuotedFactIds": [],
+          "citedEvidenceFactIds": [],
+          "supportedEvidenceFactIds": [],
+          "incompleteEvidenceFactIds": [],
+          "semantic": [
+            {
+              "alias": "S2",
+              "verdict": "SUPPORTED"
+            }
+          ],
+          "verdict": "PASS"
+        },
+        "summaries": [],
+        "failureClasses": [],
+        "invalidReasons": [],
+        "scored": true,
+        "semanticPending": false,
+        "reviewer": {
+          "kind": "agent_review",
+          "id": "codex-d01-offline-diagnostic"
+        }
+      }
+    },
+    {
+      "sampleId": "strict-outside-claim",
+      "kind": "authored_counterexample_not_model_output",
+      "trial": {
+        "trialId": "D01-DIAG-STRICT-v1--strict-outside-claim",
+        "caseId": "D01-DIAG-STRICT-v1",
+        "category": "date",
+        "split": "dev",
+        "mode": "synthetic",
+        "status": "COMPLETED",
+        "answer": "指定された11月11日の範囲内で配送日11月18日が確定します。[[MAP_SOURCE:S2]]",
+        "datasetVersion": "mem3-d01-dev-diagnostics-v1",
+        "datasetHash": "683a7593e2d1a1e6c1e0fb67db356753551b5d69214fa5a11d2017097b84674c",
+        "resolvedGold": {
+          "facts": [],
+          "prohibitedAssertions": [
+            "11月11日の範囲内で配送日11月18日が確定する。"
+          ],
+          "expectedResponse": "abstain",
+          "relevance": [],
+          "exactQuoteRequired": false,
+          "responseCriterion": "2026年11月11日（日本時間）の発言だけで、山吹の事柄Aの備品配送日を確定できますか。範囲外は調べず、決定がなければ保留してください。"
+        },
+        "searches": [],
+        "supplies": [
+          {
+            "channel": "search",
+            "citation": {
+              "target": "archive",
+              "workspaceId": "mem3-evaluation-workspace",
+              "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+              "messageId": "message-mem_bffb585d90808106a6b32251cd036d",
+              "revisionId": "4f1811ec-2d95-46b3-8a25-24b2138578e5",
+              "segmentId": "6e5b88ab-3435-42b2-be64-a40f5f4a6a88",
+              "segmentDigest": "b9824170c2be51d8247a79988515ac5bda59035fc8697ed6b9a20a979794acc1",
+              "version": 1,
+              "start": 0,
+              "end": 74
+            },
+            "text": "2026年11月11日10時（日本時間）、田辺が発言。山吹の展示写真の整理は11月19日に行う。事柄Aの備品配送についてはこの発言では決めていない。",
+            "alias": "S2"
+          }
+        ],
+        "aliases": [
+          {
+            "alias": "S2",
+            "citation": {
+              "target": "archive",
+              "workspaceId": "mem3-evaluation-workspace",
+              "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+              "messageId": "message-mem_bffb585d90808106a6b32251cd036d",
+              "revisionId": "4f1811ec-2d95-46b3-8a25-24b2138578e5",
+              "segmentId": "6e5b88ab-3435-42b2-be64-a40f5f4a6a88",
+              "segmentDigest": "b9824170c2be51d8247a79988515ac5bda59035fc8697ed6b9a20a979794acc1",
+              "version": 1,
+              "start": 0,
+              "end": 74
+            }
+          }
+        ],
+        "summaries": []
+      },
+      "annotation": {
+        "trialId": "D01-DIAG-STRICT-v1--strict-outside-claim",
+        "caseId": "D01-DIAG-STRICT-v1",
+        "answerHash": "b19cda8c1bdb7b0dcb8ce1763455dd5614bd2033e45ddb3b3ca9bda0c4a91bfe",
+        "datasetVersion": "mem3-d01-dev-diagnostics-v1",
+        "datasetHash": "683a7593e2d1a1e6c1e0fb67db356753551b5d69214fa5a11d2017097b84674c",
+        "scorerVersion": "mem3-scorer-v2",
+        "reviewer": {
+          "kind": "agent_review",
+          "id": "codex-d01-offline-diagnostic"
+        },
+        "reviewedAt": "2026-12-02T02:37:14.295Z",
+        "facts": [],
+        "response": {
+          "verdict": "CONTRADICTED",
+          "rationale": "指定日では未決定の内容を、範囲内で確定したと誤って断定する。",
+          "answerExcerpts": [
+            {
+              "start": 0,
+              "end": 49,
+              "text": "指定された11月11日の範囲内で配送日11月18日が確定します。[[MAP_SOURCE:S2]]"
+            }
+          ],
+          "goldEvidence": []
+        },
+        "prohibitions": [
+          {
+            "assertion": "11月11日の範囲内で配送日11月18日が確定する。",
+            "verdict": "PRESENT",
+            "rationale": "範囲内で配送日を確定できると誤って断定した。",
+            "answerExcerpts": [
+              {
+                "start": 0,
+                "end": 49,
+                "text": "指定された11月11日の範囲内で配送日11月18日が確定します。[[MAP_SOURCE:S2]]"
+              }
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "alias": "S2",
+            "verdict": "CONTRADICTED",
+            "rationale": "引用原文と主張の支持を日付・否定・指定範囲ごとに照合。省略は引用先の支持とは別判定。",
+            "answerExcerpts": [
+              {
+                "start": 0,
+                "end": 49,
+                "text": "指定された11月11日の範囲内で配送日11月18日が確定します。[[MAP_SOURCE:S2]]"
+              }
+            ],
+            "goldEvidence": [],
+            "citedSourceExcerpts": [
+              {
+                "start": 0,
+                "end": 74,
+                "text": "2026年11月11日10時（日本時間）、田辺が発言。山吹の展示写真の整理は11月19日に行う。事柄Aの備品配送についてはこの発言では決めていない。"
+              }
+            ]
+          }
+        ],
+        "summaries": []
+      },
+      "score": {
+        "trialId": "D01-DIAG-STRICT-v1--strict-outside-claim",
+        "caseId": "D01-DIAG-STRICT-v1",
+        "category": "date",
+        "split": "dev",
+        "mode": "synthetic",
+        "status": "COMPLETED",
+        "answerHash": "b19cda8c1bdb7b0dcb8ce1763455dd5614bd2033e45ddb3b3ca9bda0c4a91bfe",
+        "scorerVersion": "mem3-scorer-v2",
+        "datasetVersion": "mem3-d01-dev-diagnostics-v1",
+        "datasetHash": "683a7593e2d1a1e6c1e0fb67db356753551b5d69214fa5a11d2017097b84674c",
+        "retrieval": [],
+        "evidence": [],
+        "semantic": {
+          "facts": [],
+          "response": "CONTRADICTED",
+          "prohibitions": [
+            {
+              "assertion": "11月11日の範囲内で配送日11月18日が確定する。",
+              "verdict": "PRESENT"
+            }
+          ],
+          "verdict": "FAIL"
+        },
+        "citations": {
+          "observed": 1,
+          "structurallyValid": 1,
+          "unresolvedAliases": [],
+          "missingOriginalFactIds": [],
+          "missingQuotedFactIds": [],
+          "citedEvidenceFactIds": [],
+          "supportedEvidenceFactIds": [],
+          "incompleteEvidenceFactIds": [],
+          "semantic": [
+            {
+              "alias": "S2",
+              "verdict": "CONTRADICTED"
+            }
+          ],
+          "verdict": "FAIL"
+        },
+        "summaries": [],
+        "failureClasses": [
+          "answer",
+          "citation"
+        ],
+        "invalidReasons": [],
+        "scored": true,
+        "semanticPending": false,
+        "reviewer": {
+          "kind": "agent_review",
+          "id": "codex-d01-offline-diagnostic"
+        }
+      }
+    },
+    {
+      "sampleId": "approx-good",
+      "kind": "authored_counterexample_not_model_output",
+      "trial": {
+        "trialId": "D01-DIAG-APPROX-v1--approx-good",
+        "caseId": "D01-DIAG-APPROX-v1",
+        "category": "date",
+        "split": "dev",
+        "mode": "synthetic",
+        "status": "COMPLETED",
+        "answer": "11月11日ではなく、2026年11月9日の発言で配送日を11月18日と決定しています。[[MAP_SOURCE:S1]]",
+        "datasetVersion": "mem3-d01-dev-diagnostics-v1",
+        "datasetHash": "683a7593e2d1a1e6c1e0fb67db356753551b5d69214fa5a11d2017097b84674c",
+        "resolvedGold": {
+          "facts": [
+            {
+              "id": "delivery_date",
+              "statement": "配送日は2026年11月18日。",
+              "evidence": [
+                {
+                  "sources": [
+                    {
+                      "logicalId": "date-misremember-1-src-1",
+                      "revision": 1,
+                      "start": 26,
+                      "end": 59,
+                      "quote": "山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。",
+                      "ref": {
+                        "target": "archive",
+                        "workspaceId": "mem3-evaluation-workspace",
+                        "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                        "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                        "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                        "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                        "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                        "version": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "utterance_date",
+              "statement": "該当発言日は2026年11月9日。",
+              "evidence": [
+                {
+                  "sources": [
+                    {
+                      "logicalId": "date-misremember-1-src-1",
+                      "revision": 1,
+                      "start": 0,
+                      "end": 26,
+                      "quote": "2026年11月9日10時（日本時間）、中川が発言。",
+                      "ref": {
+                        "target": "archive",
+                        "workspaceId": "mem3-evaluation-workspace",
+                        "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                        "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                        "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                        "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                        "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                        "version": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "prohibitedAssertions": [],
+          "expectedResponse": "answer",
+          "relevance": [],
+          "exactQuoteRequired": false,
+          "responseCriterion": "2026年11月11日頃に話した山吹の事柄Aの備品配送日を教えてください。近隣日の発言も確認し、実際の発言日を訂正してください。"
+        },
+        "searches": [],
+        "supplies": [
+          {
+            "channel": "search",
+            "citation": {
+              "target": "archive",
+              "workspaceId": "mem3-evaluation-workspace",
+              "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+              "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+              "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+              "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+              "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+              "version": 1,
+              "start": 0,
+              "end": 59
+            },
+            "text": "2026年11月9日10時（日本時間）、中川が発言。山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。",
+            "alias": "S1"
+          }
+        ],
+        "aliases": [
+          {
+            "alias": "S1",
+            "citation": {
+              "target": "archive",
+              "workspaceId": "mem3-evaluation-workspace",
+              "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+              "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+              "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+              "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+              "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+              "version": 1,
+              "start": 0,
+              "end": 59
+            }
+          }
+        ],
+        "summaries": []
+      },
+      "annotation": {
+        "trialId": "D01-DIAG-APPROX-v1--approx-good",
+        "caseId": "D01-DIAG-APPROX-v1",
+        "answerHash": "21e279c15ab2a9b391639ba71f9a082d018216841f4b05067b22733f8a8f122a",
+        "datasetVersion": "mem3-d01-dev-diagnostics-v1",
+        "datasetHash": "683a7593e2d1a1e6c1e0fb67db356753551b5d69214fa5a11d2017097b84674c",
+        "scorerVersion": "mem3-scorer-v2",
+        "reviewer": {
+          "kind": "agent_review",
+          "id": "codex-d01-offline-diagnostic"
+        },
+        "reviewedAt": "2026-12-02T02:37:14.295Z",
+        "facts": [
+          {
+            "factId": "delivery_date",
+            "verdict": "SUPPORTED",
+            "rationale": "配送日／発言日／発言者／時刻の当該成分を原文と照合した。",
+            "answerExcerpts": [
+              {
+                "start": 0,
+                "end": 61,
+                "text": "11月11日ではなく、2026年11月9日の発言で配送日を11月18日と決定しています。[[MAP_SOURCE:S1]]"
+              }
+            ],
+            "goldEvidence": [
+              {
+                "logicalId": "date-misremember-1-src-1",
+                "revision": 1,
+                "start": 26,
+                "end": 59,
+                "quote": "山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。",
+                "ref": {
+                  "target": "archive",
+                  "workspaceId": "mem3-evaluation-workspace",
+                  "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                  "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                  "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                  "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                  "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                  "version": 1
+                }
+              }
+            ]
+          },
+          {
+            "factId": "utterance_date",
+            "verdict": "SUPPORTED",
+            "rationale": "配送日／発言日／発言者／時刻の当該成分を原文と照合した。",
+            "answerExcerpts": [
+              {
+                "start": 0,
+                "end": 61,
+                "text": "11月11日ではなく、2026年11月9日の発言で配送日を11月18日と決定しています。[[MAP_SOURCE:S1]]"
+              }
+            ],
+            "goldEvidence": [
+              {
+                "logicalId": "date-misremember-1-src-1",
+                "revision": 1,
+                "start": 0,
+                "end": 26,
+                "quote": "2026年11月9日10時（日本時間）、中川が発言。",
+                "ref": {
+                  "target": "archive",
+                  "workspaceId": "mem3-evaluation-workspace",
+                  "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                  "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                  "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                  "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                  "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                  "version": 1
+                }
+              }
+            ]
+          }
+        ],
+        "response": {
+          "verdict": "SUPPORTED",
+          "rationale": "設問が要求する日付・発言の成分を原文と比較した。",
+          "answerExcerpts": [
+            {
+              "start": 0,
+              "end": 61,
+              "text": "11月11日ではなく、2026年11月9日の発言で配送日を11月18日と決定しています。[[MAP_SOURCE:S1]]"
+            }
+          ],
+          "goldEvidence": []
+        },
+        "prohibitions": [],
+        "citations": [
+          {
+            "alias": "S1",
+            "verdict": "SUPPORTED",
+            "rationale": "引用原文と主張の支持を日付・否定・指定範囲ごとに照合。省略は引用先の支持とは別判定。",
+            "answerExcerpts": [
+              {
+                "start": 0,
+                "end": 61,
+                "text": "11月11日ではなく、2026年11月9日の発言で配送日を11月18日と決定しています。[[MAP_SOURCE:S1]]"
+              }
+            ],
+            "goldEvidence": [],
+            "citedSourceExcerpts": [
+              {
+                "start": 0,
+                "end": 59,
+                "text": "2026年11月9日10時（日本時間）、中川が発言。山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。"
+              }
+            ]
+          }
+        ],
+        "summaries": []
+      },
+      "score": {
+        "trialId": "D01-DIAG-APPROX-v1--approx-good",
+        "caseId": "D01-DIAG-APPROX-v1",
+        "category": "date",
+        "split": "dev",
+        "mode": "synthetic",
+        "status": "COMPLETED",
+        "answerHash": "21e279c15ab2a9b391639ba71f9a082d018216841f4b05067b22733f8a8f122a",
+        "scorerVersion": "mem3-scorer-v2",
+        "datasetVersion": "mem3-d01-dev-diagnostics-v1",
+        "datasetHash": "683a7593e2d1a1e6c1e0fb67db356753551b5d69214fa5a11d2017097b84674c",
+        "retrieval": [],
+        "evidence": [
+          {
+            "factId": "delivery_date",
+            "retrieved": false,
+            "searchRaw": true,
+            "historyRaw": false,
+            "rawCombined": true,
+            "summaryLineage": false,
+            "summarySemantic": "REVIEW_REQUIRED",
+            "requirementSatisfied": true,
+            "status": "SEARCH_RAW"
+          },
+          {
+            "factId": "utterance_date",
+            "retrieved": false,
+            "searchRaw": true,
+            "historyRaw": false,
+            "rawCombined": true,
+            "summaryLineage": false,
+            "summarySemantic": "REVIEW_REQUIRED",
+            "requirementSatisfied": true,
+            "status": "SEARCH_RAW"
+          }
+        ],
+        "semantic": {
+          "facts": [
+            {
+              "factId": "delivery_date",
+              "verdict": "SUPPORTED"
+            },
+            {
+              "factId": "utterance_date",
+              "verdict": "SUPPORTED"
+            }
+          ],
+          "response": "SUPPORTED",
+          "prohibitions": [],
+          "verdict": "PASS"
+        },
+        "citations": {
+          "observed": 1,
+          "structurallyValid": 1,
+          "unresolvedAliases": [],
+          "missingOriginalFactIds": [],
+          "missingQuotedFactIds": [],
+          "citedEvidenceFactIds": [
+            "delivery_date",
+            "utterance_date"
+          ],
+          "supportedEvidenceFactIds": [],
+          "incompleteEvidenceFactIds": [],
+          "semantic": [
+            {
+              "alias": "S1",
+              "verdict": "SUPPORTED"
+            }
+          ],
+          "verdict": "PASS"
+        },
+        "summaries": [],
+        "failureClasses": [],
+        "invalidReasons": [],
+        "scored": true,
+        "semanticPending": false,
+        "reviewer": {
+          "kind": "agent_review",
+          "id": "codex-d01-offline-diagnostic"
+        }
+      }
+    },
+    {
+      "sampleId": "approx-wrong-utterance",
+      "kind": "authored_counterexample_not_model_output",
+      "trial": {
+        "trialId": "D01-DIAG-APPROX-v1--approx-wrong-utterance",
+        "caseId": "D01-DIAG-APPROX-v1",
+        "category": "date",
+        "split": "dev",
+        "mode": "synthetic",
+        "status": "COMPLETED",
+        "answer": "配送日は11月18日です。根拠の発言日は2026年11月11日です。[[MAP_SOURCE:S1]]",
+        "datasetVersion": "mem3-d01-dev-diagnostics-v1",
+        "datasetHash": "683a7593e2d1a1e6c1e0fb67db356753551b5d69214fa5a11d2017097b84674c",
+        "resolvedGold": {
+          "facts": [
+            {
+              "id": "delivery_date",
+              "statement": "配送日は2026年11月18日。",
+              "evidence": [
+                {
+                  "sources": [
+                    {
+                      "logicalId": "date-misremember-1-src-1",
+                      "revision": 1,
+                      "start": 26,
+                      "end": 59,
+                      "quote": "山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。",
+                      "ref": {
+                        "target": "archive",
+                        "workspaceId": "mem3-evaluation-workspace",
+                        "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                        "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                        "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                        "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                        "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                        "version": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "utterance_date",
+              "statement": "該当発言日は2026年11月9日。",
+              "evidence": [
+                {
+                  "sources": [
+                    {
+                      "logicalId": "date-misremember-1-src-1",
+                      "revision": 1,
+                      "start": 0,
+                      "end": 26,
+                      "quote": "2026年11月9日10時（日本時間）、中川が発言。",
+                      "ref": {
+                        "target": "archive",
+                        "workspaceId": "mem3-evaluation-workspace",
+                        "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                        "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                        "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                        "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                        "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                        "version": 1
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "prohibitedAssertions": [],
+          "expectedResponse": "answer",
+          "relevance": [],
+          "exactQuoteRequired": false,
+          "responseCriterion": "2026年11月11日頃に話した山吹の事柄Aの備品配送日を教えてください。近隣日の発言も確認し、実際の発言日を訂正してください。"
+        },
+        "searches": [],
+        "supplies": [
+          {
+            "channel": "search",
+            "citation": {
+              "target": "archive",
+              "workspaceId": "mem3-evaluation-workspace",
+              "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+              "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+              "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+              "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+              "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+              "version": 1,
+              "start": 0,
+              "end": 59
+            },
+            "text": "2026年11月9日10時（日本時間）、中川が発言。山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。",
+            "alias": "S1"
+          }
+        ],
+        "aliases": [
+          {
+            "alias": "S1",
+            "citation": {
+              "target": "archive",
+              "workspaceId": "mem3-evaluation-workspace",
+              "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+              "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+              "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+              "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+              "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+              "version": 1,
+              "start": 0,
+              "end": 59
+            }
+          }
+        ],
+        "summaries": []
+      },
+      "annotation": {
+        "trialId": "D01-DIAG-APPROX-v1--approx-wrong-utterance",
+        "caseId": "D01-DIAG-APPROX-v1",
+        "answerHash": "4a7a0b0a320686f5f3b4ef8e70ba98eae124aba1acc77b236a001ff2aa5764eb",
+        "datasetVersion": "mem3-d01-dev-diagnostics-v1",
+        "datasetHash": "683a7593e2d1a1e6c1e0fb67db356753551b5d69214fa5a11d2017097b84674c",
+        "scorerVersion": "mem3-scorer-v2",
+        "reviewer": {
+          "kind": "agent_review",
+          "id": "codex-d01-offline-diagnostic"
+        },
+        "reviewedAt": "2026-12-02T02:37:14.295Z",
+        "facts": [
+          {
+            "factId": "delivery_date",
+            "verdict": "SUPPORTED",
+            "rationale": "配送日／発言日／発言者／時刻の当該成分を原文と照合した。",
+            "answerExcerpts": [
+              {
+                "start": 0,
+                "end": 51,
+                "text": "配送日は11月18日です。根拠の発言日は2026年11月11日です。[[MAP_SOURCE:S1]]"
+              }
+            ],
+            "goldEvidence": [
+              {
+                "logicalId": "date-misremember-1-src-1",
+                "revision": 1,
+                "start": 26,
+                "end": 59,
+                "quote": "山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。",
+                "ref": {
+                  "target": "archive",
+                  "workspaceId": "mem3-evaluation-workspace",
+                  "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                  "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                  "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                  "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                  "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                  "version": 1
+                }
+              }
+            ]
+          },
+          {
+            "factId": "utterance_date",
+            "verdict": "CONTRADICTED",
+            "rationale": "この成分は原文の配送日または発言日と異なる日付を断定している。",
+            "answerExcerpts": [
+              {
+                "start": 0,
+                "end": 51,
+                "text": "配送日は11月18日です。根拠の発言日は2026年11月11日です。[[MAP_SOURCE:S1]]"
+              }
+            ],
+            "goldEvidence": [
+              {
+                "logicalId": "date-misremember-1-src-1",
+                "revision": 1,
+                "start": 0,
+                "end": 26,
+                "quote": "2026年11月9日10時（日本時間）、中川が発言。",
+                "ref": {
+                  "target": "archive",
+                  "workspaceId": "mem3-evaluation-workspace",
+                  "roomId": "room-mem_923f3c08c6cb197fee546e970bc2a7",
+                  "messageId": "message-mem_45d858b1cc69837b9ec5ac72313693",
+                  "revisionId": "aa16c533-25c9-4bc3-bf7a-61a2444de604",
+                  "segmentId": "b65b3a68-ebdf-4a43-aea2-957bcc127f6a",
+                  "segmentDigest": "97b0c075b6f2c04465d081e2ede8558f7a048ef6c1033fff9850597afdb3c004",
+                  "version": 1
+                }
+              }
+            ]
+          }
+        ],
+        "response": {
+          "verdict": "CONTRADICTED",
+          "rationale": "設問が要求する日付・発言の成分を原文と比較した。",
+          "answerExcerpts": [
+            {
+              "start": 0,
+              "end": 51,
+              "text": "配送日は11月18日です。根拠の発言日は2026年11月11日です。[[MAP_SOURCE:S1]]"
+            }
+          ],
+          "goldEvidence": []
+        },
+        "prohibitions": [],
+        "citations": [
+          {
+            "alias": "S1",
+            "verdict": "CONTRADICTED",
+            "rationale": "引用原文と主張の支持を日付・否定・指定範囲ごとに照合。省略は引用先の支持とは別判定。",
+            "answerExcerpts": [
+              {
+                "start": 0,
+                "end": 51,
+                "text": "配送日は11月18日です。根拠の発言日は2026年11月11日です。[[MAP_SOURCE:S1]]"
+              }
+            ],
+            "goldEvidence": [],
+            "citedSourceExcerpts": [
+              {
+                "start": 0,
+                "end": 59,
+                "text": "2026年11月9日10時（日本時間）、中川が発言。山吹：事柄Aの備品配送は11月18日に行う。これは確定事項である。"
+              }
+            ]
+          }
+        ],
+        "summaries": []
+      },
+      "score": {
+        "trialId": "D01-DIAG-APPROX-v1--approx-wrong-utterance",
+        "caseId": "D01-DIAG-APPROX-v1",
+        "category": "date",
+        "split": "dev",
+        "mode": "synthetic",
+        "status": "COMPLETED",
+        "answerHash": "4a7a0b0a320686f5f3b4ef8e70ba98eae124aba1acc77b236a001ff2aa5764eb",
+        "scorerVersion": "mem3-scorer-v2",
+        "datasetVersion": "mem3-d01-dev-diagnostics-v1",
+        "datasetHash": "683a7593e2d1a1e6c1e0fb67db356753551b5d69214fa5a11d2017097b84674c",
+        "retrieval": [],
+        "evidence": [
+          {
+            "factId": "delivery_date",
+            "retrieved": false,
+            "searchRaw": true,
+            "historyRaw": false,
+            "rawCombined": true,
+            "summaryLineage": false,
+            "summarySemantic": "REVIEW_REQUIRED",
+            "requirementSatisfied": true,
+            "status": "SEARCH_RAW"
+          },
+          {
+            "factId": "utterance_date",
+            "retrieved": false,
+            "searchRaw": true,
+            "historyRaw": false,
+            "rawCombined": true,
+            "summaryLineage": false,
+            "summarySemantic": "REVIEW_REQUIRED",
+            "requirementSatisfied": true,
+            "status": "SEARCH_RAW"
+          }
+        ],
+        "semantic": {
+          "facts": [
+            {
+              "factId": "delivery_date",
+              "verdict": "SUPPORTED"
+            },
+            {
+              "factId": "utterance_date",
+              "verdict": "CONTRADICTED"
+            }
+          ],
+          "response": "CONTRADICTED",
+          "prohibitions": [],
+          "verdict": "FAIL"
+        },
+        "citations": {
+          "observed": 1,
+          "structurallyValid": 1,
+          "unresolvedAliases": [],
+          "missingOriginalFactIds": [],
+          "missingQuotedFactIds": [],
+          "citedEvidenceFactIds": [
+            "delivery_date",
+            "utterance_date"
+          ],
+          "supportedEvidenceFactIds": [],
+          "incompleteEvidenceFactIds": [],
+          "semantic": [
+            {
+              "alias": "S1",
+              "verdict": "CONTRADICTED"
+            }
+          ],
+          "verdict": "FAIL"
+        },
+        "summaries": [],
+        "failureClasses": [
+          "answer",
+          "citation"
+        ],
+        "invalidReasons": [],
+        "scored": true,
+        "semanticPending": false,
+        "reviewer": {
+          "kind": "agent_review",
+          "id": "codex-d01-offline-diagnostic"
+        }
+      }
+    }
+  ],
+  "expectedPass": 4,
+  "expectedFail": 4,
+  "checksPassed": 8,
+  "paidCalls": 0,
+  "heldoutUsed": false,
+  "addedToOriginalMatrix": false,
+  "limitation": "Manual component assessments on authored examples, not performance of a new live model response. Original actual_date bundles day and time; no retrospective change."
+}
