@@ -2,9 +2,9 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { cpus, platform, release, tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { cpus, platform, release } from "node:os";
+import { dirname, join, resolve } from "node:path";
 import { SQLiteSearchBackend } from "../../server/search/backend.ts";
 import { ReferenceSearchBackend } from "../../server/search/backend-reference.ts";
 import { analyzeQuery, contentScore, normalizeSearch } from "../../server/search/lexical.ts";
@@ -13,15 +13,18 @@ import { SHORT_QUERY_FIXTURE_VERSION, shortQueryCases } from "../search-short-qu
 
 const [label, destination] = process.argv.slice(2);
 if (!label || !destination) throw Error("usage: <label> <new-output.json>");
+assert(!existsSync(destination), "refuse to overwrite a diagnosis");
+mkdirSync(dirname(resolve(destination)), { recursive: true });
 const noiseCount = Number(process.env.SHORT_QUERY_NOISE ?? 140);
 const iterations = Number(process.env.SHORT_QUERY_TRIALS ?? 30);
 assert(Number.isSafeInteger(noiseCount) && noiseCount >= 100 && noiseCount <= 100000);
 assert(Number.isSafeInteger(iterations) && iterations >= 5 && iterations <= 1000);
-const root = mkdtempSync(join(tmpdir(), "map-short-query-bench-"));
+const root = mkdtempSync(join(dirname(resolve(destination)), "derived-"));
 const hash = (x: string) => createHash("sha256").update(x).digest("hex");
 const cases = shortQueryCases(noiseCount);
 const results = [];
 for (const c of cases) {
+  for (const source of c.sources) assert([0, 1, 2].includes(c.grades[source.groupId]), "fixture has an unjudged source");
   const path = join(root, c.id + ".sqlite");
   const db = new SQLiteSearchBackend(path, { create: true });
   const reference = new ReferenceSearchBackend();
@@ -47,7 +50,11 @@ for (const c of cases) {
   const ids = page!.hits.map(h => h.citation.target === "archive" ? h.citation.messageId : "memory");
   const terms = analyzeQuery(c.query);
   const matchedSources = c.sources.filter(s => terms.probes.some(p => normalizeSearch(s.text).includes(p)) || terms.whole.includes(s.groupId));
-  const grade = (id: string) => (c.grades as Record<string, number>)[id] ?? 0;
+  const grade = (id: string) => {
+    const value = (c.grades as Record<string, number>)[id];
+    assert([0, 1, 2].includes(value), "unjudged result: " + id);
+    return value;
+  };
   const dcg = (g: number[]) => g.reduce((sum, n, i) => sum + (2 ** n - 1) / Math.log2(i + 2), 0);
   const ideal = dcg(Object.values(c.grades).sort((a, b) => b - a));
   const warm = times.slice(1).sort((a, b) => a - b);

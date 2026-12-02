@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import type { ArchiveRef, SearchSource } from "../shared/search-sources.ts";
 
 /** Independent dev diagnosis. Does not change MEM-3 Gold or reuse heldout. */
-export const SHORT_QUERY_FIXTURE_VERSION = "issue46-short-query-dev-v1";
+export const SHORT_QUERY_FIXTURE_VERSION = "issue46-short-query-dev-v2";
 export const c01Query = "菖蒲について古い会議記録とMemoryが違います。現行の決定と、撤回された内容を区別して教えてください。";
 export const c01Correction = "11月10日、松井：菖蒲の記録を訂正する。上限は12人が正しく、上限は18人という決定は撤回した。";
 export function shortSource(id: string, text: string, changes: Partial<SearchSource> = {}): SearchSource {
@@ -27,13 +27,17 @@ export const c01Sources = [
 export function shortQueryCases(noiseCount = 140) {
   const noise = Array.from({ length: noiseCount }, (_, i) => shortSource("noise-" + i,
     i % 2 ? "会議で現行の決定を確認した。別の資料。" : "菖蒲展示チームは別の会議に出席した。"));
+  // Judged before any retrieval: every deliberately unrelated source is explicit
+  // grade 0. An unknown result must fail scoring, never silently become grade 0.
+  const c01Grades = { correct: 2, old: 1, other: 0, input: 0 };
   return [
-    { id: "C01-dev", query: c01Query, sources: c01Sources, grades: { correct: 2, old: 1 } },
-    { id: "C01-noise-dev", query: c01Query, sources: [...c01Sources, ...noise], grades: { correct: 2, old: 1 } },
+    { id: "C01-dev", query: c01Query, sources: c01Sources, grades: c01Grades },
+    { id: "C01-noise-dev", query: c01Query, sources: [...c01Sources, ...noise],
+      grades: { ...c01Grades, ...Object.fromEntries(noise.map(s => [s.groupId, 0])) } },
     ...["桔梗", "牡丹", "芙蓉", "山茶花"].map((name) => ({
       id: "name-" + name, query: name + "について教えてください。",
       sources: [shortSource("correct", name + "の上限は7人。"), shortSource("other", "無関係な資料。")],
-      grades: { correct: 2 },
+      grades: { correct: 2, other: 0 },
     })),
     { id: "mixed", query: "設計ＤＢについてＰＲ３９と🙂", sources: [shortSource("correct", "設計DBのPR39は🙂付き。")], grades: { correct: 2 } },
     { id: "one", query: "猫", sources: [shortSource("correct", "猫の移送は延期。")], grades: { correct: 2 } },
