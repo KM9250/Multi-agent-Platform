@@ -1,0 +1,63 @@
+{
+  "version": "pr44-saved-response-screenshots-v1",
+  "createdAt": "2026-12-02T01:49:53.981Z",
+  "source": "Saved actual trial answers, re-displayed locally; not the product UI captured during generation",
+  "renderer": "Local Chromium via Playwright; all network routes blocked",
+  "additionalProviderCalls": 0,
+  "additionalApiCostJpy": 0,
+  "networkRequestsAttempted": 0,
+  "html": {
+    "path": "docs/benchmarks/artifacts/pr44-proxy-recovery-responses/responses.html",
+    "sha256": "624a70c34d0f44f958d89ffcfa522db3d9f73fc785e2e7e9955d393cc18be3c7"
+  },
+  "images": [
+    {
+      "caseId": "M01",
+      "answerHash": "f6c3d76b92510dcca772bfb7132fb8526a2a364d8d742d5e82f1712451b88dc3",
+      "artifactSha256": "349abcaf27ef8ccb3a6145a36540124d37c8967e72acd633d745c8e88ed2409b",
+      "path": "docs/benchmarks/artifacts/pr44-proxy-recovery-responses/M01.png",
+      "bytes": 148112,
+      "sha256": "f3214fa56ff2c4c7607ab1292d2224d5216040fc53d034081c32962cf1fd3cd6"
+    },
+    {
+      "caseId": "A01",
+      "answerHash": "2ed599b997259daf08f610d6390a4d41751d8afeadd2cc86818c927b4068ec4b",
+      "artifactSha256": "fdb075bf868220b3564bd6823de8cdcc3232c8a87936de12fc898b0c22697663",
+      "path": "docs/benchmarks/artifacts/pr44-proxy-recovery-responses/A01.png",
+      "bytes": 118804,
+      "sha256": "f047360fef3bca76ccc9579fa024083a5d7011dca946c6b7c49de5881b5ecd95"
+    },
+    {
+      "caseId": "D01",
+      "answerHash": "d7802f0e7b6b9091ee3a3d0f8736b6d698d0f847292d19348f25ad35d503eb51",
+      "artifactSha256": "c616234c9ebe67c63bed24f712e2ec6e8bfbd131a1e41f66e01866c90c6848ae",
+      "path": "docs/benchmarks/artifacts/pr44-proxy-recovery-responses/D01.png",
+      "bytes": 121596,
+      "sha256": "81ad939961be282f43ff0f9ec197810d9a879649a8dbfada35defa47f022a080"
+    },
+    {
+      "caseId": "C01",
+      "answerHash": "d6431232784e043df56eae3ed8feeb0e27ab6b4d8c893ecd3130c53efbe30784",
+      "artifactSha256": "59bbd04d5e702a2c6ff87a0c102e9d5396f5146fd690c56423da140c31118002",
+      "path": "docs/benchmarks/artifacts/pr44-proxy-recovery-responses/C01.png",
+      "bytes": 130388,
+      "sha256": "a169b0ffb80fc3b944d25813da6b4a5c0ac1a509e21d657569e16959434b3ae9"
+    },
+    {
+      "caseId": "I01",
+      "answerHash": "ea0e631a71f888ff5b145361d604c4c8886c3567063d05433704e51dcd253d68",
+      "artifactSha256": "d190c536906a04cb4ea0b0b1b232f0e2606fbb35a9af07f428365dc21335b967",
+      "path": "docs/benchmarks/artifacts/pr44-proxy-recovery-responses/I01.png",
+      "bytes": 88611,
+      "sha256": "0cb0c272e5ac8bbad7034f0597330e56bcb9192bc7b5040f87735bea8b944a66"
+    },
+    {
+      "caseId": "S01-1",
+      "answerHash": "6387b66504658eb2fc1941d5b1f0fc94512d92d43fdc3d6c3b2f14c3d96d1004",
+      "artifactSha256": "f0c70631172c358b584bd9145fb317c486ee11cbe5f48b6e3c32f8818aafb077",
+      "path": "docs/benchmarks/artifacts/pr44-proxy-recovery-responses/S01-1.png",
+      "bytes": 200173,
+      "sha256": "d7acef8f161d12523c0c1a70e9edb5cd82cf31b2757d8c988595deeda8763d43"
+    }
+  ]
+}

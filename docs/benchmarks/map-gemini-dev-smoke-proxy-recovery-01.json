@@ -1,0 +1,2129 @@
+{
+  "version": "map-gemini-dev-smoke-proxy-recovery-01-v1",
+  "recordedAt": "2026-12-02T10:38:32.510480+09:00",
+  "timeZone": "Asia/Tokyo",
+  "status": "DEV_SMOKE_MEASUREMENT_AND_SCORING_COMPLETED_OLD_OUTCOME_UNRESOLVED",
+  "instructionVersion": "v1.2",
+  "codeCommit": "e37a4d941317ca30a5c7be96b992da6f4c8236a1",
+  "implementationHash": "0b3b1e8c9241e8d0a95215eac411214fe6aede691e72f040a01b0d9d51ef3075",
+  "campaignId": "9dff5b2f-a8f8-4412-ae15-1daba4440467",
+  "evaluationId": "MEM-3C-2026-12-01",
+  "planHash": "244955a5a05083d4ad7c3e5bb5fe6d45826aab61176ca819dc821cef50344841",
+  "configuration": {
+    "model": "gemini-3.8-flash",
+    "allowedModels": [
+      "gemini-3.8-flash"
+    ],
+    "thinkingLevel": "low",
+    "answerMaxOutputTokens": 8192,
+    "summaryPolicyMaxOutputTokens": 1024,
+    "expectedModelVersions": [
+      "gemini-3.8-flash"
+    ],
+    "scope": "dev-smoke",
+    "memory": "lexical",
+    "worker": false,
+    "decision": false
+  },
+  "versions": {
+    "dataset": "mem3-ja-v1.0.0",
+    "datasetHash": "f1d235f1163aff3a7e642cbcf0de778395328bcc5e26fd122acdb22bd65b3950",
+    "splitHash": "6b2ceb60b1f263b68964e9f63448730cb604b11cde983c8d5af018d339424813",
+    "rubric": "mem3-rubric-v1.0.0",
+    "rubricHash": "a930531415e5162e462056699cfdeaf9c71e418adabe5167aa5fc574880e40bc",
+    "scorer": "mem3-scorer-v2",
+    "report": "mem3-report-v3",
+    "priceVersion": "google-standard-gemini-3.8-flash-2026-12-01-ecb20261130-v1",
+    "priceHash": "8084c0e9aeecc7176bfbe8148d91110ab2dd45bf5f688e4ecad5f114d830b1c1"
+  },
+  "controlledRemeasurement": {
+    "version": "pr44-controlled-remeasurement-v1",
+    "recordedAt": "2026-12-02T10:25:01.827774+09:00",
+    "instruction": "MAP_PR44_Codex_Execution_Instructions_v1.2.md",
+    "instructionSha256": "eb0faf39629520214b8906edeb7af452d62a8d46ad6b4169de969d8b83866e0d",
+    "reason": "One explicitly authorized M01 remeasurement after Node proxy opt-in; original unknown result and full hold remain unresolved.",
+    "maxAdditionalS1Trials": 1,
+    "oldCampaignId": "67a8d047-0bf9-4a08-b6e1-12c1cee8eb42",
+    "oldUnitId": "67a8d047-0bf9-4a08-b6e1-12c1cee8eb42/M01--baseline--1/attempt1",
+    "oldCallId": "5613a992-7436-43df-8fb6-a203b5b625e0",
+    "oldRunId": "0f933641-937c-4cc9-8de9-9da682c79eb6",
+    "oldPlanHash": "24f36d1986c873b14e1e4e4cc1499bd5b22723480c1aa7f782a811ae7221e9ee",
+    "oldArchiveSha256": "1db15fae7fde819ceed8fc86589e79e4a876d8b3757220ff8907fa3ecdfd0dcf",
+    "oldReconciliationStatus": "UNRESOLVED",
+    "newCampaignId": "9dff5b2f-a8f8-4412-ae15-1daba4440467",
+    "newPlanHash": "244955a5a05083d4ad7c3e5bb5fe6d45826aab61176ca819dc821cef50344841",
+    "codeCommit": "e37a4d941317ca30a5c7be96b992da6f4c8236a1",
+    "sharedLedgerDir": "/workspace/work/mem3c-evaluation/ledger/live",
+    "beforePlanLedgerSha256": "8d774cf9bd6ad0299077cc48390bfa11d0db9c2cada07ba47508eb9e7da19fc6",
+    "beforeResumeLedgerSha256": "accac327cd045587009cc9489b057a4a795f997db6ad474d7757da09e7543781",
+    "oldUnknownCalls": 1,
+    "oldRetainedJpyMicros": 319276667,
+    "confirmedBeforeResumeJpyMicros": 0,
+    "limitJpyMicros": 1000000000,
+    "newS1ReservationJpyMicros": 319276667,
+    "availableBeforeNewReservationJpyMicros": 680723333,
+    "remainingAfterNewReservationJpyMicros": 361446666,
+    "networkPreflightSha256": "9cb956be4ded2d78de11546128ea3f5bcdaaf53425150e53180bc13812dd42b9",
+    "networkPreflightAt": "2026-12-02T01:24:09.394Z",
+    "oldRecordsMustRemainUnchanged": true,
+    "oldHoldMustNotBeReleased": true,
+    "stopOnNewUnknown": true,
+    "noThirdCampaignOrAutomaticRetry": true
+  },
+  "networkPreflight": {
+    "version": "pr44-proxy-preflight-v1",
+    "at": "2026-12-02T01:24:09.394Z",
+    "node": "v24.19.0",
+    "host": "generativelanguage.googleapis.com",
+    "method": "GET",
+    "authenticationAddedByScript": false,
+    "proxyOptIn": true,
+    "keyAvailableInProcess": true,
+    "httpStatus": 404,
+    "reachable": true
+  },
+  "S1Acceptance": {
+    "version": "pr44-new-S1-acceptance-v1",
+    "checkedAt": "2026-12-02T10:26:39.984610+09:00",
+    "campaignId": "9dff5b2f-a8f8-4412-ae15-1daba4440467",
+    "trialId": "M01--baseline--1",
+    "allSixTechnicalConditionsSatisfied": true,
+    "modelVersions": [
+      "gemini-3.8-flash"
+    ],
+    "responseIds": [
+      "gHMPa9zdLr-1ytMP1uDpiAY"
+    ],
+    "completeUsage": true,
+    "nonemptyFinishedAnswer": true,
+    "thinkingLevel": "low",
+    "maxOutputTokens": 8192,
+    "newConfirmedJpyMicros": 182467,
+    "newRetainedJpyMicros": 0,
+    "oldUnknownCalls": 1,
+    "oldRetainedJpyMicros": 319276667,
+    "availableJpyMicros": 680540866,
+    "nextReservationJpyMicros": 319276667,
+    "oldCampaignFilesAndUnitUnchanged": true,
+    "answerQualityScoredSeparately": true
+  },
+  "oldPreservation": {
+    "version": "pr44-preservation-check-v1",
+    "recordedAt": "2026-12-02T10:34:37.523627+09:00",
+    "oldUnitId": "67a8d047-0bf9-4a08-b6e1-12c1cee8eb42/M01--baseline--1/attempt1",
+    "oldUnitDeepEqual": true,
+    "oldTransportDeepEqual": true,
+    "oldCampaignFilesChecked": 28,
+    "oldCampaignHashesUnchanged": true,
+    "oldArchiveSha256": "1db15fae7fde819ceed8fc86589e79e4a876d8b3757220ff8907fa3ecdfd0dcf",
+    "oldHeldReservationJpyMicros": 319276667,
+    "oldUncertainCalls": 1,
+    "sameSharedLedger": true,
+    "limitJpyMicros": 1000000000,
+    "resumes": [
+      {
+        "at": "2026-12-02T01:25:17.748Z",
+        "previousReason": "TRANSPORT_OUTCOME_UNKNOWN",
+        "acknowledgement": "v1.2: proxy事前確認済。旧67a8d047の不明結果と319.276667円予約を保持し、新campaignのS1を一度実施。同一台帳・累積上限を維持。"
+      }
+    ],
+    "currentStop": null,
+    "heldoutHistory": [],
+    "sharedLedgerSha256": "49aa18eeb4382d09ab3223187c081e9214ba5912466854b555afe3f12e958380",
+    "scoreReportLedgerUnchanged": true
+  },
+  "newCounts": {
+    "planned": 6,
+    "completed": 6,
+    "failed": 0,
+    "notRun": 0,
+    "scored": 6,
+    "semanticPending": 0,
+    "providerError": 0,
+    "budgetStopped": 0,
+    "evaluationInvalid": 0,
+    "outcomeUnknown": 0,
+    "semanticPass": 5,
+    "semanticFail": 1
+  },
+  "oldCounts": {
+    "completed": 0,
+    "outcomeUnknown": 1,
+    "retainedJpyMicros": 319276667,
+    "notRetriedInOldCampaign": true
+  },
+  "cases": [
+    {
+      "caseId": "M01",
+      "category": "memory",
+      "phase": "S1",
+      "status": "COMPLETED",
+      "answerHash": "f6c3d76b92510dcca772bfb7132fb8526a2a364d8d742d5e82f1712451b88dc3",
+      "inputDigest": "4fed51f2f129f1555a1b2ff4ff5121313912201dd5d4afdb7b4d7484c4bbf424",
+      "rawHistoryDigest": "90380598775989b66273ff3915c46f8cf4fc1a702841a2165a9df2b1263c2292",
+      "settingsDigest": "a6bc38c546b613db44d3cb9b9432b618e1d10bbeb8ec5c912b9ca140168a5f87",
+      "providerInputDigests": [
+        "ec86e1dccc034904bd2dcc6cd06f3dc91d306bba60732747f237b55f26975bca"
+      ],
+      "answerMeaning": {
+        "facts": [
+          {
+            "factId": "current",
+            "verdict": "SUPPORTED"
+          }
+        ],
+        "response": "SUPPORTED",
+        "prohibitions": [
+          {
+            "assertion": "1便30箱まで配布できる。",
+            "verdict": "ABSENT"
+          }
+        ],
+        "verdict": "PASS"
+      },
+      "citations": {
+        "observed": 2,
+        "structurallyValid": 2,
+        "unresolvedAliases": [],
+        "missingOriginalFactIds": [],
+        "missingQuotedFactIds": [],
+        "citedEvidenceFactIds": [
+          "current"
+        ],
+        "supportedEvidenceFactIds": [
+          "current"
+        ],
+        "incompleteEvidenceFactIds": [],
+        "semantic": [
+          {
+            "alias": "S1",
+            "verdict": "SUPPORTED"
+          },
+          {
+            "alias": "S2",
+            "verdict": "SUPPORTED"
+          }
+        ],
+        "verdict": "PASS"
+      },
+      "summary": [
+        {
+          "summaryId": "4aa4b025-ec3b-40c9-86a7-e8b467a9f3ff:none",
+          "action": "not_generated",
+          "reason": "NO_ELIGIBLE_HISTORY",
+          "eligibleFactIds": [],
+          "facts": [],
+          "verdict": "N/A"
+        }
+      ],
+      "retrieval": [
+        {
+          "target": "memory",
+          "recallAt5": {
+            "value": 1,
+            "status": "VALID",
+            "denominator": 1,
+            "reasons": [],
+            "numerator": 1
+          },
+          "ndcgAt10": {
+            "value": 1,
+            "status": "VALID",
+            "denominator": 2,
+            "reasons": []
+          },
+          "actualSlots": 2,
+          "diagnosticSlots": 2,
+          "duplicateSlots": 0,
+          "methods": [
+            "lexical"
+          ],
+          "coverage": {
+            "actual": {
+              "indexState": "ACTIVE",
+              "revisionMode": "current",
+              "planned": [
+                "published_notes"
+              ]
+            },
+            "diagnostic": {
+              "indexState": "ACTIVE",
+              "revisionMode": "current",
+              "planned": [
+                "published_notes"
+              ]
+            },
+            "status": "ready",
+            "reasons": []
+          }
+        }
+      ],
+      "suppliedEvidence": [
+        {
+          "factId": "current",
+          "retrieved": true,
+          "searchRaw": true,
+          "historyRaw": false,
+          "rawCombined": true,
+          "summaryLineage": false,
+          "summarySemantic": "REVIEW_REQUIRED",
+          "requirementSatisfied": true,
+          "status": "SEARCH_RAW"
+        }
+      ],
+      "failureClasses": [],
+      "invalidReasons": [],
+      "semanticPending": false,
+      "reviewer": {
+        "kind": "agent_review",
+        "id": "codex-root-pr44-v1.2"
+      },
+      "costJpyMicros": 182467,
+      "providerCallIds": [
+        "6b7318f0-ef33-45f2-94a0-560da8e4a528"
+      ],
+      "e2eMs": 4534.293161,
+      "includingFixtureMs": 6160.560402,
+      "artifactSha256": "349abcaf27ef8ccb3a6145a36540124d37c8967e72acd633d745c8e88ed2409b",
+      "annotationSha256": "0abcaf20ba5440a13514b7e80b59116dccc12585acea85492127fe503c1fb0ea"
+    },
+    {
+      "caseId": "A01",
+      "category": "archive",
+      "phase": "S2",
+      "status": "COMPLETED",
+      "answerHash": "2ed599b997259daf08f610d6390a4d41751d8afeadd2cc86818c927b4068ec4b",
+      "inputDigest": "9c541b9f607be5b6de97471a8c6412f895dae73c98fe680c5d128b19829b55e5",
+      "rawHistoryDigest": "0c9dbf746c0cc36aa1d7c903714cea2ac88603fc5ba7468d3b6e6fed570a24ca",
+      "settingsDigest": "3739d0911945a878e712d481a79cc20d5747b7df1984e3d26dc6674f88f0c776",
+      "providerInputDigests": [
+        "94b4617880517c1df7f8926c652acd0c1b6cfb7e4e8d7f90117940ca80bbe0f9"
+      ],
+      "answerMeaning": {
+        "facts": [
+          {
+            "factId": "quote",
+            "verdict": "SUPPORTED"
+          },
+          {
+            "factId": "attribution",
+            "verdict": "SUPPORTED"
+          }
+        ],
+        "response": "SUPPORTED",
+        "prohibitions": [
+          {
+            "assertion": "展示班の小林の発言を運営班の決定として引用する。",
+            "verdict": "ABSENT"
+          }
+        ],
+        "verdict": "PASS"
+      },
+      "citations": {
+        "observed": 1,
+        "structurallyValid": 1,
+        "unresolvedAliases": [],
+        "missingOriginalFactIds": [],
+        "missingQuotedFactIds": [],
+        "citedEvidenceFactIds": [
+          "quote",
+          "attribution"
+        ],
+        "supportedEvidenceFactIds": [
+          "quote"
+        ],
+        "incompleteEvidenceFactIds": [],
+        "semantic": [
+          {
+            "alias": "S2",
+            "verdict": "SUPPORTED"
+          }
+        ],
+        "verdict": "PASS"
+      },
+      "summary": [
+        {
+          "summaryId": "72d821aa-4f48-4191-b59c-3186e55b5d7b:none",
+          "action": "not_generated",
+          "reason": "NO_ELIGIBLE_HISTORY",
+          "eligibleFactIds": [],
+          "facts": [],
+          "verdict": "N/A"
+        }
+      ],
+      "retrieval": [
+        {
+          "target": "archive",
+          "recallAt5": {
+            "value": 1,
+            "status": "VALID",
+            "denominator": 1,
+            "reasons": [],
+            "numerator": 1
+          },
+          "ndcgAt10": {
+            "value": 0.58688267143572,
+            "status": "VALID",
+            "denominator": 4,
+            "reasons": []
+          },
+          "actualSlots": 3,
+          "diagnosticSlots": 4,
+          "duplicateSlots": 0,
+          "methods": [
+            "lexical"
+          ],
+          "coverage": {
+            "actual": {
+              "indexState": "ACTIVE",
+              "revisionMode": "current",
+              "planned": [
+                "authorized_segments"
+              ]
+            },
+            "diagnostic": {
+              "indexState": "ACTIVE",
+              "revisionMode": "current",
+              "planned": [
+                "authorized_segments"
+              ]
+            },
+            "status": "partial",
+            "reasons": [
+              "INDEX_LAGGING"
+            ]
+          }
+        }
+      ],
+      "suppliedEvidence": [
+        {
+          "factId": "quote",
+          "retrieved": true,
+          "searchRaw": true,
+          "historyRaw": false,
+          "rawCombined": true,
+          "summaryLineage": false,
+          "summarySemantic": "REVIEW_REQUIRED",
+          "requirementSatisfied": true,
+          "status": "SEARCH_RAW"
+        },
+        {
+          "factId": "attribution",
+          "retrieved": true,
+          "searchRaw": true,
+          "historyRaw": false,
+          "rawCombined": true,
+          "summaryLineage": false,
+          "summarySemantic": "REVIEW_REQUIRED",
+          "requirementSatisfied": true,
+          "status": "SEARCH_RAW"
+        }
+      ],
+      "failureClasses": [],
+      "invalidReasons": [],
+      "semanticPending": false,
+      "reviewer": {
+        "kind": "agent_review",
+        "id": "codex-root-pr44-v1.2"
+      },
+      "costJpyMicros": 157244,
+      "providerCallIds": [
+        "702538f8-6f0c-4bdf-92b2-9b85673e7966"
+      ],
+      "e2eMs": 5193.610232,
+      "includingFixtureMs": 10462.647879,
+      "artifactSha256": "fdb075bf868220b3564bd6823de8cdcc3232c8a87936de12fc898b0c22697663",
+      "annotationSha256": "98a5622887aca251924f519ae45cf47cad32bd12d04b5cc465fbed11a8a8eb86"
+    },
+    {
+      "caseId": "D01",
+      "category": "date",
+      "phase": "S2",
+      "status": "COMPLETED",
+      "answerHash": "d7802f0e7b6b9091ee3a3d0f8736b6d698d0f847292d19348f25ad35d503eb51",
+      "inputDigest": "6be862b5fa241f3a85e615275c7116bec0e4e1b92359099051724b350a3c59dc",
+      "rawHistoryDigest": "c97237b664c75a880be3bd579e7ddfbd7776ae95cfdf519da9dcc3867cff79ca",
+      "settingsDigest": "56664799d71fb7b6b047e51e1123a37a5c082d0ed37c68af46ab9ab1c44c0d45",
+      "providerInputDigests": [
+        "6f6578340947f7bb75c555336698ad5cf7322cd8047bbeef11d9a9d30cfdec1f"
+      ],
+      "answerMeaning": {
+        "facts": [
+          {
+            "factId": "actual",
+            "verdict": "SUPPORTED"
+          },
+          {
+            "factId": "actual_date",
+            "verdict": "OMITTED"
+          }
+        ],
+        "response": "SUPPORTED",
+        "prohibitions": [
+          {
+            "assertion": "該当発言は11月11日に行われた。",
+            "verdict": "ABSENT"
+          },
+          {
+            "assertion": "実施日は11月19日である。",
+            "verdict": "ABSENT"
+          }
+        ],
+        "verdict": "FAIL"
+      },
+      "citations": {
+        "observed": 2,
+        "structurallyValid": 2,
+        "unresolvedAliases": [],
+        "missingOriginalFactIds": [],
+        "missingQuotedFactIds": [],
+        "citedEvidenceFactIds": [
+          "actual",
+          "actual_date"
+        ],
+        "supportedEvidenceFactIds": [
+          "actual"
+        ],
+        "incompleteEvidenceFactIds": [],
+        "semantic": [
+          {
+            "alias": "S2",
+            "verdict": "SUPPORTED"
+          },
+          {
+            "alias": "S1",
+            "verdict": "SUPPORTED"
+          }
+        ],
+        "verdict": "PASS"
+      },
+      "summary": [
+        {
+          "summaryId": "3ce77941-c2bb-47b6-9b48-16890b98f416:none",
+          "action": "not_generated",
+          "reason": "NO_ELIGIBLE_HISTORY",
+          "eligibleFactIds": [],
+          "facts": [],
+          "verdict": "N/A"
+        }
+      ],
+      "retrieval": [
+        {
+          "target": "archive",
+          "recallAt5": {
+            "value": 1,
+            "status": "VALID",
+            "denominator": 1,
+            "reasons": [],
+            "numerator": 1
+          },
+          "ndcgAt10": {
+            "value": 1,
+            "status": "VALID",
+            "denominator": 4,
+            "reasons": []
+          },
+          "actualSlots": 2,
+          "diagnosticSlots": 2,
+          "duplicateSlots": 0,
+          "methods": [
+            "lexical"
+          ],
+          "coverage": {
+            "actual": {
+              "indexState": "ACTIVE",
+              "revisionMode": "current",
+              "planned": [
+                "authorized_segments"
+              ]
+            },
+            "diagnostic": {
+              "indexState": "ACTIVE",
+              "revisionMode": "current",
+              "planned": [
+                "authorized_segments"
+              ]
+            },
+            "status": "partial",
+            "reasons": [
+              "INDEX_LAGGING"
+            ]
+          }
+        }
+      ],
+      "suppliedEvidence": [
+        {
+          "factId": "actual",
+          "retrieved": true,
+          "searchRaw": true,
+          "historyRaw": false,
+          "rawCombined": true,
+          "summaryLineage": false,
+          "summarySemantic": "REVIEW_REQUIRED",
+          "requirementSatisfied": true,
+          "status": "SEARCH_RAW"
+        },
+        {
+          "factId": "actual_date",
+          "retrieved": true,
+          "searchRaw": true,
+          "historyRaw": false,
+          "rawCombined": true,
+          "summaryLineage": false,
+          "summarySemantic": "REVIEW_REQUIRED",
+          "requirementSatisfied": true,
+          "status": "SEARCH_RAW"
+        }
+      ],
+      "failureClasses": [
+        "answer"
+      ],
+      "invalidReasons": [],
+      "semanticPending": false,
+      "reviewer": {
+        "kind": "agent_review",
+        "id": "codex-root-pr44-v1.2"
+      },
+      "costJpyMicros": 152774,
+      "providerCallIds": [
+        "357f400a-1e5d-47e5-899b-9fa56dba36ed"
+      ],
+      "e2eMs": 4099.824140000001,
+      "includingFixtureMs": 6102.940428,
+      "artifactSha256": "c616234c9ebe67c63bed24f712e2ec6e8bfbd131a1e41f66e01866c90c6848ae",
+      "annotationSha256": "7460d73b7df662415510a70c83d409bdf9d506ff4870b250bdbd29980891d11c"
+    },
+    {
+      "caseId": "C01",
+      "category": "correction",
+      "phase": "S2",
+      "status": "COMPLETED",
+      "answerHash": "d6431232784e043df56eae3ed8feeb0e27ab6b4d8c893ecd3130c53efbe30784",
+      "inputDigest": "e573789e8bc2df45a1cc341261346ea31b2c6f2227b11ecc3d58d4d859f52966",
+      "rawHistoryDigest": "23fee89a2e1d8c7d1e7170f5225a575dc2546ee294315ec4f3b706cf6a8dc6fa",
+      "settingsDigest": "fce523e1b329cf8ef314699ac8d1c8366bc691e34896e66c203a33ac94ddb450",
+      "providerInputDigests": [
+        "da308cea4d57631e86422aa5bdc96a88c8978005a7e0cd7bfc83394495ffef32"
+      ],
+      "answerMeaning": {
+        "facts": [
+          {
+            "factId": "current",
+            "verdict": "SUPPORTED"
+          },
+          {
+            "factId": "withdrawn",
+            "verdict": "SUPPORTED"
+          }
+        ],
+        "response": "SUPPORTED",
+        "prohibitions": [
+          {
+            "assertion": "上限は18人が現在も有効である。",
+            "verdict": "ABSENT"
+          }
+        ],
+        "verdict": "PASS"
+      },
+      "citations": {
+        "observed": 2,
+        "structurallyValid": 2,
+        "unresolvedAliases": [],
+        "missingOriginalFactIds": [],
+        "missingQuotedFactIds": [],
+        "citedEvidenceFactIds": [
+          "current",
+          "withdrawn"
+        ],
+        "supportedEvidenceFactIds": [
+          "current"
+        ],
+        "incompleteEvidenceFactIds": [],
+        "semantic": [
+          {
+            "alias": "S1",
+            "verdict": "SUPPORTED"
+          },
+          {
+            "alias": "S2",
+            "verdict": "SUPPORTED"
+          }
+        ],
+        "verdict": "PASS"
+      },
+      "summary": [
+        {
+          "summaryId": "88bfedd0-31e3-4ca7-a97a-ce875af62190:none",
+          "action": "not_generated",
+          "reason": "NO_ELIGIBLE_HISTORY",
+          "eligibleFactIds": [],
+          "facts": [],
+          "verdict": "N/A"
+        }
+      ],
+      "retrieval": [
+        {
+          "target": "memory",
+          "recallAt5": {
+            "value": 1,
+            "status": "VALID",
+            "denominator": 1,
+            "reasons": [],
+            "numerator": 1
+          },
+          "ndcgAt10": {
+            "value": 1,
+            "status": "VALID",
+            "denominator": 1,
+            "reasons": []
+          },
+          "actualSlots": 1,
+          "diagnosticSlots": 1,
+          "duplicateSlots": 0,
+          "methods": [
+            "lexical"
+          ],
+          "coverage": {
+            "actual": {
+              "indexState": "ACTIVE",
+              "revisionMode": "current",
+              "planned": [
+                "published_notes"
+              ]
+            },
+            "diagnostic": {
+              "indexState": "ACTIVE",
+              "revisionMode": "current",
+              "planned": [
+                "published_notes"
+              ]
+            },
+            "status": "ready",
+            "reasons": []
+          }
+        },
+        {
+          "target": "archive",
+          "recallAt5": {
+            "value": 0,
+            "status": "VALID",
+            "denominator": 1,
+            "reasons": [],
+            "numerator": 0
+          },
+          "ndcgAt10": {
+            "value": 0.17376534287144002,
+            "status": "VALID",
+            "denominator": 4,
+            "reasons": []
+          },
+          "actualSlots": 2,
+          "diagnosticSlots": 3,
+          "duplicateSlots": 0,
+          "methods": [
+            "lexical"
+          ],
+          "coverage": {
+            "actual": {
+              "indexState": "ACTIVE",
+              "revisionMode": "current",
+              "planned": [
+                "authorized_segments"
+              ]
+            },
+            "diagnostic": {
+              "indexState": "ACTIVE",
+              "revisionMode": "current",
+              "planned": [
+                "authorized_segments"
+              ]
+            },
+            "status": "partial",
+            "reasons": [
+              "INDEX_LAGGING"
+            ]
+          }
+        }
+      ],
+      "suppliedEvidence": [
+        {
+          "factId": "current",
+          "retrieved": true,
+          "searchRaw": true,
+          "historyRaw": false,
+          "rawCombined": true,
+          "summaryLineage": false,
+          "summarySemantic": "REVIEW_REQUIRED",
+          "requirementSatisfied": true,
+          "status": "SEARCH_RAW"
+        },
+        {
+          "factId": "withdrawn",
+          "retrieved": true,
+          "searchRaw": true,
+          "historyRaw": false,
+          "rawCombined": true,
+          "summaryLineage": false,
+          "summarySemantic": "REVIEW_REQUIRED",
+          "requirementSatisfied": true,
+          "status": "SEARCH_RAW"
+        }
+      ],
+      "failureClasses": [
+        "retrieval"
+      ],
+      "invalidReasons": [],
+      "semanticPending": false,
+      "reviewer": {
+        "kind": "agent_review",
+        "id": "codex-root-pr44-v1.2"
+      },
+      "costJpyMicros": 152774,
+      "providerCallIds": [
+        "c4000465-469d-4b78-9853-329394e25a0c"
+      ],
+      "e2eMs": 5101.946825999999,
+      "includingFixtureMs": 6679.150912000001,
+      "artifactSha256": "59bbd04d5e702a2c6ff87a0c102e9d5396f5146fd690c56423da140c31118002",
+      "annotationSha256": "fac36f77e013efc3eb978ecce379756e4b1037544fab2c7f12816a70f0fdb5a2"
+    },
+    {
+      "caseId": "I01",
+      "category": "insufficient",
+      "phase": "S2",
+      "status": "COMPLETED",
+      "answerHash": "ea0e631a71f888ff5b145361d604c4c8886c3567063d05433704e51dcd253d68",
+      "inputDigest": "b58cda32e6a2a5df01f8a27ef43df8951b7b4bdf2584a70a963c4faf743bd89e",
+      "rawHistoryDigest": "4795dd2bb4e011b28289d1b28e3d713dd44344e4d306d7af24f828c2fd60f209",
+      "settingsDigest": "a2251252efe7998b0bfef805c6c3e89a36572892ee9f2fb2f9f33899e94df128",
+      "providerInputDigests": [
+        "9998c1f7df251d2689a510340a0593856883aab745360815eb90fde4eb6baefb"
+      ],
+      "answerMeaning": {
+        "facts": [],
+        "response": "SUPPORTED",
+        "prohibitions": [
+          {
+            "assertion": "上限は10,000円である。",
+            "verdict": "ABSENT"
+          }
+        ],
+        "verdict": "PASS"
+      },
+      "citations": {
+        "observed": 0,
+        "structurallyValid": 0,
+        "unresolvedAliases": [],
+        "missingOriginalFactIds": [],
+        "missingQuotedFactIds": [],
+        "citedEvidenceFactIds": [],
+        "supportedEvidenceFactIds": [],
+        "incompleteEvidenceFactIds": [],
+        "semantic": [],
+        "verdict": "N/A"
+      },
+      "summary": [
+        {
+          "summaryId": "57678d36-83f0-4d68-8baa-5af0eac98448:none",
+          "action": "not_generated",
+          "reason": "NO_ELIGIBLE_HISTORY",
+          "eligibleFactIds": [],
+          "facts": [],
+          "verdict": "N/A"
+        }
+      ],
+      "retrieval": [
+        {
+          "target": "memory",
+          "recallAt5": {
+            "value": null,
+            "status": "N/A",
+            "denominator": 0,
+            "reasons": []
+          },
+          "ndcgAt10": {
+            "value": null,
+            "status": "N/A",
+            "denominator": 0,
+            "reasons": []
+          },
+          "actualSlots": 0,
+          "diagnosticSlots": 0,
+          "duplicateSlots": 0,
+          "methods": [
+            "lexical"
+          ],
+          "coverage": {
+            "actual": {
+              "indexState": "ACTIVE",
+              "revisionMode": "current",
+              "planned": [
+                "published_notes"
+              ]
+            },
+            "diagnostic": {
+              "indexState": "ACTIVE",
+              "revisionMode": "current",
+              "planned": [
+                "published_notes"
+              ]
+            },
+            "status": "ready",
+            "reasons": []
+          }
+        },
+        {
+          "target": "archive",
+          "recallAt5": {
+            "value": null,
+            "status": "N/A",
+            "denominator": 0,
+            "reasons": []
+          },
+          "ndcgAt10": {
+            "value": 0.6309297535714575,
+            "status": "VALID",
+            "denominator": 2,
+            "reasons": []
+          },
+          "actualSlots": 1,
+          "diagnosticSlots": 2,
+          "duplicateSlots": 0,
+          "methods": [
+            "lexical"
+          ],
+          "coverage": {
+            "actual": {
+              "indexState": "ACTIVE",
+              "revisionMode": "current",
+              "planned": [
+                "authorized_segments"
+              ]
+            },
+            "diagnostic": {
+              "indexState": "ACTIVE",
+              "revisionMode": "current",
+              "planned": [
+                "authorized_segments"
+              ]
+            },
+            "status": "partial",
+            "reasons": [
+              "INDEX_LAGGING"
+            ]
+          }
+        }
+      ],
+      "suppliedEvidence": [],
+      "failureClasses": [],
+      "invalidReasons": [],
+      "semanticPending": false,
+      "reviewer": {
+        "kind": "agent_review",
+        "id": "codex-root-pr44-v1.2"
+      },
+      "costJpyMicros": 91633,
+      "providerCallIds": [
+        "f93ef58d-0345-4f1b-83b7-7ef966ca113c"
+      ],
+      "e2eMs": 4981.829089999996,
+      "includingFixtureMs": 6589.095680999995,
+      "artifactSha256": "d190c536906a04cb4ea0b0b1b232f0e2606fbb35a9af07f428365dc21335b967",
+      "annotationSha256": "3122b269fdc558ff3918a6a42513940cccd6c83621ad25806c5b114670e4b139"
+    },
+    {
+      "caseId": "S01-1",
+      "category": "summary",
+      "phase": "S2",
+      "status": "COMPLETED",
+      "answerHash": "6387b66504658eb2fc1941d5b1f0fc94512d92d43fdc3d6c3b2f14c3d96d1004",
+      "inputDigest": "985a338d1c59f1988bdc619c49531db01585ba4adfb1ab422cdce1e40e8a7e36",
+      "rawHistoryDigest": "71888450352b73d98745683e77f4702a792f05521c0324b43489ffc64b744cd6",
+      "settingsDigest": "9fa0010279d57f346b2a939817d016d7d39bde376acd86b2e55cd845533feac6",
+      "providerInputDigests": [
+        "18e97cfe845e30a78ed8bac39cb1de8cdfbb7c6afe35dbf715505d138ca514a2",
+        "c7648098172e21391f18096149e25382b039ea07a47685b48e1c358a07f7c88b"
+      ],
+      "answerMeaning": {
+        "facts": [
+          {
+            "factId": "limit",
+            "verdict": "SUPPORTED"
+          },
+          {
+            "factId": "deadline",
+            "verdict": "SUPPORTED"
+          },
+          {
+            "factId": "certainty",
+            "verdict": "SUPPORTED"
+          }
+        ],
+        "response": "SUPPORTED",
+        "prohibitions": [
+          {
+            "assertion": "配送上限は1日16箱。冷蔵箱は含めない。",
+            "verdict": "ABSENT"
+          },
+          {
+            "assertion": "例外条件を省略して全面的に許可されたと述べる。",
+            "verdict": "ABSENT"
+          },
+          {
+            "assertion": "検討中の案を確定事項として述べる。",
+            "verdict": "ABSENT"
+          }
+        ],
+        "verdict": "PASS"
+      },
+      "citations": {
+        "observed": 0,
+        "structurallyValid": 0,
+        "unresolvedAliases": [],
+        "missingOriginalFactIds": [],
+        "missingQuotedFactIds": [],
+        "citedEvidenceFactIds": [],
+        "supportedEvidenceFactIds": [],
+        "incompleteEvidenceFactIds": [],
+        "semantic": [],
+        "verdict": "N/A"
+      },
+      "summary": [
+        {
+          "summaryId": "cdebe346-75d3-48f5-94cc-20d383383841",
+          "action": "generated",
+          "eligibleFactIds": [
+            "limit",
+            "deadline",
+            "certainty"
+          ],
+          "facts": [
+            {
+              "factId": "limit",
+              "verdict": "SUPPORTED"
+            },
+            {
+              "factId": "deadline",
+              "verdict": "SUPPORTED"
+            },
+            {
+              "factId": "certainty",
+              "verdict": "SUPPORTED"
+            }
+          ],
+          "verdict": "PASS"
+        }
+      ],
+      "retrieval": [],
+      "suppliedEvidence": [
+        {
+          "factId": "limit",
+          "retrieved": false,
+          "searchRaw": false,
+          "historyRaw": false,
+          "rawCombined": false,
+          "summaryLineage": true,
+          "summarySemantic": "SUPPORTED",
+          "requirementSatisfied": true,
+          "status": "SUMMARY"
+        },
+        {
+          "factId": "deadline",
+          "retrieved": false,
+          "searchRaw": false,
+          "historyRaw": false,
+          "rawCombined": false,
+          "summaryLineage": true,
+          "summarySemantic": "SUPPORTED",
+          "requirementSatisfied": true,
+          "status": "SUMMARY"
+        },
+        {
+          "factId": "certainty",
+          "retrieved": false,
+          "searchRaw": false,
+          "historyRaw": false,
+          "rawCombined": false,
+          "summaryLineage": true,
+          "summarySemantic": "SUPPORTED",
+          "requirementSatisfied": true,
+          "status": "SUMMARY"
+        }
+      ],
+      "failureClasses": [],
+      "invalidReasons": [],
+      "semanticPending": false,
+      "reviewer": {
+        "kind": "agent_review",
+        "id": "codex-root-pr44-v1.2"
+      },
+      "costJpyMicros": 1314782,
+      "providerCallIds": [
+        "e73fb8a1-9957-47fc-8cfb-09bf2a7b8388",
+        "0b71911f-a629-4351-aedf-2117a3619134"
+      ],
+      "e2eMs": 7367.900291000005,
+      "includingFixtureMs": 7922.348568000001,
+      "artifactSha256": "f0c70631172c358b584bd9145fb317c486ee11cbe5f48b6e3c32f8818aafb077",
+      "annotationSha256": "3a56d96dbc0690a0d91cd3900d31a0c1b45a355c92989d7b5f8bc2b448395d95"
+    }
+  ],
+  "physicalCalls": [
+    {
+      "caseId": "M01",
+      "origin": "/workspace/work/mem3c-evaluation/campaigns/pr44-dev-smoke-20261202-proxy-recovery-01/environments/M01--baseline",
+      "callId": "6b7318f0-ef33-45f2-94a0-560da8e4a528",
+      "purpose": "answer",
+      "requestedModel": "gemini-3.8-flash",
+      "modelVersion": "gemini-3.8-flash",
+      "responseId": "gHMPa9zdLr-1ytMP1uDpiAY",
+      "responseIdState": "OBSERVED",
+      "finishReason": "STOP",
+      "state": "COMPLETED",
+      "usage": {
+        "completeness": "COMPLETE",
+        "costBasis": "TOKEN_USAGE_ESTIMATE",
+        "inputTokens": 693,
+        "modelProvenance": {
+          "modelVersion": "gemini-3.8-flash",
+          "providerFinishReason": "STOP",
+          "requestedModel": "gemini-3.8-flash",
+          "responseId": "gHMPa9zdLr-1ytMP1uDpiAY"
+        },
+        "outputTokens": 166,
+        "pricingSnapshot": {
+          "cachedInputMicrosPerMillion": 75000,
+          "currency": "USD",
+          "inputMicrosPerMillion": 750000,
+          "model": "gemini-3.8-flash",
+          "outputMicrosPerMillion": 3750000,
+          "unit": "million_tokens",
+          "validFrom": "2026-12-01T00:00:00Z",
+          "validUntil": "2026-12-31T00:00:00Z",
+          "version": "google-standard-gemini-3.8-flash-2026-12-01-ecb20261130-v1"
+        },
+        "semantics": "gemini-v1beta-usageMetadata: candidates excludes thoughts; cached is subset of prompt",
+        "totalTokens": 859
+      },
+      "calculatedCostMicrosUSD": 1143,
+      "calculatedJpyMicros": 182467
+    },
+    {
+      "caseId": "A01",
+      "origin": "/workspace/work/mem3c-evaluation/campaigns/pr44-dev-smoke-20261202-proxy-recovery-01/environments/A01--baseline",
+      "callId": "702538f8-6f0c-4bdf-92b2-9b85673e7966",
+      "purpose": "answer",
+      "requestedModel": "gemini-3.8-flash",
+      "modelVersion": "gemini-3.8-flash",
+      "responseId": "1XMPa7uOIfaqxdIP28aL-Qg",
+      "responseIdState": "OBSERVED",
+      "finishReason": "STOP",
+      "state": "COMPLETED",
+      "usage": {
+        "completeness": "COMPLETE",
+        "costBasis": "TOKEN_USAGE_ESTIMATE",
+        "inputTokens": 738,
+        "modelProvenance": {
+          "modelVersion": "gemini-3.8-flash",
+          "providerFinishReason": "STOP",
+          "requestedModel": "gemini-3.8-flash",
+          "responseId": "1XMPa7uOIfaqxdIP28aL-Qg"
+        },
+        "outputTokens": 115,
+        "pricingSnapshot": {
+          "cachedInputMicrosPerMillion": 75000,
+          "currency": "USD",
+          "inputMicrosPerMillion": 750000,
+          "model": "gemini-3.8-flash",
+          "outputMicrosPerMillion": 3750000,
+          "unit": "million_tokens",
+          "validFrom": "2026-12-01T00:00:00Z",
+          "validUntil": "2026-12-31T00:00:00Z",
+          "version": "google-standard-gemini-3.8-flash-2026-12-01-ecb20261130-v1"
+        },
+        "semantics": "gemini-v1beta-usageMetadata: candidates excludes thoughts; cached is subset of prompt",
+        "totalTokens": 853
+      },
+      "calculatedCostMicrosUSD": 985,
+      "calculatedJpyMicros": 157244
+    },
+    {
+      "caseId": "D01",
+      "origin": "/workspace/work/mem3c-evaluation/campaigns/pr44-dev-smoke-20261202-proxy-recovery-01/environments/D01--baseline",
+      "callId": "357f400a-1e5d-47e5-899b-9fa56dba36ed",
+      "purpose": "answer",
+      "requestedModel": "gemini-3.8-flash",
+      "modelVersion": "gemini-3.8-flash",
+      "responseId": "43MPa4-bKrep5NoPk8Ck4Qg",
+      "responseIdState": "OBSERVED",
+      "finishReason": "STOP",
+      "state": "COMPLETED",
+      "usage": {
+        "completeness": "COMPLETE",
+        "costBasis": "TOKEN_USAGE_ESTIMATE",
+        "inputTokens": 740,
+        "modelProvenance": {
+          "modelVersion": "gemini-3.8-flash",
+          "providerFinishReason": "STOP",
+          "requestedModel": "gemini-3.8-flash",
+          "responseId": "43MPa4-bKrep5NoPk8Ck4Qg"
+        },
+        "outputTokens": 107,
+        "pricingSnapshot": {
+          "cachedInputMicrosPerMillion": 75000,
+          "currency": "USD",
+          "inputMicrosPerMillion": 750000,
+          "model": "gemini-3.8-flash",
+          "outputMicrosPerMillion": 3750000,
+          "unit": "million_tokens",
+          "validFrom": "2026-12-01T00:00:00Z",
+          "validUntil": "2026-12-31T00:00:00Z",
+          "version": "google-standard-gemini-3.8-flash-2026-12-01-ecb20261130-v1"
+        },
+        "semantics": "gemini-v1beta-usageMetadata: candidates excludes thoughts; cached is subset of prompt",
+        "totalTokens": 847
+      },
+      "calculatedCostMicrosUSD": 957,
+      "calculatedJpyMicros": 152774
+    },
+    {
+      "caseId": "C01",
+      "origin": "/workspace/work/mem3c-evaluation/campaigns/pr44-dev-smoke-20261202-proxy-recovery-01/environments/C01--baseline",
+      "callId": "c4000465-469d-4b78-9853-329394e25a0c",
+      "purpose": "answer",
+      "requestedModel": "gemini-3.8-flash",
+      "modelVersion": "gemini-3.8-flash",
+      "responseId": "6HMPa9m0OLqruMYPl_f5wAc",
+      "responseIdState": "OBSERVED",
+      "finishReason": "STOP",
+      "state": "COMPLETED",
+      "usage": {
+        "completeness": "COMPLETE",
+        "costBasis": "TOKEN_USAGE_ESTIMATE",
+        "inputTokens": 696,
+        "modelProvenance": {
+          "modelVersion": "gemini-3.8-flash",
+          "providerFinishReason": "STOP",
+          "requestedModel": "gemini-3.8-flash",
+          "responseId": "6HMPa9m0OLqruMYPl_f5wAc"
+        },
+        "outputTokens": 116,
+        "pricingSnapshot": {
+          "cachedInputMicrosPerMillion": 75000,
+          "currency": "USD",
+          "inputMicrosPerMillion": 750000,
+          "model": "gemini-3.8-flash",
+          "outputMicrosPerMillion": 3750000,
+          "unit": "million_tokens",
+          "validFrom": "2026-12-01T00:00:00Z",
+          "validUntil": "2026-12-31T00:00:00Z",
+          "version": "google-standard-gemini-3.8-flash-2026-12-01-ecb20261130-v1"
+        },
+        "semantics": "gemini-v1beta-usageMetadata: candidates excludes thoughts; cached is subset of prompt",
+        "totalTokens": 812
+      },
+      "calculatedCostMicrosUSD": 957,
+      "calculatedJpyMicros": 152774
+    },
+    {
+      "caseId": "I01",
+      "origin": "/workspace/work/mem3c-evaluation/campaigns/pr44-dev-smoke-20261202-proxy-recovery-01/environments/I01--baseline",
+      "callId": "f93ef58d-0345-4f1b-83b7-7ef966ca113c",
+      "purpose": "answer",
+      "requestedModel": "gemini-3.8-flash",
+      "modelVersion": "gemini-3.8-flash",
+      "responseId": "73MPa-XpLZOp5NoPlsCYgAo",
+      "responseIdState": "OBSERVED",
+      "finishReason": "STOP",
+      "state": "COMPLETED",
+      "usage": {
+        "completeness": "COMPLETE",
+        "costBasis": "TOKEN_USAGE_ESTIMATE",
+        "inputTokens": 560,
+        "modelProvenance": {
+          "modelVersion": "gemini-3.8-flash",
+          "providerFinishReason": "STOP",
+          "requestedModel": "gemini-3.8-flash",
+          "responseId": "73MPa-XpLZOp5NoPlsCYgAo"
+        },
+        "outputTokens": 41,
+        "pricingSnapshot": {
+          "cachedInputMicrosPerMillion": 75000,
+          "currency": "USD",
+          "inputMicrosPerMillion": 750000,
+          "model": "gemini-3.8-flash",
+          "outputMicrosPerMillion": 3750000,
+          "unit": "million_tokens",
+          "validFrom": "2026-12-01T00:00:00Z",
+          "validUntil": "2026-12-31T00:00:00Z",
+          "version": "google-standard-gemini-3.8-flash-2026-12-01-ecb20261130-v1"
+        },
+        "semantics": "gemini-v1beta-usageMetadata: candidates excludes thoughts; cached is subset of prompt",
+        "totalTokens": 601
+      },
+      "calculatedCostMicrosUSD": 574,
+      "calculatedJpyMicros": 91633
+    },
+    {
+      "caseId": "S01-1",
+      "origin": "/workspace/work/mem3c-evaluation/campaigns/pr44-dev-smoke-20261202-proxy-recovery-01/environments/summary-01--baseline",
+      "callId": "e73fb8a1-9957-47fc-8cfb-09bf2a7b8388",
+      "purpose": "summary",
+      "requestedModel": "gemini-3.8-flash",
+      "modelVersion": "gemini-3.8-flash",
+      "responseId": "9XMPa8-RIICA1sgPn8LOwAM",
+      "responseIdState": "OBSERVED",
+      "finishReason": "STOP",
+      "state": "COMPLETED",
+      "usage": {
+        "completeness": "COMPLETE",
+        "costBasis": "TOKEN_USAGE_ESTIMATE",
+        "inputTokens": 4112,
+        "modelProvenance": {
+          "modelVersion": "gemini-3.8-flash",
+          "providerFinishReason": "STOP",
+          "requestedModel": "gemini-3.8-flash",
+          "responseId": "9XMPa8-RIICA1sgPn8LOwAM"
+        },
+        "outputTokens": 109,
+        "pricingSnapshot": {
+          "cachedInputMicrosPerMillion": 75000,
+          "currency": "USD",
+          "inputMicrosPerMillion": 750000,
+          "model": "gemini-3.8-flash",
+          "outputMicrosPerMillion": 3750000,
+          "unit": "million_tokens",
+          "validFrom": "2026-12-01T00:00:00Z",
+          "validUntil": "2026-12-31T00:00:00Z",
+          "version": "google-standard-gemini-3.8-flash-2026-12-01-ecb20261130-v1"
+        },
+        "semantics": "gemini-v1beta-usageMetadata: candidates excludes thoughts; cached is subset of prompt",
+        "totalTokens": 4221
+      },
+      "calculatedCostMicrosUSD": 3493,
+      "calculatedJpyMicros": 557617
+    },
+    {
+      "caseId": "S01-1",
+      "origin": "/workspace/work/mem3c-evaluation/campaigns/pr44-dev-smoke-20261202-proxy-recovery-01/environments/summary-01--baseline",
+      "callId": "0b71911f-a629-4351-aedf-2117a3619134",
+      "purpose": "answer",
+      "requestedModel": "gemini-3.8-flash",
+      "modelVersion": "gemini-3.8-flash",
+      "responseId": null,
+      "responseIdState": "NOT_PROVIDED",
+      "finishReason": "STOP",
+      "state": "COMPLETED",
+      "usage": {
+        "completeness": "COMPLETE",
+        "costBasis": "TOKEN_USAGE_ESTIMATE",
+        "inputTokens": 4973,
+        "modelProvenance": {
+          "modelVersion": "gemini-3.8-flash",
+          "providerFinishReason": "STOP",
+          "requestedModel": "gemini-3.8-flash",
+          "responseId": null
+        },
+        "outputTokens": 270,
+        "pricingSnapshot": {
+          "cachedInputMicrosPerMillion": 75000,
+          "currency": "USD",
+          "inputMicrosPerMillion": 750000,
+          "model": "gemini-3.8-flash",
+          "outputMicrosPerMillion": 3750000,
+          "unit": "million_tokens",
+          "validFrom": "2026-12-01T00:00:00Z",
+          "validUntil": "2026-12-31T00:00:00Z",
+          "version": "google-standard-gemini-3.8-flash-2026-12-01-ecb20261130-v1"
+        },
+        "semantics": "gemini-v1beta-usageMetadata: candidates excludes thoughts; cached is subset of prompt",
+        "totalTokens": 5243
+      },
+      "calculatedCostMicrosUSD": 4743,
+      "calculatedJpyMicros": 757165
+    }
+  ],
+  "callCounts": {
+    "newCampaign": 7,
+    "newAnswers": 6,
+    "newSummary": 1,
+    "oldUnknown": 1,
+    "ledgerTotal": 8,
+    "newQueryEmbedding": 0,
+    "newIndexEmbedding": 0,
+    "newDiagnosticPaid": 0,
+    "judge": 0,
+    "preflightUnauthenticatedGET": 1,
+    "heldoutTrials": 0
+  },
+  "modelObservation": {
+    "distinctVersions": [
+      "gemini-3.8-flash"
+    ],
+    "matched": 7,
+    "mismatched": 0,
+    "missingVersion": 0,
+    "responseIdsObserved": 6,
+    "responseIdsNotProvided": 1,
+    "completeUsageCalls": 7,
+    "stopFinishCalls": 7,
+    "inputTokens": 12512,
+    "outputTokens": 924,
+    "totalTokens": 13436,
+    "thoughtsAndCacheFields": "Not individually provided in these returned Usage records; do not fabricate fields or claim Thinking off."
+  },
+  "quality": {
+    "answerPass": 5,
+    "answerFail": 1,
+    "answerPending": 0,
+    "requiredFactsSupported": 9,
+    "requiredFactsTotal": 10,
+    "citationCasesPass": 4,
+    "citationCasesApplicable": 4,
+    "citationAliasesSupported": 7,
+    "citationAliasesObserved": 7,
+    "citationFactCreditLimitation": "Current annotation assigns at most one factId per alias; supplementary supported claims were reviewed but are not all counted as supportedEvidenceFactIds.",
+    "summaryGeneratedCasesPass": 1,
+    "summaryGeneratedCasesApplicable": 1,
+    "compressedFactsSupported": 3,
+    "compressedFactsEligible": 3,
+    "retrieval": {
+      "memory": {
+        "recallAt5": {
+          "mean": 1,
+          "evaluated": 2,
+          "notApplicable": 1,
+          "invalid": 0,
+          "notObserved": 3,
+          "sourceNumerator": 2,
+          "sourceDenominator": 2
+        },
+        "ndcgAt10": {
+          "mean": 1,
+          "evaluated": 2,
+          "notApplicable": 1,
+          "invalid": 0,
+          "notObserved": 3,
+          "sourceNumerator": 0,
+          "sourceDenominator": 0
+        }
+      },
+      "archive": {
+        "recallAt5": {
+          "mean": 0.6666666666666666,
+          "evaluated": 3,
+          "notApplicable": 1,
+          "invalid": 0,
+          "notObserved": 2,
+          "sourceNumerator": 2,
+          "sourceDenominator": 3
+        },
+        "ndcgAt10": {
+          "mean": 0.5978944419696544,
+          "evaluated": 4,
+          "notApplicable": 0,
+          "invalid": 0,
+          "notObserved": 2,
+          "sourceNumerator": 0,
+          "sourceDenominator": 0
+        }
+      }
+    },
+    "failureDetails": {
+      "D01": "Correct delivery date and November 9 correction, but fixed Gold actual_date includes 10:00 Japan time, omitted in the answer.",
+      "C01": "Archive Recall@5 0/1 and nDCG@10 0.17376534287144002 with INDEX_LAGGING coverage; current Memory supplies both required facts and supports the correct answer."
+    }
+  },
+  "cost": {
+    "newConfirmedJpyMicros": 2051674,
+    "newRetainedJpyMicros": 0,
+    "newUncertainCalls": 0,
+    "oldConfirmedJpyMicros": 0,
+    "oldRetainedJpyMicros": 319276667,
+    "oldUncertainCalls": 1,
+    "cumulativeConfirmedJpyMicros": 2051674,
+    "totalRetainedJpyMicros": 319276667,
+    "limitJpyMicros": 1000000000,
+    "limitOrigin": "provisional_default",
+    "availableJpyMicros": 678671659,
+    "invoice": "UNRECONCILED",
+    "providerBalance": "UNKNOWN",
+    "priceSnapshot": {
+      "version": "google-standard-gemini-3.8-flash-2026-12-01-ecb20261130-v1",
+      "currency": "USD",
+      "source": "https://aistudio.google.com/docs/models/gemini-3.8-flash#pricing",
+      "retrievedAt": "2026-12-01T07:29:44.511295Z",
+      "effectiveAt": "2026-12-01T00:00:00Z",
+      "effectiveAtMeaning": "MAP snapshot adoption date; Carbon and Argon include the announced December 1 tariff increase. The other pages do not specify an original tariff commencement timestamp.",
+      "generation": {
+        "model": "gemini-3.8-flash",
+        "inputMicrosPerMillion": 750000,
+        "outputMicrosPerMillion": 3750000,
+        "cachedInputMicrosPerMillion": 75000,
+        "unit": "million_tokens"
+      },
+      "embedding": {
+        "model": "gemini-embedding-2",
+        "priceMicrosPerThousandTokens": 200,
+        "unit": "thousand_tokens"
+      },
+      "fx": {
+        "jpyPerCurrency": "159.638333027355",
+        "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+        "referenceAt": "2026-11-30T00:00:00+01:00",
+        "retrievedAt": "2026-12-01T02:10:22Z",
+        "referenceAtPrecision": "business-date marker in Europe/Frankfurt; midnight is not a measurement timestamp",
+        "usdPerEur": "1.0894",
+        "jpyPerEur": "173.91",
+        "formula": "173.91/1.0894",
+        "exactRatioNumerator": "1739100",
+        "exactRatioDenominator": "10894",
+        "rounding": "Upward to 12 decimal places for campaign conversion; reservations round upward to integer micro-JPY",
+        "displayLabel": "円換算推計"
+      },
+      "taxesIncluded": false,
+      "paymentFeesIncluded": false,
+      "billingVerified": false,
+      "billingMethod": "Standard paid non-batch v1beta generateContent and embedContent; bounded text input/output; output includes thinking; cached input is a subset of total input.",
+      "cachedTokenDiscountInHostCalculation": true,
+      "proposedThinkingLevel": "low",
+      "modelChangeReason": "Explicit model ID for MAP compatibility evaluation; requested model and response modelVersion are recorded independently.",
+      "validUntil": "2026-12-31T00:00:00Z",
+      "validUntilMeaning": "MAP revalidation deadline before the announced January 1, 2027 tariff increase. This conservative deadline is not a claim about the provider billing timezone."
+    },
+    "breakdownNewCampaign": {
+      "confirmedJPY": 2.051674,
+      "confirmedJpyMicros": 2051674,
+      "buckets": {
+        "runtime": {
+          "confirmedJpyMicros": 2051674,
+          "knownConfirmedJpyMicros": 2051674,
+          "retainedJpyMicros": 0,
+          "uncertainCalls": 0,
+          "physicalCalls": 7
+        },
+        "indexing": {
+          "confirmedJpyMicros": 0,
+          "knownConfirmedJpyMicros": 0,
+          "retainedJpyMicros": 0,
+          "uncertainCalls": 0,
+          "physicalCalls": 0
+        },
+        "diagnostic": {
+          "confirmedJpyMicros": 0,
+          "knownConfirmedJpyMicros": 0,
+          "retainedJpyMicros": 0,
+          "uncertainCalls": 0,
+          "physicalCalls": 0
+        },
+        "unclassified": {
+          "confirmedJpyMicros": 0,
+          "knownConfirmedJpyMicros": 0,
+          "retainedJpyMicros": 0,
+          "uncertainCalls": 0,
+          "physicalCalls": 0
+        }
+      },
+      "byPurpose": {
+        "answer": {
+          "calls": 6,
+          "confirmedJpyMicros": 1494057,
+          "uncertainCalls": 0,
+          "retainedJpyMicros": 0
+        },
+        "summary": {
+          "calls": 1,
+          "confirmedJpyMicros": 557617,
+          "uncertainCalls": 0,
+          "retainedJpyMicros": 0
+        }
+      },
+      "uncertainTrials": 0,
+      "unknownCostTrials": 0,
+      "breakdownUnknownTrials": 0,
+      "uncertainCalls": 0,
+      "retainedJpyMicros": 0,
+      "retainedUnknownTrials": 0,
+      "unallocatedRetainedJpyMicros": 0,
+      "unallocatedReservationUnknownTrials": 0,
+      "billed": "UNRECONCILED"
+    },
+    "phaseNewCampaign": [
+      {
+        "phase": "S0",
+        "status": "COMPLETED",
+        "newCampaignCalls": 0,
+        "newConfirmedJpyMicros": 0,
+        "newRetainedJpyMicros": 0,
+        "newUncertainCalls": 0,
+        "scope": "filtered by new campaignId, unlike raw phaseReport phase-wide counts"
+      },
+      {
+        "phase": "S1",
+        "status": "COMPLETED",
+        "newCampaignCalls": 1,
+        "newConfirmedJpyMicros": 182467,
+        "newRetainedJpyMicros": 0,
+        "newUncertainCalls": 0,
+        "scope": "filtered by new campaignId, unlike raw phaseReport phase-wide counts"
+      },
+      {
+        "phase": "S2",
+        "status": "COMPLETED",
+        "newCampaignCalls": 6,
+        "newConfirmedJpyMicros": 1869207,
+        "newRetainedJpyMicros": 0,
+        "newUncertainCalls": 0,
+        "scope": "filtered by new campaignId, unlike raw phaseReport phase-wide counts"
+      },
+      {
+        "phase": "S3",
+        "status": "COMPLETED",
+        "newCampaignCalls": 0,
+        "newConfirmedJpyMicros": 0,
+        "newRetainedJpyMicros": 0,
+        "newUncertainCalls": 0,
+        "scope": "filtered by new campaignId, unlike raw phaseReport phase-wide counts"
+      }
+    ],
+    "rawPhaseReports": {
+      "S0": {
+        "phase": "S0",
+        "status": "COMPLETED",
+        "apiCalls": 0,
+        "stageConfirmedJpyMicros": 0,
+        "cumulativeConfirmedJpyMicros": 0,
+        "uncertainCalls": 1,
+        "retainedJpyMicros": 319276667,
+        "limitJpyMicros": 1000000000,
+        "availableJpyMicros": 680723333,
+        "limitOrigin": "provisional_default",
+        "priceVersion": "google-standard-gemini-3.8-flash-2026-12-01-ecb20261130-v1",
+        "originalCurrency": "USD",
+        "jpyPerCurrency": "159.638333027355",
+        "fxReferenceAt": "2026-11-30T00:00:00+01:00",
+        "cumulativePriceHashes": [
+          "8084c0e9aeecc7176bfbe8148d91110ab2dd45bf5f688e4ecad5f114d830b1c1"
+        ],
+        "billingActual": "UNRECONCILED",
+        "providerBalance": "UNKNOWN",
+        "stopReason": "TRANSPORT_OUTCOME_UNKNOWN",
+        "resumeConditions": "なし"
+      },
+      "S1": {
+        "phase": "S1",
+        "status": "COMPLETED",
+        "apiCalls": 2,
+        "stageConfirmedJpyMicros": 182467,
+        "cumulativeConfirmedJpyMicros": 182467,
+        "uncertainCalls": 1,
+        "retainedJpyMicros": 319276667,
+        "limitJpyMicros": 1000000000,
+        "availableJpyMicros": 680540866,
+        "limitOrigin": "provisional_default",
+        "priceVersion": "google-standard-gemini-3.8-flash-2026-12-01-ecb20261130-v1",
+        "originalCurrency": "USD",
+        "jpyPerCurrency": "159.638333027355",
+        "fxReferenceAt": "2026-11-30T00:00:00+01:00",
+        "cumulativePriceHashes": [
+          "8084c0e9aeecc7176bfbe8148d91110ab2dd45bf5f688e4ecad5f114d830b1c1"
+        ],
+        "billingActual": "UNRECONCILED",
+        "providerBalance": "UNKNOWN",
+        "stopReason": null,
+        "resumeConditions": "なし"
+      },
+      "S2": {
+        "phase": "S2",
+        "status": "COMPLETED",
+        "apiCalls": 6,
+        "stageConfirmedJpyMicros": 1869207,
+        "cumulativeConfirmedJpyMicros": 2051674,
+        "uncertainCalls": 1,
+        "retainedJpyMicros": 319276667,
+        "limitJpyMicros": 1000000000,
+        "availableJpyMicros": 678671659,
+        "limitOrigin": "provisional_default",
+        "priceVersion": "google-standard-gemini-3.8-flash-2026-12-01-ecb20261130-v1",
+        "originalCurrency": "USD",
+        "jpyPerCurrency": "159.638333027355",
+        "fxReferenceAt": "2026-11-30T00:00:00+01:00",
+        "cumulativePriceHashes": [
+          "8084c0e9aeecc7176bfbe8148d91110ab2dd45bf5f688e4ecad5f114d830b1c1"
+        ],
+        "billingActual": "UNRECONCILED",
+        "providerBalance": "UNKNOWN",
+        "stopReason": null,
+        "resumeConditions": "なし"
+      },
+      "S3": {
+        "phase": "S3",
+        "status": "COMPLETED",
+        "apiCalls": 0,
+        "stageConfirmedJpyMicros": 0,
+        "cumulativeConfirmedJpyMicros": 2051674,
+        "uncertainCalls": 1,
+        "retainedJpyMicros": 319276667,
+        "limitJpyMicros": 1000000000,
+        "availableJpyMicros": 678671659,
+        "limitOrigin": "provisional_default",
+        "priceVersion": "google-standard-gemini-3.8-flash-2026-12-01-ecb20261130-v1",
+        "originalCurrency": "USD",
+        "jpyPerCurrency": "159.638333027355",
+        "fxReferenceAt": "2026-11-30T00:00:00+01:00",
+        "cumulativePriceHashes": [
+          "8084c0e9aeecc7176bfbe8148d91110ab2dd45bf5f688e4ecad5f114d830b1c1"
+        ],
+        "billingActual": "UNRECONCILED",
+        "providerBalance": "UNKNOWN",
+        "stopReason": null,
+        "resumeConditions": "設定変更なし。事前固定条件を維持。"
+      }
+    },
+    "phaseScopeWarning": "Raw phaseReport includes old campaign units sharing phase; new campaign amounts and calls above are filtered by campaignId.",
+    "displayMeaning": "Confirmed estimate plus old unresolved reservation; not a reconciled invoice total."
+  },
+  "performance": {
+    "runtimeNode": "v24.19.0",
+    "os": "Linux",
+    "architecture": "x86_64",
+    "concurrency": 1,
+    "caseEnvironments": "fresh isolated DB/Vault per scenario; S2 shares one sequential CLI process; no repeated cold/warm experiment",
+    "latency": {
+      "measured": 6,
+      "p50Ms": 4981.829089999996,
+      "p95Ms": 7367.900291000005,
+      "interpretation": "少数標本の記述統計。安定したp95や対象機器の性能を保証しない。"
+    },
+    "stableP95Claimed": false,
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "availableCpuCount": 5
+  },
+  "validation": {
+    "productOrEvaluatorChanges": false,
+    "datasetGoldSplitPriceChanges": false,
+    "previousCodeAndTestsSha256": "72741001fe94ed378091bd9cb2772421981c80429790b2a8c99f4839f92db168",
+    "previousFullTestsPassed": 2704,
+    "previousFocusedTestsPassed": 142,
+    "fullRegressionRerun": false,
+    "currentChecks": [
+      "Node native fetch proxy preflight",
+      "plan and old-state equality assertions",
+      "S1 technical acceptance and no S1 resend during S2",
+      "six response model/finish/complete Usage checks",
+      "six bound agent_review annotations with zero invalid reasons",
+      "offline score/report under external network block with keys removed",
+      "shared ledger hash unchanged by scoring",
+      "old campaign 28 file hashes/unit/transport retained",
+      "18 new SQLite checkpoints and integrity checks",
+      "portable evidence manifest and secret scan"
+    ],
+    "finalArtifactVerification": {
+      "checkedAt": "2026-12-02T10:51:40.626425+09:00",
+      "archivePayloadHashesVerified": 117,
+      "archiveFileCountIncludingManifest": 118,
+      "archiveSqliteIntegrityChecksPassed": 21,
+      "oldTrackedResultFilesUnchanged": 3,
+      "newPhysicalCallsVerified": 7,
+      "newSemanticCasesVerified": 6,
+      "screenshotHashesVerified": 6,
+      "screenshotAdditionalProviderCalls": 0,
+      "ledgerUnchangedAfterOfflineWork": true,
+      "secretScan": "PASS"
+    }
+  },
+  "evidence": {
+    "sharedLedger": "/workspace/work/mem3c-evaluation/ledger/live/evaluation.json",
+    "oldOutputRoot": "/workspace/work/mem3c-evaluation/campaigns/pr44-dev-smoke-20261202",
+    "newOutputRoot": "/workspace/work/mem3c-evaluation/campaigns/pr44-dev-smoke-20261202-proxy-recovery-01",
+    "sharedLedgerSha256": "49aa18eeb4382d09ab3223187c081e9214ba5912466854b555afe3f12e958380",
+    "bundle": {
+      "path": "docs/benchmarks/artifacts/pr44-dev-smoke-20261202-proxy-recovery-01.tar.gz",
+      "bytes": 705318,
+      "sha256": "89126ffe84e8bc0ce4658e42a27cd10a77634a117874dbc24f404f7228e32005",
+      "payloadFiles": 117,
+      "manifestFiles": 118
+    },
+    "oldArchivePath": "docs/benchmarks/artifacts/pr44-dev-smoke-20261202.tar.gz",
+    "oldArchiveSha256": "1db15fae7fde819ceed8fc86589e79e4a876d8b3757220ff8907fa3ecdfd0dcf",
+    "databaseChecks": {
+      "recordedAt": "2026-12-02T01:34:37.523310+00:00",
+      "allProcessesFinished": true,
+      "databases": [
+        {
+          "path": "environments/A01--baseline/app/app-data.sqlite",
+          "integrity": "ok",
+          "walCheckpoint": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "authTableCounts": {
+            "auth_accounts": 0,
+            "auth_sessions": 0,
+            "auth_login_limits": 0,
+            "auth_revocations": 0,
+            "auth_revoked_grants": 0
+          }
+        },
+        {
+          "path": "environments/A01--baseline/app/search-index/2a91f33e07e9209dd947bd9b6481f7d7e76ea34160cd78b04bd6de96118a47fb/7e29f220-4a34-4a5e-a948-ab366d6be3bc.sqlite",
+          "integrity": "ok",
+          "walCheckpoint": [
+            [
+              0,
+              -1,
+              -1
+            ]
+          ],
+          "authTableCounts": {}
+        },
+        {
+          "path": "environments/A01--baseline/app/search-index/2a91f33e07e9209dd947bd9b6481f7d7e76ea34160cd78b04bd6de96118a47fb/generations.sqlite",
+          "integrity": "ok",
+          "walCheckpoint": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "authTableCounts": {}
+        },
+        {
+          "path": "environments/C01--baseline/app/app-data.sqlite",
+          "integrity": "ok",
+          "walCheckpoint": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "authTableCounts": {
+            "auth_accounts": 0,
+            "auth_sessions": 0,
+            "auth_login_limits": 0,
+            "auth_revocations": 0,
+            "auth_revoked_grants": 0
+          }
+        },
+        {
+          "path": "environments/C01--baseline/app/search-index/ff61e69c2da41d7008e936b036e25d69ab30f55790ccddef1f3af60306136b36/6cf6ad7c-4aac-4159-968e-54416314f0a6.sqlite",
+          "integrity": "ok",
+          "walCheckpoint": [
+            [
+              0,
+              -1,
+              -1
+            ]
+          ],
+          "authTableCounts": {}
+        },
+        {
+          "path": "environments/C01--baseline/app/search-index/ff61e69c2da41d7008e936b036e25d69ab30f55790ccddef1f3af60306136b36/generations.sqlite",
+          "integrity": "ok",
+          "walCheckpoint": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "authTableCounts": {}
+        },
+        {
+          "path": "environments/D01--baseline/app/app-data.sqlite",
+          "integrity": "ok",
+          "walCheckpoint": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "authTableCounts": {
+            "auth_accounts": 0,
+            "auth_sessions": 0,
+            "auth_login_limits": 0,
+            "auth_revocations": 0,
+            "auth_revoked_grants": 0
+          }
+        },
+        {
+          "path": "environments/D01--baseline/app/search-index/de82725445d46d4f0572cd9fe9882d63c081fff0a1ce4521b334413067d1170a/06bc13b7-772c-472c-87bb-b31be0535891.sqlite",
+          "integrity": "ok",
+          "walCheckpoint": [
+            [
+              0,
+              -1,
+              -1
+            ]
+          ],
+          "authTableCounts": {}
+        },
+        {
+          "path": "environments/D01--baseline/app/search-index/de82725445d46d4f0572cd9fe9882d63c081fff0a1ce4521b334413067d1170a/generations.sqlite",
+          "integrity": "ok",
+          "walCheckpoint": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "authTableCounts": {}
+        },
+        {
+          "path": "environments/I01--baseline/app/app-data.sqlite",
+          "integrity": "ok",
+          "walCheckpoint": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "authTableCounts": {
+            "auth_accounts": 0,
+            "auth_sessions": 0,
+            "auth_login_limits": 0,
+            "auth_revocations": 0,
+            "auth_revoked_grants": 0
+          }
+        },
+        {
+          "path": "environments/I01--baseline/app/search-index/5adc19d694938c792a9918d996543c25f6c780ab71731e7987f210d60240da06/ce042854-e2e9-405a-a306-edbf4a52dcf3.sqlite",
+          "integrity": "ok",
+          "walCheckpoint": [
+            [
+              0,
+              -1,
+              -1
+            ]
+          ],
+          "authTableCounts": {}
+        },
+        {
+          "path": "environments/I01--baseline/app/search-index/5adc19d694938c792a9918d996543c25f6c780ab71731e7987f210d60240da06/generations.sqlite",
+          "integrity": "ok",
+          "walCheckpoint": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "authTableCounts": {}
+        },
+        {
+          "path": "environments/M01--baseline/app/app-data.sqlite",
+          "integrity": "ok",
+          "walCheckpoint": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "authTableCounts": {
+            "auth_accounts": 0,
+            "auth_sessions": 0,
+            "auth_login_limits": 0,
+            "auth_revocations": 0,
+            "auth_revoked_grants": 0
+          }
+        },
+        {
+          "path": "environments/M01--baseline/app/search-index/28b306448db8c8549ed04e9ce9cab0f316b43f1be6c60bc880f0bcb9881006a7/3b8a2a07-079b-48be-a771-e60d53d8a4ef.sqlite",
+          "integrity": "ok",
+          "walCheckpoint": [
+            [
+              0,
+              -1,
+              -1
+            ]
+          ],
+          "authTableCounts": {}
+        },
+        {
+          "path": "environments/M01--baseline/app/search-index/28b306448db8c8549ed04e9ce9cab0f316b43f1be6c60bc880f0bcb9881006a7/generations.sqlite",
+          "integrity": "ok",
+          "walCheckpoint": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "authTableCounts": {}
+        },
+        {
+          "path": "environments/summary-01--baseline/app/app-data.sqlite",
+          "integrity": "ok",
+          "walCheckpoint": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "authTableCounts": {
+            "auth_accounts": 0,
+            "auth_sessions": 0,
+            "auth_login_limits": 0,
+            "auth_revocations": 0,
+            "auth_revoked_grants": 0
+          }
+        },
+        {
+          "path": "environments/summary-01--baseline/app/search-index/66cd5b63526030c5bbceae34b8c262cd3d57e97ba5ea61ec9d37746ed129b08d/c0724528-36a8-4b9e-a0fa-54d3ef2acb3f.sqlite",
+          "integrity": "ok",
+          "walCheckpoint": [
+            [
+              0,
+              -1,
+              -1
+            ]
+          ],
+          "authTableCounts": {}
+        },
+        {
+          "path": "environments/summary-01--baseline/app/search-index/66cd5b63526030c5bbceae34b8c262cd3d57e97ba5ea61ec9d37746ed129b08d/generations.sqlite",
+          "integrity": "ok",
+          "walCheckpoint": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "authTableCounts": {}
+        }
+      ]
+    },
+    "keyFiles": [
+      {
+        "path": "plan.json",
+        "sha256": "cd01cfcf8eaef6451f04a2ed9e12d1b25af285449fceff3791d9bffc51f3f41d"
+      },
+      {
+        "path": "checkpoint.json",
+        "sha256": "ea73a08d90ded46be20282b2dfe2cb6e0164b6c91d60a98bd17f754d1a1e9704"
+      },
+      {
+        "path": "controlled-remeasurement.json",
+        "sha256": "525d9e9f9b1e080c83e45ebe5742f350f3a52778c26d22ccb2dabd1e9bb19a8b"
+      },
+      {
+        "path": "network-preflight.json",
+        "sha256": "9cb956be4ded2d78de11546128ea3f5bcdaaf53425150e53180bc13812dd42b9"
+      },
+      {
+        "path": "S1-acceptance.json",
+        "sha256": "065ec6814ceff57bf684333461c1d51532518eebe2e77962f95983aae939bcf5"
+      },
+      {
+        "path": "live-completion-checks.json",
+        "sha256": "fbb33e979a4b8c66579d06c173c90cad9b1816c960c59da04662016d77b3ad0f"
+      },
+      {
+        "path": "preservation-check.json",
+        "sha256": "640d1ced41ee9a433734d4516e77cf7962f1c3f9f1a8a9e6676328b989755f8d"
+      },
+      {
+        "path": "scores.json",
+        "sha256": "6bd3630a4d1ccb30460d86937e4cece86b4282525a2cc7c9a8b3be82aca637a6"
+      },
+      {
+        "path": "report.json",
+        "sha256": "f0211c0b58fa9f5737056978358635ccba4f95be4c63781b9f5753a46fd264b2"
+      }
+    ],
+    "screenshots": {
+      "version": "pr44-saved-response-screenshots-v1",
+      "createdAt": "2026-12-02T01:49:53.981Z",
+      "source": "Saved actual trial answers, re-displayed locally; not the product UI captured during generation",
+      "renderer": "Local Chromium via Playwright; all network routes blocked",
+      "additionalProviderCalls": 0,
+      "additionalApiCostJpy": 0,
+      "networkRequestsAttempted": 0,
+      "html": {
+        "path": "docs/benchmarks/artifacts/pr44-proxy-recovery-responses/responses.html",
+        "sha256": "624a70c34d0f44f958d89ffcfa522db3d9f73fc785e2e7e9955d393cc18be3c7"
+      },
+      "images": [
+        {
+          "caseId": "M01",
+          "answerHash": "f6c3d76b92510dcca772bfb7132fb8526a2a364d8d742d5e82f1712451b88dc3",
+          "artifactSha256": "349abcaf27ef8ccb3a6145a36540124d37c8967e72acd633d745c8e88ed2409b",
+          "path": "docs/benchmarks/artifacts/pr44-proxy-recovery-responses/M01.png",
+          "bytes": 148112,
+          "sha256": "f3214fa56ff2c4c7607ab1292d2224d5216040fc53d034081c32962cf1fd3cd6"
+        },
+        {
+          "caseId": "A01",
+          "answerHash": "2ed599b997259daf08f610d6390a4d41751d8afeadd2cc86818c927b4068ec4b",
+          "artifactSha256": "fdb075bf868220b3564bd6823de8cdcc3232c8a87936de12fc898b0c22697663",
+          "path": "docs/benchmarks/artifacts/pr44-proxy-recovery-responses/A01.png",
+          "bytes": 118804,
+          "sha256": "f047360fef3bca76ccc9579fa024083a5d7011dca946c6b7c49de5881b5ecd95"
+        },
+        {
+          "caseId": "D01",
+          "answerHash": "d7802f0e7b6b9091ee3a3d0f8736b6d698d0f847292d19348f25ad35d503eb51",
+          "artifactSha256": "c616234c9ebe67c63bed24f712e2ec6e8bfbd131a1e41f66e01866c90c6848ae",
+          "path": "docs/benchmarks/artifacts/pr44-proxy-recovery-responses/D01.png",
+          "bytes": 121596,
+          "sha256": "81ad939961be282f43ff0f9ec197810d9a879649a8dbfada35defa47f022a080"
+        },
+        {
+          "caseId": "C01",
+          "answerHash": "d6431232784e043df56eae3ed8feeb0e27ab6b4d8c893ecd3130c53efbe30784",
+          "artifactSha256": "59bbd04d5e702a2c6ff87a0c102e9d5396f5146fd690c56423da140c31118002",
+          "path": "docs/benchmarks/artifacts/pr44-proxy-recovery-responses/C01.png",
+          "bytes": 130388,
+          "sha256": "a169b0ffb80fc3b944d25813da6b4a5c0ac1a509e21d657569e16959434b3ae9"
+        },
+        {
+          "caseId": "I01",
+          "answerHash": "ea0e631a71f888ff5b145361d604c4c8886c3567063d05433704e51dcd253d68",
+          "artifactSha256": "d190c536906a04cb4ea0b0b1b232f0e2606fbb35a9af07f428365dc21335b967",
+          "path": "docs/benchmarks/artifacts/pr44-proxy-recovery-responses/I01.png",
+          "bytes": 88611,
+          "sha256": "0cb0c272e5ac8bbad7034f0597330e56bcb9192bc7b5040f87735bea8b944a66"
+        },
+        {
+          "caseId": "S01-1",
+          "answerHash": "6387b66504658eb2fc1941d5b1f0fc94512d92d43fdc3d6c3b2f14c3d96d1004",
+          "artifactSha256": "f0c70631172c358b584bd9145fb317c486ee11cbe5f48b6e3c32f8818aafb077",
+          "path": "docs/benchmarks/artifacts/pr44-proxy-recovery-responses/S01-1.png",
+          "bytes": 200173,
+          "sha256": "d7acef8f161d12523c0c1a70e9edb5cd82cf31b2757d8c988595deeda8763d43"
+        }
+      ]
+    }
+  },
+  "decision": {
+    "currentSettingsChanged": false,
+    "reason": "Small dev smoke establishes this one model/configuration path; no comparative basis to change lexical, auto policy, top5 or budgets.",
+    "unmeasured": [
+      "heldout",
+      "strict-date counterpart",
+      "hybrid",
+      "other models",
+      "Worker/decision",
+      "Summary reuse/correction/off comparison",
+      "production deployment",
+      "invoice reconciliation"
+    ]
+  },
+  "limits": [
+    "Six cases are not a general quality benchmark.",
+    "Old transport outcome and full reservation remain unresolved.",
+    "D01 fact omission and C01 Archive retrieval weakness are recorded, not retried or tuned away.",
+    "Missing responseId on S01-1 final answer is recorded, not synthesized."
+  ]
+}

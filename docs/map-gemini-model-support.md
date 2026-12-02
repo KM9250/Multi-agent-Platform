@@ -6,9 +6,11 @@
 
 Gemini 3.8 Flashと、一般のGemini Developer APIで公開されているGemini 4のHydrogen／Neon／Carbon／Argonを追加した。対象は既存のGenerateContentによる、上限付きのPersona回答・Decision・固定Worker・Memory・Rolling Summaryである。モデル選択UI、設定保存、Context manifest、Provider、モデル別料金、MEM-3C評価器を同じ能力定義へ接続した。
 
-新しい実装はmock transportで検証した。12月2日は指示書v1.1に従って未送信の証跡から初回live台帳を作成し、S1のM01を実行した。回答生成の送信1件が `TRANSPORT_OUTCOME_UNKNOWN` となり、S2へ進まず停止している。確認済み費用推計0円＋未確定予約319.276667円、利用可能予算680.723333円であり、請求実額は未確定。[実測結果と復旧用証跡](map-gemini-dev-smoke-results.md)を参照。実応答モデル版・回答品質・成功時レイテンシは未測定で、既存106件のsynthetic結果を実モデルの成績へ読み替えない。
+新しい実装はmock transportで検証した。12月2日の指示書v1.1による初回S1は通信結果不明となったが、v1.2で許可された一度限りの追加測定を同じ共有台帳で実施し、**新campaignのdev 6件は測定・採点完了**。実応答版は7呼出しすべて `gemini-3.8-flash`、完全UsageとSTOPを確認した。回答意味は5/6合格、D01はGoldの発言時刻を省略して不合格。C01のArchive取得不足も残す。[追加測定結果・復旧証跡](map-gemini-dev-smoke-proxy-recovery-01.md)を参照。
 
-ユーザーの最新指示により、対象1モデルの設定と通常の事前確認が整えば、追加の再開承認なしで既存予算内の小規模dev実測へ進む。過去の `user_paused` は履歴として保持する。実行環境への接続不足を承認待ちに読み替えない。PRのマージは利用者が行う。
+確認済み累積費用推計は¥2.051674、旧通信結果不明1件の保持予約は¥319.276667、利用可能予算は¥678.671659（上限¥1,000）。請求実額は未照合。[旧測定結果](map-gemini-dev-smoke-results.md)と旧archiveは維持し、旧attemptの未送信・費用0を推定していない。今回の測定は3.8 Flashの小規模devだけで、Gemini 4全モデル、本番品質、Summary off／autoの費用効果の検証ではない。
+
+v1.2の一度限りの追加M01と残り5件の許可範囲は完了した。過去の `user_paused` と旧不明記録は履歴として保持する。新しい結果不明・保持予約はなく、旧不明予約だけが継続する。PRのマージは利用者が行う。
 
 ## モデル能力と料金
 
@@ -72,7 +74,7 @@ export MAP_MAX_OUTPUT_TOKENS=8192
 
 `MAP_EVAL_LEDGER_DIR` は共通live台帳の**実際の絶対パス**、`MAP_EVAL_OUTPUT_DIR` はcheckout外かつ台帳と包含関係のないcampaign保存先へ設定する。既存台帳があれば引き継ぎ、未送信・費用0・不明0・保持予約0の証跡がある初回は、判断根拠を保存して通常のplanに初期化させる。手書きJSONやsynthetic/mock台帳の転用はしない。過去に実送信があるのに台帳がない場合は復旧が必要で、空台帳で支出・保持予約を消してはいけない。
 
-今回の初回作成は完了し、共通パスは `/workspace/work/mem3c-evaluation/ledger/live` に固定した。現在は不明attemptと停止を保持しているため、以下の一般手順を使って新planの作り直しや再送をしない。まず[今回の再開条件](map-gemini-dev-smoke-results.md#再集計と再開条件)を確認する。
+今回の初回作成とv1.2の追加測定は完了し、共通パスは `/workspace/work/mem3c-evaluation/ledger/live` に固定した。共有stopは理由を記録して解除済みだが、旧不明attemptと全額予約は未解決のまま保持している。以下は一般手順であり、完了済みの新planを作り直したりM01を再送したりしない。[今回の結果・正本台帳の復旧と再集計](map-gemini-dev-smoke-proxy-recovery-01.md)を参照する。
 
 Cloudの既存HTTP(S) proxyをNodeのfetchで使う場合、今回のNode v24.19.0では `NODE_USE_ENV_PROXY=1` が必要だった。環境のproxy変数とCAを継承し、TLS検証を維持する。認証不要のHTTP接続確認はモデル・キーの利用成功を保証しない。
 
