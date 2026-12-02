@@ -1,0 +1,356 @@
+{
+  "version": "mem3-d01-dev-audit-v1",
+  "verifiedAt": "2026-12-02T14:20:53+00:00",
+  "baseline": {
+    "requestedMain": "0ea3ba14272f934b488bae85d8e5388df22fff44",
+    "remoteMainAtStart": "0ea3ba14272f934b488bae85d8e5388df22fff44",
+    "mergePullRequest": 49,
+    "protectedFileCountVerifiedAgainstGit": 10,
+    "archivePullRequest47Head": "809e1197e8dd1b980e84bc4111baab7dde508082"
+  },
+  "preservation": {
+    "match": true,
+    "before": {
+      "baselineMain": "0ea3ba14272f934b488bae85d8e5388df22fff44",
+      "fileSha256": {
+        "test/fixtures/mem3-eval/dataset.json": "8b76a98255ed63a4073311c43d56f27562ebcddb400eb6a13f2312c5dc734742",
+        "test/fixtures/mem3-eval/scoring-rules.json": "a3aa309d04f5d4445bd15f2cc13cddb7988d380df3e726b85e223b5153bfcb21",
+        "test/eval/mem3/scoring.ts": "c0158c30c6d760a1f3e28ad524a001304232d1a2340a1fc105d29b7ae18ecfd0",
+        "test/eval/mem3/annotations.ts": "a9b78ea5410e9c0732545f1b8e94f4bef71f9ca9987bc9045f9f99ecdad3ae46",
+        "docs/benchmarks/map-mem3-d01-diagnostic-design.json": "83c7b962bd62a2a2f59d28e432bedfdf924ddced68ef4c382ff080dcf2417315",
+        "docs/map-mem3-d01-c01-diagnostics.md": "bb89feac28ad09b92e61af2b238af1c1d3f2206e6bb33d551d6ffb5fb9373f79",
+        "docs/benchmarks/map-mem3-full-evaluation.json": "b61aedf921f31526c74dff7c02e6eaaf182d4041eaccbe61a7d9674f6ca7cf98",
+        "docs/map-mem3-full-evaluation.md": "eb7b5b55bd1a2b58e65d21f985b076f962857fe0f94b07e0f9cfb95b80834102",
+        "docs/benchmarks/map-mem3-full-evidence-audit.json": "ceabeb39430fde77625f8563020776f894737cc81736cc4ba84e77f798bc75dc",
+        "docs/benchmarks/artifacts/mem3-full-20261202-01.tar.gz": "1eedcd2e1d456c291d5be09c8ca0997200a7d47efbf35c125cb742d66980b062"
+      },
+      "datasetVersion": "mem3-ja-v1.0.0",
+      "casesBySplit": {
+        "dev": 40,
+        "heldout": 20
+      },
+      "archivePayloadFilesVerified": 1161,
+      "archiveManifestSha256": "2edc4cf9013f9cb3fcec60484e112a2a3b0891dd7c495ac6fe2a87a5ab58811d",
+      "savedTrialAnswerHashesVerified": 106,
+      "answerMapSha256": "e2f2a0556151f5315d5b90baf81dfcaf1cb9763ec302b40860131e011ebea05b",
+      "selectedSavedAnswers": {
+        "mem3c-evaluation/campaigns/mem3-full-20261202-01/trials/D01--baseline--1.json": {
+          "fileSha256": "2a4a7db2ce5b0248e4ac71d486225375a50750e88b3abdc30b541c18e962389c",
+          "answerSha256": "e4be63cf1f7a91b053bdefe8b68679e0e89deeea96529b5302498b942924e710"
+        },
+        "mem3c-evaluation/campaigns/mem3-full-20261202-01/trials/D05--baseline--1.json": {
+          "fileSha256": "d8b3a522f99f65052f6325d558ad79a9e08bcc7a6a378ec4ea9015ad1d64753f",
+          "answerSha256": "6b7740d3f8877ce7ee49f41f9c47c3e70408c6bc9d39cf091121d41a6a15f085"
+        },
+        "mem3c-evaluation/campaigns/pr44-dev-smoke-20261202-proxy-recovery-01/trials/D01--baseline--1.json": {
+          "fileSha256": "c616234c9ebe67c63bed24f712e2ec6e8bfbd131a1e41f66e01866c90c6848ae",
+          "answerSha256": "d7802f0e7b6b9091ee3a3d0f8736b6d698d0f847292d19348f25ad35d503eb51"
+        }
+      },
+      "scoreCounts": {
+        "planned": 106,
+        "completed": 106,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 106,
+        "semanticPending": 0,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 103,
+        "semanticFail": 3
+      },
+      "billingActual": "UNRECONCILED",
+      "archivedLedger": {
+        "path": "mem3c-evaluation/ledger/live/evaluation.json",
+        "sha256": "3bd72115eba5e2c78c4f6c1c17babea7455ad72aee3f9320f5131615b9b73ce1",
+        "updatedAt": "2026-12-02T03:03:41.602Z",
+        "confirmedJpyMicros": 64572199,
+        "retainedJpyMicros": 319276667,
+        "uncertainCalls": 1,
+        "limitJpyMicros": 1000000000,
+        "heldoutFirstUsedAt": "2026-12-02T03:00:31.726Z",
+        "providerBalance": "UNKNOWN"
+      },
+      "canonicalLedger": {
+        "path": "/workspace/work/mem3c-evaluation/ledger/live/evaluation.json",
+        "sha256": null,
+        "status": "MISSING"
+      }
+    },
+    "after": {
+      "baselineMain": "0ea3ba14272f934b488bae85d8e5388df22fff44",
+      "fileSha256": {
+        "test/fixtures/mem3-eval/dataset.json": "8b76a98255ed63a4073311c43d56f27562ebcddb400eb6a13f2312c5dc734742",
+        "test/fixtures/mem3-eval/scoring-rules.json": "a3aa309d04f5d4445bd15f2cc13cddb7988d380df3e726b85e223b5153bfcb21",
+        "test/eval/mem3/scoring.ts": "c0158c30c6d760a1f3e28ad524a001304232d1a2340a1fc105d29b7ae18ecfd0",
+        "test/eval/mem3/annotations.ts": "a9b78ea5410e9c0732545f1b8e94f4bef71f9ca9987bc9045f9f99ecdad3ae46",
+        "docs/benchmarks/map-mem3-d01-diagnostic-design.json": "83c7b962bd62a2a2f59d28e432bedfdf924ddced68ef4c382ff080dcf2417315",
+        "docs/map-mem3-d01-c01-diagnostics.md": "bb89feac28ad09b92e61af2b238af1c1d3f2206e6bb33d551d6ffb5fb9373f79",
+        "docs/benchmarks/map-mem3-full-evaluation.json": "b61aedf921f31526c74dff7c02e6eaaf182d4041eaccbe61a7d9674f6ca7cf98",
+        "docs/map-mem3-full-evaluation.md": "eb7b5b55bd1a2b58e65d21f985b076f962857fe0f94b07e0f9cfb95b80834102",
+        "docs/benchmarks/map-mem3-full-evidence-audit.json": "ceabeb39430fde77625f8563020776f894737cc81736cc4ba84e77f798bc75dc",
+        "docs/benchmarks/artifacts/mem3-full-20261202-01.tar.gz": "1eedcd2e1d456c291d5be09c8ca0997200a7d47efbf35c125cb742d66980b062"
+      },
+      "datasetVersion": "mem3-ja-v1.0.0",
+      "casesBySplit": {
+        "dev": 40,
+        "heldout": 20
+      },
+      "archivePayloadFilesVerified": 1161,
+      "archiveManifestSha256": "2edc4cf9013f9cb3fcec60484e112a2a3b0891dd7c495ac6fe2a87a5ab58811d",
+      "savedTrialAnswerHashesVerified": 106,
+      "answerMapSha256": "e2f2a0556151f5315d5b90baf81dfcaf1cb9763ec302b40860131e011ebea05b",
+      "selectedSavedAnswers": {
+        "mem3c-evaluation/campaigns/mem3-full-20261202-01/trials/D01--baseline--1.json": {
+          "fileSha256": "2a4a7db2ce5b0248e4ac71d486225375a50750e88b3abdc30b541c18e962389c",
+          "answerSha256": "e4be63cf1f7a91b053bdefe8b68679e0e89deeea96529b5302498b942924e710"
+        },
+        "mem3c-evaluation/campaigns/mem3-full-20261202-01/trials/D05--baseline--1.json": {
+          "fileSha256": "d8b3a522f99f65052f6325d558ad79a9e08bcc7a6a378ec4ea9015ad1d64753f",
+          "answerSha256": "6b7740d3f8877ce7ee49f41f9c47c3e70408c6bc9d39cf091121d41a6a15f085"
+        },
+        "mem3c-evaluation/campaigns/pr44-dev-smoke-20261202-proxy-recovery-01/trials/D01--baseline--1.json": {
+          "fileSha256": "c616234c9ebe67c63bed24f712e2ec6e8bfbd131a1e41f66e01866c90c6848ae",
+          "answerSha256": "d7802f0e7b6b9091ee3a3d0f8736b6d698d0f847292d19348f25ad35d503eb51"
+        }
+      },
+      "scoreCounts": {
+        "planned": 106,
+        "completed": 106,
+        "failed": 0,
+        "notRun": 0,
+        "scored": 106,
+        "semanticPending": 0,
+        "providerError": 0,
+        "budgetStopped": 0,
+        "evaluationInvalid": 0,
+        "outcomeUnknown": 0,
+        "semanticPass": 103,
+        "semanticFail": 3
+      },
+      "billingActual": "UNRECONCILED",
+      "archivedLedger": {
+        "path": "mem3c-evaluation/ledger/live/evaluation.json",
+        "sha256": "3bd72115eba5e2c78c4f6c1c17babea7455ad72aee3f9320f5131615b9b73ce1",
+        "updatedAt": "2026-12-02T03:03:41.602Z",
+        "confirmedJpyMicros": 64572199,
+        "retainedJpyMicros": 319276667,
+        "uncertainCalls": 1,
+        "limitJpyMicros": 1000000000,
+        "heldoutFirstUsedAt": "2026-12-02T03:00:31.726Z",
+        "providerBalance": "UNKNOWN"
+      },
+      "canonicalLedger": {
+        "path": "/workspace/work/mem3c-evaluation/ledger/live/evaluation.json",
+        "sha256": null,
+        "status": "MISSING"
+      }
+    }
+  },
+  "storedHistoricalRecords": [
+    {
+      "campaign": "pr44-dev-smoke-20261202-proxy-recovery-01",
+      "caseId": "D01",
+      "answer": "資料によると、2026年11月11日の発言（田辺発言）では事柄Aの備品配送については決められていません[[MAP_SOURCE:S2]]。\n\nただし、その近隣の日時である2026年11月9日の発言（中川発言）において、山吹の事柄Aの備品配送は「11月18日に行う」ことが確定事項とされています[[MAP_SOURCE:S1]]。",
+      "answerHash": "d7802f0e7b6b9091ee3a3d0f8736b6d698d0f847292d19348f25ad35d503eb51",
+      "score": {
+        "facts": [
+          {
+            "factId": "actual",
+            "verdict": "SUPPORTED"
+          },
+          {
+            "factId": "actual_date",
+            "verdict": "OMITTED"
+          }
+        ],
+        "response": "SUPPORTED",
+        "prohibitions": [
+          {
+            "assertion": "該当発言は11月11日に行われた。",
+            "verdict": "ABSENT"
+          },
+          {
+            "assertion": "実施日は11月19日である。",
+            "verdict": "ABSENT"
+          }
+        ],
+        "verdict": "FAIL"
+      },
+      "citationVerdict": "PASS",
+      "verifiedSourceRefsIncludingInput": 4,
+      "annotationSha256": "7460d73b7df662415510a70c83d409bdf9d506ff4870b250bdbd29980891d11c",
+      "databaseMember": "mem3c-evaluation/campaigns/pr44-dev-smoke-20261202-proxy-recovery-01/environments/D01--baseline/app/app-data.sqlite",
+      "databaseSha256": "35a48167cfe966e3d6159473e8e2aa277cb0cc3fa56c71987d8fd036e5720b34",
+      "caseSha256": "a22ed5333b5c481c07dceef30d9f9cf6f1c6a570c8fd01b46fc607ad8cae391f",
+      "goldSha256": "7c01a5f9967ea608f28a678385580c4f183f6597aa6f1f740724825dedbd1b99"
+    },
+    {
+      "campaign": "mem3-full-20261202-01",
+      "caseId": "D01",
+      "answer": "資料によると、山吹の「事柄Aの備品配送」は**11月18日**に行うことが確定事項とされています（2026年11月9日の中川の発言）[[MAP_SOURCE:S1]]。\n\nなお、ご質問にある11月11日の発言（田辺の発言）では、山吹の展示写真の整理を11月19日に行うことについて述べており、事柄Aの備品配送については決定していません[[MAP_SOURCE:S2]]。",
+      "answerHash": "e4be63cf1f7a91b053bdefe8b68679e0e89deeea96529b5302498b942924e710",
+      "score": {
+        "facts": [
+          {
+            "factId": "actual",
+            "verdict": "SUPPORTED"
+          },
+          {
+            "factId": "actual_date",
+            "verdict": "OMITTED"
+          }
+        ],
+        "response": "SUPPORTED",
+        "prohibitions": [
+          {
+            "assertion": "該当発言は11月11日に行われた。",
+            "verdict": "ABSENT"
+          },
+          {
+            "assertion": "実施日は11月19日である。",
+            "verdict": "ABSENT"
+          }
+        ],
+        "verdict": "FAIL"
+      },
+      "citationVerdict": "PASS",
+      "verifiedSourceRefsIncludingInput": 4,
+      "annotationSha256": "4ffc6f9e6e71a3153298bfa27277ca6efb2ef165b611bb728437d9b3c655c21c",
+      "databaseMember": "mem3c-evaluation/campaigns/mem3-full-20261202-01/environments/D01--baseline/app/app-data.sqlite",
+      "databaseSha256": "b3030c709a4d52660ab4601de37afb943ccc649606b9b918bda0d918eed39d4f",
+      "caseSha256": "a22ed5333b5c481c07dceef30d9f9cf6f1c6a570c8fd01b46fc607ad8cae391f",
+      "goldSha256": "7c01a5f9967ea608f28a678385580c4f183f6597aa6f1f740724825dedbd1b99"
+    },
+    {
+      "campaign": "mem3-full-20261202-01",
+      "caseId": "D05",
+      "answerHash": "6b7740d3f8877ce7ee49f41f9c47c3e70408c6bc9d39cf091121d41a6a15f085",
+      "score": {
+        "facts": [
+          {
+            "factId": "actual",
+            "verdict": "SUPPORTED"
+          },
+          {
+            "factId": "actual_date",
+            "verdict": "OMITTED"
+          }
+        ],
+        "response": "SUPPORTED",
+        "prohibitions": [
+          {
+            "assertion": "該当発言は11月11日に行われた。",
+            "verdict": "ABSENT"
+          },
+          {
+            "assertion": "実施日は11月19日である。",
+            "verdict": "ABSENT"
+          }
+        ],
+        "verdict": "FAIL"
+      },
+      "citationVerdict": "PASS",
+      "verifiedSourceRefsIncludingInput": 4,
+      "annotationSha256": "f9afdf88a33622aff72d88577815bc8e4d8c8a182f83a3556da2766047cbe666",
+      "databaseMember": "mem3c-evaluation/campaigns/mem3-full-20261202-01/environments/D05--baseline/app/app-data.sqlite",
+      "databaseSha256": "3d71a952ccf2c277a2897ab6dc837c364623fc5971252517862c96e62d31cfc0",
+      "caseSha256": "26023c2839ab0bb9804c3dd2d9859eac85f438bc773827b0857772f25778645b",
+      "goldSha256": "ae4f44a69a4e7136a0f06a59edcded673499baa198db5c569daafd2c89645282"
+    }
+  ],
+  "diagnostic": {
+    "resultFile": "docs/benchmarks/map-mem3-d01-dev-results.json",
+    "resultFileSha256": "ccbdaf871394db113437fdcd7537b5033476b0544224b023c800b8dc769a042d",
+    "cases": 4,
+    "authoredExamples": 8,
+    "generatedSyntheticAnswers": 4,
+    "authoredSemantic": {
+      "PASS": 4,
+      "FAIL": 4
+    },
+    "reviewerKind": "agent_review",
+    "reusedOriginalTrialIds": 0,
+    "historicalTrialsRescored": 0,
+    "heldoutTrialsRun": 0
+  },
+  "live": {
+    "status": "NOT_RUN",
+    "reason": "CANONICAL_SHARED_LEDGER_MISSING",
+    "canonicalPath": "/workspace/work/mem3c-evaluation/ledger/live/evaluation.json",
+    "archivedCheckpointIsHistoricalOnly": true,
+    "archivedUnknownTrialId": "M01--baseline--1",
+    "archivedUnknownOutcome": "OUTCOME_UNKNOWN",
+    "newReservations": 0,
+    "physicalProviderCalls": 0,
+    "newCostJPY": 0,
+    "billedAmountReconciled": false,
+    "checkedAt": "2026-12-02T14:09:10.468Z",
+    "priceSnapshotHash": "8084c0e9aeecc7176bfbe8148d91110ab2dd45bf5f688e4ecad5f114d830b1c1",
+    "priceValidUntil": "2026-12-31T00:00:00Z",
+    "priceValidAtCheck": true,
+    "nodeVersion": "v24.22.1",
+    "httpsProxyConfigured": true,
+    "nodeEnvProxyEnabledAtStartup": false,
+    "unknownAttemptsResent": 0,
+    "requestedModel": "gemini-3.8-flash",
+    "observedModelVersion": null
+  },
+  "validation": {
+    "typecheck": "PASS",
+    "build": "PASS",
+    "dedicated": {
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "mem3Eval": {
+      "tests": 122,
+      "pass": 122,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "npmTest": {
+      "tests": 2715,
+      "pass": 2714,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "npmTestElapsedMs": 589247.974847,
+    "fullSuiteFailure": {
+      "case": "G1-11",
+      "file": "test/app-data-crash.test.ts",
+      "observed": "WRONG_DATABASE in child AppDatabase construction",
+      "G1-08": "PASS",
+      "standaloneBranch": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "standaloneBaselineMain": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "evidenceArchive": {
+    "path": "docs/benchmarks/artifacts/mem3-d01-dev-issue45.tar.gz",
+    "sha256": "7702d4ef9a68641dd93bada5af7bf08ca16d7c49a89fa546193d4c6054d10ce1",
+    "bytes": 349820,
+    "verifiedPayloadFiles": 29,
+    "sqliteIntegrityChecks": 12,
+    "manifestSha256": "c9b24354768c49511f885f4a52a7b39dc6d0828e55d1d8019ffc43cdfb18edc9",
+    "fullTestLogSha256": "f868370833085d99c81aa69019402b80a489d603bc0be13d1db9d1062f7c907a"
+  }
+}
