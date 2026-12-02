@@ -2,7 +2,7 @@
  * The three supplied audit regressions failed against 995c186 (0/3) before correction.
  * Additional cases exercise the fixed payload, authorization and persistence boundaries.
  */
-import test from 'node:test';
+import test, { type TestContext } from 'node:test';
 import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -15,6 +15,7 @@ import { RecoveryContinuationCoordinator } from '../services/coordination/durabl
 import { SafeRecoveryPlanner, SafeRecoveryAuthorizer, SafeRecoveryExecutor } from '../services/coordination/durable/safeRecoveryExecutor.ts';
 import { executionScopeOf } from '../services/coordination/durable/safeRecoveryStore.ts';
 import type { ContinuationPolicy } from '../services/coordination/durable/continuationTypes.ts';
+import { recoveryTime } from '../services/coordination/durable/recoveryPlanner.ts';
 import { DurableDatabase } from '../services/coordination/durable/db.ts';
 import { RecoveryContinuationReader } from '../services/coordination/durable/recoveryContinuationReader.ts';
 import { finalizeRecordedResultInTransaction } from '../services/coordination/durable/executionReader.ts';
@@ -181,13 +182,103 @@ test('PR35 F-01: the final permission check uses the actual payload outside the 
   assert.equal(r.invocation?.status,'REVIEW_REQUIRED');assert.equal(r.usage.outstanding.inputTokens,20);
 });
 
-for(const boundary of ['deadline','stop'] as const)test(`PR35 F-01: ${boundary} during the final permission check prevents external entry`,async t=>{
-  const f=continuationFixture(t,{modelTimeoutMs:boundary==='deadline'?50:1000});let planId='',checked=false;
+function continuationDeadlineFixture(t: TestContext) {
+  const epoch = Math.floor(Date.now() / 1000) * 1000;
+  t.mock.timers.enable({ apis: ['Date', 'setTimeout', 'setInterval'], now: epoch });
+  t.mock.method(performance, 'now', () => Date.now() - epoch);
+
+  // Install the same clock on the fixture's writer as it opens. Both SQL triggers
+  // and map_recovery_now() read unixepoch('subsec') on that connection.
+  const exec = DatabaseSync.prototype.exec;
+  t.mock.method(DatabaseSync.prototype, 'exec', function (this: DatabaseSync, sql: string) {
+    this.function('unixepoch', (modifier: string) => {
+      assert.equal(modifier, 'subsec');
+      return Date.now() / 1000;
+    });
+    return exec.call(this, sql);
+  }, { times: 1 });
+  const f = continuationFixture(t, { modelTimeoutMs: 50 });
+  assert.equal(f.db.read(recoveryTime), epoch);
+  return f;
+}
+
+for (const boundary of ['before', 'during'] as const) {
+  test(`PR35 F-01: deadline ${boundary} the final permission check prevents external entry`, async t => {
+    const f = continuationDeadlineFixture(t);
+    const outgoing: Array<{ at: number; reads: number; aborted: boolean }> = [];
+    const checks: Array<{ phase: string; at: number; deadline: number; authorizedScope: boolean }> = [];
+    f.hook(async request => {
+      outgoing.push({ at: Date.now(), reads: request.reads.length, aborted: request.signal.aborted });
+      return { value: { kind: 'read_requests', requests: [{ resourceId: 'source', digest: f.reads.describe('source')!.digest }] },
+        usage, completeness: 'COMPLETE' };
+    });
+    const canSend: ContinuationPolicy['canSend'] = (actor, snapshot, destination, dataClass) => {
+      if (snapshot.id !== 'source' || f.counts.draft !== 1) return true;
+      // The independent reader sees only a committed Intent for this second request.
+      const step = f.raw.prepare(`SELECT s.execution_deadline FROM recovery_invocation_steps s
+        JOIN model_call_ledger m ON s.target_id=m.model_call_id
+        WHERE s.kind='MODEL' AND m.state='DISPATCH_INTENT'`).get();
+      if (step) {
+        const phase = f.db.boundedInvocationActive ? 'before' : 'during';
+        const deadline = Number(step.execution_deadline);
+        checks.push({ phase, deadline, at: Date.now(), authorizedScope: actor.actorId === 'operator'
+          && destination === 'synthetic' && dataClass === 'synthetic' && snapshot.digest === f.reads.describe('source')!.digest });
+        if (phase === boundary) t.mock.timers.setTime(deadline);
+      }
+      return true;
+    };
+    f.policy.canSend = canSend as typeof f.policy.canSend;
+
+    const api = f.api();
+    const plan = api.createPlan(f.input('PLAN_READ_ONLY'), f.credential);
+    const result = await api.startAuthorized(plan.planId, f.credential);
+    const attempts = f.raw.prepare(`SELECT state, completeness, dispatch_intent_at
+      FROM model_call_attempts ORDER BY rowid`).all();
+    const receipts = () => f.raw.prepare(`SELECT kind, json_extract(receipt_json,'$.at') AS at
+      FROM recovery_continuation_receipts WHERE plan_id=? ORDER BY rowid`).all(plan.planId);
+    const savedReceipts = receipts();
+    const dbNow = f.db.read(recoveryTime);
+    t.diagnostic(JSON.stringify({ boundary, checks, outgoing, dbNow, attempts, receipts: savedReceipts,
+      status: result.invocation?.status, outcome: result.invocation?.outcome, usage: result.usage,
+      counts: result.counts, published: !!result.artifact }));
+
+    const during = boundary === 'during';
+    assert.deepEqual(checks.map(c => c.phase), during ? ['before', 'during'] : ['before']);
+    assert.ok(checks.every(c => c.authorizedScope && c.at < c.deadline && c.deadline === dbNow));
+    assert.deepEqual(outgoing, [{ at: dbNow - 50, reads: 0, aborted: false }]);
+    assert.equal(Date.now(), dbNow);
+    f.manager.assertCurrent(f.lease);
+    assert.equal(result.invocation?.status, 'REVIEW_REQUIRED');
+    assert.equal(result.invocation.outcome, during ? 'MODEL_REVIEW_REQUIRED' : 'CONTINUATION_EXPIRED');
+    assert.deepEqual(result.counts, { modelCalls: 2, readCalls: 1, rounds: 0, actionDispatches: 0 });
+    assert.deepEqual(result.usage, {
+      committed: { inputTokens: 1, outputTokens: 1, costMicros: 0 },
+      outstanding: { inputTokens: 20, outputTokens: 20, costMicros: 0 },
+    });
+    assert.deepEqual(attempts.map(a => [a.state, a.completeness, a.dispatch_intent_at]), [
+      ['SETTLED', 'COMPLETE', dbNow - 50], [during ? 'REVIEW_REQUIRED' : 'DISPATCH_INTENT', 'UNKNOWN', dbNow - 50],
+    ]);
+    assert.deepEqual(savedReceipts.map(r => [r.kind, r.at]), [['START', dbNow - 50], ['FINISH', dbNow]]);
+    assert.equal(result.artifact, undefined);
+    assert.equal(result.executionAllowed, false);
+
+    t.mock.timers.tick(0);
+    const replay = await api.startAuthorized(plan.planId, f.credential);
+    assert.deepEqual(replay.invocation, result.invocation);
+    assert.deepEqual(replay.counts, result.counts);
+    assert.deepEqual(replay.usage, result.usage);
+    assert.equal(replay.artifact, undefined);
+    assert.deepEqual(receipts(), savedReceipts);
+    assert.deepEqual(f.counts, { draft: 1, plan: 0, verify: 0, action: 0, prepare: 0 });
+  });
+}
+
+test('PR35 F-01: stop during the final permission check prevents external entry',async t=>{
+  const f=continuationFixture(t,{modelTimeoutMs:1000});let planId='',checked=false;
   f.policy.canSend=((_actor,snapshot)=>{
     if(snapshot.id==='source'&&f.counts.draft===1&&!f.db.boundedInvocationActive){
       checked=true;
-      if(boundary==='deadline'){const until=performance.now()+200;while(performance.now()<until){}}
-      else f.api().requestStop(planId,f.credential);
+      f.api().requestStop(planId,f.credential);
     }
     return true;
   }) as ContinuationPolicy['canSend'] as typeof f.policy.canSend;
