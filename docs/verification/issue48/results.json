@@ -1,0 +1,950 @@
+{
+  "issue": 48,
+  "base": "0ea3ba14272f934b488bae85d8e5388df22fff44",
+  "testedCommit": "a368dd24b943e7d67da1b8af15f7b3d7d0bab530",
+  "node": "v24.22.1",
+  "sqlite": "3.53.4",
+  "npm": "11.9.0",
+  "platform": "Debian 13 x64",
+  "cpuQuota": 4,
+  "memoryLimitGiB": 16,
+  "providerAPICalls": 0,
+  "providerCost": 0,
+  "testEnvironment": "env -i PATH=\"$PATH\" TZ=UTC LANG=C.UTF-8 npm_config_cache=<temporary cache>",
+  "commands": {
+    "full": "npm test",
+    "redteam": "npm run test:app-data-redteam",
+    "typecheck": "npm run typecheck",
+    "build": "npm run build",
+    "g1File": "node --experimental-transform-types --loader ./test/ts-loader.mjs --test --test-concurrency=1 test/app-data-redteam.test.ts",
+    "f01File": "node --experimental-transform-types --loader ./test/ts-loader.mjs --test --test-concurrency=1 test/coordination-pr35-audit-regressions.test.ts",
+    "paired": "node --experimental-transform-types --loader ./test/ts-loader.mjs --test --test-concurrency=2 --test-name-pattern='G1-08|PR35 F-01: (deadline|stop during)' test/app-data-redteam.test.ts test/coordination-pr35-audit-regressions.test.ts",
+    "onTimeControl": "node --experimental-transform-types --loader ./test/ts-loader.mjs --test --test-concurrency=1 test/issue48-on-time.probe.ts",
+    "legacyTrace": "node --experimental-transform-types --loader ./test/ts-loader.mjs --test --test-concurrency=1 --test-name-pattern='G1-08|deadline during' test/issue48-g1.probe.ts test/issue48-f01.probe.ts"
+  },
+  "historical": {
+    "pr47": {
+      "total": 2704,
+      "passed": 2703,
+      "failed": 1,
+      "case": "G1-08",
+      "actualEntries": 0,
+      "expectedEntries": 1
+    },
+    "pr49": {
+      "total": 2711,
+      "passed": 2710,
+      "failed": 1,
+      "case": "F-01 deadline",
+      "actualChecked": false,
+      "expectedChecked": true
+    }
+  },
+  "baseline": {
+    "full": {
+      "id": "baseline-full",
+      "startUTC": "2026-12-02T13:52:08Z",
+      "exit": 0,
+      "tests": 2711,
+      "pass": 2711,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 547784.122813,
+      "boundaries": {
+        "oldG1": "pass",
+        "duringFinalCheck": "pass",
+        "stopDuringFinalCheck": "pass"
+      },
+      "sha256": "8189e55dbdad9386450b84c6816d37c0b0a7c78533bef3e1b75f4e272128b761"
+    },
+    "g1File": {
+      "id": "baseline-g1-ipc",
+      "startUTC": "2026-12-02T13:58:04Z",
+      "exit": 0,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 1065.900615,
+      "boundaries": {
+        "oldG1": "pass"
+      },
+      "sha256": "8f053b93606869a40cc3b694ee72247f23f7ae16bbc7a38dc4cfc86b6285ece9"
+    },
+    "f01File": {
+      "id": "baseline-f01-ipc",
+      "startUTC": "2026-12-02T13:58:05Z",
+      "exit": 0,
+      "tests": 20,
+      "pass": 20,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 9610.274875,
+      "boundaries": {
+        "duringFinalCheck": "pass",
+        "stopDuringFinalCheck": "pass"
+      },
+      "sha256": "a4055d87e5e1a7141fea171419dafd2bab29b515f4e2e7414fc9745d501a23a5"
+    },
+    "passiveTrace": {
+      "id": "before-trace-ipc",
+      "startUTC": "2026-12-02T13:57:16Z",
+      "exit": 0,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 2142.80017,
+      "boundaries": {
+        "oldG1": "pass",
+        "duringFinalCheck": "pass"
+      },
+      "sha256": "2fff79fe65050984c62ecf1c7f29385155c819f482f814ceeda66c99b8a2635e"
+    },
+    "controlledDelay": {
+      "id": "before-controlled-ipc",
+      "startUTC": "2026-12-02T13:57:44Z",
+      "exit": 1,
+      "tests": 2,
+      "pass": 0,
+      "fail": 2,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 1906.931572,
+      "boundaries": {
+        "oldG1": "fail",
+        "duringFinalCheck": "fail"
+      },
+      "sha256": "50f8278bbde0a8826d8d63857f82b7522d96e57cde7d4b04415cb2bcf8d25bfb"
+    }
+  },
+  "afterCounts": {
+    "g1File": {
+      "runs": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "f01File": {
+      "runs": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "redteam": {
+      "runs": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "full": {
+      "runs": 3,
+      "passed": 3,
+      "failed": 0
+    }
+  },
+  "after": {
+    "g1File": [
+      {
+        "id": "solo-g1-1",
+        "startUTC": "2026-12-02T14:31:28Z",
+        "exit": 0,
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 1070.619701,
+        "boundaries": {
+          "beforeSend": "pass",
+          "afterEntry": "pass"
+        },
+        "sha256": "b30616725c45fb3c9162963c48af5361777e13a66bbe3094ce707368240bf9d1"
+      },
+      {
+        "id": "solo-g1-2",
+        "startUTC": "2026-12-02T14:32:02Z",
+        "exit": 0,
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 864.869846,
+        "boundaries": {
+          "beforeSend": "pass",
+          "afterEntry": "pass"
+        },
+        "sha256": "9b19e6f3c0ff04170374188afe2339411fcb718fca4eb24ad5be55fbfca638ec"
+      },
+      {
+        "id": "solo-g1-3",
+        "startUTC": "2026-12-02T14:32:35Z",
+        "exit": 0,
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 1051.503781,
+        "boundaries": {
+          "beforeSend": "pass",
+          "afterEntry": "pass"
+        },
+        "sha256": "c0c8878b0c4319f70deff90ca6e504dac390f30990b5fb9ef00cb87912c55b79"
+      }
+    ],
+    "f01File": [
+      {
+        "id": "solo-f01-1",
+        "startUTC": "2026-12-02T14:31:29Z",
+        "exit": 0,
+        "tests": 21,
+        "pass": 21,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 9184.238355,
+        "boundaries": {
+          "beforeFinalCheck": "pass",
+          "duringFinalCheck": "pass",
+          "stopDuringFinalCheck": "pass"
+        },
+        "sha256": "745eeffc0180b01f49c55ef382b131d374142100e60c42886609ad893fffbf8e"
+      },
+      {
+        "id": "solo-f01-2",
+        "startUTC": "2026-12-02T14:32:03Z",
+        "exit": 0,
+        "tests": 21,
+        "pass": 21,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 9422.876931,
+        "boundaries": {
+          "beforeFinalCheck": "pass",
+          "duringFinalCheck": "pass",
+          "stopDuringFinalCheck": "pass"
+        },
+        "sha256": "3f8e90b159b88f2728e8e0f33fccb16f3a7721635da5f2c03d374ea01b6abf60"
+      },
+      {
+        "id": "solo-f01-3",
+        "startUTC": "2026-12-02T14:32:37Z",
+        "exit": 0,
+        "tests": 21,
+        "pass": 21,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 8963.793378,
+        "boundaries": {
+          "beforeFinalCheck": "pass",
+          "duringFinalCheck": "pass",
+          "stopDuringFinalCheck": "pass"
+        },
+        "sha256": "9d61de1b0e6ba83344625f8d80b537c224b701e8cb41bcddf3b60f68341710fc"
+      }
+    ],
+    "redteam": [
+      {
+        "id": "redteam-1",
+        "startUTC": "2026-12-02T14:31:38Z",
+        "exit": 0,
+        "tests": 137,
+        "pass": 137,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 23660.028289,
+        "boundaries": {
+          "beforeSend": "pass",
+          "afterEntry": "pass"
+        },
+        "sha256": "3159da05985a6cf89e92d1f7b3b1f310a949d72ece8c74595ed878391a673a39"
+      },
+      {
+        "id": "redteam-2",
+        "startUTC": "2026-12-02T14:32:12Z",
+        "exit": 0,
+        "tests": 137,
+        "pass": 137,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 23050.983486,
+        "boundaries": {
+          "beforeSend": "pass",
+          "afterEntry": "pass"
+        },
+        "sha256": "4839caa04510debfbc257ac79d6e8a4ba92a2386146c987c0e740324c278d988"
+      },
+      {
+        "id": "redteam-3",
+        "startUTC": "2026-12-02T14:32:46Z",
+        "exit": 0,
+        "tests": 137,
+        "pass": 137,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 22312.386931,
+        "boundaries": {
+          "beforeSend": "pass",
+          "afterEntry": "pass"
+        },
+        "sha256": "da266f20318e7f417d1c5e68bee2e53c190cf85f899347416fe3e8003586004f"
+      }
+    ],
+    "full": [
+      {
+        "id": "full-1",
+        "startUTC": "2026-12-02T14:03:19Z",
+        "exit": 0,
+        "tests": 2713,
+        "pass": 2713,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 565743.134264,
+        "boundaries": {
+          "beforeSend": "pass",
+          "afterEntry": "pass",
+          "beforeFinalCheck": "pass",
+          "duringFinalCheck": "pass",
+          "stopDuringFinalCheck": "pass"
+        },
+        "sha256": "94e6787ac3195c0e37d9cf958bf8a6d63adf46a896e3cdbea4e23c55b2465b8a"
+      },
+      {
+        "id": "full-2",
+        "startUTC": "2026-12-02T14:12:45Z",
+        "exit": 0,
+        "tests": 2713,
+        "pass": 2713,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 560803.619141,
+        "boundaries": {
+          "beforeSend": "pass",
+          "afterEntry": "pass",
+          "beforeFinalCheck": "pass",
+          "duringFinalCheck": "pass",
+          "stopDuringFinalCheck": "pass"
+        },
+        "sha256": "d1378ee785c17c794a4a46bc979126dc4fa47f78ba44725534d07ea04e83987d"
+      },
+      {
+        "id": "full-3",
+        "startUTC": "2026-12-02T14:22:06Z",
+        "exit": 0,
+        "tests": 2713,
+        "pass": 2713,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 554164.114683,
+        "boundaries": {
+          "beforeSend": "pass",
+          "afterEntry": "pass",
+          "beforeFinalCheck": "pass",
+          "duringFinalCheck": "pass",
+          "stopDuringFinalCheck": "pass"
+        },
+        "sha256": "cab9763b5c6e80351dd97373974eb4a6cc1881a9274232de2a76c760b0aa72a5"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "targeted-first",
+      "startUTC": "2026-12-02T14:02:22Z",
+      "exit": 0,
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 1503.36949,
+      "boundaries": {
+        "beforeSend": "pass",
+        "afterEntry": "pass",
+        "beforeFinalCheck": "pass",
+        "duringFinalCheck": "pass",
+        "stopDuringFinalCheck": "pass"
+      },
+      "sha256": "c7523c0a31f6d9128ce2816ee431be177e1bc609d38c1510a2ce7fb068314018"
+    },
+    {
+      "id": "typecheck-1",
+      "startUTC": "2026-12-02T14:02:35Z",
+      "exit": 0,
+      "endUTC": "2026-12-02T14:02:43Z",
+      "sha256": "d3dc01c03f63f25b84b531da2f9a1d4aeabf5e57ae64997e76ac4972c330b9d3"
+    },
+    {
+      "id": "build",
+      "startUTC": "2026-12-02T14:02:52Z",
+      "exit": 0,
+      "endUTC": "2026-12-02T14:02:55Z",
+      "sha256": "c20e71951348e24a0c6e86d428ba8eba1da69f27f60abf36df72b335e6f352a1"
+    }
+  ],
+  "timelineUnit": "ms relative to turn acceptance or the START receipt; null means absent",
+  "timelines": {
+    "baselinePassive": {
+      "g1": {
+        "accepted": 0,
+        "deadline": 80,
+        "dispatchBefore": 30000,
+        "collectBefore": 180000,
+        "beforeIntent": 28,
+        "intent": 31,
+        "providerEntry": 33,
+        "providerReturn": 153,
+        "completed": 157,
+        "cancelled": null,
+        "abortedAtProviderReturn": false,
+        "entries": 1,
+        "run": "FAILED",
+        "error": "DEADLINE_EXCEEDED",
+        "ledger": [
+          {
+            "state": "DISCARDED",
+            "reservedAt": 25,
+            "reservedTokens": 2249,
+            "usage": "COMPLETE",
+            "actualCostMicros": 0
+          }
+        ],
+        "providerTotalTokens": [
+          15
+        ],
+        "receipts": [
+          "DEADLINE_EXCEEDED"
+        ],
+        "published": 0,
+        "roles": [
+          "user"
+        ]
+      },
+      "f01": {
+        "accepted": 0,
+        "firstEntry": 33,
+        "firstReturn": 33,
+        "steps": [
+          {
+            "kind": "MODEL",
+            "reserved": 17,
+            "deadline": 67
+          },
+          {
+            "kind": "READ",
+            "reserved": 56,
+            "deadline": 5056
+          },
+          {
+            "kind": "MODEL",
+            "reserved": 102,
+            "deadline": 152
+          }
+        ],
+        "beforeFinal": 141,
+        "finalEntry": 144,
+        "finalReturn": 344,
+        "finalChecked": true,
+        "entries": 1,
+        "actions": 0,
+        "attempts": [
+          {
+            "state": "SETTLED",
+            "intent": 27
+          },
+          {
+            "state": "REVIEW_REQUIRED",
+            "intent": 129
+          }
+        ],
+        "receipts": [
+          {
+            "kind": "START",
+            "at": 0
+          },
+          {
+            "kind": "FINISH",
+            "at": 353
+          }
+        ],
+        "invocation": "REVIEW_REQUIRED",
+        "outcome": "MODEL_REVIEW_REQUIRED",
+        "usage": {
+          "committed": {
+            "inputTokens": 1,
+            "outputTokens": 1,
+            "costMicros": 0
+          },
+          "outstanding": {
+            "inputTokens": 20,
+            "outputTokens": 20,
+            "costMicros": 0
+          }
+        },
+        "published": false
+      }
+    },
+    "baselineDelay100ms": {
+      "g1": {
+        "accepted": 0,
+        "deadline": 80,
+        "dispatchBefore": 30000,
+        "collectBefore": 180000,
+        "beforeIntent": 34,
+        "intent": null,
+        "providerEntry": null,
+        "providerReturn": null,
+        "completed": 138,
+        "cancelled": null,
+        "abortedAtProviderReturn": null,
+        "entries": 0,
+        "run": "FAILED",
+        "error": "DEADLINE_EXCEEDED",
+        "ledger": [
+          {
+            "state": "RESERVED",
+            "reservedAt": 31,
+            "reservedTokens": 2249,
+            "usage": "UNKNOWN",
+            "actualCostMicros": null
+          }
+        ],
+        "providerTotalTokens": [
+          null
+        ],
+        "receipts": [],
+        "published": 0,
+        "roles": [
+          "user"
+        ]
+      },
+      "f01": {
+        "accepted": 0,
+        "firstEntry": 45,
+        "firstReturn": 45,
+        "steps": [
+          {
+            "kind": "MODEL",
+            "reserved": 23,
+            "deadline": 73
+          },
+          {
+            "kind": "READ",
+            "reserved": 73,
+            "deadline": 5073
+          },
+          {
+            "kind": "MODEL",
+            "reserved": 113,
+            "deadline": 163
+          }
+        ],
+        "beforeFinal": 131,
+        "finalEntry": null,
+        "finalReturn": null,
+        "finalChecked": false,
+        "entries": 1,
+        "actions": 0,
+        "attempts": [
+          {
+            "state": "SETTLED",
+            "intent": 38
+          },
+          {
+            "state": "DISPATCH_INTENT",
+            "intent": 126
+          }
+        ],
+        "receipts": [
+          {
+            "kind": "START",
+            "at": 0
+          },
+          {
+            "kind": "FINISH",
+            "at": 245
+          }
+        ],
+        "invocation": "REVIEW_REQUIRED",
+        "outcome": "CONTINUATION_EXPIRED",
+        "usage": {
+          "committed": {
+            "inputTokens": 1,
+            "outputTokens": 1,
+            "costMicros": 0
+          },
+          "outstanding": {
+            "inputTokens": 20,
+            "outputTokens": 20,
+            "costMicros": 0
+          }
+        },
+        "published": false
+      }
+    },
+    "fixedFullRun1": {
+      "g1BeforeSend": {
+        "accepted": 0,
+        "dispatchBefore": 30000,
+        "deadline": 80,
+        "reserved": 0,
+        "intent": null,
+        "providerEntry": null,
+        "providerReturn": null,
+        "abortedAtReturn": null,
+        "completed": 81,
+        "cancelled": null,
+        "entries": 0,
+        "status": "FAILED",
+        "error": "DEADLINE_EXCEEDED",
+        "call": "RESERVED",
+        "reservedTokens": 2249,
+        "usage": [
+          {
+            "completeness": "UNKNOWN"
+          }
+        ],
+        "budget": {
+          "calls": 1,
+          "providerCalls": 1,
+          "searchCalls": 0,
+          "answerHolds": 0,
+          "tokens": 2249,
+          "costMicros": 0
+        },
+        "receipts": [],
+        "roles": [
+          "user"
+        ],
+        "published": 0
+      },
+      "g1AfterEntry": {
+        "accepted": 0,
+        "dispatchBefore": 30000,
+        "deadline": 80,
+        "reserved": 0,
+        "intent": 0,
+        "providerEntry": 0,
+        "providerReturn": 120,
+        "abortedAtReturn": false,
+        "completed": 120,
+        "cancelled": null,
+        "entries": 1,
+        "status": "FAILED",
+        "error": "DEADLINE_EXCEEDED",
+        "call": "DISCARDED",
+        "reservedTokens": 2249,
+        "usage": [
+          {
+            "completeness": "COMPLETE",
+            "input": 10,
+            "output": 5,
+            "total": 15
+          }
+        ],
+        "budget": {
+          "calls": 1,
+          "providerCalls": 1,
+          "searchCalls": 0,
+          "answerHolds": 0,
+          "tokens": 15,
+          "costMicros": 0
+        },
+        "receipts": [
+          {
+            "status": "DEADLINE_EXCEEDED",
+            "message": null,
+            "revision": null
+          }
+        ],
+        "roles": [
+          "user"
+        ],
+        "published": 0
+      },
+      "f01": {
+        "before": {
+          "checks": [
+            {
+              "phase": "before",
+              "at": 0,
+              "deadline": 50,
+              "authorizedScope": true
+            }
+          ],
+          "outgoing": [
+            {
+              "at": 0,
+              "reads": 0,
+              "aborted": false
+            }
+          ],
+          "finalDbTime": 50,
+          "attempts": [
+            {
+              "intent": 0,
+              "state": "SETTLED",
+              "completeness": "COMPLETE"
+            },
+            {
+              "intent": 0,
+              "state": "DISPATCH_INTENT",
+              "completeness": "UNKNOWN"
+            }
+          ],
+          "receipts": [
+            {
+              "kind": "START",
+              "at": 0
+            },
+            {
+              "kind": "FINISH",
+              "at": 50
+            }
+          ],
+          "invocation": "REVIEW_REQUIRED",
+          "outcome": "CONTINUATION_EXPIRED",
+          "usage": {
+            "committed": {
+              "inputTokens": 1,
+              "outputTokens": 1,
+              "costMicros": 0
+            },
+            "outstanding": {
+              "inputTokens": 20,
+              "outputTokens": 20,
+              "costMicros": 0
+            }
+          },
+          "counts": {
+            "rounds": 0,
+            "modelCalls": 2,
+            "actionDispatches": 0,
+            "readCalls": 1
+          },
+          "published": false
+        },
+        "during": {
+          "checks": [
+            {
+              "phase": "before",
+              "at": 0,
+              "deadline": 50,
+              "authorizedScope": true
+            },
+            {
+              "phase": "during",
+              "at": 0,
+              "deadline": 50,
+              "authorizedScope": true
+            }
+          ],
+          "outgoing": [
+            {
+              "at": 0,
+              "reads": 0,
+              "aborted": false
+            }
+          ],
+          "finalDbTime": 50,
+          "attempts": [
+            {
+              "intent": 0,
+              "state": "SETTLED",
+              "completeness": "COMPLETE"
+            },
+            {
+              "intent": 0,
+              "state": "REVIEW_REQUIRED",
+              "completeness": "UNKNOWN"
+            }
+          ],
+          "receipts": [
+            {
+              "kind": "START",
+              "at": 0
+            },
+            {
+              "kind": "FINISH",
+              "at": 50
+            }
+          ],
+          "invocation": "REVIEW_REQUIRED",
+          "outcome": "MODEL_REVIEW_REQUIRED",
+          "usage": {
+            "committed": {
+              "inputTokens": 1,
+              "outputTokens": 1,
+              "costMicros": 0
+            },
+            "outstanding": {
+              "inputTokens": 20,
+              "outputTokens": 20,
+              "costMicros": 0
+            }
+          },
+          "counts": {
+            "rounds": 0,
+            "modelCalls": 2,
+            "actionDispatches": 0,
+            "readCalls": 1
+          },
+          "published": false
+        }
+      }
+    }
+  },
+  "onTimeControl": {
+    "case": "f01-on-time",
+    "checked": 1,
+    "sends": [
+      0,
+      1
+    ],
+    "status": "COMPLETED",
+    "usage": {
+      "committed": {
+        "inputTokens": 2,
+        "outputTokens": 2,
+        "costMicros": 0
+      },
+      "outstanding": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costMicros": 0
+      }
+    },
+    "published": true
+  },
+  "supplementalNotes": {
+    "fileOnly": "Initial restricted-sandbox reporter showed file outcomes only. Preserved separately; per-case baseline uses the IPC runs.",
+    "g1-development": "An exploratory --test-isolation=none invocation exited during module loading (ERR_MODULE_NOT_FOUND); no case ran.",
+    "g1-development-ipc": "Initial focused G1 development check, before the final unprivileged-reader assertion."
+  },
+  "supplemental": [
+    {
+      "id": "baseline-g1-file",
+      "startUTC": "2026-12-02T13:55:37Z",
+      "exit": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 1150.478511,
+      "sha256": "af8922487cbe6f66eb1133bb3d639d1fda16a26271e5b67627e0928d95e70af0"
+    },
+    {
+      "id": "baseline-f01-file",
+      "startUTC": "2026-12-02T13:55:50Z",
+      "exit": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 9977.752534,
+      "sha256": "232bfc072abff5e3a9a2ffd6a319fdabde77f10d7e9abb9d2f61ebfc4a8b2a66"
+    },
+    {
+      "id": "before-trace",
+      "startUTC": "2026-12-02T13:56:27Z",
+      "exit": 0,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 2086.282137,
+      "sha256": "f749091bccdc8d1751bf079c6fd2a73dfde723df507c87d4d0b6c937f38178d6"
+    },
+    {
+      "id": "before-controlled",
+      "startUTC": "2026-12-02T13:56:46Z",
+      "exit": 1,
+      "tests": 2,
+      "pass": 0,
+      "fail": 2,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 2125.830017,
+      "sha256": "c16d310109dddc539e321f967fa1daab7bf24ba87f4a3faa768edf89faa9dc0c"
+    },
+    {
+      "id": "g1-development",
+      "startUTC": "2026-12-02T14:00:06Z",
+      "exit": 1,
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 206.461297,
+      "sha256": "e5a2cfbdf6e4a8ee38df0aab6ac93556e5d5ce08b4e1b2b640d5501f3c73aa89"
+    },
+    {
+      "id": "g1-development-ipc",
+      "startUTC": "2026-12-02T14:00:29Z",
+      "exit": 0,
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 1013.272847,
+      "boundaries": {
+        "beforeSend": "pass",
+        "afterEntry": "pass"
+      },
+      "sha256": "11f058961f5beab2f5a7f3b55614079f61e7e2833fa453e2174e196a96ea2900"
+    },
+    {
+      "id": "f01-on-time-control",
+      "startUTC": "2026-12-02T14:12:56Z",
+      "exit": 0,
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 1448.63264,
+      "sha256": "14f88b8811fd19897083f192625364e0c268214eba503536c73ecc2e711deec5"
+    }
+  ]
+}

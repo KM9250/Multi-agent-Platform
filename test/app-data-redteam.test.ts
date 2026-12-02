@@ -1,4 +1,4 @@
-import test from "node:test";
+import test, { type TestContext } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, rmSync, chmodSync } from "node:fs";
 import { join } from "node:path";
@@ -9,6 +9,8 @@ import { AuthorizationPolicy } from "../server/auth/authorization.ts";
 import { checkValue, object } from "../server/app-data/validation.ts";
 import { appFixture } from "./app-data-fixture.ts";
 import { GenerationCoordinator } from "../server/generation/coordinator.ts";
+import { runBudgetStatus } from "../server/generation/search-budget.ts";
+import type { CoordinatorOptions } from "../server/generation/types.ts";
 import { FakeProvider } from "../server/generation/provider.ts";
 
 function fixture(t: any) {
@@ -236,64 +238,132 @@ test("C1-07: actual SQLite BUSY and FULL preserve messages, revisions, room sequ
   );
 });
 
-test("G1-08: real synchronous event-loop blocking cannot turn an expired response into success", async (t) => {
+const deadlineMs = 80;
+
+function deadlineRun(t: TestContext, provider: FakeProvider, hooks?: CoordinatorOptions["hooks"]) {
+  const acceptedAt = Date.now();
+  t.mock.timers.enable({ apis: ["Date", "setTimeout"], now: acceptedAt });
   const f = appFixture();
   t.after(() => f.dispose());
-  const provider = new FakeProvider(() => {
-    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 120);
-    return {
-      text: "Expired body must not become a message",
-      finish: "STOP",
-      usage: {
-        inputTokens: 10,
-        outputTokens: 5,
-        totalTokens: 15,
-        completeness: "COMPLETE",
-        semantics: "synthetic-v1",
-      },
-    };
-  });
+  const reader = { ...f.actor, actorId: "unprivileged" };
+  f.app.db.prepare("INSERT INTO principals(actor_id,workspace_id,active) VALUES(?,?,1)").run(reader.actorId, reader.workspaceId);
   const generation = new GenerationCoordinator(f.app, f.repository, f.policy, {
-    provider,
-    defaultModel: "synthetic",
-    limits: { deadlineMs: 80 },
+    provider, hooks, defaultModel: "synthetic", limits: { deadlineMs },
+    now: Date.now, monotonic: () => Date.now() - acceptedAt,
   });
-  const receipt = generation.accept(f.actor, f.room.id, {
+  const { runId } = generation.accept(f.actor, f.room.id, {
     requestId: "blocked-deadline",
     expectedRoomRevision: 1,
     content: "synthetic deadline input",
     recipient: { type: "all" },
   });
-  await generation.execute(receipt.runId);
-  const result = generation.get(f.actor, f.room.id, receipt.runId);
-  if (
-    provider.calls.length !== 1 ||
-    result.errorCode !== "DEADLINE_EXCEEDED" ||
-    result.results.length !== 0 ||
-    result.usage[0]?.completeness !== "COMPLETE"
-  )
-    t.diagnostic(
-      JSON.stringify({
-        observedAt: Date.now(),
-        providerCalls: provider.calls.length,
-        run: f.app.db
-          .prepare(
-            "SELECT state,error_code,accepted_at,dispatch_before,deadline_at,completed_at FROM app_generation_runs WHERE run_id=?",
-          )
-          .get(receipt.runId),
-        calls: f.app.db
-          .prepare(
-            "SELECT state,reason,reserved_at,dispatched_at,completed_at FROM app_provider_calls WHERE run_id=?",
-          )
-          .all(receipt.runId),
-      }),
-    );
-  assert.equal(provider.calls.length, 1);
-  assert.equal(result.errorCode, "DEADLINE_EXCEEDED");
-  assert.equal(result.results.length, 0);
-  assert.equal(result.usage[0].completeness, "COMPLETE");
-  assert.equal(
-    f.repository.listMessages(f.actor, f.room.id).messages.length,
-    1,
-  );
+
+  // Keep diagnostics and replay comparisons free of message and request bodies.
+  const snapshot = () => {
+    const result = generation.get(f.actor, f.room.id, runId);
+    return {
+      run: f.app.db.prepare(`SELECT accepted_at, dispatch_before, deadline_at, completed_at, cancelled_at
+        FROM app_generation_runs WHERE run_id=?`).get(runId)!,
+      status: result.status, error: result.errorCode, published: result.results.length,
+      roles: f.repository.listMessages(f.actor, f.room.id).messages.map(m => m.role),
+      entries: provider.calls.length,
+      calls: f.app.db.prepare(`SELECT call_id, state, reserved_at, dispatched_at, completed_at,
+        reason, reserved_input_tokens, reserved_output_tokens, actual_cost_micros
+        FROM app_provider_calls WHERE run_id=? ORDER BY ordinal`).all(runId),
+      usage: result.usage.map((u: any) => ({
+        completeness: u.completeness, input: u.usage?.inputTokens, output: u.usage?.outputTokens,
+        total: u.usage?.totalTokens,
+      })),
+      receipts: f.app.db.prepare(`SELECT call_id, status, message_id, revision
+        FROM app_generation_receipts WHERE run_id=?`).all(runId),
+      budget: runBudgetStatus(f.app, runId),
+    };
+  };
+  async function execute() {
+    await generation.execute(runId);
+    const first = snapshot();
+    t.diagnostic(JSON.stringify(first));
+    assert.equal(first.run.accepted_at, acceptedAt);
+    assert.equal(first.run.deadline_at, acceptedAt + deadlineMs);
+    assert.equal(first.run.completed_at, Date.now());
+    assert.ok(Number(first.run.completed_at) > Number(first.run.deadline_at));
+    assert.equal(first.run.cancelled_at, null);
+    assert.equal(first.status, "FAILED");
+    assert.equal(first.error, "DEADLINE_EXCEEDED");
+    assert.equal(first.published, 0);
+    assert.deepEqual(first.roles, ["user"]);
+    assert.throws(() => generation.get(reader, f.room.id, runId), { code: "FORBIDDEN" });
+
+    // Deliver any pending timer after the stall, then try executing the same run again.
+    t.mock.timers.tick(0);
+    await generation.execute(runId);
+    assert.deepEqual(snapshot(), first);
+    return first;
+  }
+  return { acceptedAt, execute };
+}
+
+test("G1-08: expiry before dispatch retains the reservation without sending", async t => {
+  let beforeIntent: number | undefined;
+  const run = deadlineRun(t, new FakeProvider(), {
+    beforeIntentCommit() {
+      beforeIntent = Date.now();
+      t.mock.timers.setTime(beforeIntent + deadlineMs + 1);
+    },
+  });
+  const result = await run.execute();
+  assert.equal(beforeIntent, run.acceptedAt);
+  assert.equal(result.entries, 0);
+  assert.equal(result.calls.length, 1);
+  const [call] = result.calls;
+  assert.equal(call.state, "RESERVED");
+  assert.equal(call.reserved_at, beforeIntent);
+  assert.equal(call.dispatched_at, null);
+  assert.equal(call.completed_at, null);
+  assert.equal(call.actual_cost_micros, null);
+  assert.deepEqual(result.usage, [{ completeness: "UNKNOWN", input: undefined, output: undefined, total: undefined }]);
+  assert.deepEqual(result.receipts, []);
+  assert.ok(Number(call.reserved_input_tokens) > 0 && Number(call.reserved_output_tokens) > 0);
+  assert.deepEqual(result.budget, { calls: 1, providerCalls: 1, searchCalls: 0, answerHolds: 0,
+    tokens: Number(call.reserved_input_tokens) + Number(call.reserved_output_tokens), costMicros: 0 });
+});
+
+test("G1-08: a synchronous stall after Provider entry discards the late response and retains usage", async t => {
+  let enteredAt: number | undefined, returnedAt: number | undefined, abortedAtReturn: boolean | undefined;
+  const provider = new FakeProvider(request => {
+    enteredAt = Date.now();
+    const start = performance.now();
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 120);
+    const blockedMs = Math.floor(performance.now() - start);
+    // Account for the actual synchronous stall without delivering the queued abort callback.
+    t.mock.timers.setTime(enteredAt + blockedMs);
+    returnedAt = Date.now();
+    abortedAtReturn = request.signal.aborted;
+    return {
+      text: "Expired body must not become a message", finish: "STOP",
+      usage: { inputTokens: 10, outputTokens: 5, totalTokens: 15,
+        completeness: "COMPLETE", semantics: "synthetic-v1" },
+    };
+  });
+  const run = deadlineRun(t, provider);
+  const result = await run.execute();
+  t.diagnostic(JSON.stringify({ enteredAt, returnedAt, abortedAtReturn }));
+  assert.equal(enteredAt, run.acceptedAt);
+  assert.ok(returnedAt! - enteredAt! > deadlineMs);
+  assert.equal(abortedAtReturn, false);
+  assert.equal(result.entries, 1);
+  assert.equal(result.calls.length, 1);
+  const [call] = result.calls;
+  assert.equal(call.state, "DISCARDED");
+  assert.equal(call.reason, "DEADLINE_EXCEEDED");
+  assert.equal(call.reserved_at, enteredAt);
+  assert.equal(call.dispatched_at, enteredAt);
+  assert.equal(call.completed_at, returnedAt);
+  assert.ok(Number(call.reserved_input_tokens) > 0 && Number(call.reserved_output_tokens) > 0);
+  assert.equal(call.actual_cost_micros, 0);
+  assert.deepEqual(result.usage, [{ completeness: "COMPLETE", input: 10, output: 5, total: 15 }]);
+  assert.deepEqual(result.receipts.map(r => ({ ...r })), [
+    { call_id: call.call_id, status: "DEADLINE_EXCEEDED", message_id: null, revision: null },
+  ]);
+  assert.deepEqual(result.budget, { calls: 1, providerCalls: 1, searchCalls: 0, answerHolds: 0, tokens: 15, costMicros: 0 });
 });
