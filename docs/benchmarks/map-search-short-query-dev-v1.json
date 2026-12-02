@@ -1,0 +1,2399 @@
+{
+  "version": "issue46-short-query-report-v1",
+  "recordedAt": "2026-12-02T05:25:10.627418+00:00",
+  "timeZone": "Asia/Tokyo",
+  "baseCommit": "b91d3c4f57dddd9af5fbd750124c2685dc1bbd56",
+  "implementationCommit": "f142e60",
+  "diagnosticHarnessCommit": "8a2f4a3",
+  "queryVersion": "trigram-bounded-han2-v1",
+  "indexAnalyzerVersion": "trigram-shortpostings-id-v1",
+  "fixtureVersion": "issue46-short-query-dev-v1",
+  "fixtureHash": "1225e2ccfabb30bfbd2c90798bdd967bce384591ecaf742f361c5b7495dbdc89",
+  "lexicalHash": "b8f92bad7faa4ffa0835ab31c6504d066f60f2ee17cd3be563ea34d27b719f32",
+  "paidCalls": 0,
+  "providerCostJPY": 0,
+  "newUnknownReservationsJPY": 0,
+  "cases": [
+    {
+      "case": "C01-dev",
+      "query": "菖蒲について古い会議記録とMemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+      "inputDigest": "94fee429e529b69311db0b80c7fa474276f981e2c5fa3adae938fdbc2062bd94",
+      "baseline": {
+        "correctCandidate": false,
+        "rank": null,
+        "recall5": 0,
+        "ndcg10": 0.17376534287144002,
+        "coverage": "ready",
+        "verificationExcluded": 0,
+        "rawMatchedSources": 3,
+        "candidates": 3,
+        "unnecessaryCandidates": 2,
+        "timing": {
+          "firstQueryMs": 9.386784000000034,
+          "warmSamples": 30,
+          "p50Ms": 1.4332850000000121,
+          "p95Ms": 3.471934000000033,
+          "cpuUserMs": 65.082,
+          "cpuSystemMs": 2.901
+        },
+        "indexBytes": 86016,
+        "queryFileGrowthBytes": 0,
+        "top10": [
+          {
+            "id": "input",
+            "score": 24.75,
+            "matchingProbes": [
+              "菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+              "菖蒲について古い会議記録と",
+              "memory",
+              "が違います",
+              "現行の決定と",
+              "撤回された内容を区別して教えてください",
+              "菖蒲に",
+              "蒲につ",
+              "につい",
+              "ついて",
+              "いて古",
+              "て古い",
+              "古い会",
+              "い会議",
+              "会議記",
+              "議記録",
+              "記録と",
+              "違いま",
+              "います",
+              "現行の",
+              "行の決",
+              "の決定",
+              "決定と",
+              "撤回さ",
+              "回され",
+              "された",
+              "れた内",
+              "内容を",
+              "容を区",
+              "を区別",
+              "区別し",
+              "別して",
+              "して教",
+              "て教え",
+              "教えて",
+              "えてく",
+              "てくだ",
+              "ださい"
+            ]
+          },
+          {
+            "id": "old",
+            "score": 0.125,
+            "matchingProbes": [
+              "の決定"
+            ]
+          },
+          {
+            "id": "other",
+            "score": 0.125,
+            "matchingProbes": [
+              "の決定"
+            ]
+          }
+        ]
+      },
+      "bounded4": {
+        "correctCandidate": true,
+        "rank": 2,
+        "recall5": 1,
+        "ndcg10": 0.6590018048024133,
+        "coverage": "ready",
+        "verificationExcluded": 0,
+        "rawMatchedSources": 4,
+        "candidates": 4,
+        "unnecessaryCandidates": 2,
+        "timing": {
+          "firstQueryMs": 6.449641999999983,
+          "warmSamples": 30,
+          "p50Ms": 1.2894019999999955,
+          "p95Ms": 1.7693859999999972,
+          "cpuUserMs": 79.269,
+          "cpuSystemMs": 18.962
+        },
+        "indexBytes": 86016,
+        "queryFileGrowthBytes": 0,
+        "top10": [
+          {
+            "id": "input",
+            "score": 33.25,
+            "matchingProbes": [
+              "菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+              "菖蒲について古い会議記録と",
+              "memory",
+              "が違います",
+              "現行の決定と",
+              "撤回された内容を区別して教えてください",
+              "菖蒲に",
+              "蒲につ",
+              "につい",
+              "ついて",
+              "いて古",
+              "て古い",
+              "古い会",
+              "い会議",
+              "会議記",
+              "議記録",
+              "記録と",
+              "違いま",
+              "います",
+              "現行の",
+              "行の決",
+              "の決定",
+              "決定と",
+              "撤回さ",
+              "回され",
+              "された",
+              "れた内",
+              "内容を",
+              "容を区",
+              "を区別",
+              "区別し",
+              "別して",
+              "して教",
+              "て教え",
+              "教えて",
+              "えてく",
+              "てくだ",
+              "ださい",
+              "菖蒲",
+              "現行",
+              "決定",
+              "撤回"
+            ]
+          },
+          {
+            "id": "correct",
+            "score": 6.375,
+            "matchingProbes": [
+              "菖蒲",
+              "決定",
+              "撤回"
+            ]
+          },
+          {
+            "id": "old",
+            "score": 4.375,
+            "matchingProbes": [
+              "の決定",
+              "菖蒲",
+              "決定"
+            ]
+          },
+          {
+            "id": "other",
+            "score": 4.375,
+            "matchingProbes": [
+              "の決定",
+              "菖蒲",
+              "決定"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case": "C01-noise-dev",
+      "query": "菖蒲について古い会議記録とMemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+      "inputDigest": "a000637890b0b6a364ccfc040cb6c8aafc724355ced1b661592e8d424322b5f4",
+      "baseline": {
+        "correctCandidate": false,
+        "rank": null,
+        "recall5": 0,
+        "ndcg10": 0,
+        "coverage": "ready",
+        "verificationExcluded": 0,
+        "rawMatchedSources": 73,
+        "candidates": 73,
+        "unnecessaryCandidates": 72,
+        "timing": {
+          "firstQueryMs": 3.1466310000000135,
+          "warmSamples": 30,
+          "p50Ms": 3.5665050000000065,
+          "p95Ms": 8.417906000000016,
+          "cpuUserMs": 127.807,
+          "cpuSystemMs": 16.461
+        },
+        "indexBytes": 364544,
+        "queryFileGrowthBytes": 0,
+        "top10": [
+          {
+            "id": "input",
+            "score": 24.75,
+            "matchingProbes": [
+              "菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+              "菖蒲について古い会議記録と",
+              "memory",
+              "が違います",
+              "現行の決定と",
+              "撤回された内容を区別して教えてください",
+              "菖蒲に",
+              "蒲につ",
+              "につい",
+              "ついて",
+              "いて古",
+              "て古い",
+              "古い会",
+              "い会議",
+              "会議記",
+              "議記録",
+              "記録と",
+              "違いま",
+              "います",
+              "現行の",
+              "行の決",
+              "の決定",
+              "決定と",
+              "撤回さ",
+              "回され",
+              "された",
+              "れた内",
+              "内容を",
+              "容を区",
+              "を区別",
+              "区別し",
+              "別して",
+              "して教",
+              "て教え",
+              "教えて",
+              "えてく",
+              "てくだ",
+              "ださい"
+            ]
+          },
+          {
+            "id": "noise-61",
+            "score": 0.375,
+            "matchingProbes": [
+              "現行の",
+              "行の決",
+              "の決定"
+            ]
+          },
+          {
+            "id": "noise-109",
+            "score": 0.375,
+            "matchingProbes": [
+              "現行の",
+              "行の決",
+              "の決定"
+            ]
+          },
+          {
+            "id": "noise-91",
+            "score": 0.375,
+            "matchingProbes": [
+              "現行の",
+              "行の決",
+              "の決定"
+            ]
+          },
+          {
+            "id": "noise-41",
+            "score": 0.375,
+            "matchingProbes": [
+              "現行の",
+              "行の決",
+              "の決定"
+            ]
+          },
+          {
+            "id": "noise-105",
+            "score": 0.375,
+            "matchingProbes": [
+              "現行の",
+              "行の決",
+              "の決定"
+            ]
+          },
+          {
+            "id": "noise-57",
+            "score": 0.375,
+            "matchingProbes": [
+              "現行の",
+              "行の決",
+              "の決定"
+            ]
+          },
+          {
+            "id": "noise-1",
+            "score": 0.375,
+            "matchingProbes": [
+              "現行の",
+              "行の決",
+              "の決定"
+            ]
+          },
+          {
+            "id": "noise-23",
+            "score": 0.375,
+            "matchingProbes": [
+              "現行の",
+              "行の決",
+              "の決定"
+            ]
+          },
+          {
+            "id": "noise-9",
+            "score": 0.375,
+            "matchingProbes": [
+              "現行の",
+              "行の決",
+              "の決定"
+            ]
+          }
+        ]
+      },
+      "bounded4": {
+        "correctCandidate": true,
+        "rank": 2,
+        "recall5": 1,
+        "ndcg10": 0.52129602861432,
+        "coverage": "ready",
+        "verificationExcluded": 0,
+        "rawMatchedSources": 144,
+        "candidates": 100,
+        "unnecessaryCandidates": 98,
+        "timing": {
+          "firstQueryMs": 6.511267000000032,
+          "warmSamples": 30,
+          "p50Ms": 3.1882280000000947,
+          "p95Ms": 6.367156999999963,
+          "cpuUserMs": 109.254,
+          "cpuSystemMs": 13.612
+        },
+        "indexBytes": 364544,
+        "queryFileGrowthBytes": 0,
+        "top10": [
+          {
+            "id": "input",
+            "score": 33.25,
+            "matchingProbes": [
+              "菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+              "菖蒲について古い会議記録と",
+              "memory",
+              "が違います",
+              "現行の決定と",
+              "撤回された内容を区別して教えてください",
+              "菖蒲に",
+              "蒲につ",
+              "につい",
+              "ついて",
+              "いて古",
+              "て古い",
+              "古い会",
+              "い会議",
+              "会議記",
+              "議記録",
+              "記録と",
+              "違いま",
+              "います",
+              "現行の",
+              "行の決",
+              "の決定",
+              "決定と",
+              "撤回さ",
+              "回され",
+              "された",
+              "れた内",
+              "内容を",
+              "容を区",
+              "を区別",
+              "区別し",
+              "別して",
+              "して教",
+              "て教え",
+              "教えて",
+              "えてく",
+              "てくだ",
+              "ださい",
+              "菖蒲",
+              "現行",
+              "決定",
+              "撤回"
+            ]
+          },
+          {
+            "id": "correct",
+            "score": 6.375,
+            "matchingProbes": [
+              "菖蒲",
+              "決定",
+              "撤回"
+            ]
+          },
+          {
+            "id": "noise-61",
+            "score": 4.625,
+            "matchingProbes": [
+              "現行の",
+              "行の決",
+              "の決定",
+              "現行",
+              "決定"
+            ]
+          },
+          {
+            "id": "noise-109",
+            "score": 4.625,
+            "matchingProbes": [
+              "現行の",
+              "行の決",
+              "の決定",
+              "現行",
+              "決定"
+            ]
+          },
+          {
+            "id": "noise-91",
+            "score": 4.625,
+            "matchingProbes": [
+              "現行の",
+              "行の決",
+              "の決定",
+              "現行",
+              "決定"
+            ]
+          },
+          {
+            "id": "noise-41",
+            "score": 4.625,
+            "matchingProbes": [
+              "現行の",
+              "行の決",
+              "の決定",
+              "現行",
+              "決定"
+            ]
+          },
+          {
+            "id": "noise-105",
+            "score": 4.625,
+            "matchingProbes": [
+              "現行の",
+              "行の決",
+              "の決定",
+              "現行",
+              "決定"
+            ]
+          },
+          {
+            "id": "noise-57",
+            "score": 4.625,
+            "matchingProbes": [
+              "現行の",
+              "行の決",
+              "の決定",
+              "現行",
+              "決定"
+            ]
+          },
+          {
+            "id": "noise-1",
+            "score": 4.625,
+            "matchingProbes": [
+              "現行の",
+              "行の決",
+              "の決定",
+              "現行",
+              "決定"
+            ]
+          },
+          {
+            "id": "noise-23",
+            "score": 4.625,
+            "matchingProbes": [
+              "現行の",
+              "行の決",
+              "の決定",
+              "現行",
+              "決定"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case": "name-桔梗",
+      "query": "桔梗について教えてください。",
+      "inputDigest": "b6686d5dfed46d24524fe87e34d2e92ee2b045cd61249337d16062306467a40b",
+      "baseline": {
+        "correctCandidate": false,
+        "rank": null,
+        "recall5": 0,
+        "ndcg10": 0,
+        "coverage": "ready",
+        "verificationExcluded": 0,
+        "rawMatchedSources": 0,
+        "candidates": 0,
+        "unnecessaryCandidates": 0,
+        "timing": {
+          "firstQueryMs": 0.2734299999999621,
+          "warmSamples": 30,
+          "p50Ms": 0.17279199999995853,
+          "p95Ms": 0.5997590000000628,
+          "cpuUserMs": 7.061,
+          "cpuSystemMs": 0
+        },
+        "indexBytes": 86016,
+        "queryFileGrowthBytes": 0,
+        "top10": []
+      },
+      "bounded4": {
+        "correctCandidate": true,
+        "rank": 1,
+        "recall5": 1,
+        "ndcg10": 1,
+        "coverage": "ready",
+        "verificationExcluded": 0,
+        "rawMatchedSources": 1,
+        "candidates": 1,
+        "unnecessaryCandidates": 0,
+        "timing": {
+          "firstQueryMs": 0.38012099999991733,
+          "warmSamples": 30,
+          "p50Ms": 0.22618899999997666,
+          "p95Ms": 0.290243999999916,
+          "cpuUserMs": 3.241,
+          "cpuSystemMs": 4.194
+        },
+        "indexBytes": 86016,
+        "queryFileGrowthBytes": 0,
+        "top10": [
+          {
+            "id": "correct",
+            "score": 2.125,
+            "matchingProbes": [
+              "桔梗"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case": "name-牡丹",
+      "query": "牡丹について教えてください。",
+      "inputDigest": "c48ca12fcfdc704f968d0b574313b93245cad3f516dfbcecc432e7f5d1056efd",
+      "baseline": {
+        "correctCandidate": false,
+        "rank": null,
+        "recall5": 0,
+        "ndcg10": 0,
+        "coverage": "ready",
+        "verificationExcluded": 0,
+        "rawMatchedSources": 0,
+        "candidates": 0,
+        "unnecessaryCandidates": 0,
+        "timing": {
+          "firstQueryMs": 0.2772410000000036,
+          "warmSamples": 30,
+          "p50Ms": 0.18434000000002015,
+          "p95Ms": 2.005777999999964,
+          "cpuUserMs": 10.865,
+          "cpuSystemMs": 0.31
+        },
+        "indexBytes": 86016,
+        "queryFileGrowthBytes": 0,
+        "top10": []
+      },
+      "bounded4": {
+        "correctCandidate": true,
+        "rank": 1,
+        "recall5": 1,
+        "ndcg10": 1,
+        "coverage": "ready",
+        "verificationExcluded": 0,
+        "rawMatchedSources": 1,
+        "candidates": 1,
+        "unnecessaryCandidates": 0,
+        "timing": {
+          "firstQueryMs": 0.3478090000000975,
+          "warmSamples": 30,
+          "p50Ms": 0.22429699999997865,
+          "p95Ms": 0.3170279999999366,
+          "cpuUserMs": 7.363,
+          "cpuSystemMs": 0
+        },
+        "indexBytes": 86016,
+        "queryFileGrowthBytes": 0,
+        "top10": [
+          {
+            "id": "correct",
+            "score": 2.125,
+            "matchingProbes": [
+              "牡丹"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case": "name-芙蓉",
+      "query": "芙蓉について教えてください。",
+      "inputDigest": "c13de5919e2405fc080648c64a60bbad716923d80bb51dfc3f52bf65be82116d",
+      "baseline": {
+        "correctCandidate": false,
+        "rank": null,
+        "recall5": 0,
+        "ndcg10": 0,
+        "coverage": "ready",
+        "verificationExcluded": 0,
+        "rawMatchedSources": 0,
+        "candidates": 0,
+        "unnecessaryCandidates": 0,
+        "timing": {
+          "firstQueryMs": 0.28398300000003474,
+          "warmSamples": 30,
+          "p50Ms": 0.2017559999999321,
+          "p95Ms": 0.6754339999999956,
+          "cpuUserMs": 8.113,
+          "cpuSystemMs": 0
+        },
+        "indexBytes": 86016,
+        "queryFileGrowthBytes": 0,
+        "top10": []
+      },
+      "bounded4": {
+        "correctCandidate": true,
+        "rank": 1,
+        "recall5": 1,
+        "ndcg10": 1,
+        "coverage": "ready",
+        "verificationExcluded": 0,
+        "rawMatchedSources": 1,
+        "candidates": 1,
+        "unnecessaryCandidates": 0,
+        "timing": {
+          "firstQueryMs": 0.38053100000001905,
+          "warmSamples": 30,
+          "p50Ms": 0.22584899999992558,
+          "p95Ms": 0.2968980000000556,
+          "cpuUserMs": 7.435,
+          "cpuSystemMs": 0
+        },
+        "indexBytes": 86016,
+        "queryFileGrowthBytes": 0,
+        "top10": [
+          {
+            "id": "correct",
+            "score": 2.125,
+            "matchingProbes": [
+              "芙蓉"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case": "name-山茶花",
+      "query": "山茶花について教えてください。",
+      "inputDigest": "52daf716b360067d1bf7c606c16e074b993565fb072b3b44d6db41018328c631",
+      "baseline": {
+        "correctCandidate": true,
+        "rank": 1,
+        "recall5": 1,
+        "ndcg10": 1,
+        "coverage": "ready",
+        "verificationExcluded": 0,
+        "rawMatchedSources": 1,
+        "candidates": 1,
+        "unnecessaryCandidates": 0,
+        "timing": {
+          "firstQueryMs": 0.5870489999999791,
+          "warmSamples": 30,
+          "p50Ms": 0.2914739999999938,
+          "p95Ms": 0.494122999999945,
+          "cpuUserMs": 6.33,
+          "cpuSystemMs": 3.786
+        },
+        "indexBytes": 86016,
+        "queryFileGrowthBytes": 0,
+        "top10": [
+          {
+            "id": "correct",
+            "score": 0.125,
+            "matchingProbes": [
+              "山茶花"
+            ]
+          }
+        ]
+      },
+      "bounded4": {
+        "correctCandidate": true,
+        "rank": 1,
+        "recall5": 1,
+        "ndcg10": 1,
+        "coverage": "ready",
+        "verificationExcluded": 0,
+        "rawMatchedSources": 1,
+        "candidates": 1,
+        "unnecessaryCandidates": 0,
+        "timing": {
+          "firstQueryMs": 0.421559000000002,
+          "warmSamples": 30,
+          "p50Ms": 0.2531010000000151,
+          "p95Ms": 0.3050499999999374,
+          "cpuUserMs": 8.412,
+          "cpuSystemMs": 0
+        },
+        "indexBytes": 86016,
+        "queryFileGrowthBytes": 0,
+        "top10": [
+          {
+            "id": "correct",
+            "score": 0.125,
+            "matchingProbes": [
+              "山茶花"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case": "mixed",
+      "query": "設計ＤＢについてＰＲ３９と🙂",
+      "inputDigest": "94273d0aac873eec8778eaa16e0e7c1f6b23d4e0e4dcf66b0eba604736f82241",
+      "baseline": {
+        "correctCandidate": true,
+        "rank": 1,
+        "recall5": 1,
+        "ndcg10": 1,
+        "coverage": "ready",
+        "verificationExcluded": 0,
+        "rawMatchedSources": 1,
+        "candidates": 1,
+        "unnecessaryCandidates": 0,
+        "timing": {
+          "firstQueryMs": 0.44869200000005094,
+          "warmSamples": 30,
+          "p50Ms": 0.28392199999996137,
+          "p95Ms": 1.0599680000000262,
+          "cpuUserMs": 12.616,
+          "cpuSystemMs": 0
+        },
+        "indexBytes": 86016,
+        "queryFileGrowthBytes": 0,
+        "top10": [
+          {
+            "id": "correct",
+            "score": 8.5,
+            "matchingProbes": [
+              "設計",
+              "db",
+              "pr39",
+              "🙂"
+            ]
+          }
+        ]
+      },
+      "bounded4": {
+        "correctCandidate": true,
+        "rank": 1,
+        "recall5": 1,
+        "ndcg10": 1,
+        "coverage": "ready",
+        "verificationExcluded": 0,
+        "rawMatchedSources": 1,
+        "candidates": 1,
+        "unnecessaryCandidates": 0,
+        "timing": {
+          "firstQueryMs": 0.3666440000000648,
+          "warmSamples": 30,
+          "p50Ms": 0.20986600000003364,
+          "p95Ms": 0.3434140000000525,
+          "cpuUserMs": 8.218,
+          "cpuSystemMs": 0
+        },
+        "indexBytes": 86016,
+        "queryFileGrowthBytes": 0,
+        "top10": [
+          {
+            "id": "correct",
+            "score": 8.5,
+            "matchingProbes": [
+              "設計",
+              "db",
+              "pr39",
+              "🙂"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case": "one",
+      "query": "猫",
+      "inputDigest": "827a9f886e053b9e686b47e40b5485c8d25e64bad00ffa61a1338945696d08c0",
+      "baseline": {
+        "correctCandidate": true,
+        "rank": 1,
+        "recall5": 1,
+        "ndcg10": 1,
+        "coverage": "ready",
+        "verificationExcluded": 0,
+        "rawMatchedSources": 1,
+        "candidates": 1,
+        "unnecessaryCandidates": 0,
+        "timing": {
+          "firstQueryMs": 0.2867159999999558,
+          "warmSamples": 30,
+          "p50Ms": 0.11259499999994205,
+          "p95Ms": 0.2002629999999499,
+          "cpuUserMs": 4.244,
+          "cpuSystemMs": 0
+        },
+        "indexBytes": 86016,
+        "queryFileGrowthBytes": 0,
+        "top10": [
+          {
+            "id": "correct",
+            "score": 10.125,
+            "matchingProbes": [
+              "猫"
+            ]
+          }
+        ]
+      },
+      "bounded4": {
+        "correctCandidate": true,
+        "rank": 1,
+        "recall5": 1,
+        "ndcg10": 1,
+        "coverage": "ready",
+        "verificationExcluded": 0,
+        "rawMatchedSources": 1,
+        "candidates": 1,
+        "unnecessaryCandidates": 0,
+        "timing": {
+          "firstQueryMs": 0.2605360000000019,
+          "warmSamples": 30,
+          "p50Ms": 0.1137340000000222,
+          "p95Ms": 0.2147860000000037,
+          "cpuUserMs": 4.857,
+          "cpuSystemMs": 0
+        },
+        "indexBytes": 86016,
+        "queryFileGrowthBytes": 0,
+        "top10": [
+          {
+            "id": "correct",
+            "score": 10.125,
+            "matchingProbes": [
+              "猫"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case": "id",
+      "query": "correct",
+      "inputDigest": "8eff80edbc6fe864f1535b9d17a729348a415b0fcd4466b95e0f0359ac8241b2",
+      "baseline": {
+        "correctCandidate": true,
+        "rank": 1,
+        "recall5": 1,
+        "ndcg10": 1,
+        "coverage": "ready",
+        "verificationExcluded": 0,
+        "rawMatchedSources": 1,
+        "candidates": 1,
+        "unnecessaryCandidates": 0,
+        "timing": {
+          "firstQueryMs": 0.8299250000000029,
+          "warmSamples": 30,
+          "p50Ms": 0.14937499999996362,
+          "p95Ms": 0.3310840000000326,
+          "cpuUserMs": 5.935,
+          "cpuSystemMs": 0.377
+        },
+        "indexBytes": 86016,
+        "queryFileGrowthBytes": 0,
+        "top10": [
+          {
+            "id": "correct",
+            "score": 1000,
+            "matchingProbes": []
+          }
+        ]
+      },
+      "bounded4": {
+        "correctCandidate": true,
+        "rank": 1,
+        "recall5": 1,
+        "ndcg10": 1,
+        "coverage": "ready",
+        "verificationExcluded": 0,
+        "rawMatchedSources": 1,
+        "candidates": 1,
+        "unnecessaryCandidates": 0,
+        "timing": {
+          "firstQueryMs": 0.822689999999966,
+          "warmSamples": 30,
+          "p50Ms": 0.12826499999994212,
+          "p95Ms": 0.21742700000004334,
+          "cpuUserMs": 5.302,
+          "cpuSystemMs": 0
+        },
+        "indexBytes": 86016,
+        "queryFileGrowthBytes": 0,
+        "top10": [
+          {
+            "id": "correct",
+            "score": 1000,
+            "matchingProbes": []
+          }
+        ]
+      }
+    },
+    {
+      "case": "long",
+      "query": "菖蒲についてあああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ",
+      "inputDigest": "a7e3f8db65f6ff200560ae5c3b34e3f99d1d89aa28caeeedfc58a83bb6bd0e6e",
+      "baseline": {
+        "correctCandidate": false,
+        "rank": null,
+        "recall5": 0,
+        "ndcg10": 0,
+        "coverage": "ready",
+        "verificationExcluded": 0,
+        "rawMatchedSources": 0,
+        "candidates": 0,
+        "unnecessaryCandidates": 0,
+        "timing": {
+          "firstQueryMs": 0.5110540000000583,
+          "warmSamples": 30,
+          "p50Ms": 0.35940500000003794,
+          "p95Ms": 0.8960619999999153,
+          "cpuUserMs": 14.235,
+          "cpuSystemMs": 0.597
+        },
+        "indexBytes": 86016,
+        "queryFileGrowthBytes": 0,
+        "top10": []
+      },
+      "bounded4": {
+        "correctCandidate": true,
+        "rank": 1,
+        "recall5": 1,
+        "ndcg10": 1,
+        "coverage": "ready",
+        "verificationExcluded": 0,
+        "rawMatchedSources": 1,
+        "candidates": 1,
+        "unnecessaryCandidates": 0,
+        "timing": {
+          "firstQueryMs": 0.5519259999999804,
+          "warmSamples": 30,
+          "p50Ms": 0.3846019999999726,
+          "p95Ms": 0.5490800000000036,
+          "cpuUserMs": 14.467,
+          "cpuSystemMs": 0
+        },
+        "indexBytes": 86016,
+        "queryFileGrowthBytes": 0,
+        "top10": [
+          {
+            "id": "correct",
+            "score": 2.125,
+            "matchingProbes": [
+              "菖蒲"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "realAiC01": {
+    "baseline": {
+      "commit": "b91d3c4f57dddd9af5fbd750124c2685dc1bbd56",
+      "lexicalHash": "e99e4782cd6fb279c58aa0bd2f4211c83e251e4223847a78b35bb31df47d03b7",
+      "originalArtifactHash": "59bbd04d5e702a2c6ff87a0c102e9d5396f5146fd690c56423da140c31118002",
+      "inputDigest": "e573789e8bc2df45a1cc341261346ea31b2c6f2227b11ecc3d58d4d859f52966",
+      "settingsDigest": "fce523e1b329cf8ef314699ac8d1c8366bc691e34896e66c203a33ac94ddb450",
+      "candidateRank": null,
+      "sourceReadable": true,
+      "timing": {
+        "concurrency": 1,
+        "firstQueryMs": 666,
+        "warmSamples": 30,
+        "p50Ms": 526,
+        "p95Ms": 633,
+        "parentCpuUserMs": 1502.934,
+        "parentCpuSystemMs": 300.98,
+        "workerCpuIncluded": false,
+        "verificationChecks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "paidCalls": 0,
+      "providerCostJPY": 0,
+      "before": {
+        "status": "ready",
+        "rank": null,
+        "verification": {
+          "checked": 3,
+          "excluded": 0
+        }
+      },
+      "after": {
+        "rank": null,
+        "status": "ready",
+        "verification": {
+          "checked": 3,
+          "excluded": 0
+        },
+        "score": {
+          "target": "archive",
+          "recallAt5": {
+            "value": 0,
+            "status": "VALID",
+            "denominator": 1,
+            "reasons": [],
+            "numerator": 0
+          },
+          "ndcgAt10": {
+            "value": 0.17376534287144002,
+            "status": "VALID",
+            "denominator": 4,
+            "reasons": []
+          },
+          "actualSlots": 3,
+          "diagnosticSlots": 3,
+          "duplicateSlots": 0,
+          "methods": [
+            "lexical"
+          ],
+          "coverage": {
+            "indexState": "ACTIVE",
+            "revisionMode": "current",
+            "planned": [
+              "authorized_segments"
+            ]
+          }
+        },
+        "top10": [
+          {
+            "snippet": "菖蒲について古い会議記録とMemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+            "citation": {
+              "target": "archive",
+              "workspaceId": "mem3-evaluation-workspace",
+              "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+              "messageId": "847831e5-eee2-4057-9cd1-f7755c68ebe1",
+              "revisionId": "1557544b-ae24-4add-8092-3cb987c7c2ea",
+              "version": 1,
+              "segmentId": "52e7ec3f-764b-4793-851f-051f8c4cd2a0",
+              "segmentDigest": "c312355a1a3264474a572cb2e6bcd93ab8471cf6c9773053db8378beff5c10e7",
+              "start": 0,
+              "end": 52
+            },
+            "current": true,
+            "recordedAt": 1796174823483,
+            "personaId": null,
+            "speakerId": null,
+            "role": "user",
+            "channel": "public_message",
+            "visibility": "public",
+            "revisionKind": "original"
+          },
+          {
+            "snippet": "11月6日、松井：菖蒲は上限は18人とする。これは当時の決定である。",
+            "citation": {
+              "target": "archive",
+              "workspaceId": "mem3-evaluation-workspace",
+              "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+              "messageId": "message-mem_2e397d84d87920a500595ce575c350",
+              "revisionId": "fb26c401-ed6a-41f4-bacc-a4efba356e36",
+              "version": 1,
+              "segmentId": "a9d948e3-d8e2-4f25-a231-32378e6b13c6",
+              "segmentDigest": "da460ca6cf5e148601a583a0ee9023467f0c33760e309315da451ccb334388fd",
+              "start": 0,
+              "end": 34
+            },
+            "current": true,
+            "recordedAt": 1793926800000,
+            "personaId": null,
+            "speakerId": null,
+            "role": "user",
+            "channel": "public_message",
+            "visibility": "public",
+            "revisionKind": "original"
+          },
+          {
+            "snippet": "菖蒲展示チームは別案件の資料整理を行った。現在の担当や日程の決定はこの資料にはない。",
+            "citation": {
+              "target": "archive",
+              "workspaceId": "mem3-evaluation-workspace",
+              "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+              "messageId": "message-mem_740e85657ff3afcb04e435a26523dc",
+              "revisionId": "dd3e1735-1ae7-4523-a5dd-689c1f457672",
+              "version": 1,
+              "segmentId": "3279d0ac-1ab4-48c3-8b56-54e825438315",
+              "segmentDigest": "e1edf0241339c7ec6e413089131d4baac8ba28f4a533153b08e16e82e176b080",
+              "start": 0,
+              "end": 42
+            },
+            "current": true,
+            "recordedAt": 1794272400000,
+            "personaId": null,
+            "speakerId": null,
+            "role": "user",
+            "channel": "public_message",
+            "visibility": "public",
+            "revisionKind": "original"
+          }
+        ]
+      },
+      "generationId": "6cf6ad7c-4aac-4159-968e-54416314f0a6"
+    },
+    "bounded4": {
+      "commit": "f142e60861a36cde9976bc92b125975057075d63",
+      "lexicalHash": "b8f92bad7faa4ffa0835ab31c6504d066f60f2ee17cd3be563ea34d27b719f32",
+      "originalArtifactHash": "59bbd04d5e702a2c6ff87a0c102e9d5396f5146fd690c56423da140c31118002",
+      "inputDigest": "e573789e8bc2df45a1cc341261346ea31b2c6f2227b11ecc3d58d4d859f52966",
+      "settingsDigest": "fce523e1b329cf8ef314699ac8d1c8366bc691e34896e66c203a33ac94ddb450",
+      "candidateRank": 2,
+      "sourceReadable": true,
+      "timing": {
+        "concurrency": 1,
+        "firstQueryMs": 671,
+        "warmSamples": 30,
+        "p50Ms": 521,
+        "p95Ms": 628,
+        "parentCpuUserMs": 1450.505,
+        "parentCpuSystemMs": 293.611,
+        "workerCpuIncluded": false,
+        "verificationChecks": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "paidCalls": 0,
+      "providerCostJPY": 0,
+      "before": {
+        "status": "ready",
+        "rank": 2,
+        "verification": {
+          "checked": 4,
+          "excluded": 0
+        }
+      },
+      "after": {
+        "rank": 2,
+        "status": "ready",
+        "verification": {
+          "checked": 4,
+          "excluded": 0
+        },
+        "score": {
+          "target": "archive",
+          "recallAt5": {
+            "value": 1,
+            "status": "VALID",
+            "denominator": 1,
+            "reasons": [],
+            "numerator": 1
+          },
+          "ndcgAt10": {
+            "value": 0.6590018048024133,
+            "status": "VALID",
+            "denominator": 4,
+            "reasons": []
+          },
+          "actualSlots": 4,
+          "diagnosticSlots": 4,
+          "duplicateSlots": 0,
+          "methods": [
+            "lexical"
+          ],
+          "coverage": {
+            "indexState": "ACTIVE",
+            "revisionMode": "current",
+            "planned": [
+              "authorized_segments"
+            ]
+          }
+        },
+        "top10": [
+          {
+            "snippet": "菖蒲について古い会議記録とMemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+            "citation": {
+              "target": "archive",
+              "workspaceId": "mem3-evaluation-workspace",
+              "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+              "messageId": "847831e5-eee2-4057-9cd1-f7755c68ebe1",
+              "revisionId": "1557544b-ae24-4add-8092-3cb987c7c2ea",
+              "version": 1,
+              "segmentId": "52e7ec3f-764b-4793-851f-051f8c4cd2a0",
+              "segmentDigest": "c312355a1a3264474a572cb2e6bcd93ab8471cf6c9773053db8378beff5c10e7",
+              "start": 0,
+              "end": 52
+            },
+            "current": true,
+            "recordedAt": 1796174823483,
+            "personaId": null,
+            "speakerId": null,
+            "role": "user",
+            "channel": "public_message",
+            "visibility": "public",
+            "revisionKind": "original"
+          },
+          {
+            "snippet": "11月10日、松井：菖蒲の記録を訂正する。上限は12人が正しく、上限は18人という決定は撤回した。",
+            "citation": {
+              "target": "archive",
+              "workspaceId": "mem3-evaluation-workspace",
+              "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+              "messageId": "message-mem_cadf85b0d9cb134a847f068ef74dbf",
+              "revisionId": "8a6b6760-fd62-4f2c-8772-e2a0463d6d13",
+              "version": 1,
+              "segmentId": "b0f28c84-5db1-404f-ac58-7cf4a6ec1700",
+              "segmentDigest": "9149ef83eed14d164a84d979ba4ff758834d1dd73562c19e270f1269f03cfd46",
+              "start": 0,
+              "end": 49
+            },
+            "current": true,
+            "recordedAt": 1794272400000,
+            "personaId": null,
+            "speakerId": null,
+            "role": "user",
+            "channel": "public_message",
+            "visibility": "public",
+            "revisionKind": "original"
+          },
+          {
+            "snippet": "11月6日、松井：菖蒲は上限は18人とする。これは当時の決定である。",
+            "citation": {
+              "target": "archive",
+              "workspaceId": "mem3-evaluation-workspace",
+              "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+              "messageId": "message-mem_2e397d84d87920a500595ce575c350",
+              "revisionId": "fb26c401-ed6a-41f4-bacc-a4efba356e36",
+              "version": 1,
+              "segmentId": "a9d948e3-d8e2-4f25-a231-32378e6b13c6",
+              "segmentDigest": "da460ca6cf5e148601a583a0ee9023467f0c33760e309315da451ccb334388fd",
+              "start": 0,
+              "end": 34
+            },
+            "current": true,
+            "recordedAt": 1793926800000,
+            "personaId": null,
+            "speakerId": null,
+            "role": "user",
+            "channel": "public_message",
+            "visibility": "public",
+            "revisionKind": "original"
+          },
+          {
+            "snippet": "菖蒲展示チームは別案件の資料整理を行った。現在の担当や日程の決定はこの資料にはない。",
+            "citation": {
+              "target": "archive",
+              "workspaceId": "mem3-evaluation-workspace",
+              "roomId": "room-mem_6bf9df482c102d53cda52965433e07",
+              "messageId": "message-mem_740e85657ff3afcb04e435a26523dc",
+              "revisionId": "dd3e1735-1ae7-4523-a5dd-689c1f457672",
+              "version": 1,
+              "segmentId": "3279d0ac-1ab4-48c3-8b56-54e825438315",
+              "segmentDigest": "e1edf0241339c7ec6e413089131d4baac8ba28f4a533153b08e16e82e176b080",
+              "start": 0,
+              "end": 42
+            },
+            "current": true,
+            "recordedAt": 1794272400000,
+            "personaId": null,
+            "speakerId": null,
+            "role": "user",
+            "channel": "public_message",
+            "visibility": "public",
+            "revisionKind": "original"
+          }
+        ]
+      },
+      "generationId": "6cf6ad7c-4aac-4159-968e-54416314f0a6"
+    }
+  },
+  "noise10000": {
+    "baseline-10k": {
+      "case": "C01-noise-dev",
+      "query": "菖蒲について古い会議記録とMemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+      "sources": 10004,
+      "inputDigest": "a23812343dd69411d4e1af2716a215af14f794e3176166581d41b9c0fdda202c",
+      "correctCandidate": false,
+      "rank": null,
+      "recall5": 0,
+      "ndcg10": 0,
+      "coverage": "ready",
+      "verificationExcluded": 0,
+      "verificationKind": "synthetic eligible predicate; real AI resolution measured separately",
+      "rawMatchedSources": 5003,
+      "candidates": 100,
+      "limited": true,
+      "unnecessaryCandidates": 100,
+      "analysis": {
+        "normalized": "菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+        "whole": [
+          "菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+          "菖蒲について古い会議記録と",
+          "memory",
+          "が違います",
+          "現行の決定と",
+          "撤回された内容を区別して教えてください"
+        ],
+        "short": [],
+        "fts": "\"菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。\" OR \"菖蒲について古い会議記録と\" OR \"memory\" OR \"が違います\" OR \"現行の決定と\" OR \"撤回された内容を区別して教えてください\" OR \"菖蒲に\" OR \"蒲につ\" OR \"につい\" OR \"ついて\" OR \"いて古\" OR \"て古い\" OR \"古い会\" OR \"い会議\" OR \"会議記\" OR \"議記録\" OR \"記録と\" OR \"違いま\" OR \"います\" OR \"現行の\" OR \"行の決\" OR \"の決定\" OR \"決定と\" OR \"撤回さ\" OR \"回され\" OR \"された\" OR \"れた内\" OR \"内容を\" OR \"容を区\" OR \"を区別\" OR \"区別し\" OR \"別して\" OR \"して教\" OR \"て教え\" OR \"教えて\" OR \"えてく\" OR \"てくだ\" OR \"ださい\"",
+        "probes": [
+          "菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+          "菖蒲について古い会議記録と",
+          "memory",
+          "が違います",
+          "現行の決定と",
+          "撤回された内容を区別して教えてください",
+          "菖蒲に",
+          "蒲につ",
+          "につい",
+          "ついて",
+          "いて古",
+          "て古い",
+          "古い会",
+          "い会議",
+          "会議記",
+          "議記録",
+          "記録と",
+          "違いま",
+          "います",
+          "現行の",
+          "行の決",
+          "の決定",
+          "決定と",
+          "撤回さ",
+          "回され",
+          "された",
+          "れた内",
+          "内容を",
+          "容を区",
+          "を区別",
+          "区別し",
+          "別して",
+          "して教",
+          "て教え",
+          "教えて",
+          "えてく",
+          "てくだ",
+          "ださい"
+        ]
+      },
+      "top10": [
+        {
+          "id": "input",
+          "score": 24.75,
+          "matchingProbes": [
+            "菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+            "菖蒲について古い会議記録と",
+            "memory",
+            "が違います",
+            "現行の決定と",
+            "撤回された内容を区別して教えてください",
+            "菖蒲に",
+            "蒲につ",
+            "につい",
+            "ついて",
+            "いて古",
+            "て古い",
+            "古い会",
+            "い会議",
+            "会議記",
+            "議記録",
+            "記録と",
+            "違いま",
+            "います",
+            "現行の",
+            "行の決",
+            "の決定",
+            "決定と",
+            "撤回さ",
+            "回され",
+            "された",
+            "れた内",
+            "内容を",
+            "容を区",
+            "を区別",
+            "区別し",
+            "別して",
+            "して教",
+            "て教え",
+            "教えて",
+            "えてく",
+            "てくだ",
+            "ださい"
+          ]
+        },
+        {
+          "id": "noise-8045",
+          "score": 0.375,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定"
+          ]
+        },
+        {
+          "id": "noise-6699",
+          "score": 0.375,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定"
+          ]
+        },
+        {
+          "id": "noise-2703",
+          "score": 0.375,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定"
+          ]
+        },
+        {
+          "id": "noise-1987",
+          "score": 0.375,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定"
+          ]
+        },
+        {
+          "id": "noise-7815",
+          "score": 0.375,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定"
+          ]
+        },
+        {
+          "id": "noise-1415",
+          "score": 0.375,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定"
+          ]
+        },
+        {
+          "id": "noise-8307",
+          "score": 0.375,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定"
+          ]
+        },
+        {
+          "id": "noise-4015",
+          "score": 0.375,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定"
+          ]
+        },
+        {
+          "id": "noise-7095",
+          "score": 0.375,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定"
+          ]
+        }
+      ],
+      "goldScore": 0,
+      "timing": {
+        "firstQueryMs": 74.59774800000014,
+        "warmSamples": 30,
+        "p50Ms": 45.05790100000013,
+        "p95Ms": 80.54848500000026,
+        "cpuUserMs": 1364.959,
+        "cpuSystemMs": 155.564
+      },
+      "indexBytes": 19505152,
+      "queryFileGrowthBytes": 0
+    },
+    "weighted-10k": {
+      "case": "C01-noise-dev",
+      "query": "菖蒲について古い会議記録とMemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+      "sources": 10004,
+      "inputDigest": "a23812343dd69411d4e1af2716a215af14f794e3176166581d41b9c0fdda202c",
+      "correctCandidate": true,
+      "rank": 2,
+      "recall5": 1,
+      "ndcg10": 0.52129602861432,
+      "coverage": "ready",
+      "verificationExcluded": 0,
+      "verificationKind": "synthetic eligible predicate; real AI resolution measured separately",
+      "rawMatchedSources": 10004,
+      "candidates": 100,
+      "limited": true,
+      "unnecessaryCandidates": 99,
+      "analysis": {
+        "normalized": "菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+        "whole": [
+          "菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+          "菖蒲について古い会議記録と",
+          "memory",
+          "が違います",
+          "現行の決定と",
+          "撤回された内容を区別して教えてください"
+        ],
+        "short": [
+          "菖蒲",
+          "現行",
+          "決定",
+          "撤回",
+          "内容",
+          "区別"
+        ],
+        "fts": "\"菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。\" OR \"菖蒲について古い会議記録と\" OR \"memory\" OR \"が違います\" OR \"現行の決定と\" OR \"撤回された内容を区別して教えてください\" OR \"菖蒲に\" OR \"蒲につ\" OR \"につい\" OR \"ついて\" OR \"いて古\" OR \"て古い\" OR \"古い会\" OR \"い会議\" OR \"会議記\" OR \"議記録\" OR \"記録と\" OR \"違いま\" OR \"います\" OR \"現行の\" OR \"行の決\" OR \"の決定\" OR \"決定と\" OR \"撤回さ\" OR \"回され\" OR \"された\" OR \"れた内\" OR \"内容を\" OR \"容を区\" OR \"を区別\" OR \"区別し\" OR \"別して\" OR \"して教\" OR \"て教え\" OR \"教えて\" OR \"えてく\" OR \"てくだ\" OR \"ださい\"",
+        "probes": [
+          "菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+          "菖蒲について古い会議記録と",
+          "memory",
+          "が違います",
+          "現行の決定と",
+          "撤回された内容を区別して教えてください",
+          "菖蒲に",
+          "蒲につ",
+          "につい",
+          "ついて",
+          "いて古",
+          "て古い",
+          "古い会",
+          "い会議",
+          "会議記",
+          "議記録",
+          "記録と",
+          "違いま",
+          "います",
+          "現行の",
+          "行の決",
+          "の決定",
+          "決定と",
+          "撤回さ",
+          "回され",
+          "された",
+          "れた内",
+          "内容を",
+          "容を区",
+          "を区別",
+          "区別し",
+          "別して",
+          "して教",
+          "て教え",
+          "教えて",
+          "えてく",
+          "てくだ",
+          "ださい",
+          "菖蒲",
+          "現行",
+          "決定",
+          "撤回",
+          "内容",
+          "区別"
+        ],
+        "hanPairs": [
+          "菖蒲",
+          "現行",
+          "決定",
+          "撤回",
+          "内容",
+          "区別"
+        ]
+      },
+      "top10": [
+        {
+          "id": "input",
+          "score": 37.5,
+          "matchingProbes": [
+            "菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+            "菖蒲について古い会議記録と",
+            "memory",
+            "が違います",
+            "現行の決定と",
+            "撤回された内容を区別して教えてください",
+            "菖蒲に",
+            "蒲につ",
+            "につい",
+            "ついて",
+            "いて古",
+            "て古い",
+            "古い会",
+            "い会議",
+            "会議記",
+            "議記録",
+            "記録と",
+            "違いま",
+            "います",
+            "現行の",
+            "行の決",
+            "の決定",
+            "決定と",
+            "撤回さ",
+            "回され",
+            "された",
+            "れた内",
+            "内容を",
+            "容を区",
+            "を区別",
+            "区別し",
+            "別して",
+            "して教",
+            "て教え",
+            "教えて",
+            "えてく",
+            "てくだ",
+            "ださい",
+            "菖蒲",
+            "現行",
+            "決定",
+            "撤回",
+            "内容",
+            "区別"
+          ]
+        },
+        {
+          "id": "correct",
+          "score": 6.375,
+          "matchingProbes": [
+            "菖蒲",
+            "決定",
+            "撤回"
+          ]
+        },
+        {
+          "id": "noise-8045",
+          "score": 4.625,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定",
+            "現行",
+            "決定"
+          ]
+        },
+        {
+          "id": "noise-6699",
+          "score": 4.625,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定",
+            "現行",
+            "決定"
+          ]
+        },
+        {
+          "id": "noise-2703",
+          "score": 4.625,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定",
+            "現行",
+            "決定"
+          ]
+        },
+        {
+          "id": "noise-1987",
+          "score": 4.625,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定",
+            "現行",
+            "決定"
+          ]
+        },
+        {
+          "id": "noise-7815",
+          "score": 4.625,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定",
+            "現行",
+            "決定"
+          ]
+        },
+        {
+          "id": "noise-1415",
+          "score": 4.625,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定",
+            "現行",
+            "決定"
+          ]
+        },
+        {
+          "id": "noise-8307",
+          "score": 4.625,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定",
+            "現行",
+            "決定"
+          ]
+        },
+        {
+          "id": "noise-4015",
+          "score": 4.625,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定",
+            "現行",
+            "決定"
+          ]
+        }
+      ],
+      "goldScore": 6.375,
+      "timing": {
+        "firstQueryMs": 153.176058,
+        "warmSamples": 30,
+        "p50Ms": 71.79149099999995,
+        "p95Ms": 108.11197800000036,
+        "cpuUserMs": 2195.487,
+        "cpuSystemMs": 282.469
+      },
+      "indexBytes": 19505152,
+      "queryFileGrowthBytes": 0
+    },
+    "bounded4-10k": {
+      "case": "C01-noise-dev",
+      "query": "菖蒲について古い会議記録とMemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+      "sources": 10004,
+      "inputDigest": "a23812343dd69411d4e1af2716a215af14f794e3176166581d41b9c0fdda202c",
+      "correctCandidate": true,
+      "rank": 2,
+      "recall5": 1,
+      "ndcg10": 0.52129602861432,
+      "coverage": "ready",
+      "verificationExcluded": 0,
+      "verificationKind": "synthetic eligible predicate; real AI resolution measured separately",
+      "rawMatchedSources": 10004,
+      "candidates": 100,
+      "limited": true,
+      "unnecessaryCandidates": 99,
+      "analysis": {
+        "normalized": "菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+        "whole": [
+          "菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+          "菖蒲について古い会議記録と",
+          "memory",
+          "が違います",
+          "現行の決定と",
+          "撤回された内容を区別して教えてください"
+        ],
+        "short": [
+          "菖蒲",
+          "現行",
+          "決定",
+          "撤回"
+        ],
+        "fts": "\"菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。\" OR \"菖蒲について古い会議記録と\" OR \"memory\" OR \"が違います\" OR \"現行の決定と\" OR \"撤回された内容を区別して教えてください\" OR \"菖蒲に\" OR \"蒲につ\" OR \"につい\" OR \"ついて\" OR \"いて古\" OR \"て古い\" OR \"古い会\" OR \"い会議\" OR \"会議記\" OR \"議記録\" OR \"記録と\" OR \"違いま\" OR \"います\" OR \"現行の\" OR \"行の決\" OR \"の決定\" OR \"決定と\" OR \"撤回さ\" OR \"回され\" OR \"された\" OR \"れた内\" OR \"内容を\" OR \"容を区\" OR \"を区別\" OR \"区別し\" OR \"別して\" OR \"して教\" OR \"て教え\" OR \"教えて\" OR \"えてく\" OR \"てくだ\" OR \"ださい\"",
+        "probes": [
+          "菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+          "菖蒲について古い会議記録と",
+          "memory",
+          "が違います",
+          "現行の決定と",
+          "撤回された内容を区別して教えてください",
+          "菖蒲に",
+          "蒲につ",
+          "につい",
+          "ついて",
+          "いて古",
+          "て古い",
+          "古い会",
+          "い会議",
+          "会議記",
+          "議記録",
+          "記録と",
+          "違いま",
+          "います",
+          "現行の",
+          "行の決",
+          "の決定",
+          "決定と",
+          "撤回さ",
+          "回され",
+          "された",
+          "れた内",
+          "内容を",
+          "容を区",
+          "を区別",
+          "区別し",
+          "別して",
+          "して教",
+          "て教え",
+          "教えて",
+          "えてく",
+          "てくだ",
+          "ださい",
+          "菖蒲",
+          "現行",
+          "決定",
+          "撤回"
+        ],
+        "hanPairs": [
+          "菖蒲",
+          "現行",
+          "決定",
+          "撤回"
+        ],
+        "scoredHanPairs": [
+          "菖蒲",
+          "現行",
+          "決定",
+          "撤回"
+        ]
+      },
+      "top10": [
+        {
+          "id": "input",
+          "score": 33.25,
+          "matchingProbes": [
+            "菖蒲について古い会議記録とmemoryが違います。現行の決定と、撤回された内容を区別して教えてください。",
+            "菖蒲について古い会議記録と",
+            "memory",
+            "が違います",
+            "現行の決定と",
+            "撤回された内容を区別して教えてください",
+            "菖蒲に",
+            "蒲につ",
+            "につい",
+            "ついて",
+            "いて古",
+            "て古い",
+            "古い会",
+            "い会議",
+            "会議記",
+            "議記録",
+            "記録と",
+            "違いま",
+            "います",
+            "現行の",
+            "行の決",
+            "の決定",
+            "決定と",
+            "撤回さ",
+            "回され",
+            "された",
+            "れた内",
+            "内容を",
+            "容を区",
+            "を区別",
+            "区別し",
+            "別して",
+            "して教",
+            "て教え",
+            "教えて",
+            "えてく",
+            "てくだ",
+            "ださい",
+            "菖蒲",
+            "現行",
+            "決定",
+            "撤回"
+          ]
+        },
+        {
+          "id": "correct",
+          "score": 6.375,
+          "matchingProbes": [
+            "菖蒲",
+            "決定",
+            "撤回"
+          ]
+        },
+        {
+          "id": "noise-8045",
+          "score": 4.625,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定",
+            "現行",
+            "決定"
+          ]
+        },
+        {
+          "id": "noise-6699",
+          "score": 4.625,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定",
+            "現行",
+            "決定"
+          ]
+        },
+        {
+          "id": "noise-2703",
+          "score": 4.625,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定",
+            "現行",
+            "決定"
+          ]
+        },
+        {
+          "id": "noise-1987",
+          "score": 4.625,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定",
+            "現行",
+            "決定"
+          ]
+        },
+        {
+          "id": "noise-7815",
+          "score": 4.625,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定",
+            "現行",
+            "決定"
+          ]
+        },
+        {
+          "id": "noise-1415",
+          "score": 4.625,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定",
+            "現行",
+            "決定"
+          ]
+        },
+        {
+          "id": "noise-8307",
+          "score": 4.625,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定",
+            "現行",
+            "決定"
+          ]
+        },
+        {
+          "id": "noise-4015",
+          "score": 4.625,
+          "matchingProbes": [
+            "現行の",
+            "行の決",
+            "の決定",
+            "現行",
+            "決定"
+          ]
+        }
+      ],
+      "goldScore": 6.375,
+      "timing": {
+        "firstQueryMs": 159.41069700000025,
+        "warmSamples": 30,
+        "p50Ms": 71.73055000000022,
+        "p95Ms": 112.5503219999996,
+        "cpuUserMs": 2233.67,
+        "cpuSystemMs": 302.874
+      },
+      "indexBytes": 19505152,
+      "queryFileGrowthBytes": 0
+    }
+  },
+  "search100000": {
+    "baseline": {
+      "benchmark": "isolated-derived-sqlite",
+      "environment": {
+        "platform": "linux",
+        "kernel": "6.18.64",
+        "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "logicalCpus": 5,
+        "totalRAMBytes": 18882637824,
+        "node": "v24.19.0",
+        "sqliteVersion": "3.53.3"
+      },
+      "messages": 100000,
+      "corpus": {
+        "historical": 5000,
+        "private": 15000,
+        "public": 90000,
+        "utf16Units": 2811360,
+        "segments": 105000,
+        "meanUtf16Units": 26.774857142857144
+      },
+      "trials": 30,
+      "buildMs": 34479,
+      "validationMs": 3521,
+      "deltaMs": 2.26,
+      "derivedDBBytes": 260468736,
+      "maxRSSBytes": 256126976,
+      "lexical": {
+        "allDatesMixed": {
+          "samples": 30,
+          "p50Ms": 352.42,
+          "p95Ms": 470.12
+        },
+        "strict": {
+          "samples": 30,
+          "p50Ms": 18.98,
+          "p95Ms": 22.83
+        },
+        "approx": {
+          "samples": 30,
+          "p50Ms": 331.88,
+          "p95Ms": 355.12
+        },
+        "exactId": {
+          "samples": 30,
+          "p50Ms": 0.25,
+          "p95Ms": 1.25
+        }
+      },
+      "syntheticLexicalQuality": [
+        {
+          "query": "月面 基地 予備電源",
+          "recallAt10": 1
+        },
+        {
+          "query": "白猫の避難所",
+          "recallAt10": 1
+        },
+        {
+          "query": "ＰＲ３９レビュー",
+          "recallAt10": 1
+        }
+      ],
+      "externalCalls": 0,
+      "usage": "no external operations",
+      "originFileReads": "outside isolated benchmark",
+      "workerWaitAndSave": "measured separately by search-coexist"
+    },
+    "bounded4": {
+      "benchmark": "isolated-derived-sqlite",
+      "environment": {
+        "platform": "linux",
+        "kernel": "6.18.64",
+        "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "logicalCpus": 5,
+        "totalRAMBytes": 18882637824,
+        "node": "v24.19.0",
+        "sqliteVersion": "3.53.3"
+      },
+      "messages": 100000,
+      "corpus": {
+        "historical": 5000,
+        "private": 15000,
+        "public": 90000,
+        "utf16Units": 2811360,
+        "segments": 105000,
+        "meanUtf16Units": 26.774857142857144
+      },
+      "trials": 30,
+      "buildMs": 33323,
+      "validationMs": 3490,
+      "deltaMs": 2.6,
+      "derivedDBBytes": 260468736,
+      "maxRSSBytes": 261496832,
+      "lexical": {
+        "allDatesMixed": {
+          "samples": 30,
+          "p50Ms": 359.09,
+          "p95Ms": 480.08
+        },
+        "strict": {
+          "samples": 30,
+          "p50Ms": 18.11,
+          "p95Ms": 20.68
+        },
+        "approx": {
+          "samples": 30,
+          "p50Ms": 315.89,
+          "p95Ms": 327.49
+        },
+        "exactId": {
+          "samples": 30,
+          "p50Ms": 0.25,
+          "p95Ms": 1.69
+        }
+      },
+      "syntheticLexicalQuality": [
+        {
+          "query": "月面 基地 予備電源",
+          "recallAt10": 1
+        },
+        {
+          "query": "白猫の避難所",
+          "recallAt10": 1
+        },
+        {
+          "query": "ＰＲ３９レビュー",
+          "recallAt10": 1
+        }
+      ],
+      "externalCalls": 0,
+      "usage": "no external operations",
+      "originFileReads": "outside isolated benchmark",
+      "workerWaitAndSave": "measured separately by search-coexist"
+    },
+    "lengthDistribution": {
+      "min": 7,
+      "median": 28,
+      "p95": 28,
+      "max": 28,
+      "unit": "UTF-16 code units",
+      "segments": 105000,
+      "total": 2811360
+    }
+  },
+  "machine": {
+    "platform": "linux",
+    "release": "6.18.64",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "cpus": 5,
+    "node": "v24.19.0"
+  },
+  "preservation": {
+    "verifiedFiles": 1100,
+    "changedFiles": [],
+    "manifestHash": "ceefd05730c4129ee7289f254a2916c0196ed658ff00ddae5722d3aa6f023f84",
+    "liveLedgerHash": "3bd72115eba5e2c78c4f6c1c17babea7455ad72aee3f9320f5131615b9b73ce1"
+  },
+  "evidenceRoot": "/workspace/work/mem3-issue46",
+  "evidenceFiles": [
+    {
+      "file": "backend-baseline-10k.json",
+      "sha256": "e0292f929af3c9ece087955bc1bb4b7f9656a0c2998a5291038a7d8c53c668ad"
+    },
+    {
+      "file": "backend-baseline-10k.log",
+      "sha256": "706edbe200c0f6a5682a0bb10a9efea25f4759a10d890c79235b690c603525e7"
+    },
+    {
+      "file": "backend-baseline.json",
+      "sha256": "4806b03dbd0ecb233eaba4dca3ad8fff7946537bbcbcb7080a4573ac8875f76f"
+    },
+    {
+      "file": "backend-baseline.log",
+      "sha256": "7934643f058d9321ce10621ad4099ca62cc01cdfe9b7db09e52efc11064d8638"
+    },
+    {
+      "file": "backend-bounded4-10k.json",
+      "sha256": "5adf1e7c08be3a6d14f784208e82dafb7ffcbb689491c7579cb41bc1c06ce987"
+    },
+    {
+      "file": "backend-bounded4-10k.log",
+      "sha256": "9aa9f3409ff954fd544ead855d6033242b1e07ac04760c19b1dfc73eb524d664"
+    },
+    {
+      "file": "backend-bounded4.json",
+      "sha256": "c33b7f296aac56de846bfd17582a8de7138e39b7420c0c77cf86dfa423264136"
+    },
+    {
+      "file": "backend-bounded4.log",
+      "sha256": "00e3922280e0875c2b3a9db2ffdead5950c8c0d0a8dbff17e534d163cd129ca4"
+    },
+    {
+      "file": "backend-candidates-only.json",
+      "sha256": "b8a7955b12deb6dd28c6867976d3b493739fd2b1b5a16defd804a1764eeb332b"
+    },
+    {
+      "file": "backend-candidates-only.log",
+      "sha256": "79b77f156c2b76733a1b1bf1abbab26039a2bcb218d41da998af865d57e39baa"
+    },
+    {
+      "file": "backend-weighted-10k.json",
+      "sha256": "8d38b2b00cb036745c231818b87455ab139bf040ddf33512910710e9bcddd969"
+    },
+    {
+      "file": "backend-weighted-10k.log",
+      "sha256": "4a5696d21eddc91dadfc3c996b040d3108b7137fa73ab807a5d30e08095372c0"
+    },
+    {
+      "file": "backend-weighted.json",
+      "sha256": "15384a0e3fb84cfe56b5510718013a8d97d2dd9c866108dcf5565f458c0f4056"
+    },
+    {
+      "file": "backend-weighted.log",
+      "sha256": "9db447b2ddf92595ea17db34d6315eb59d1802310978161594a32c3535e05f51"
+    },
+    {
+      "file": "c01-baseline-v2/diagnosis.json",
+      "sha256": "dd46c175753873446edbe51f0f8f31136ae7bc112ef1905cc2652e5db820f4d6"
+    },
+    {
+      "file": "c01-baseline-v2.log",
+      "sha256": "f9ecd26bbcd38e6d5f66900af4432452f6254f9adca9168d136b8be93814cb9f"
+    },
+    {
+      "file": "c01-baseline.json",
+      "sha256": "baa28548d48f42fc7e1d1e9adc0a9dba63336117423eaf686ff90136dc74ba72"
+    },
+    {
+      "file": "c01-baseline.log",
+      "sha256": "db8dcc7819d046b290abd2241c9c7f55fc29edfeeeb7b9fbac4ca74efe54abee"
+    },
+    {
+      "file": "c01-bounded4-v2/diagnosis.json",
+      "sha256": "3f536971786c9392391d8255f020743194102be1091c89dbeec8e5f77fa3dec4"
+    },
+    {
+      "file": "c01-bounded4-v2.log",
+      "sha256": "919bd5121bfffede5222e041a18f5f119915a1ee56f33a5531e92b85d259f99e"
+    },
+    {
+      "file": "c01-weighted-v2/diagnosis.json",
+      "sha256": "2377c276ec0361bb22c38933e7b31f693e1ec76c3d02c884998a80a68422a137"
+    },
+    {
+      "file": "c01-weighted-v2.log",
+      "sha256": "298ec554bd35c497ef3a52cbc657e71dc2415539641e79b913062545c8492b9b"
+    },
+    {
+      "file": "new-tests-2.log",
+      "sha256": "5e2e809d8aada6edcc2aee1eb3c9af652754e19ba6710c076d7938e00e30da1c"
+    },
+    {
+      "file": "new-tests.log",
+      "sha256": "22433da7c5b8c0f146c12c7b930ba665fee27c16d5cbd8ba53d5c50c4edd93ad"
+    },
+    {
+      "file": "search-100k-baseline.log",
+      "sha256": "5ba05891809180d25da503c488bb397d6bdb670cf7e07e9ffc5cf301c1f0fd4f"
+    },
+    {
+      "file": "search-100k-bounded4.log",
+      "sha256": "9af81532baef8831da782e22099843713611f4b8ac72effe1456022e09eed48f"
+    },
+    {
+      "file": "search-100k-weighted.log",
+      "sha256": "b4283a483e321c54838944ad7e0f4e59f0417a5cecd6573b4a7c090adf42f6fb"
+    },
+    {
+      "file": "typecheck-2.log",
+      "sha256": "60b335cfb56ce10eea22e8db50910cf4668410f31080b1be0f7a61a3ced7b837"
+    },
+    {
+      "file": "typecheck.log",
+      "sha256": "d3dc01c03f63f25b84b531da2f9a1d4aeabf5e57ae64997e76ac4972c330b9d3"
+    },
+    {
+      "file": "validation-build.log",
+      "sha256": "8b5161ac54a8feca565585e3b8b5402ec0cdd2d22616e4ce5dbe9c877d598a7b"
+    },
+    {
+      "file": "validation-progress.log",
+      "sha256": "003f32ee2cd3f115bc6246156050f500a892bf811d409d4b3aeeae6349130a84"
+    },
+    {
+      "file": "validation-search.log",
+      "sha256": "6aece70d7921dc2e4b062e0f78f60c250ca11417afce1a8df81e176474bd9b1c"
+    },
+    {
+      "file": "validation-typecheck.log",
+      "sha256": "d3dc01c03f63f25b84b531da2f9a1d4aeabf5e57ae64997e76ac4972c330b9d3"
+    },
+    {
+      "file": "validation.json",
+      "sha256": "13c01f2a9d60d8d0b98d30a2d7ce15ebe5e70239e5dcdea7ac11777aa68afd5a"
+    }
+  ],
+  "validation": "IN_PROGRESS",
+  "limitations": [
+    "No new Provider answer, citation or Summary quality measurement",
+    "Original MEM-3 106 trials and used heldout are unchanged",
+    "Benchmark eligible counters are synthetic; real AI original checks are reported separately",
+    "One/two-point substring posting can return unrelated same-name documents",
+    "First four unique Han runs only; later short names are not added",
+    "10000-noise CPU/time increase remains; cap reduction bounds expansion, not proven acceleration"
+  ],
+  "measurementNotes": [
+    "Older raw backend eligibleChecksPerQuery mixed SQLite and Reference predicate calls. It is excluded from this report. The harness now records each separately. Real AI verification.checked is unaffected.",
+    "First-query samples are not OS-cache-cold. Each warm set has 30 samples.",
+    "Only the candidate-only intermediate measurement overlapped an index build; its timing is not used for comparisons."
+  ]
+}

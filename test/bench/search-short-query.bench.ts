@@ -39,7 +39,10 @@ for (const c of cases) {
     times.push(performance.now() - start);
   }
   const cpu = process.cpuUsage(cpuStart);
+  const sqliteEligibilityChecksPerQuery = eligibleChecks / (iterations + 1);
+  eligibleChecks = 0;
   const refs = reference.query(filter);
+  const referenceEligibilityChecks = eligibleChecks;
   assert.deepEqual(page!.hits, refs.hits, c.id + " SQLite/reference mismatch");
   const ids = page!.hits.map(h => h.citation.target === "archive" ? h.citation.messageId : "memory");
   const terms = analyzeQuery(c.query);
@@ -54,7 +57,7 @@ for (const c of cases) {
     coverage: "ready", verificationExcluded: 0, verificationKind: "synthetic eligible predicate; real AI resolution measured separately",
     rawMatchedSources: matchedSources.length, candidates: ids.length, limited: page!.limited,
     unnecessaryCandidates: ids.filter(id => grade(id) === 0).length,
-    eligibleChecksPerQuery: eligibleChecks / (iterations + 2),
+    sqliteEligibilityChecksPerQuery, referenceEligibilityChecks,
     analysis: terms, top10: page!.hits.slice(0, 10).map(h => ({ id: h.citation.target === "archive" ? h.citation.messageId : "memory", score: h.score,
       matchingProbes: terms.probes.filter(p => normalizeSearch(c.sources.find(s => s.sourceId === (h.citation as any).segmentId)!.text).includes(p)) })),
     goldScore: contentScore(normalizeSearch(c.sources.find(s => s.groupId === "correct")!.text), terms),
