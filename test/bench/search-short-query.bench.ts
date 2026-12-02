@@ -47,7 +47,16 @@ for (const c of cases) {
   const refs = reference.query(filter);
   const referenceEligibilityChecks = eligibleChecks;
   assert.deepEqual(page!.hits, refs.hits, c.id + " SQLite/reference mismatch");
+  for (const hit of page!.hits) {
+    const { start, end, ...ref } = hit.citation;
+    assert.equal(ref.target, "archive");
+    const source = c.sources.find(s => s.groupId === (ref as any).messageId);
+    assert(source, "result is outside the judged fixture");
+    assert.deepEqual(ref, source.ref, "identity includes revision and digest");
+    assert(start >= 0 && end > start && end <= source.text.length, "invalid original range");
+  }
   const ids = page!.hits.map(h => h.citation.target === "archive" ? h.citation.messageId : "memory");
+  assert.equal(new Set(ids).size, ids.length, "unexpected duplicate source");
   const terms = analyzeQuery(c.query);
   const matchedSources = c.sources.filter(s => terms.probes.some(p => normalizeSearch(s.text).includes(p)) || terms.whole.includes(s.groupId));
   const grade = (id: string) => {
