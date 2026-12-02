@@ -99,6 +99,7 @@ try {
     lexicalHash: createHash("sha256").update(readFileSync(new URL("../../server/search/lexical.ts", import.meta.url))).digest("hex"),
     originalArtifactHash: createHash("sha256").update(artifactBytes).digest("hex"), query: search.request.query,
     inputDigest: artifact.inputDigest, settingsDigest: artifact.settingsDigest, originalArtifact: artifactPath,
+    queryVersion: lexical.QUERY_ANALYZER_VERSION ?? "legacy-trigram-query-v1",
     queryAnalysis: lexical.analyzeQuery(search.request.query), originalSource: gold, aiBinding: safeBinding,
     sourceReadable: reader.read(gold.ref).text === gold.text, candidateRank: rank(candidates.hits), candidates,
     before: { generationId: before.generationId, manifest: before.manifest, response: beforeResponse, rank: rank(beforeResponse.results) },

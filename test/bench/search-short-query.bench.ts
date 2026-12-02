@@ -8,6 +8,7 @@ import { join, resolve } from "node:path";
 import { SQLiteSearchBackend } from "../../server/search/backend.ts";
 import { ReferenceSearchBackend } from "../../server/search/backend-reference.ts";
 import { analyzeQuery, contentScore, normalizeSearch } from "../../server/search/lexical.ts";
+import * as lexical from "../../server/search/lexical.ts";
 import { SHORT_QUERY_FIXTURE_VERSION, shortQueryCases } from "../search-short-query-fixture.ts";
 
 const [label, destination] = process.argv.slice(2);
@@ -65,6 +66,7 @@ for (const c of cases) {
 }
 mkdirSync(resolve(destination, ".."), { recursive: true });
 writeFileSync(destination, JSON.stringify({ version: SHORT_QUERY_FIXTURE_VERSION, label, recordedAt: new Date().toISOString(),
+  queryVersion: lexical.QUERY_ANALYZER_VERSION ?? "legacy-trigram-query-v1",
   commit: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
   lexicalHash: hash(readFileSync(new URL("../../server/search/lexical.ts", import.meta.url), "utf8")),
   fixtureHash: hash(JSON.stringify(cases)), machine: { platform: platform(), release: release(), cpu: cpus()[0]?.model, cpus: cpus().length, node: process.version },

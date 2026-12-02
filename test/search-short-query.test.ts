@@ -4,7 +4,7 @@ import { analyzeQuery, contentScore, MAX_HAN_PAIR_PROBES, NORMALIZER_VERSION, AN
 import { SQLiteSearchBackend } from "../server/search/backend.ts";
 import { ReferenceSearchBackend } from "../server/search/backend-reference.ts";
 import { dateRange } from "../server/search/date.ts";
-import { c01Query, shortQueryCases, shortSource } from "./search-short-query-fixture.ts";
+import { c01Query, c01Correction, shortQueryCases, shortSource } from "./search-short-query-fixture.ts";
 
 test("bounded Han pairs use first occurrence, deduplicate, preserve whole/trigrams and existing index version", () => {
   assert.equal(NORMALIZER_VERSION, "nfkc-lower-whitespace-v1");
@@ -13,6 +13,9 @@ test("bounded Han pairs use first occurrence, deduplicate, preserve whole/trigra
   assert.deepEqual(c.hanPairs, ["菖蒲", "現行", "決定", "撤回"]);
   assert(c.probes.includes("菖蒲に"));
   assert(c.probes.includes("蒲につ"));
+  const legacyProbes = [...c.whole, ...c.probes.filter(p => [...p].length >= 3)];
+  assert(!legacyProbes.some(p => c01Correction.includes(p)), "old whole/trigram routes miss the correction");
+  assert(c.probes.some(p => c01Correction.includes(p)), "new short route reaches the correction");
   assert(!c.hanPairs.includes("会議")); // within a four-Han run
   assert(!c.short.includes("山茶"));
   const repeats = analyzeQuery("菖蒲について菖蒲と菖蒲。桔梗、牡丹、芙蓉、決定、撤回、現行、内容、区別、会議");
