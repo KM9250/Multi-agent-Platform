@@ -10,14 +10,14 @@ test("bounded Han pairs use first occurrence, deduplicate, preserve whole/trigra
   assert.equal(NORMALIZER_VERSION, "nfkc-lower-whitespace-v1");
   assert.equal(ANALYZER_VERSION, "trigram-shortpostings-id-v1");
   const c = analyzeQuery(c01Query);
-  assert.deepEqual(c.hanPairs, ["菖蒲", "現行", "決定", "撤回", "内容", "区別"]);
+  assert.deepEqual(c.hanPairs, ["菖蒲", "現行", "決定", "撤回"]);
   assert(c.probes.includes("菖蒲に"));
   assert(c.probes.includes("蒲につ"));
   assert(!c.hanPairs.includes("会議")); // within a four-Han run
   assert(!c.short.includes("山茶"));
   const repeats = analyzeQuery("菖蒲について菖蒲と菖蒲。桔梗、牡丹、芙蓉、決定、撤回、現行、内容、区別、会議");
   assert.equal(repeats.hanPairs.length, MAX_HAN_PAIR_PROBES);
-  assert.deepEqual(repeats.hanPairs, ["菖蒲", "桔梗", "牡丹", "芙蓉", "決定", "撤回", "現行", "内容"]);
+  assert.deepEqual(repeats.hanPairs, ["菖蒲", "桔梗", "牡丹", "芙蓉"]);
   assert.equal(new Set(repeats.probes).size, repeats.probes.length);
   assert.equal(analyzeQuery("あ".repeat(500)).hanPairs.length, 0);
   assert(analyzeQuery("🙂".repeat(512)));

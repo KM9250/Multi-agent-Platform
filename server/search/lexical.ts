@@ -4,7 +4,7 @@ export const ANALYZER_VERSION = "trigram-shortpostings-id-v1";
 export const QUERY_ANALYZER_VERSION = "trigram-bounded-han2-v1";
 export const MAX_QUERY_POINTS = 512;
 const MAX_PROBES = 32;
-export const MAX_HAN_PAIR_PROBES = 8;
+export const MAX_HAN_PAIR_PROBES = 4;
 
 export function normalizeSearch(text: string): string {
   return text.normalize("NFKC").toLowerCase().replace(/\s+/gu, " ").trim();
@@ -56,13 +56,14 @@ export function analyzeQuery(raw: string) {
   const hanPairs = [...new Set(normalized.match(/\p{Script=Han}+/gu) ?? [])]
     .filter((term) => [...term].length === 2)
     .slice(0, MAX_HAN_PAIR_PROBES);
+  const scoredHanPairs = hanPairs.filter((term) => !whole.includes(term));
   const probes = [...new Set([...whole, ...sample([...partial], MAX_PROBES), ...hanPairs])];
   const short = probes.filter((term) => [...term].length < 3);
   const long = probes.filter((term) => [...term].length >= 3);
   const fts = long
     .map((term) => '"' + term.replaceAll('"', '""') + '"')
     .join(" OR ");
-  return { normalized, whole, short, fts, probes, hanPairs };
+  return { normalized, whole, short, fts, probes, hanPairs, scoredHanPairs };
 }
 
 export type AnalyzedQuery = ReturnType<typeof analyzeQuery>;
@@ -73,8 +74,7 @@ export function contentScore(text: string, query: AnalyzedQuery): number {
   // Same weight as a standalone whole term; do not count it twice or alter
   // trigram/phrase weights. This keeps generic phrase noise below multiple
   // matching independent words, without promoting every short substring.
-  for (const t of query.hanPairs)
-    if (!query.whole.includes(t) && text.includes(t)) score += 2;
+  for (const t of query.scoredHanPairs) if (text.includes(t)) score += 2;
   for (const t of query.probes) if (text.includes(t)) score += 0.125;
   return score;
 }
