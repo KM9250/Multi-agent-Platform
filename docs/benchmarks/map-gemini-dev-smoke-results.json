@@ -1,0 +1,528 @@
+{
+  "version": "map-gemini-dev-smoke-results-v1",
+  "recordedAt": "2026-12-02T09:19:20.347128+09:00",
+  "timeZone": "Asia/Tokyo",
+  "status": "BLOCKED_BEFORE_PLAN",
+  "reason": "ORIGINAL_LIVE_LEDGER_UNAVAILABLE",
+  "reasonSource": "MAP_PR44_Codex_Execution_Instructions_v1.0.md section 4.3; operational preflight record, not a ledger stop.reason",
+  "codeCommit": "8a576ae09599c3b69a2e52e84fdf40dc7fe5f503",
+  "branch": "codex/gemini-model-support",
+  "pullRequest": 44,
+  "campaignId": null,
+  "planHash": null,
+  "livePlanCreated": false,
+  "liveLedgerCreated": false,
+  "liveCheckpointCreated": false,
+  "preflight": {
+    "checkedAt": "2026-12-02T00:17:15.327Z",
+    "kind": "READ_ONLY_PREFLIGHT_NOT_A_PLAN",
+    "implementationHash": "0b3b1e8c9241e8d0a95215eac411214fe6aede691e72f040a01b0d9d51ef3075",
+    "datasetVersion": "mem3-ja-v1.0.0",
+    "datasetHash": "f1d235f1163aff3a7e642cbcf0de778395328bcc5e26fd122acdb22bd65b3950",
+    "splitHash": "6b2ceb60b1f263b68964e9f63448730cb604b11cde983c8d5af018d339424813",
+    "scoringVersion": "mem3-rubric-v1.0.0",
+    "scoringHash": "a930531415e5162e462056699cfdeaf9c71e418adabe5167aa5fc574880e40bc",
+    "scorerVersion": "mem3-scorer-v2",
+    "pricesPath": "test/fixtures/mem3-eval/pricing-gemini-3.8-flash-2026-12-01.json",
+    "priceHash": "8084c0e9aeecc7176bfbe8148d91110ab2dd45bf5f688e4ecad5f114d830b1c1",
+    "priceVersion": "google-standard-gemini-3.8-flash-2026-12-01-ecb20261130-v1",
+    "priceCurrent": true,
+    "validUntil": "2026-12-31T00:00:00Z",
+    "model": "gemini-3.8-flash",
+    "thinkingLevel": "low",
+    "maxOutputTokens": 8192,
+    "expectedModelVersions": [
+      "gemini-3.8-flash"
+    ],
+    "scope": "dev-smoke",
+    "candidateOutputRoot": "/workspace/work/mem3c-evaluation/gemini-3.8-flash-dev-smoke-20261202",
+    "candidateOutputCreated": false,
+    "ledgerDir": null,
+    "perTrialReservationJpyMicros": 319276667,
+    "intendedCases": [
+      {
+        "id": "M01--baseline--1",
+        "caseId": "M01",
+        "phase": "S1",
+        "category": "memory",
+        "split": "dev",
+        "arm": {
+          "name": "baseline",
+          "memoryMode": "lexical",
+          "summaryMode": "auto",
+          "decision": false,
+          "worker": false
+        }
+      },
+      {
+        "id": "A01--baseline--1",
+        "caseId": "A01",
+        "phase": "S2",
+        "category": "archive",
+        "split": "dev",
+        "arm": {
+          "name": "baseline",
+          "memoryMode": "lexical",
+          "summaryMode": "auto",
+          "decision": false,
+          "worker": false
+        }
+      },
+      {
+        "id": "D01--baseline--1",
+        "caseId": "D01",
+        "phase": "S2",
+        "category": "date",
+        "split": "dev",
+        "arm": {
+          "name": "baseline",
+          "memoryMode": "lexical",
+          "summaryMode": "auto",
+          "decision": false,
+          "worker": false
+        }
+      },
+      {
+        "id": "C01--baseline--1",
+        "caseId": "C01",
+        "phase": "S2",
+        "category": "correction",
+        "split": "dev",
+        "arm": {
+          "name": "baseline",
+          "memoryMode": "lexical",
+          "summaryMode": "auto",
+          "decision": false,
+          "worker": false
+        }
+      },
+      {
+        "id": "I01--baseline--1",
+        "caseId": "I01",
+        "phase": "S2",
+        "category": "insufficient",
+        "split": "dev",
+        "arm": {
+          "name": "baseline",
+          "memoryMode": "lexical",
+          "summaryMode": "auto",
+          "decision": false,
+          "worker": false
+        }
+      },
+      {
+        "id": "S01-1--baseline--1",
+        "caseId": "S01-1",
+        "phase": "S2",
+        "category": "summary",
+        "split": "dev",
+        "arm": {
+          "name": "baseline",
+          "memoryMode": "lexical",
+          "summaryMode": "auto",
+          "decision": false,
+          "worker": false
+        }
+      }
+    ],
+    "planCreated": false,
+    "actualProviderCalls": 0
+  },
+  "runtime": {
+    "node": "v24.19.0",
+    "npm": "11.9.0",
+    "previousRecordedNode": "v24.22.3",
+    "dependenciesPresent": true,
+    "dependencyUpdates": false
+  },
+  "sourceVerification": {
+    "fileCount": 568,
+    "codeAndTestsSha256": "72741001fe94ed378091bd9cb2772421981c80429790b2a8c99f4839f92db168",
+    "packageLockSha256": "f15a05a0127bdc2bfa148ca652a955a530ce5fa2d67cc4fb2626877459766fd7",
+    "packageManifestsChangedFromBase": false
+  },
+  "environment": {
+    "sameSelectedEnvironment": true,
+    "apiKeyAvailableInProcess": true,
+    "apiKeyValuePersisted": false,
+    "networkSecretConfigured": true,
+    "providerDomainAllowedByConfiguration": true,
+    "providerDomain": "generativelanguage.googleapis.com",
+    "authenticationVerified": false
+  },
+  "ledgerDiscovery": {
+    "scopes": [
+      {
+        "root": "/workspace",
+        "exitCode": 0,
+        "paths": [
+          "/workspace/work/mem3c-evaluation/synthetic/plan.json",
+          "/workspace/work/mem3c-evaluation/synthetic/evaluation-binding.json",
+          "/workspace/Multi-agent-Platform/work/mem3c/synthetic/plan.json",
+          "/workspace/Multi-agent-Platform/work/mem3c/synthetic/evaluation-binding.json",
+          "/workspace/Multi-agent-Platform/work/mem3c-global-ledger/synthetic/evaluation.json",
+          "/workspace/work/mem3c-evaluation/synthetic/reanalyses/pr43-original-4d466147/plan.json",
+          "/workspace/work/mem3c-evaluation/synthetic/reanalyses/pr43-original-4d466147/evaluation-binding.json",
+          "/workspace/work/mem3c-evaluation/synthetic/reanalyses/pr43-v1.1-base-2d743a4/plan.json",
+          "/workspace/work/mem3c-evaluation/synthetic/reanalyses/pr43-v1.1-base-2d743a4/evaluation-binding.json"
+        ],
+        "diagnostics": []
+      },
+      {
+        "root": "/tmp",
+        "exitCode": 2,
+        "paths": [],
+        "diagnostics": [
+          "rg: /tmp/codex-daemon-1000: Permission denied (os error 13)"
+        ]
+      }
+    ],
+    "standalone": [
+      {
+        "path": "/workspace/work/mem3c-evaluation/synthetic/plan.json",
+        "mode": "synthetic",
+        "evaluationId": "MEM-3C-2026-12-01",
+        "sha256": "69a1d07c477638e212ee4af232d648a8836385cbad40d25437053024f70669c3"
+      },
+      {
+        "path": "/workspace/Multi-agent-Platform/work/mem3c/synthetic/plan.json",
+        "mode": "synthetic",
+        "evaluationId": "MEM-3C-2026-12-01",
+        "sha256": "4f5fccd3291c7f64453eac6e02fdf0a946976df3cf7a597753f6ca2f8a676591"
+      },
+      {
+        "path": "/workspace/Multi-agent-Platform/work/mem3c-global-ledger/synthetic/evaluation.json",
+        "mode": "synthetic",
+        "evaluationId": "MEM-3C-2026-12-01",
+        "sha256": "df64e42ed61560634a08ac3d433baf3d329b62e07db321671571689e99ce9f27"
+      },
+      {
+        "path": "/workspace/work/mem3c-evaluation/synthetic/reanalyses/pr43-original-4d466147/plan.json",
+        "mode": "synthetic",
+        "evaluationId": "MEM-3C-2026-12-01",
+        "sha256": "69a1d07c477638e212ee4af232d648a8836385cbad40d25437053024f70669c3"
+      },
+      {
+        "path": "/workspace/work/mem3c-evaluation/synthetic/reanalyses/pr43-v1.1-base-2d743a4/plan.json",
+        "mode": "synthetic",
+        "evaluationId": "MEM-3C-2026-12-01",
+        "sha256": "69a1d07c477638e212ee4af232d648a8836385cbad40d25437053024f70669c3"
+      }
+    ],
+    "archives": [
+      {
+        "path": "/workspace/work/mem3c-evaluation/synthetic-evidence-pr43-v1.1.tar.gz",
+        "records": [
+          {
+            "path": "synthetic/reanalyses/pr43-v1.1-base-2d743a4/plan.json",
+            "mode": "synthetic",
+            "evaluationId": "MEM-3C-2026-12-01"
+          },
+          {
+            "path": "synthetic/reanalyses/pr43-original-4d466147/plan.json",
+            "mode": "synthetic",
+            "evaluationId": "MEM-3C-2026-12-01"
+          },
+          {
+            "path": "synthetic/plan.json",
+            "mode": "synthetic",
+            "evaluationId": "MEM-3C-2026-12-01"
+          }
+        ]
+      },
+      {
+        "path": "/workspace/work/mem3c-evaluation/synthetic-evidence-pr43-v2.tar.gz",
+        "records": [
+          {
+            "path": "synthetic/reanalyses/pr43-original-4d466147/plan.json",
+            "mode": "synthetic",
+            "evaluationId": "MEM-3C-2026-12-01"
+          },
+          {
+            "path": "synthetic/plan.json",
+            "mode": "synthetic",
+            "evaluationId": "MEM-3C-2026-12-01"
+          }
+        ]
+      },
+      {
+        "path": "/workspace/work/mem3c-evaluation/synthetic-evidence.tar.gz",
+        "records": [
+          {
+            "path": "synthetic/plan.json",
+            "mode": "synthetic",
+            "evaluationId": "MEM-3C-2026-12-01"
+          }
+        ]
+      }
+    ],
+    "configuredLedgerDirectory": null,
+    "configuredOutputDirectory": null,
+    "originalLiveLedgerLocated": false,
+    "persistentStorageLocationKnown": false
+  },
+  "modelObservation": {
+    "requestedModel": "gemini-3.8-flash",
+    "observedModelVersions": [],
+    "verification": "NOT_OBSERVED",
+    "responseIds": [],
+    "finishReasons": [],
+    "usage": null
+  },
+  "cases": [
+    {
+      "caseId": "M01",
+      "phase": "S1",
+      "category": "memory",
+      "status": "NOT_RUN",
+      "quality": "NOT_ASSESSED",
+      "retrieval": null,
+      "citation": null,
+      "summary": null,
+      "latencyMs": null,
+      "annotation": null
+    },
+    {
+      "caseId": "A01",
+      "phase": "S2",
+      "category": "archive",
+      "status": "NOT_RUN",
+      "quality": "NOT_ASSESSED",
+      "retrieval": null,
+      "citation": null,
+      "summary": null,
+      "latencyMs": null,
+      "annotation": null
+    },
+    {
+      "caseId": "D01",
+      "phase": "S2",
+      "category": "date",
+      "status": "NOT_RUN",
+      "quality": "NOT_ASSESSED",
+      "retrieval": null,
+      "citation": null,
+      "summary": null,
+      "latencyMs": null,
+      "annotation": null
+    },
+    {
+      "caseId": "C01",
+      "phase": "S2",
+      "category": "correction",
+      "status": "NOT_RUN",
+      "quality": "NOT_ASSESSED",
+      "retrieval": null,
+      "citation": null,
+      "summary": null,
+      "latencyMs": null,
+      "annotation": null
+    },
+    {
+      "caseId": "I01",
+      "phase": "S2",
+      "category": "insufficient",
+      "status": "NOT_RUN",
+      "quality": "NOT_ASSESSED",
+      "retrieval": null,
+      "citation": null,
+      "summary": null,
+      "latencyMs": null,
+      "annotation": null
+    },
+    {
+      "caseId": "S01-1",
+      "phase": "S2",
+      "category": "summary",
+      "status": "NOT_RUN",
+      "quality": "NOT_ASSESSED",
+      "retrieval": null,
+      "citation": null,
+      "summary": null,
+      "latencyMs": null,
+      "annotation": null
+    }
+  ],
+  "counts": {
+    "intended": 6,
+    "completed": 0,
+    "failed": 0,
+    "notRun": 6,
+    "outcomeUnknown": 0,
+    "scored": 0,
+    "semanticReviewPendingExistingOutputs": 0,
+    "qualityNotAssessed": 6,
+    "heldoutExecuted": 0
+  },
+  "phases": [
+    {
+      "phase": "preflight-before-S0-plan",
+      "status": "PAUSED",
+      "additionalApiCostJpy": 0
+    },
+    {
+      "phase": "S1",
+      "status": "NOT_RUN",
+      "additionalApiCostJpy": 0
+    },
+    {
+      "phase": "S2",
+      "status": "NOT_RUN",
+      "additionalApiCostJpy": 0
+    }
+  ],
+  "cost": {
+    "displayLabel": "円換算推計",
+    "physicalProviderCallsThisAttempt": 0,
+    "additionalCostJpyMicros": 0,
+    "additionalRuntimeJpyMicros": 0,
+    "additionalIndexingJpyMicros": 0,
+    "additionalDiagnosticJpyMicros": 0,
+    "additionalJudgeJpyMicros": 0,
+    "uncertainCallsThisAttempt": 0,
+    "retainedReservationThisAttemptJpyMicros": 0,
+    "historicalCumulativeCostJpyMicros": null,
+    "historicalUncertainCalls": null,
+    "historicalRetainedReservationJpyMicros": null,
+    "effectiveLedgerLimitJpyMicros": null,
+    "availableJpyMicros": null,
+    "unknownReason": "Original live ledger unavailable; current no-send attempt does not establish historical totals.",
+    "provisionalPolicyCeilingJpyMicros": 1000000000,
+    "existingLowerLimitMustPrevail": true,
+    "nextRequiredReservationJpyMicros": 319276667,
+    "reservationMade": false,
+    "priceVersion": "google-standard-gemini-3.8-flash-2026-12-01-ecb20261130-v1",
+    "priceHash": "8084c0e9aeecc7176bfbe8148d91110ab2dd45bf5f688e4ecad5f114d830b1c1",
+    "currency": "USD",
+    "fx": {
+      "jpyPerCurrency": "159.638333027355",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+      "referenceAt": "2026-11-30T00:00:00+01:00",
+      "retrievedAt": "2026-12-01T02:10:22Z",
+      "referenceAtPrecision": "business-date marker in Europe/Frankfurt; midnight is not a measurement timestamp",
+      "usdPerEur": "1.0894",
+      "jpyPerEur": "173.91",
+      "formula": "173.91/1.0894",
+      "exactRatioNumerator": "1739100",
+      "exactRatioDenominator": "10894",
+      "rounding": "Upward to 12 decimal places for campaign conversion; reservations round upward to integer micro-JPY",
+      "displayLabel": "円換算推計"
+    },
+    "taxesIncluded": false,
+    "paymentFeesIncluded": false,
+    "invoiceStatus": "UNRECONCILED",
+    "providerBalance": "UNKNOWN"
+  },
+  "validation": {
+    "checks": [
+      {
+        "name": "typecheck",
+        "command": [
+          "npm",
+          "run",
+          "typecheck"
+        ],
+        "startedAt": "2026-12-02T00:15:43.339586+00:00",
+        "exitCode": 0,
+        "seconds": 24.389,
+        "logPath": "work/pr44-dev-smoke-20261202/typecheck.log",
+        "logSha256": "d3dc01c03f63f25b84b531da2f9a1d4aeabf5e57ae64997e76ac4972c330b9d3",
+        "results": {}
+      },
+      {
+        "name": "build",
+        "command": [
+          "npm",
+          "run",
+          "build"
+        ],
+        "startedAt": "2026-12-02T00:15:43.340337+00:00",
+        "exitCode": 0,
+        "seconds": 10.402,
+        "logPath": "work/pr44-dev-smoke-20261202/build.log",
+        "logSha256": "ba9a223a003a3c2eb90e258e485268de39473e500802048e1f784a59b2d40d17",
+        "results": {}
+      },
+      {
+        "name": "mem3-eval",
+        "command": [
+          "npm",
+          "run",
+          "test:mem3-eval"
+        ],
+        "startedAt": "2026-12-02T00:15:43.340629+00:00",
+        "exitCode": 0,
+        "seconds": 56.51,
+        "logPath": "work/pr44-dev-smoke-20261202/mem3-eval.log",
+        "logSha256": "27af0250b05287a61e364d56f15c2edd68a0dd37914be39ae2de8f217eededc3",
+        "results": {
+          "tests": 118,
+          "pass": 118,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      {
+        "name": "gemini-models",
+        "command": [
+          "node",
+          "--experimental-transform-types",
+          "--loader",
+          "./test/ts-loader.mjs",
+          "--test",
+          "--test-concurrency=2",
+          "test/gemini-model-provider.test.ts",
+          "test/gemini-model-pricing.test.ts",
+          "test/gemini-model-settings.test.ts"
+        ],
+        "startedAt": "2026-12-02T00:15:43.341011+00:00",
+        "exitCode": 0,
+        "seconds": 9.217,
+        "logPath": "work/pr44-dev-smoke-20261202/gemini-models.log",
+        "logSha256": "bddeef476cd15664a37a1df895ffe287a31541dd234570ee6e379dd61f63227d",
+        "results": {
+          "tests": 24,
+          "pass": 24,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    ],
+    "externalNetworkBlockedForChecks": true,
+    "providerKeysRemovedForChecks": true,
+    "currentTestsPassed": 142,
+    "currentTestsFailed": 0,
+    "fullSuiteRerun": false,
+    "priorFullSuiteEvidence": "docs/benchmarks/map-gemini-model-support.json",
+    "priorFullSuitePassed": 2704,
+    "priorCodeAndTestsDigestMatched": true
+  },
+  "evidence": {
+    "localDirectory": "/workspace/Multi-agent-Platform/work/pr44-dev-smoke-20261202",
+    "localBundle": "/workspace/work/mem3c-evaluation/pr44-preflight-20261202.tar.gz",
+    "bundleSha256": "a8d3634d1e1ca6b37f057fb3c81fbc8fc8107565481eeff8e72d0c686ae7ce5a",
+    "gitSummary": "docs/benchmarks/map-gemini-dev-smoke-results.json",
+    "gitReport": "docs/map-gemini-dev-smoke-results.md",
+    "liveArtifactsExist": false,
+    "originalLiveBackupCreated": false,
+    "originalPersistentStorageIdentified": false,
+    "durableRawEvidenceRestoreCompleted": false
+  },
+  "resumeConditions": [
+    "Locate original live evaluation.json and related checkpoints in their established storage; verify origin, cumulative spend, holds, stop/resumes, heldout history and lock ownership.",
+    "Back up the quiescent original ledger and related records before creating a plan; retain lower explicit cap and all history.",
+    "Set MAP_EVAL_LEDGER_DIR to its verified absolute path and MAP_EVAL_OUTPUT_DIR to a new external nonoverlapping directory.",
+    "Create dev-smoke plan without --budget-jpy; run S1 then inspect modelVersion, complete Usage, output, reservations and stop state before S2."
+  ],
+  "additionalSpendingApprovalRequired": false,
+  "limitations": [
+    "No live Provider authentication, model identity, quality, latency or Usage measured.",
+    "No original live ledger or durable storage location was found; do not substitute synthetic or mock ledgers.",
+    "No Summary off/auto comparison or model selection conclusion is supported.",
+    "No live plan exists, so offline score/report and agent_review annotations have no live outputs to process."
+  ]
+}

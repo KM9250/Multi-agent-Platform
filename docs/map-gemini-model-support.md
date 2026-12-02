@@ -1,12 +1,12 @@
 # MAP Gemini 3.8 Flash／Gemini 4 対応
 
-更新日：2026年12月1日（日本時間）。基準main：`ca15ecf3830c07551e249a9f3b7ea9b42df8bd54`（PR #43マージ）。
+更新日：2026年12月2日（日本時間）。基準main：`ca15ecf3830c07551e249a9f3b7ea9b42df8bd54`（PR #43マージ）。
 
 ## 完了範囲と実測の状態
 
 Gemini 3.8 Flashと、一般のGemini Developer APIで公開されているGemini 4のHydrogen／Neon／Carbon／Argonを追加した。対象は既存のGenerateContentによる、上限付きのPersona回答・Decision・固定Worker・Memory・Rolling Summaryである。モデル選択UI、設定保存、Context manifest、Provider、モデル別料金、MEM-3C評価器を同じ能力定義へ接続した。
 
-新しい実装はmock transportで検証する。本作業環境では `GEMINI_API_KEY` と元の共有実測台帳を参照できず、実Provider送信は未実施。この作業による追加実費は0円。実際の応答モデル版・レイテンシ・品質・請求額は未測定であり、既存106件のsynthetic結果を実モデルの成績へ読み替えない。
+新しい実装はmock transportで検証する。PR作成時点では `GEMINI_API_KEY` と元の共有実測台帳を参照できず、実Provider送信は未実施だった。12月2日の実行準備ではキーのプロセス内参照を確認したが、元live台帳は見つからず、指示書4.3に従ってplan作成前に停止した。[実測開始前の確認結果](map-gemini-dev-smoke-results.md)を参照。今回追加のAPI費用は0円で、過去からの累積・保持予約・残予算は元live台帳未確認のため不明。実際の応答モデル版・レイテンシ・品質・請求額は未測定であり、既存106件のsynthetic結果を実モデルの成績へ読み替えない。
 
 ユーザーの最新指示により、対象1モデルの設定と通常の事前確認が整えば、追加の再開承認なしで既存予算内の小規模dev実測へ進む。過去の `user_paused` は履歴として保持する。実行環境への接続不足を承認待ちに読み替えない。PRのマージは利用者が行う。
 
@@ -77,6 +77,7 @@ npm run eval:mem3 -- plan \
   --mode live \
   --model gemini-3.8-flash \
   --thinking-level low \
+  --max-output-tokens 8192 \
   --prices test/fixtures/mem3-eval/pricing-gemini-3.8-flash-2026-12-01.json \
   --ledger-dir "$MAP_EVAL_LEDGER_DIR" \
   --output "$MAP_EVAL_OUTPUT_DIR" \
