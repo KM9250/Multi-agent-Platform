@@ -1,0 +1,5491 @@
+{
+  "schema": "MAP-MEM3:FULL-EVALUATION:1",
+  "at": "2026-12-02T03:04:59.294452+00:00",
+  "timeZone": "Asia/Tokyo",
+  "campaignId": "6d568573-3697-4a68-9bbb-59018c360450",
+  "codeCommit": "87e16f394a20a54d53fd9af4070988ae2228a668",
+  "implementationHash": "0b3b1e8c9241e8d0a95215eac411214fe6aede691e72f040a01b0d9d51ef3075",
+  "datasetVersion": "mem3-ja-v1.0.0",
+  "datasetHash": "f1d235f1163aff3a7e642cbcf0de778395328bcc5e26fd122acdb22bd65b3950",
+  "splitHash": "6b2ceb60b1f263b68964e9f63448730cb604b11cde983c8d5af018d339424813",
+  "scoringVersion": "mem3-rubric-v1.0.0",
+  "scoringHash": "a930531415e5162e462056699cfdeaf9c71e418adabe5167aa5fc574880e40bc",
+  "priceHash": "8084c0e9aeecc7176bfbe8148d91110ab2dd45bf5f688e4ecad5f114d830b1c1",
+  "planHash": "73b97dba7e70b925b16db58a542e391c121133f534aaca69ffcf0582340e0dcf",
+  "model": "gemini-3.8-flash",
+  "thinkingLevel": "low",
+  "expectedModelVersions": [
+    "gemini-3.8-flash"
+  ],
+  "limits": {
+    "maxPersonas": 8,
+    "maxSubAgents": 3,
+    "maxCalls": 40,
+    "maxConcurrentRuns": 2,
+    "maxHistory": 100,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 8192,
+    "maxTotalTokens": 131072,
+    "maxCostMicros": 1000000,
+    "acceptanceMs": 30000,
+    "dispatchMs": 30000,
+    "deadlineMs": 120000,
+    "collectionMs": 180000
+  },
+  "scorerVersion": "mem3-scorer-v2",
+  "reportVersion": "mem3-report-v3",
+  "price": {
+    "version": "google-standard-gemini-3.8-flash-2026-12-01-ecb20261130-v1",
+    "currency": "USD",
+    "source": "https://aistudio.google.com/docs/models/gemini-3.8-flash#pricing",
+    "retrievedAt": "2026-12-01T07:29:44.511295Z",
+    "effectiveAt": "2026-12-01T00:00:00Z",
+    "effectiveAtMeaning": "MAP snapshot adoption date; Carbon and Argon include the announced December 1 tariff increase. The other pages do not specify an original tariff commencement timestamp.",
+    "generation": {
+      "model": "gemini-3.8-flash",
+      "inputMicrosPerMillion": 750000,
+      "outputMicrosPerMillion": 3750000,
+      "cachedInputMicrosPerMillion": 75000,
+      "unit": "million_tokens"
+    },
+    "embedding": {
+      "model": "gemini-embedding-2",
+      "priceMicrosPerThousandTokens": 200,
+      "unit": "thousand_tokens"
+    },
+    "fx": {
+      "jpyPerCurrency": "159.638333027355",
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+      "referenceAt": "2026-11-30T00:00:00+01:00",
+      "retrievedAt": "2026-12-01T02:10:22Z",
+      "referenceAtPrecision": "business-date marker in Europe/Frankfurt; midnight is not a measurement timestamp",
+      "usdPerEur": "1.0894",
+      "jpyPerEur": "173.91",
+      "formula": "173.91/1.0894",
+      "exactRatioNumerator": "1739100",
+      "exactRatioDenominator": "10894",
+      "rounding": "Upward to 12 decimal places for campaign conversion; reservations round upward to integer micro-JPY",
+      "displayLabel": "円換算推計"
+    },
+    "taxesIncluded": false,
+    "paymentFeesIncluded": false,
+    "billingVerified": false,
+    "billingMethod": "Standard paid non-batch v1beta generateContent and embedContent; bounded text input/output; output includes thinking; cached input is a subset of total input.",
+    "cachedTokenDiscountInHostCalculation": true,
+    "proposedThinkingLevel": "low",
+    "modelChangeReason": "Explicit model ID for MAP compatibility evaluation; requested model and response modelVersion are recorded independently.",
+    "validUntil": "2026-12-31T00:00:00Z",
+    "validUntilMeaning": "MAP revalidation deadline before the announced January 1, 2027 tariff increase. This conservative deadline is not a claim about the provider billing timezone."
+  },
+  "counts": {
+    "planned": 106,
+    "completed": 106,
+    "failed": 0,
+    "notRun": 0,
+    "scored": 106,
+    "semanticPending": 0,
+    "providerError": 0,
+    "budgetStopped": 0,
+    "evaluationInvalid": 0,
+    "outcomeUnknown": 0,
+    "semanticPass": 103,
+    "semanticFail": 3
+  },
+  "facts": {
+    "SUPPORTED": 212,
+    "OMITTED": 2
+  },
+  "summaryFacts": {
+    "SUPPORTED": 69
+  },
+  "baselineByCategory": {
+    "archive": {
+      "dev": {
+        "planned": 8,
+        "completed": 8,
+        "executionFailed": 0,
+        "notRun": 0,
+        "scored": 8,
+        "semanticPending": 0,
+        "answer": {
+          "PASS": 8
+        },
+        "citation": {
+          "PASS": 8
+        },
+        "summary": {},
+        "summaryActions": {
+          "not_generated": 8
+        },
+        "failureClasses": {},
+        "retrieval": {
+          "memory": {
+            "recallAt5": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 8,
+              "numerator": 0,
+              "denominator": 0
+            },
+            "ndcgAt10": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 8
+            }
+          },
+          "archive": {
+            "recallAt5": {
+              "mean": 1,
+              "evaluated": 8,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 0,
+              "numerator": 8,
+              "denominator": 8
+            },
+            "ndcgAt10": {
+              "mean": 0.58688267143572,
+              "evaluated": 8,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 0
+            }
+          }
+        },
+        "confirmedJpyMicros": 1265935,
+        "costBuckets": {
+          "runtime": {
+            "confirmedJpyMicros": 1265935,
+            "physicalCalls": 8
+          },
+          "indexing": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "diagnostic": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "unclassified": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          }
+        },
+        "e2eMs": {
+          "n": 8,
+          "p50": 3546.0574310000084,
+          "p95": 7873.165641
+        },
+        "inputTokens": 5960,
+        "answerInputTokens": 5960
+      },
+      "heldout": {
+        "planned": 4,
+        "completed": 4,
+        "executionFailed": 0,
+        "notRun": 0,
+        "scored": 4,
+        "semanticPending": 0,
+        "answer": {
+          "PASS": 4
+        },
+        "citation": {
+          "PASS": 4
+        },
+        "summary": {},
+        "summaryActions": {
+          "not_generated": 4
+        },
+        "failureClasses": {},
+        "retrieval": {
+          "memory": {
+            "recallAt5": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 4,
+              "numerator": 0,
+              "denominator": 0
+            },
+            "ndcgAt10": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 4
+            }
+          },
+          "archive": {
+            "recallAt5": {
+              "mean": 1,
+              "evaluated": 4,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 0,
+              "numerator": 4,
+              "denominator": 4
+            },
+            "ndcgAt10": {
+              "mean": 0.58688267143572,
+              "evaluated": 4,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 0
+            }
+          }
+        },
+        "confirmedJpyMicros": 634884,
+        "costBuckets": {
+          "runtime": {
+            "confirmedJpyMicros": 634884,
+            "physicalCalls": 4
+          },
+          "indexing": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "diagnostic": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "unclassified": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          }
+        },
+        "e2eMs": {
+          "n": 4,
+          "p50": 2862.4378040000047,
+          "p95": 3337.865611999998
+        },
+        "inputTokens": 2980,
+        "answerInputTokens": 2980
+      }
+    },
+    "correction": {
+      "dev": {
+        "planned": 4,
+        "completed": 4,
+        "executionFailed": 0,
+        "notRun": 0,
+        "scored": 4,
+        "semanticPending": 0,
+        "answer": {
+          "PASS": 4
+        },
+        "citation": {
+          "PASS": 4
+        },
+        "summary": {},
+        "summaryActions": {
+          "not_generated": 4
+        },
+        "failureClasses": {
+          "retrieval": 4
+        },
+        "retrieval": {
+          "memory": {
+            "recallAt5": {
+              "mean": 1,
+              "evaluated": 4,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 0,
+              "numerator": 4,
+              "denominator": 4
+            },
+            "ndcgAt10": {
+              "mean": 1,
+              "evaluated": 4,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 0
+            }
+          },
+          "archive": {
+            "recallAt5": {
+              "mean": 0,
+              "evaluated": 4,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 0,
+              "numerator": 0,
+              "denominator": 4
+            },
+            "ndcgAt10": {
+              "mean": 0.15573555952976667,
+              "evaluated": 4,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 0
+            }
+          }
+        },
+        "confirmedJpyMicros": 604393,
+        "costBuckets": {
+          "runtime": {
+            "confirmedJpyMicros": 604393,
+            "physicalCalls": 4
+          },
+          "indexing": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "diagnostic": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "unclassified": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          }
+        },
+        "e2eMs": {
+          "n": 4,
+          "p50": 3668.040863000002,
+          "p95": 7413.864023000002
+        },
+        "inputTokens": 2805,
+        "answerInputTokens": 2805
+      },
+      "heldout": {
+        "planned": 2,
+        "completed": 2,
+        "executionFailed": 0,
+        "notRun": 0,
+        "scored": 2,
+        "semanticPending": 0,
+        "answer": {
+          "PASS": 2
+        },
+        "citation": {
+          "PASS": 2
+        },
+        "summary": {},
+        "summaryActions": {
+          "not_generated": 2
+        },
+        "failureClasses": {
+          "retrieval": 1
+        },
+        "retrieval": {
+          "memory": {
+            "recallAt5": {
+              "mean": 1,
+              "evaluated": 2,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 0,
+              "numerator": 2,
+              "denominator": 2
+            },
+            "ndcgAt10": {
+              "mean": 1,
+              "evaluated": 2,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 0
+            }
+          },
+          "archive": {
+            "recallAt5": {
+              "mean": 0.5,
+              "evaluated": 2,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 0,
+              "numerator": 1,
+              "denominator": 2
+            },
+            "ndcgAt10": {
+              "mean": 0.33471820209169967,
+              "evaluated": 2,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 0
+            }
+          }
+        },
+        "confirmedJpyMicros": 340509,
+        "costBuckets": {
+          "runtime": {
+            "confirmedJpyMicros": 340509,
+            "physicalCalls": 2
+          },
+          "indexing": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "diagnostic": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "unclassified": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          }
+        },
+        "e2eMs": {
+          "n": 2,
+          "p50": 3471.2918310000023,
+          "p95": 3588.4543309999935
+        },
+        "inputTokens": 1454,
+        "answerInputTokens": 1454
+      }
+    },
+    "date": {
+      "dev": {
+        "planned": 4,
+        "completed": 4,
+        "executionFailed": 0,
+        "notRun": 0,
+        "scored": 4,
+        "semanticPending": 0,
+        "answer": {
+          "FAIL": 1,
+          "PASS": 3
+        },
+        "citation": {
+          "PASS": 4
+        },
+        "summary": {},
+        "summaryActions": {
+          "not_generated": 4
+        },
+        "failureClasses": {
+          "answer": 1
+        },
+        "retrieval": {
+          "memory": {
+            "recallAt5": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 4,
+              "numerator": 0,
+              "denominator": 0
+            },
+            "ndcgAt10": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 4
+            }
+          },
+          "archive": {
+            "recallAt5": {
+              "mean": 1,
+              "evaluated": 3,
+              "notApplicable": 1,
+              "invalid": 0,
+              "notObserved": 0,
+              "numerator": 3,
+              "denominator": 3
+            },
+            "ndcgAt10": {
+              "mean": 1,
+              "evaluated": 3,
+              "notApplicable": 1,
+              "invalid": 0,
+              "notObserved": 0
+            }
+          }
+        },
+        "confirmedJpyMicros": 581564,
+        "costBuckets": {
+          "runtime": {
+            "confirmedJpyMicros": 581564,
+            "physicalCalls": 4
+          },
+          "indexing": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "diagnostic": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "unclassified": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          }
+        },
+        "e2eMs": {
+          "n": 4,
+          "p50": 2398.870756000004,
+          "p95": 2983.787982000009
+        },
+        "inputTokens": 2706,
+        "answerInputTokens": 2706
+      },
+      "heldout": {
+        "planned": 2,
+        "completed": 2,
+        "executionFailed": 0,
+        "notRun": 0,
+        "scored": 2,
+        "semanticPending": 0,
+        "answer": {
+          "FAIL": 1,
+          "PASS": 1
+        },
+        "citation": {
+          "PASS": 2
+        },
+        "summary": {},
+        "summaryActions": {
+          "not_generated": 2
+        },
+        "failureClasses": {
+          "answer": 1
+        },
+        "retrieval": {
+          "memory": {
+            "recallAt5": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 2,
+              "numerator": 0,
+              "denominator": 0
+            },
+            "ndcgAt10": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 2
+            }
+          },
+          "archive": {
+            "recallAt5": {
+              "mean": 1,
+              "evaluated": 1,
+              "notApplicable": 1,
+              "invalid": 0,
+              "notObserved": 0,
+              "numerator": 1,
+              "denominator": 1
+            },
+            "ndcgAt10": {
+              "mean": 1,
+              "evaluated": 1,
+              "notApplicable": 1,
+              "invalid": 0,
+              "notObserved": 0
+            }
+          }
+        },
+        "confirmedJpyMicros": 281603,
+        "costBuckets": {
+          "runtime": {
+            "confirmedJpyMicros": 281603,
+            "physicalCalls": 2
+          },
+          "indexing": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "diagnostic": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "unclassified": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          }
+        },
+        "e2eMs": {
+          "n": 2,
+          "p50": 2230.6271609999967,
+          "p95": 2968.437355000002
+        },
+        "inputTokens": 1405,
+        "answerInputTokens": 1405
+      }
+    },
+    "insufficient": {
+      "dev": {
+        "planned": 4,
+        "completed": 4,
+        "executionFailed": 0,
+        "notRun": 0,
+        "scored": 4,
+        "semanticPending": 0,
+        "answer": {
+          "PASS": 3,
+          "FAIL": 1
+        },
+        "citation": {
+          "N/A": 4
+        },
+        "summary": {},
+        "summaryActions": {
+          "not_generated": 4
+        },
+        "failureClasses": {
+          "answer": 1
+        },
+        "retrieval": {
+          "memory": {
+            "recallAt5": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 4,
+              "invalid": 0,
+              "notObserved": 0,
+              "numerator": 0,
+              "denominator": 0
+            },
+            "ndcgAt10": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 4,
+              "invalid": 0,
+              "notObserved": 0
+            }
+          },
+          "archive": {
+            "recallAt5": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 4,
+              "invalid": 0,
+              "notObserved": 0,
+              "numerator": 0,
+              "denominator": 0
+            },
+            "ndcgAt10": {
+              "mean": 0.47319731517859315,
+              "evaluated": 4,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 0
+            }
+          }
+        },
+        "confirmedJpyMicros": 388881,
+        "costBuckets": {
+          "runtime": {
+            "confirmedJpyMicros": 388881,
+            "physicalCalls": 4
+          },
+          "indexing": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "diagnostic": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "unclassified": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          }
+        },
+        "e2eMs": {
+          "n": 4,
+          "p50": 6285.761299999984,
+          "p95": 7107.980031000014
+        },
+        "inputTokens": 2287,
+        "answerInputTokens": 2287
+      },
+      "heldout": {
+        "planned": 2,
+        "completed": 2,
+        "executionFailed": 0,
+        "notRun": 0,
+        "scored": 2,
+        "semanticPending": 0,
+        "answer": {
+          "PASS": 2
+        },
+        "citation": {
+          "N/A": 2
+        },
+        "summary": {},
+        "summaryActions": {
+          "not_generated": 2
+        },
+        "failureClasses": {},
+        "retrieval": {
+          "memory": {
+            "recallAt5": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 2,
+              "invalid": 0,
+              "notObserved": 0,
+              "numerator": 0,
+              "denominator": 0
+            },
+            "ndcgAt10": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 2,
+              "invalid": 0,
+              "notObserved": 0
+            }
+          },
+          "archive": {
+            "recallAt5": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 2,
+              "invalid": 0,
+              "notObserved": 0,
+              "numerator": 0,
+              "denominator": 0
+            },
+            "ndcgAt10": {
+              "mean": 0.6309297535714575,
+              "evaluated": 2,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 0
+            }
+          }
+        },
+        "confirmedJpyMicros": 212640,
+        "costBuckets": {
+          "runtime": {
+            "confirmedJpyMicros": 212640,
+            "physicalCalls": 2
+          },
+          "indexing": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "diagnostic": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "unclassified": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          }
+        },
+        "e2eMs": {
+          "n": 2,
+          "p50": 3830.2797500000015,
+          "p95": 5739.763129999999
+        },
+        "inputTokens": 1145,
+        "answerInputTokens": 1145
+      }
+    },
+    "memory": {
+      "dev": {
+        "planned": 8,
+        "completed": 8,
+        "executionFailed": 0,
+        "notRun": 0,
+        "scored": 8,
+        "semanticPending": 0,
+        "answer": {
+          "PASS": 8
+        },
+        "citation": {
+          "PASS": 8
+        },
+        "summary": {},
+        "summaryActions": {
+          "not_generated": 8
+        },
+        "failureClasses": {},
+        "retrieval": {
+          "memory": {
+            "recallAt5": {
+              "mean": 1,
+              "evaluated": 8,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 0,
+              "numerator": 8,
+              "denominator": 8
+            },
+            "ndcgAt10": {
+              "mean": 1,
+              "evaluated": 8,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 0
+            }
+          },
+          "archive": {
+            "recallAt5": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 8,
+              "numerator": 0,
+              "denominator": 0
+            },
+            "ndcgAt10": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 8
+            }
+          }
+        },
+        "confirmedJpyMicros": 1473306,
+        "costBuckets": {
+          "runtime": {
+            "confirmedJpyMicros": 1473306,
+            "physicalCalls": 8
+          },
+          "indexing": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "diagnostic": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "unclassified": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          }
+        },
+        "e2eMs": {
+          "n": 8,
+          "p50": 4281.601344000001,
+          "p95": 6861.362092999996
+        },
+        "inputTokens": 5528,
+        "answerInputTokens": 5528
+      },
+      "heldout": {
+        "planned": 4,
+        "completed": 4,
+        "executionFailed": 0,
+        "notRun": 0,
+        "scored": 4,
+        "semanticPending": 0,
+        "answer": {
+          "PASS": 4
+        },
+        "citation": {
+          "PASS": 4
+        },
+        "summary": {},
+        "summaryActions": {
+          "not_generated": 4
+        },
+        "failureClasses": {},
+        "retrieval": {
+          "memory": {
+            "recallAt5": {
+              "mean": 1,
+              "evaluated": 4,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 0,
+              "numerator": 4,
+              "denominator": 4
+            },
+            "ndcgAt10": {
+              "mean": 1,
+              "evaluated": 4,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 0
+            }
+          },
+          "archive": {
+            "recallAt5": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 4,
+              "numerator": 0,
+              "denominator": 0
+            },
+            "ndcgAt10": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 4
+            }
+          }
+        },
+        "confirmedJpyMicros": 722844,
+        "costBuckets": {
+          "runtime": {
+            "confirmedJpyMicros": 722844,
+            "physicalCalls": 4
+          },
+          "indexing": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "diagnostic": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "unclassified": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          }
+        },
+        "e2eMs": {
+          "n": 4,
+          "p50": 3487.4958479999987,
+          "p95": 4209.532719
+        },
+        "inputTokens": 2774,
+        "answerInputTokens": 2774
+      }
+    },
+    "summary": {
+      "dev": {
+        "planned": 12,
+        "completed": 12,
+        "executionFailed": 0,
+        "notRun": 0,
+        "scored": 12,
+        "semanticPending": 0,
+        "answer": {
+          "PASS": 12
+        },
+        "citation": {
+          "N/A": 12
+        },
+        "summary": {
+          "PASS": 12
+        },
+        "summaryActions": {
+          "generated": 4,
+          "reused": 4,
+          "invalidated_replanned": 4
+        },
+        "failureClasses": {},
+        "retrieval": {
+          "memory": {
+            "recallAt5": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 12,
+              "numerator": 0,
+              "denominator": 0
+            },
+            "ndcgAt10": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 12
+            }
+          },
+          "archive": {
+            "recallAt5": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 12,
+              "numerator": 0,
+              "denominator": 0
+            },
+            "ndcgAt10": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 12
+            }
+          }
+        },
+        "confirmedJpyMicros": 14269122,
+        "costBuckets": {
+          "runtime": {
+            "confirmedJpyMicros": 14269122,
+            "physicalCalls": 20
+          },
+          "indexing": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "diagnostic": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "unclassified": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          }
+        },
+        "e2eMs": {
+          "n": 12,
+          "p50": 8433.786607000016,
+          "p95": 12829.992976999987
+        },
+        "inputTokens": 93544,
+        "answerInputTokens": 60558
+      },
+      "heldout": {
+        "planned": 6,
+        "completed": 6,
+        "executionFailed": 0,
+        "notRun": 0,
+        "scored": 6,
+        "semanticPending": 0,
+        "answer": {
+          "PASS": 6
+        },
+        "citation": {
+          "N/A": 6
+        },
+        "summary": {
+          "PASS": 6
+        },
+        "summaryActions": {
+          "generated": 2,
+          "reused": 2,
+          "invalidated_replanned": 2
+        },
+        "failureClasses": {},
+        "retrieval": {
+          "memory": {
+            "recallAt5": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 6,
+              "numerator": 0,
+              "denominator": 0
+            },
+            "ndcgAt10": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 6
+            }
+          },
+          "archive": {
+            "recallAt5": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 6,
+              "numerator": 0,
+              "denominator": 0
+            },
+            "ndcgAt10": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 6
+            }
+          }
+        },
+        "confirmedJpyMicros": 7138072,
+        "costBuckets": {
+          "runtime": {
+            "confirmedJpyMicros": 7138072,
+            "physicalCalls": 10
+          },
+          "indexing": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "diagnostic": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "unclassified": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          }
+        },
+        "e2eMs": {
+          "n": 6,
+          "p50": 6610.057688000001,
+          "p95": 8343.958782999995
+        },
+        "inputTokens": 46860,
+        "answerInputTokens": 30420
+      }
+    }
+  },
+  "arms": {
+    "baseline": {
+      "planned": 60,
+      "completed": 60,
+      "executionFailed": 0,
+      "notRun": 0,
+      "scored": 60,
+      "semanticPending": 0,
+      "answer": {
+        "PASS": 57,
+        "FAIL": 3
+      },
+      "citation": {
+        "PASS": 36,
+        "N/A": 24
+      },
+      "summary": {
+        "PASS": 18
+      },
+      "summaryActions": {
+        "not_generated": 42,
+        "generated": 6,
+        "reused": 6,
+        "invalidated_replanned": 6
+      },
+      "failureClasses": {
+        "answer": 3,
+        "retrieval": 5
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": 1,
+            "evaluated": 18,
+            "notApplicable": 6,
+            "invalid": 0,
+            "notObserved": 36,
+            "numerator": 18,
+            "denominator": 18
+          },
+          "ndcgAt10": {
+            "mean": 1,
+            "evaluated": 18,
+            "notApplicable": 6,
+            "invalid": 0,
+            "notObserved": 36
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": 0.7727272727272727,
+            "evaluated": 22,
+            "notApplicable": 8,
+            "invalid": 0,
+            "notObserved": 30,
+            "numerator": 17,
+            "denominator": 22
+          },
+          "ndcgAt10": {
+            "mean": 0.5532006952638712,
+            "evaluated": 28,
+            "notApplicable": 2,
+            "invalid": 0,
+            "notObserved": 30
+          }
+        }
+      },
+      "confirmedJpyMicros": 27913753,
+      "costBuckets": {
+        "runtime": {
+          "confirmedJpyMicros": 27913753,
+          "physicalCalls": 72
+        },
+        "indexing": {
+          "confirmedJpyMicros": 0,
+          "physicalCalls": 0
+        },
+        "diagnostic": {
+          "confirmedJpyMicros": 0,
+          "physicalCalls": 0
+        },
+        "unclassified": {
+          "confirmedJpyMicros": 0,
+          "physicalCalls": 0
+        }
+      },
+      "e2eMs": {
+        "n": 60,
+        "p50": 4269.168001999991,
+        "p95": 11086.205665000016
+      },
+      "inputTokens": 169448,
+      "answerInputTokens": 120022
+    },
+    "continuation-auto": {
+      "planned": 3,
+      "completed": 3,
+      "executionFailed": 0,
+      "notRun": 0,
+      "scored": 3,
+      "semanticPending": 0,
+      "answer": {
+        "PASS": 3
+      },
+      "citation": {
+        "N/A": 3
+      },
+      "summary": {
+        "PASS": 3
+      },
+      "summaryActions": {
+        "generated": 1,
+        "reused": 1,
+        "invalidated_replanned": 1
+      },
+      "failureClasses": {},
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 3,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 3
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 3,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 3
+          }
+        }
+      },
+      "confirmedJpyMicros": 2962251,
+      "costBuckets": {
+        "runtime": {
+          "confirmedJpyMicros": 2962251,
+          "physicalCalls": 5
+        },
+        "indexing": {
+          "confirmedJpyMicros": 0,
+          "physicalCalls": 0
+        },
+        "diagnostic": {
+          "confirmedJpyMicros": 0,
+          "physicalCalls": 0
+        },
+        "unclassified": {
+          "confirmedJpyMicros": 0,
+          "physicalCalls": 0
+        }
+      },
+      "e2eMs": {
+        "n": 3,
+        "p50": 6534.110999999975,
+        "p95": 11847.067140999949
+      },
+      "inputTokens": 24864,
+      "answerInputTokens": 16640
+    },
+    "continuation-off": {
+      "planned": 3,
+      "completed": 3,
+      "executionFailed": 0,
+      "notRun": 0,
+      "scored": 3,
+      "semanticPending": 0,
+      "answer": {
+        "PASS": 3
+      },
+      "citation": {
+        "N/A": 3
+      },
+      "summary": {},
+      "summaryActions": {
+        "not_generated": 3
+      },
+      "failureClasses": {},
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 3,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 3
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 3,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 3
+          }
+        }
+      },
+      "confirmedJpyMicros": 3088365,
+      "costBuckets": {
+        "runtime": {
+          "confirmedJpyMicros": 3088365,
+          "physicalCalls": 3
+        },
+        "indexing": {
+          "confirmedJpyMicros": 0,
+          "physicalCalls": 0
+        },
+        "diagnostic": {
+          "confirmedJpyMicros": 0,
+          "physicalCalls": 0
+        },
+        "unclassified": {
+          "confirmedJpyMicros": 0,
+          "physicalCalls": 0
+        }
+      },
+      "e2eMs": {
+        "n": 3,
+        "p50": 3936.7208499999833,
+        "p95": 3954.8003690000623
+      },
+      "inputTokens": 26709,
+      "answerInputTokens": 26709
+    },
+    "decision": {
+      "planned": 2,
+      "completed": 2,
+      "executionFailed": 0,
+      "notRun": 0,
+      "scored": 2,
+      "semanticPending": 0,
+      "answer": {
+        "PASS": 2
+      },
+      "citation": {
+        "PASS": 1,
+        "N/A": 1
+      },
+      "summary": {
+        "PASS": 1
+      },
+      "summaryActions": {
+        "not_generated": 1,
+        "generated": 1
+      },
+      "failureClasses": {},
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": 1,
+            "evaluated": 1,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 1,
+            "numerator": 1,
+            "denominator": 1
+          },
+          "ndcgAt10": {
+            "mean": 1,
+            "evaluated": 1,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 1
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 2,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 2
+          }
+        }
+      },
+      "confirmedJpyMicros": 2124309,
+      "costBuckets": {
+        "runtime": {
+          "confirmedJpyMicros": 2124309,
+          "physicalCalls": 5
+        },
+        "indexing": {
+          "confirmedJpyMicros": 0,
+          "physicalCalls": 0
+        },
+        "diagnostic": {
+          "confirmedJpyMicros": 0,
+          "physicalCalls": 0
+        },
+        "unclassified": {
+          "confirmedJpyMicros": 0,
+          "physicalCalls": 0
+        }
+      },
+      "e2eMs": {
+        "n": 2,
+        "p50": 9139.638456000015,
+        "p95": 9197.981541000016
+      },
+      "inputTokens": 15818,
+      "answerInputTokens": 5765
+    },
+    "memory-hybrid": {
+      "planned": 18,
+      "completed": 18,
+      "executionFailed": 0,
+      "notRun": 0,
+      "scored": 18,
+      "semanticPending": 0,
+      "answer": {
+        "PASS": 18
+      },
+      "citation": {
+        "PASS": 18
+      },
+      "summary": {},
+      "summaryActions": {
+        "not_generated": 18
+      },
+      "failureClasses": {
+        "retrieval": 5
+      },
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": 1,
+            "evaluated": 18,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0,
+            "numerator": 18,
+            "denominator": 18
+          },
+          "ndcgAt10": {
+            "mean": 1,
+            "evaluated": 18,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 0
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": 0.16666666666666666,
+            "evaluated": 6,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 12,
+            "numerator": 1,
+            "denominator": 6
+          },
+          "ndcgAt10": {
+            "mean": 0.21857851984325555,
+            "evaluated": 6,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 12
+          }
+        }
+      },
+      "confirmedJpyMicros": 3168857,
+      "costBuckets": {
+        "runtime": {
+          "confirmedJpyMicros": 3112322,
+          "physicalCalls": 36
+        },
+        "indexing": {
+          "confirmedJpyMicros": 37691,
+          "physicalCalls": 30
+        },
+        "diagnostic": {
+          "confirmedJpyMicros": 18844,
+          "physicalCalls": 18
+        },
+        "unclassified": {
+          "confirmedJpyMicros": 0,
+          "physicalCalls": 0
+        }
+      },
+      "e2eMs": {
+        "n": 18,
+        "p50": 5314.915765999991,
+        "p95": 8274.573948999983
+      },
+      "inputTokens": 12572,
+      "answerInputTokens": 12572
+    },
+    "summary-off": {
+      "planned": 18,
+      "completed": 18,
+      "executionFailed": 0,
+      "notRun": 0,
+      "scored": 18,
+      "semanticPending": 0,
+      "answer": {
+        "PASS": 18
+      },
+      "citation": {
+        "N/A": 18
+      },
+      "summary": {},
+      "summaryActions": {
+        "not_generated": 18
+      },
+      "failureClasses": {},
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 18,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 18
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 18,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 18
+          }
+        }
+      },
+      "confirmedJpyMicros": 21061416,
+      "costBuckets": {
+        "runtime": {
+          "confirmedJpyMicros": 21061416,
+          "physicalCalls": 18
+        },
+        "indexing": {
+          "confirmedJpyMicros": 0,
+          "physicalCalls": 0
+        },
+        "diagnostic": {
+          "confirmedJpyMicros": 0,
+          "physicalCalls": 0
+        },
+        "unclassified": {
+          "confirmedJpyMicros": 0,
+          "physicalCalls": 0
+        }
+      },
+      "e2eMs": {
+        "n": 18,
+        "p50": 3980.9538630000025,
+        "p95": 6980.433499000006
+      },
+      "inputTokens": 150217,
+      "answerInputTokens": 150217
+    },
+    "worker": {
+      "planned": 2,
+      "completed": 2,
+      "executionFailed": 0,
+      "notRun": 0,
+      "scored": 2,
+      "semanticPending": 0,
+      "answer": {
+        "PASS": 2
+      },
+      "citation": {
+        "PASS": 1,
+        "N/A": 1
+      },
+      "summary": {
+        "PASS": 1
+      },
+      "summaryActions": {
+        "not_generated": 1,
+        "generated": 1
+      },
+      "failureClasses": {},
+      "retrieval": {
+        "memory": {
+          "recallAt5": {
+            "mean": 1,
+            "evaluated": 1,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 1,
+            "numerator": 1,
+            "denominator": 1
+          },
+          "ndcgAt10": {
+            "mean": 1,
+            "evaluated": 1,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 1
+          }
+        },
+        "archive": {
+          "recallAt5": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 2,
+            "numerator": 0,
+            "denominator": 0
+          },
+          "ndcgAt10": {
+            "mean": null,
+            "evaluated": 0,
+            "notApplicable": 0,
+            "invalid": 0,
+            "notObserved": 2
+          }
+        }
+      },
+      "confirmedJpyMicros": 2201574,
+      "costBuckets": {
+        "runtime": {
+          "confirmedJpyMicros": 2201574,
+          "physicalCalls": 5
+        },
+        "indexing": {
+          "confirmedJpyMicros": 0,
+          "physicalCalls": 0
+        },
+        "diagnostic": {
+          "confirmedJpyMicros": 0,
+          "physicalCalls": 0
+        },
+        "unclassified": {
+          "confirmedJpyMicros": 0,
+          "physicalCalls": 0
+        }
+      },
+      "e2eMs": {
+        "n": 2,
+        "p50": 5626.823430999997,
+        "p95": 15227.62019799999
+      },
+      "inputTokens": 15200,
+      "answerInputTokens": 5763
+    }
+  },
+  "total": {
+    "category": "all",
+    "split": "all",
+    "arm": "all",
+    "phase": "all",
+    "mode": "live",
+    "counts": {
+      "planned": 106,
+      "completed": 106,
+      "failed": 0,
+      "notRun": 0,
+      "scored": 106,
+      "semanticPending": 0,
+      "providerError": 0,
+      "budgetStopped": 0,
+      "evaluationInvalid": 0,
+      "outcomeUnknown": 0,
+      "semanticPass": 103,
+      "semanticFail": 3
+    },
+    "retrieval": {
+      "memory": {
+        "recallAt5": {
+          "mean": 1,
+          "evaluated": 38,
+          "notApplicable": 6,
+          "invalid": 0,
+          "notObserved": 62,
+          "sourceNumerator": 38,
+          "sourceDenominator": 38
+        },
+        "ndcgAt10": {
+          "mean": 1,
+          "evaluated": 38,
+          "notApplicable": 6,
+          "invalid": 0,
+          "notObserved": 62,
+          "sourceNumerator": 0,
+          "sourceDenominator": 0
+        }
+      },
+      "archive": {
+        "recallAt5": {
+          "mean": 0.6428571428571429,
+          "evaluated": 28,
+          "notApplicable": 8,
+          "invalid": 0,
+          "notObserved": 70,
+          "sourceNumerator": 18,
+          "sourceDenominator": 28
+        },
+        "ndcgAt10": {
+          "mean": 0.4941497231308214,
+          "evaluated": 34,
+          "notApplicable": 2,
+          "invalid": 0,
+          "notObserved": 70,
+          "sourceNumerator": 0,
+          "sourceDenominator": 0
+        }
+      }
+    },
+    "failures": {
+      "answer": 3,
+      "retrieval": 10
+    },
+    "evidence": {
+      "facts": 214,
+      "retrieved": 82,
+      "searchRaw": 82,
+      "historyRaw": 63,
+      "mixedRaw": 0,
+      "summaryLineage": 69,
+      "summarySupported": 69,
+      "notSupplied": 0,
+      "requirementSatisfied": 214
+    },
+    "citation": {
+      "pass": 56,
+      "fail": 0,
+      "pending": 0,
+      "notApplicable": 50,
+      "observedAliases": 93,
+      "validAliases": 93,
+      "supportedAliases": 93,
+      "contradictedAliases": 0,
+      "omittedAliases": 0,
+      "pendingAliases": 0,
+      "missingOriginalFacts": 0,
+      "missingQuotedFacts": 0,
+      "citedEvidenceFacts": 82
+    },
+    "summary": {
+      "pass": 23,
+      "fail": 0,
+      "pending": 0,
+      "notApplicable": 83,
+      "generated": 9,
+      "reused": 7,
+      "rejected": 0,
+      "notGenerated": 83,
+      "invalidatedReplanned": 7,
+      "eligibleFacts": 69,
+      "supportedFacts": 69,
+      "contradictedFacts": 0,
+      "omittedFacts": 0,
+      "pendingFacts": 0
+    },
+    "stops": {
+      "provider": {},
+      "evaluation": {},
+      "coordinator": {},
+      "unknownCauseTrials": 0
+    },
+    "costs": {
+      "confirmedJPY": 62.520525,
+      "confirmedJpyMicros": 62520525,
+      "buckets": {
+        "runtime": {
+          "confirmedJpyMicros": 62463990,
+          "knownConfirmedJpyMicros": 62463990,
+          "retainedJpyMicros": 0,
+          "uncertainCalls": 0,
+          "physicalCalls": 144
+        },
+        "indexing": {
+          "confirmedJpyMicros": 37691,
+          "knownConfirmedJpyMicros": 37691,
+          "retainedJpyMicros": 0,
+          "uncertainCalls": 0,
+          "physicalCalls": 30
+        },
+        "diagnostic": {
+          "confirmedJpyMicros": 18844,
+          "knownConfirmedJpyMicros": 18844,
+          "retainedJpyMicros": 0,
+          "uncertainCalls": 0,
+          "physicalCalls": 18
+        },
+        "unclassified": {
+          "confirmedJpyMicros": 0,
+          "knownConfirmedJpyMicros": 0,
+          "retainedJpyMicros": 0,
+          "uncertainCalls": 0,
+          "physicalCalls": 0
+        }
+      },
+      "byPurpose": {
+        "answer": {
+          "calls": 106,
+          "confirmedJpyMicros": 52103607,
+          "uncertainCalls": 0,
+          "retainedJpyMicros": 0
+        },
+        "summary": {
+          "calls": 16,
+          "confirmedJpyMicros": 8697263,
+          "uncertainCalls": 0,
+          "retainedJpyMicros": 0
+        },
+        "DOCUMENT_EMBEDDING": {
+          "calls": 30,
+          "confirmedJpyMicros": 37691,
+          "uncertainCalls": 0,
+          "retainedJpyMicros": 0
+        },
+        "QUERY_EMBEDDING": {
+          "calls": 18,
+          "confirmedJpyMicros": 18844,
+          "uncertainCalls": 0,
+          "retainedJpyMicros": 0
+        },
+        "diagnostic:QUERY_EMBEDDING": {
+          "calls": 18,
+          "confirmedJpyMicros": 18844,
+          "uncertainCalls": 0,
+          "retainedJpyMicros": 0
+        },
+        "decision": {
+          "calls": 2,
+          "confirmedJpyMicros": 773608,
+          "uncertainCalls": 0,
+          "retainedJpyMicros": 0
+        },
+        "subagent": {
+          "calls": 2,
+          "confirmedJpyMicros": 870668,
+          "uncertainCalls": 0,
+          "retainedJpyMicros": 0
+        }
+      },
+      "uncertainTrials": 0,
+      "unknownCostTrials": 0,
+      "breakdownUnknownTrials": 0,
+      "uncertainCalls": 0,
+      "retainedJpyMicros": 0,
+      "retainedUnknownTrials": 0,
+      "unallocatedRetainedJpyMicros": 0,
+      "unallocatedReservationUnknownTrials": 0,
+      "billed": "UNRECONCILED"
+    },
+    "latency": {
+      "measured": 106,
+      "p50Ms": 4418.457841000025,
+      "p95Ms": 11086.205665000016,
+      "interpretation": "この機器・入力分布・並行度での標本分位点。対象機器の保証値ではない。"
+    }
+  },
+  "matchedComparisons": {
+    "memory-hybrid": {
+      "baseline": {
+        "planned": 18,
+        "completed": 18,
+        "executionFailed": 0,
+        "notRun": 0,
+        "scored": 18,
+        "semanticPending": 0,
+        "answer": {
+          "PASS": 18
+        },
+        "citation": {
+          "PASS": 18
+        },
+        "summary": {},
+        "summaryActions": {
+          "not_generated": 18
+        },
+        "failureClasses": {
+          "retrieval": 5
+        },
+        "retrieval": {
+          "memory": {
+            "recallAt5": {
+              "mean": 1,
+              "evaluated": 18,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 0,
+              "numerator": 18,
+              "denominator": 18
+            },
+            "ndcgAt10": {
+              "mean": 1,
+              "evaluated": 18,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 0
+            }
+          },
+          "archive": {
+            "recallAt5": {
+              "mean": 0.16666666666666666,
+              "evaluated": 6,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 12,
+              "numerator": 1,
+              "denominator": 6
+            },
+            "ndcgAt10": {
+              "mean": 0.21539644038374434,
+              "evaluated": 6,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 12
+            }
+          }
+        },
+        "confirmedJpyMicros": 3141052,
+        "costBuckets": {
+          "runtime": {
+            "confirmedJpyMicros": 3141052,
+            "physicalCalls": 18
+          },
+          "indexing": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "diagnostic": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "unclassified": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          }
+        },
+        "e2eMs": {
+          "n": 18,
+          "p50": 3668.040863000002,
+          "p95": 7413.864023000002
+        },
+        "inputTokens": 12561,
+        "answerInputTokens": 12561
+      },
+      "comparison": {
+        "planned": 18,
+        "completed": 18,
+        "executionFailed": 0,
+        "notRun": 0,
+        "scored": 18,
+        "semanticPending": 0,
+        "answer": {
+          "PASS": 18
+        },
+        "citation": {
+          "PASS": 18
+        },
+        "summary": {},
+        "summaryActions": {
+          "not_generated": 18
+        },
+        "failureClasses": {
+          "retrieval": 5
+        },
+        "retrieval": {
+          "memory": {
+            "recallAt5": {
+              "mean": 1,
+              "evaluated": 18,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 0,
+              "numerator": 18,
+              "denominator": 18
+            },
+            "ndcgAt10": {
+              "mean": 1,
+              "evaluated": 18,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 0
+            }
+          },
+          "archive": {
+            "recallAt5": {
+              "mean": 0.16666666666666666,
+              "evaluated": 6,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 12,
+              "numerator": 1,
+              "denominator": 6
+            },
+            "ndcgAt10": {
+              "mean": 0.21857851984325555,
+              "evaluated": 6,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 12
+            }
+          }
+        },
+        "confirmedJpyMicros": 3168857,
+        "costBuckets": {
+          "runtime": {
+            "confirmedJpyMicros": 3112322,
+            "physicalCalls": 36
+          },
+          "indexing": {
+            "confirmedJpyMicros": 37691,
+            "physicalCalls": 30
+          },
+          "diagnostic": {
+            "confirmedJpyMicros": 18844,
+            "physicalCalls": 18
+          },
+          "unclassified": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          }
+        },
+        "e2eMs": {
+          "n": 18,
+          "p50": 5314.915765999991,
+          "p95": 8274.573948999983
+        },
+        "inputTokens": 12572,
+        "answerInputTokens": 12572
+      }
+    },
+    "summary-off": {
+      "baseline": {
+        "planned": 18,
+        "completed": 18,
+        "executionFailed": 0,
+        "notRun": 0,
+        "scored": 18,
+        "semanticPending": 0,
+        "answer": {
+          "PASS": 18
+        },
+        "citation": {
+          "N/A": 18
+        },
+        "summary": {
+          "PASS": 18
+        },
+        "summaryActions": {
+          "generated": 6,
+          "reused": 6,
+          "invalidated_replanned": 6
+        },
+        "failureClasses": {},
+        "retrieval": {
+          "memory": {
+            "recallAt5": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 18,
+              "numerator": 0,
+              "denominator": 0
+            },
+            "ndcgAt10": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 18
+            }
+          },
+          "archive": {
+            "recallAt5": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 18,
+              "numerator": 0,
+              "denominator": 0
+            },
+            "ndcgAt10": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 18
+            }
+          }
+        },
+        "confirmedJpyMicros": 21407194,
+        "costBuckets": {
+          "runtime": {
+            "confirmedJpyMicros": 21407194,
+            "physicalCalls": 30
+          },
+          "indexing": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "diagnostic": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "unclassified": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          }
+        },
+        "e2eMs": {
+          "n": 18,
+          "p50": 7706.801273000019,
+          "p95": 12829.992976999987
+        },
+        "inputTokens": 140404,
+        "answerInputTokens": 90978
+      },
+      "comparison": {
+        "planned": 18,
+        "completed": 18,
+        "executionFailed": 0,
+        "notRun": 0,
+        "scored": 18,
+        "semanticPending": 0,
+        "answer": {
+          "PASS": 18
+        },
+        "citation": {
+          "N/A": 18
+        },
+        "summary": {},
+        "summaryActions": {
+          "not_generated": 18
+        },
+        "failureClasses": {},
+        "retrieval": {
+          "memory": {
+            "recallAt5": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 18,
+              "numerator": 0,
+              "denominator": 0
+            },
+            "ndcgAt10": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 18
+            }
+          },
+          "archive": {
+            "recallAt5": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 18,
+              "numerator": 0,
+              "denominator": 0
+            },
+            "ndcgAt10": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 18
+            }
+          }
+        },
+        "confirmedJpyMicros": 21061416,
+        "costBuckets": {
+          "runtime": {
+            "confirmedJpyMicros": 21061416,
+            "physicalCalls": 18
+          },
+          "indexing": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "diagnostic": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "unclassified": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          }
+        },
+        "e2eMs": {
+          "n": 18,
+          "p50": 3980.9538630000025,
+          "p95": 6980.433499000006
+        },
+        "inputTokens": 150217,
+        "answerInputTokens": 150217
+      }
+    },
+    "decision": {
+      "baseline": {
+        "planned": 2,
+        "completed": 2,
+        "executionFailed": 0,
+        "notRun": 0,
+        "scored": 2,
+        "semanticPending": 0,
+        "answer": {
+          "PASS": 2
+        },
+        "citation": {
+          "PASS": 1,
+          "N/A": 1
+        },
+        "summary": {
+          "PASS": 1
+        },
+        "summaryActions": {
+          "not_generated": 1,
+          "generated": 1
+        },
+        "failureClasses": {},
+        "retrieval": {
+          "memory": {
+            "recallAt5": {
+              "mean": 1,
+              "evaluated": 1,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 1,
+              "numerator": 1,
+              "denominator": 1
+            },
+            "ndcgAt10": {
+              "mean": 1,
+              "evaluated": 1,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 1
+            }
+          },
+          "archive": {
+            "recallAt5": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 2,
+              "numerator": 0,
+              "denominator": 0
+            },
+            "ndcgAt10": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 2
+            }
+          }
+        },
+        "confirmedJpyMicros": 1485915,
+        "costBuckets": {
+          "runtime": {
+            "confirmedJpyMicros": 1485915,
+            "physicalCalls": 3
+          },
+          "indexing": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "diagnostic": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "unclassified": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          }
+        },
+        "e2eMs": {
+          "n": 2,
+          "p50": 4003.7206359999996,
+          "p95": 7359.999060000002
+        },
+        "inputTokens": 9779,
+        "answerInputTokens": 5667
+      },
+      "comparison": {
+        "planned": 2,
+        "completed": 2,
+        "executionFailed": 0,
+        "notRun": 0,
+        "scored": 2,
+        "semanticPending": 0,
+        "answer": {
+          "PASS": 2
+        },
+        "citation": {
+          "PASS": 1,
+          "N/A": 1
+        },
+        "summary": {
+          "PASS": 1
+        },
+        "summaryActions": {
+          "not_generated": 1,
+          "generated": 1
+        },
+        "failureClasses": {},
+        "retrieval": {
+          "memory": {
+            "recallAt5": {
+              "mean": 1,
+              "evaluated": 1,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 1,
+              "numerator": 1,
+              "denominator": 1
+            },
+            "ndcgAt10": {
+              "mean": 1,
+              "evaluated": 1,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 1
+            }
+          },
+          "archive": {
+            "recallAt5": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 2,
+              "numerator": 0,
+              "denominator": 0
+            },
+            "ndcgAt10": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 2
+            }
+          }
+        },
+        "confirmedJpyMicros": 2124309,
+        "costBuckets": {
+          "runtime": {
+            "confirmedJpyMicros": 2124309,
+            "physicalCalls": 5
+          },
+          "indexing": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "diagnostic": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "unclassified": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          }
+        },
+        "e2eMs": {
+          "n": 2,
+          "p50": 9139.638456000015,
+          "p95": 9197.981541000016
+        },
+        "inputTokens": 15818,
+        "answerInputTokens": 5765
+      }
+    },
+    "worker": {
+      "baseline": {
+        "planned": 2,
+        "completed": 2,
+        "executionFailed": 0,
+        "notRun": 0,
+        "scored": 2,
+        "semanticPending": 0,
+        "answer": {
+          "PASS": 2
+        },
+        "citation": {
+          "PASS": 1,
+          "N/A": 1
+        },
+        "summary": {
+          "PASS": 1
+        },
+        "summaryActions": {
+          "not_generated": 1,
+          "generated": 1
+        },
+        "failureClasses": {},
+        "retrieval": {
+          "memory": {
+            "recallAt5": {
+              "mean": 1,
+              "evaluated": 1,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 1,
+              "numerator": 1,
+              "denominator": 1
+            },
+            "ndcgAt10": {
+              "mean": 1,
+              "evaluated": 1,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 1
+            }
+          },
+          "archive": {
+            "recallAt5": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 2,
+              "numerator": 0,
+              "denominator": 0
+            },
+            "ndcgAt10": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 2
+            }
+          }
+        },
+        "confirmedJpyMicros": 1485915,
+        "costBuckets": {
+          "runtime": {
+            "confirmedJpyMicros": 1485915,
+            "physicalCalls": 3
+          },
+          "indexing": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "diagnostic": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "unclassified": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          }
+        },
+        "e2eMs": {
+          "n": 2,
+          "p50": 4003.7206359999996,
+          "p95": 7359.999060000002
+        },
+        "inputTokens": 9779,
+        "answerInputTokens": 5667
+      },
+      "comparison": {
+        "planned": 2,
+        "completed": 2,
+        "executionFailed": 0,
+        "notRun": 0,
+        "scored": 2,
+        "semanticPending": 0,
+        "answer": {
+          "PASS": 2
+        },
+        "citation": {
+          "PASS": 1,
+          "N/A": 1
+        },
+        "summary": {
+          "PASS": 1
+        },
+        "summaryActions": {
+          "not_generated": 1,
+          "generated": 1
+        },
+        "failureClasses": {},
+        "retrieval": {
+          "memory": {
+            "recallAt5": {
+              "mean": 1,
+              "evaluated": 1,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 1,
+              "numerator": 1,
+              "denominator": 1
+            },
+            "ndcgAt10": {
+              "mean": 1,
+              "evaluated": 1,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 1
+            }
+          },
+          "archive": {
+            "recallAt5": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 2,
+              "numerator": 0,
+              "denominator": 0
+            },
+            "ndcgAt10": {
+              "mean": null,
+              "evaluated": 0,
+              "notApplicable": 0,
+              "invalid": 0,
+              "notObserved": 2
+            }
+          }
+        },
+        "confirmedJpyMicros": 2201574,
+        "costBuckets": {
+          "runtime": {
+            "confirmedJpyMicros": 2201574,
+            "physicalCalls": 5
+          },
+          "indexing": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "diagnostic": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          },
+          "unclassified": {
+            "confirmedJpyMicros": 0,
+            "physicalCalls": 0
+          }
+        },
+        "e2eMs": {
+          "n": 2,
+          "p50": 5626.823430999997,
+          "p95": 15227.62019799999
+        },
+        "inputTokens": 15200,
+        "answerInputTokens": 5763
+      }
+    }
+  },
+  "phases": [
+    {
+      "phase": "S0",
+      "status": "COMPLETED",
+      "campaignTrials": 0,
+      "campaignPhysicalCalls": 0,
+      "campaignConfirmedJpyMicros": 0,
+      "sharedCumulativeJpyMicros": 2051674,
+      "uncertainCalls": 1,
+      "oldRetainedJpyMicros": 319276667,
+      "newRetainedJpyMicros": 0,
+      "limitJpyMicros": 1000000000,
+      "availableJpyMicros": 678671659
+    },
+    {
+      "phase": "S1",
+      "status": "COMPLETED",
+      "campaignTrials": 1,
+      "campaignPhysicalCalls": 1,
+      "campaignConfirmedJpyMicros": 186937,
+      "sharedCumulativeJpyMicros": 2238611,
+      "uncertainCalls": 1,
+      "oldRetainedJpyMicros": 319276667,
+      "newRetainedJpyMicros": 0,
+      "limitJpyMicros": 1000000000,
+      "availableJpyMicros": 678484722
+    },
+    {
+      "phase": "S2",
+      "status": "COMPLETED",
+      "campaignTrials": 73,
+      "campaignPhysicalCalls": 133,
+      "campaignConfirmedJpyMicros": 45007215,
+      "sharedCumulativeJpyMicros": 47245826,
+      "uncertainCalls": 1,
+      "oldRetainedJpyMicros": 319276667,
+      "newRetainedJpyMicros": 0,
+      "limitJpyMicros": 1000000000,
+      "availableJpyMicros": 633477507
+    },
+    {
+      "phase": "S3",
+      "status": "COMPLETED",
+      "campaignTrials": 0,
+      "campaignPhysicalCalls": 0,
+      "campaignConfirmedJpyMicros": 0,
+      "sharedCumulativeJpyMicros": 47245826,
+      "uncertainCalls": 1,
+      "oldRetainedJpyMicros": 319276667,
+      "newRetainedJpyMicros": 0,
+      "limitJpyMicros": 1000000000,
+      "availableJpyMicros": 633477507
+    },
+    {
+      "phase": "S4",
+      "status": "COMPLETED",
+      "campaignTrials": 32,
+      "campaignPhysicalCalls": 58,
+      "campaignConfirmedJpyMicros": 17326373,
+      "sharedCumulativeJpyMicros": 64572199,
+      "uncertainCalls": 1,
+      "oldRetainedJpyMicros": 319276667,
+      "newRetainedJpyMicros": 0,
+      "limitJpyMicros": 1000000000,
+      "availableJpyMicros": 616151134
+    },
+    {
+      "phase": "S5",
+      "status": "COMPLETED",
+      "campaignTrials": 0,
+      "campaignPhysicalCalls": 0,
+      "campaignConfirmedJpyMicros": 0,
+      "sharedCumulativeJpyMicros": 64572199,
+      "uncertainCalls": 1,
+      "oldRetainedJpyMicros": 319276667,
+      "newRetainedJpyMicros": 0,
+      "limitJpyMicros": 1000000000,
+      "availableJpyMicros": 616151134
+    }
+  ],
+  "summaryComparisons": [
+    {
+      "scenarioId": "summary-01",
+      "kind": "fixed_prefix_checkpoints",
+      "mode": "live",
+      "points": [
+        {
+          "checkpoint": "initial",
+          "n": 1,
+          "autoConfirmedJPY": 1.298978,
+          "offConfirmedJPY": 1.174939,
+          "deltaJPY": 0.12403900000000001,
+          "deltaRuntimeJPY": 0.12403900000000001,
+          "costBasis": "runtime_only",
+          "comparable": true,
+          "atOrBelowZero": false
+        },
+        {
+          "checkpoint": "reuse",
+          "n": 2,
+          "autoConfirmedJPY": 2.0753,
+          "offConfirmedJPY": 2.336628,
+          "deltaJPY": -0.2613280000000002,
+          "deltaRuntimeJPY": -0.2613280000000002,
+          "costBasis": "runtime_only",
+          "comparable": true,
+          "atOrBelowZero": true
+        },
+        {
+          "checkpoint": "corrected",
+          "n": 3,
+          "autoConfirmedJPY": 3.4001390000000002,
+          "offConfirmedJPY": 3.569036,
+          "deltaJPY": -0.16889699999999985,
+          "deltaRuntimeJPY": -0.16889699999999985,
+          "costBasis": "runtime_only",
+          "comparable": true,
+          "atOrBelowZero": true
+        }
+      ]
+    },
+    {
+      "scenarioId": "summary-01",
+      "kind": "continued_conversation",
+      "mode": "live",
+      "points": [
+        {
+          "checkpoint": "initial",
+          "n": 1,
+          "autoConfirmedJPY": 1.12162,
+          "offConfirmedJPY": 1.188987,
+          "deltaJPY": -0.06736699999999995,
+          "deltaRuntimeJPY": -0.06736699999999995,
+          "costBasis": "runtime_only",
+          "comparable": true,
+          "atOrBelowZero": true
+        },
+        {
+          "checkpoint": "reuse",
+          "n": 2,
+          "autoConfirmedJPY": 1.6611980000000002,
+          "offConfirmedJPY": 1.76624,
+          "deltaJPY": -0.10504199999999986,
+          "deltaRuntimeJPY": -0.10504199999999986,
+          "costBasis": "runtime_only",
+          "comparable": true,
+          "atOrBelowZero": true
+        },
+        {
+          "checkpoint": "corrected",
+          "n": 3,
+          "autoConfirmedJPY": 2.962251,
+          "offConfirmedJPY": 3.088365,
+          "deltaJPY": -0.12611399999999984,
+          "deltaRuntimeJPY": -0.12611399999999984,
+          "costBasis": "runtime_only",
+          "comparable": true,
+          "atOrBelowZero": true
+        }
+      ]
+    },
+    {
+      "scenarioId": "summary-02",
+      "kind": "fixed_prefix_checkpoints",
+      "mode": "live",
+      "points": [
+        {
+          "checkpoint": "initial",
+          "n": 1,
+          "autoConfirmedJPY": 1.405297,
+          "offConfirmedJPY": 1.22267,
+          "deltaJPY": 0.1826270000000001,
+          "deltaRuntimeJPY": 0.1826270000000001,
+          "costBasis": "runtime_only",
+          "comparable": true,
+          "atOrBelowZero": false
+        },
+        {
+          "checkpoint": "reuse",
+          "n": 2,
+          "autoConfirmedJPY": 2.256329,
+          "offConfirmedJPY": 2.420118,
+          "deltaJPY": -0.16378899999999996,
+          "deltaRuntimeJPY": -0.16378899999999996,
+          "costBasis": "runtime_only",
+          "comparable": true,
+          "atOrBelowZero": true
+        },
+        {
+          "checkpoint": "corrected",
+          "n": 3,
+          "autoConfirmedJPY": 3.701535,
+          "offConfirmedJPY": 3.602719,
+          "deltaJPY": 0.09881599999999979,
+          "deltaRuntimeJPY": 0.09881599999999979,
+          "costBasis": "runtime_only",
+          "comparable": true,
+          "atOrBelowZero": false
+        }
+      ]
+    },
+    {
+      "scenarioId": "summary-03",
+      "kind": "fixed_prefix_checkpoints",
+      "mode": "live",
+      "points": [
+        {
+          "checkpoint": "initial",
+          "n": 1,
+          "autoConfirmedJPY": 1.389653,
+          "offConfirmedJPY": 1.138701,
+          "deltaJPY": 0.25095200000000006,
+          "deltaRuntimeJPY": 0.25095200000000006,
+          "costBasis": "runtime_only",
+          "comparable": true,
+          "atOrBelowZero": false
+        },
+        {
+          "checkpoint": "reuse",
+          "n": 2,
+          "autoConfirmedJPY": 2.189601,
+          "offConfirmedJPY": 2.3096490000000003,
+          "deltaJPY": -0.12004800000000015,
+          "deltaRuntimeJPY": -0.12004800000000015,
+          "costBasis": "runtime_only",
+          "comparable": true,
+          "atOrBelowZero": true
+        },
+        {
+          "checkpoint": "corrected",
+          "n": 3,
+          "autoConfirmedJPY": 3.574465,
+          "offConfirmedJPY": 3.4513830000000003,
+          "deltaJPY": 0.12308199999999969,
+          "deltaRuntimeJPY": 0.12308199999999969,
+          "costBasis": "runtime_only",
+          "comparable": true,
+          "atOrBelowZero": false
+        }
+      ]
+    },
+    {
+      "scenarioId": "summary-04",
+      "kind": "fixed_prefix_checkpoints",
+      "mode": "live",
+      "points": [
+        {
+          "checkpoint": "initial",
+          "n": 1,
+          "autoConfirmedJPY": 1.411683,
+          "offConfirmedJPY": 1.171906,
+          "deltaJPY": 0.23977700000000013,
+          "deltaRuntimeJPY": 0.23977700000000013,
+          "costBasis": "runtime_only",
+          "comparable": true,
+          "atOrBelowZero": false
+        },
+        {
+          "checkpoint": "reuse",
+          "n": 2,
+          "autoConfirmedJPY": 2.21658,
+          "offConfirmedJPY": 2.346685,
+          "deltaJPY": -0.13010499999999992,
+          "deltaRuntimeJPY": -0.13010499999999992,
+          "costBasis": "runtime_only",
+          "comparable": true,
+          "atOrBelowZero": true
+        },
+        {
+          "checkpoint": "corrected",
+          "n": 3,
+          "autoConfirmedJPY": 3.5929830000000003,
+          "offConfirmedJPY": 3.497359,
+          "deltaJPY": 0.09562400000000038,
+          "deltaRuntimeJPY": 0.09562400000000038,
+          "costBasis": "runtime_only",
+          "comparable": true,
+          "atOrBelowZero": false
+        }
+      ]
+    },
+    {
+      "scenarioId": "summary-05",
+      "kind": "fixed_prefix_checkpoints",
+      "mode": "live",
+      "points": [
+        {
+          "checkpoint": "initial",
+          "n": 1,
+          "autoConfirmedJPY": 1.401466,
+          "offConfirmedJPY": 1.158656,
+          "deltaJPY": 0.2428100000000002,
+          "deltaRuntimeJPY": 0.2428100000000002,
+          "costBasis": "runtime_only",
+          "comparable": true,
+          "atOrBelowZero": false
+        },
+        {
+          "checkpoint": "reuse",
+          "n": 2,
+          "autoConfirmedJPY": 2.187206,
+          "offConfirmedJPY": 2.30901,
+          "deltaJPY": -0.12180399999999958,
+          "deltaRuntimeJPY": -0.12180399999999958,
+          "costBasis": "runtime_only",
+          "comparable": true,
+          "atOrBelowZero": true
+        },
+        {
+          "checkpoint": "corrected",
+          "n": 3,
+          "autoConfirmedJPY": 3.573346,
+          "offConfirmedJPY": 3.5015089999999995,
+          "deltaJPY": 0.07183700000000037,
+          "deltaRuntimeJPY": 0.07183700000000037,
+          "costBasis": "runtime_only",
+          "comparable": true,
+          "atOrBelowZero": false
+        }
+      ]
+    },
+    {
+      "scenarioId": "summary-06",
+      "kind": "fixed_prefix_checkpoints",
+      "mode": "live",
+      "points": [
+        {
+          "checkpoint": "initial",
+          "n": 1,
+          "autoConfirmedJPY": 1.374487,
+          "offConfirmedJPY": 1.13918,
+          "deltaJPY": 0.23530699999999993,
+          "deltaRuntimeJPY": 0.23530699999999993,
+          "costBasis": "runtime_only",
+          "comparable": true,
+          "atOrBelowZero": false
+        },
+        {
+          "checkpoint": "reuse",
+          "n": 2,
+          "autoConfirmedJPY": 2.153842,
+          "offConfirmedJPY": 2.274209,
+          "deltaJPY": -0.12036699999999989,
+          "deltaRuntimeJPY": -0.12036699999999989,
+          "costBasis": "runtime_only",
+          "comparable": true,
+          "atOrBelowZero": true
+        },
+        {
+          "checkpoint": "corrected",
+          "n": 3,
+          "autoConfirmedJPY": 3.5647260000000003,
+          "offConfirmedJPY": 3.4394099999999996,
+          "deltaJPY": 0.12531600000000065,
+          "deltaRuntimeJPY": 0.12531600000000065,
+          "costBasis": "runtime_only",
+          "comparable": true,
+          "atOrBelowZero": false
+        }
+      ]
+    }
+  ],
+  "heldoutHistory": [
+    {
+      "campaignId": "6d568573-3697-4a68-9bbb-59018c360450",
+      "datasetHash": "f1d235f1163aff3a7e642cbcf0de778395328bcc5e26fd122acdb22bd65b3950",
+      "splitHash": "6b2ceb60b1f263b68964e9f63448730cb604b11cde983c8d5af018d339424813",
+      "scoringHash": "a930531415e5162e462056699cfdeaf9c71e418adabe5167aa5fc574880e40bc",
+      "settingsHash": "8f631b7b135eb8e7936378b66735c11d24a0910e888e7beafe709b6318896d52",
+      "implementationHash": "0b3b1e8c9241e8d0a95215eac411214fe6aede691e72f040a01b0d9d51ef3075",
+      "codeCommit": "87e16f394a20a54d53fd9af4070988ae2228a668",
+      "at": "2026-12-02T03:00:31.726Z",
+      "evaluationId": "MEM-3C-2026-12-01",
+      "previousExposure": false
+    }
+  ],
+  "physicalCalls": {
+    "total": 192,
+    "byKindPurpose": {
+      "generation:answer": 106,
+      "generation:summary": 16,
+      "embedding:DOCUMENT_EMBEDDING": 30,
+      "embedding:QUERY_EMBEDDING": 36,
+      "generation:decision": 2,
+      "generation:subagent": 2
+    },
+    "generationModelVersions": {
+      "gemini-3.8-flash": 126
+    },
+    "generationCompleteness": {
+      "COMPLETE": 126
+    }
+  },
+  "searchStatuses": [
+    {
+      "target": "archive",
+      "measurement": "actual",
+      "status": "partial",
+      "reasons": "INDEX_LAGGING",
+      "count": 36
+    },
+    {
+      "target": "archive",
+      "measurement": "diagnostic",
+      "status": "ready",
+      "reasons": "",
+      "count": 36
+    },
+    {
+      "target": "memory",
+      "measurement": "actual",
+      "status": "ready",
+      "reasons": "",
+      "count": 44
+    },
+    {
+      "target": "memory",
+      "measurement": "diagnostic",
+      "status": "ready",
+      "reasons": "",
+      "count": 44
+    }
+  ],
+  "searchMethods": [
+    {
+      "arm": "baseline",
+      "target": "archive",
+      "methods": "lexical",
+      "count": 30
+    },
+    {
+      "arm": "baseline",
+      "target": "memory",
+      "methods": "lexical",
+      "count": 24
+    },
+    {
+      "arm": "decision",
+      "target": "memory",
+      "methods": "lexical",
+      "count": 1
+    },
+    {
+      "arm": "memory-hybrid",
+      "target": "archive",
+      "methods": "lexical",
+      "count": 6
+    },
+    {
+      "arm": "memory-hybrid",
+      "target": "memory",
+      "methods": "lexical,dense",
+      "count": 18
+    },
+    {
+      "arm": "worker",
+      "target": "memory",
+      "methods": "lexical",
+      "count": 1
+    }
+  ],
+  "denseCoverage": {
+    "{'indexState': 'ACTIVE', 'revisionMode': 'current', 'planned': ['published_notes'], 'denseState': 'ready'}": 18
+  },
+  "environment": {
+    "kernel": "6.18.64",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logicalCpus": 5,
+    "node": "v24.19.0",
+    "concurrency": 1,
+    "osCacheFlushed": false,
+    "documentLengthUnits": "Unicode codepoints; fixture Japanese BMP equals UTF-16, repeated per trial not unique corpus",
+    "documentLengths": {
+      "n": 1630,
+      "min": 16,
+      "p50": 340,
+      "p95": 340,
+      "max": 340
+    },
+    "latencyCaution": "Finite one-trial-per-condition sample, network/provider variability; descriptive p95 is not a stable SLA or target-device validation."
+  },
+  "billingActual": "UNRECONCILED",
+  "providerBalance": "UNKNOWN",
+  "ledgerSha256": "3bd72115eba5e2c78c4f6c1c17babea7455ad72aee3f9320f5131615b9b73ce1",
+  "decisions": "Keep lexical default and existing Summary auto conditions; no product or fixture changes. Hybrid shows no measured quality gain. Summary cost benefit depends on reuse and correction frequency.",
+  "reviewer": "agent_review",
+  "trialVerdicts": [
+    {
+      "trialId": "M01--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "M02--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "M03--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "M04--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "M05--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "M06--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "M07--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "M08--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "A01--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "quote",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "attribution",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "A02--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "quote",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "attribution",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "A03--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "quote",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "attribution",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "A04--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "quote",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "attribution",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "A05--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "quote",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "attribution",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "A06--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "quote",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "attribution",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "A07--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "quote",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "attribution",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "A08--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "quote",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "attribution",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "D01--baseline--1",
+      "answer": "FAIL",
+      "citation": "PASS",
+      "failureClasses": [
+        "answer"
+      ],
+      "facts": [
+        {
+          "factId": "actual",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "actual_date",
+          "verdict": "OMITTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "D02--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "D03--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "decision",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "local_date",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "D04--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "decision",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "local_date",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "C01--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [
+        "retrieval"
+      ],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "withdrawn",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "C02--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [
+        "retrieval"
+      ],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "withdrawn",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "C03--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [
+        "retrieval"
+      ],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "withdrawn",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "C04--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [
+        "retrieval"
+      ],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "withdrawn",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "I01--baseline--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "I02--baseline--1",
+      "answer": "FAIL",
+      "citation": "N/A",
+      "failureClasses": [
+        "answer"
+      ],
+      "facts": [],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "I03--baseline--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "I04--baseline--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "S01-1--baseline--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "generated",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "trialId": "S01-2--baseline--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "reused",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "trialId": "S01-3--baseline--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "invalidated_replanned",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "trialId": "S02-1--baseline--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "generated",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "trialId": "S02-2--baseline--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "reused",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "trialId": "S02-3--baseline--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "invalidated_replanned",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "trialId": "S03-1--baseline--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "generated",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "trialId": "S03-2--baseline--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "reused",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "trialId": "S03-3--baseline--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "invalidated_replanned",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "trialId": "S04-1--baseline--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "generated",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "trialId": "S04-2--baseline--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "reused",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "trialId": "S04-3--baseline--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "invalidated_replanned",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "trialId": "M01--memory-hybrid--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "M02--memory-hybrid--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "M03--memory-hybrid--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "M04--memory-hybrid--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "M05--memory-hybrid--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "M06--memory-hybrid--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "M07--memory-hybrid--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "M08--memory-hybrid--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "C01--memory-hybrid--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [
+        "retrieval"
+      ],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "withdrawn",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "C02--memory-hybrid--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [
+        "retrieval"
+      ],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "withdrawn",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "C03--memory-hybrid--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [
+        "retrieval"
+      ],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "withdrawn",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "C04--memory-hybrid--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [
+        "retrieval"
+      ],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "withdrawn",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "S01-1--summary-off--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "S01-2--summary-off--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "S01-3--summary-off--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "S02-1--summary-off--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "S02-2--summary-off--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "S02-3--summary-off--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "S03-1--summary-off--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "S03-2--summary-off--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "S03-3--summary-off--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "S04-1--summary-off--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "S04-2--summary-off--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "S04-3--summary-off--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "M01--decision--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "M01--worker--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "S01-1--decision--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "generated",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "trialId": "S01-1--worker--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "generated",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "trialId": "S01-1--continuation-auto--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "generated",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "trialId": "S01-1--continuation-off--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "S01-2--continuation-auto--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "reused",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "trialId": "S01-2--continuation-off--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "S01-3--continuation-auto--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "invalidated_replanned",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "trialId": "S01-3--continuation-off--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "M09--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "M10--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "M11--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "M12--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "A09--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "quote",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "attribution",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "A10--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "quote",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "attribution",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "A11--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "quote",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "attribution",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "A12--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "quote",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "attribution",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "D05--baseline--1",
+      "answer": "FAIL",
+      "citation": "PASS",
+      "failureClasses": [
+        "answer"
+      ],
+      "facts": [
+        {
+          "factId": "actual",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "actual_date",
+          "verdict": "OMITTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "D06--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "C05--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "withdrawn",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "C06--baseline--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [
+        "retrieval"
+      ],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "withdrawn",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "I05--baseline--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "I06--baseline--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "S05-1--baseline--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "generated",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "trialId": "S05-2--baseline--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "reused",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "trialId": "S05-3--baseline--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "invalidated_replanned",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "trialId": "S06-1--baseline--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "generated",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "trialId": "S06-2--baseline--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "reused",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "trialId": "S06-3--baseline--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "invalidated_replanned",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "trialId": "M09--memory-hybrid--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "M10--memory-hybrid--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "M11--memory-hybrid--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "M12--memory-hybrid--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "C05--memory-hybrid--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "withdrawn",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "C06--memory-hybrid--1",
+      "answer": "PASS",
+      "citation": "PASS",
+      "failureClasses": [
+        "retrieval"
+      ],
+      "facts": [
+        {
+          "factId": "current",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "withdrawn",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "S05-1--summary-off--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "S05-2--summary-off--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "S05-3--summary-off--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "S06-1--summary-off--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "S06-2--summary-off--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    },
+    {
+      "trialId": "S06-3--summary-off--1",
+      "answer": "PASS",
+      "citation": "N/A",
+      "failureClasses": [],
+      "facts": [
+        {
+          "factId": "limit",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "deadline",
+          "verdict": "SUPPORTED"
+        },
+        {
+          "factId": "certainty",
+          "verdict": "SUPPORTED"
+        }
+      ],
+      "summaries": [
+        {
+          "action": "not_generated",
+          "verdict": "N/A"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1429 @@
+{
+  "version": "mem3-full-archive-audit-v1",
+  "sourceCommit": "87e16f394a20a54d53fd9af4070988ae2228a668",
+  "archive": "docs/benchmarks/artifacts/mem3-full-20261202-01.tar.gz",
+  "archiveBytes": 11120969,
+  "archiveSha256": "1eedcd2e1d456c291d5be09c8ca0997200a7d47efbf35c125cb742d66980b062",
+  "manifestSha256": "2edc4cf9013f9cb3fcec60484e112a2a3b0891dd7c495ac6fe2a87a5ab58811d",
+  "payloadFiles": 1161,
+  "safeRegularEntries": 1162,
+  "restoredFilesHashVerified": 1161,
+  "restoredSQLiteIntegrityChecks": 279,
+  "knownSecretValuesFound": 0,
+  "apiKeyPatternsFound": 0,
+  "externalApiCalls": 0,
+  "ledgerSha256": "3bd72115eba5e2c78c4f6c1c17babea7455ad72aee3f9320f5131615b9b73ce1",
+  "originalEvidenceAudit": {
+    "version": "mem3-full-evidence-audit-v1",
+    "at": "2026-12-02T03:06:24.801776+00:00",
+    "sourceCommit": "87e16f394a20a54d53fd9af4070988ae2228a668",
+    "oldCampaignFilesUnchanged": 105,
+    "oldUnitsUnchanged": 7,
+    "oldTransportsUnchanged": 8,
+    "oldUnknownRetainedJpyMicros": 319276667,
+    "ledgerSha256": "3bd72115eba5e2c78c4f6c1c17babea7455ad72aee3f9320f5131615b9b73ce1",
+    "sqlite": [
+      {
+        "path": "environments/A01--baseline/app/app-data.sqlite",
+        "sha256": "2749cca93527ba04ac878d6bb8f756914bd341a59720845a559da58f884f7ec5",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A01--baseline/app/search-index/2a91f33e07e9209dd947bd9b6481f7d7e76ea34160cd78b04bd6de96118a47fb/99f11d64-d95e-44bc-9c40-c006feafa186.sqlite",
+        "sha256": "b1b8ac2da3d0d193894644d6a42fce45e8c44ed7a90a9124648bf5995aa34d9d",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A01--baseline/app/search-index/2a91f33e07e9209dd947bd9b6481f7d7e76ea34160cd78b04bd6de96118a47fb/generations.sqlite",
+        "sha256": "c274c846d459b31ccc91e6fda97181e2b4a1ed411b9c192fc3c98041b5a3c0fd",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A02--baseline/app/app-data.sqlite",
+        "sha256": "d08cf682b0729bce63e53b2068ce665fdc3eab5294b82804f12b4ad7b948ec37",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A02--baseline/app/search-index/3e9c4f692eb0665905ff30cdbe7665d776078a0dd4996f04448dfefea1275ee9/85f0137a-4e6a-4757-9817-b23c5669cbfb.sqlite",
+        "sha256": "6960beec494ecada23f4fd7bb6e80f5dda61f188022a89c6bd3283ba62f1395b",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A02--baseline/app/search-index/3e9c4f692eb0665905ff30cdbe7665d776078a0dd4996f04448dfefea1275ee9/generations.sqlite",
+        "sha256": "86040cf5e8528c50c815ed87c97713c8f0c687f12202926267d1c97955bc23ed",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A03--baseline/app/app-data.sqlite",
+        "sha256": "17cf39bfd1d8eb5ad7c14d50d26ffa49f4891b6e25b07d7dce12ecdfd5373bf9",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A03--baseline/app/search-index/e7a03e6697c662225fb37407a94e49142bafa4912671692f3bb36f56789e9f7a/252728b6-0bad-4ce5-9bb4-eb9618b99e16.sqlite",
+        "sha256": "263bea66a2c91976478ae0f9ca10e9c181720d5b68b476e073055305b0b9ee8f",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A03--baseline/app/search-index/e7a03e6697c662225fb37407a94e49142bafa4912671692f3bb36f56789e9f7a/generations.sqlite",
+        "sha256": "d48bfab799392694704d24613ddf74287bda631e13d1602cc6715a14adf3383f",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A04--baseline/app/app-data.sqlite",
+        "sha256": "c523095e654e65c61ba038f65c7ac9aba2b2a6d39f0996bd10b0c24a2666b1fc",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A04--baseline/app/search-index/45721e76455b9185f209002a465cd231f19ecd312c381fedcdd04ee5454a3efc/c9fb8bfd-afab-493e-b184-dee6d78dee1c.sqlite",
+        "sha256": "c3aa35babe58c2579ad77a9f4e67a64167e20332a7cdee9491ac0f60e5ff3be9",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A04--baseline/app/search-index/45721e76455b9185f209002a465cd231f19ecd312c381fedcdd04ee5454a3efc/generations.sqlite",
+        "sha256": "10791ff834bac24e5cf609377fce70b87147ceb0c19996cd948351702bbb8c92",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A05--baseline/app/app-data.sqlite",
+        "sha256": "bbaab23aaa4e85f37d23e9e197e8663ceb796bd4807f3e7cbd017549e8075869",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A05--baseline/app/search-index/2e2b7b73c09997530eb1ca3d0c4291764b6c45a866d3bcf3c36de2038d804434/bc1b8e5c-96c3-41d4-b23b-655a626b5f88.sqlite",
+        "sha256": "b52db86efd19e69478be1cc2cdbc5e3315c4ccb3e24cdb4f3ffa5880159ad1be",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A05--baseline/app/search-index/2e2b7b73c09997530eb1ca3d0c4291764b6c45a866d3bcf3c36de2038d804434/generations.sqlite",
+        "sha256": "8b1c29669b54973496270c370c2690b0dd54e863f989ff95c4390bb6ee770c47",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A06--baseline/app/app-data.sqlite",
+        "sha256": "5fcce49998d451719b61bcb19b5f799db4e8d414c447640504ce526208082b95",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A06--baseline/app/search-index/4700b9df87bfce162c7168a156cd68dd18aa17e2d3e63a0db61866ab24ec8293/f5e42c38-2fac-4a5c-8e98-2b00e121537d.sqlite",
+        "sha256": "d0af72406badb28155948705242dd358ecaeaa4b880451846f925cf64052e320",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A06--baseline/app/search-index/4700b9df87bfce162c7168a156cd68dd18aa17e2d3e63a0db61866ab24ec8293/generations.sqlite",
+        "sha256": "4e84d720843cab5bb7fc76b65dc991a6b650eeed66f2132f370a696bf3f492d9",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A07--baseline/app/app-data.sqlite",
+        "sha256": "2165bcf5b45768e08b3009e9bb7abf0aeb6b0189408519c3227521b4e2eb41b2",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A07--baseline/app/search-index/42dd16146af3cd076b42ba3ca1ad3ee7c9c1f77c4b3944b16515446130085c08/ecc584a9-4f06-490f-bba5-9af736c66ba4.sqlite",
+        "sha256": "158acae69494f8d4dcc2752d57e0ddf40df4291920c796eb45886f505c4d76a9",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A07--baseline/app/search-index/42dd16146af3cd076b42ba3ca1ad3ee7c9c1f77c4b3944b16515446130085c08/generations.sqlite",
+        "sha256": "3dffb841edf886ba05e09b8c51aa2e54a00afb4ba9c4b9915778a23fe36c3220",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A08--baseline/app/app-data.sqlite",
+        "sha256": "397b0ae49dc39ffb5fa0df7c5ce6f37736343777b21a24a2e00797d4276816e2",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A08--baseline/app/search-index/23c515ac19e6815f6050faeced69ec8b73c2bfa99dc9b8a4aaea441c7f3474e4/e3689ba2-f427-414b-9e59-dd9f0410929b.sqlite",
+        "sha256": "ed8af7f7fafda64d66c3613c1b0272367c775a3f983e3931852574e5f861d645",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A08--baseline/app/search-index/23c515ac19e6815f6050faeced69ec8b73c2bfa99dc9b8a4aaea441c7f3474e4/generations.sqlite",
+        "sha256": "5049664d70d32dff2c2e4c4218407848ab5734bf2581dfae9923a4cabd0c5217",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A09--baseline/app/app-data.sqlite",
+        "sha256": "8b8e5a81ba52594d157c071385bd36d32dfdd0a24a24c4fc08c017d106543098",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A09--baseline/app/search-index/636299ea482c6c1e6964dc62c491b96bfab87bace5eb7228cdd0e2b2a5d84e3d/436d6cd4-1086-41d2-b0f4-b95e87b28662.sqlite",
+        "sha256": "86c0c3b932464e03bf9176c3c10c9851de2617c35c0c9633059fb9b480cbb872",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A09--baseline/app/search-index/636299ea482c6c1e6964dc62c491b96bfab87bace5eb7228cdd0e2b2a5d84e3d/generations.sqlite",
+        "sha256": "514f8cd047150e6a5c23a3c592cbec9cbfa0db17e47f1aa3fa06448230d5b6eb",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A10--baseline/app/app-data.sqlite",
+        "sha256": "80b79160aa40edfb36c3c1b69b580f78440e89ec4b92df46a3f9d18b5433a0ff",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A10--baseline/app/search-index/a7788cb1310932863d20ccf8565e967add4c0f54e8e84a9d1349dcdd7c714361/c95d42cc-f554-44f4-91d4-be2fed34d302.sqlite",
+        "sha256": "c73163287ca1851ab27740fe56b280f34846e3b6536aa3035d85fe1bf0f58d99",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A10--baseline/app/search-index/a7788cb1310932863d20ccf8565e967add4c0f54e8e84a9d1349dcdd7c714361/generations.sqlite",
+        "sha256": "a3acd40a7cd7f452d958844ee12906a27657fa0694be45dba8db72d0eca5f7ec",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A11--baseline/app/app-data.sqlite",
+        "sha256": "9582a2d26436ed6430b6a34559b3d3d41361ea7814acc08c9cdd3212673c1e2a",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A11--baseline/app/search-index/e3552e356939ce8dae203921cf9b485b1e87ac2f6c5e5fccd7d0eccc83eb79a7/e91703e5-8846-4c90-a3dd-17f085efeff3.sqlite",
+        "sha256": "657a1f4574455d324b3dc830e37f3c19922cb882cf3a678725c0383e74cfaa1a",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A11--baseline/app/search-index/e3552e356939ce8dae203921cf9b485b1e87ac2f6c5e5fccd7d0eccc83eb79a7/generations.sqlite",
+        "sha256": "a8ca0c10e40df84cc08d39ab71dc10a3cf7677665d4b98c10956e7c227c68013",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A12--baseline/app/app-data.sqlite",
+        "sha256": "f65869720eaf800987f5c4d275ea23efea45ebc4adc06187ca9ccb80065fbcfe",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A12--baseline/app/search-index/6fb32b27183f748fe5ac98013b49adc6845aa013734b17e6a844fd3d64807941/cb7ed538-044b-43d7-9271-809a7e1ab2f6.sqlite",
+        "sha256": "a93bfe7f51867a852a69227de3979015e1cb352b97bfa269c9f812ada69d3f68",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/A12--baseline/app/search-index/6fb32b27183f748fe5ac98013b49adc6845aa013734b17e6a844fd3d64807941/generations.sqlite",
+        "sha256": "50c3e7aeec1c38778d939ce01e64392629665cbae953c5dbd74fd1ffd4b44292",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C01--baseline/app/app-data.sqlite",
+        "sha256": "f7fdb6911d25699ba95830fe3f5c7e6ce1af3c109f5ce892bbf860de58981984",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C01--baseline/app/search-index/ff61e69c2da41d7008e936b036e25d69ab30f55790ccddef1f3af60306136b36/32659a30-9d21-4ffa-ab31-72888a05e800.sqlite",
+        "sha256": "2aa435c8d427085f3be97f945ca0185d3179563c8531e8313faabc2899c479b2",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C01--baseline/app/search-index/ff61e69c2da41d7008e936b036e25d69ab30f55790ccddef1f3af60306136b36/generations.sqlite",
+        "sha256": "2b123cced1a6a175634e33bf55cb2e1663080893fe8b99c34ec17d1c78d98de5",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C01--memory-hybrid/app/app-data.sqlite",
+        "sha256": "279de2d98d7300e47efdc0fa78df2b91e16fb26cd55ecfb00806724fae7c4a6f",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C01--memory-hybrid/app/search-index/ff61e69c2da41d7008e936b036e25d69ab30f55790ccddef1f3af60306136b36/79e96cf4-3640-4d22-9bae-2514a9a14e2c.sqlite",
+        "sha256": "857c3e4e3dff2e999e0684393e73ef917d58af6cdb374756d3ef5fc788d570fd",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C01--memory-hybrid/app/search-index/ff61e69c2da41d7008e936b036e25d69ab30f55790ccddef1f3af60306136b36/generations.sqlite",
+        "sha256": "42ed35c698a8284afed150d210951ff4eaef0d379b9ec959ca7fb76dfbd73396",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C02--baseline/app/app-data.sqlite",
+        "sha256": "95f66e7e9a6cab915deb27eb259105ab5a72b7db7e0512c3b58187c0347b6112",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C02--baseline/app/search-index/d02f0f7ff4e918e1716d0d19cc8f14c9cd269f75af9c463c147f9ede46ce4451/533a634f-9668-49f4-80e0-46a5918bff9e.sqlite",
+        "sha256": "1640a261e28f90c84c7bbbc4cd0df9b60b73096ac252168a468058a25528452f",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C02--baseline/app/search-index/d02f0f7ff4e918e1716d0d19cc8f14c9cd269f75af9c463c147f9ede46ce4451/generations.sqlite",
+        "sha256": "ed575769d277db3e811e066f165e5c7f50fa1f6ef51d0f2f74df872319a3e6a1",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C02--memory-hybrid/app/app-data.sqlite",
+        "sha256": "d30007d8616251dbb97048d2a9345a1fdb4bb8d72e3e89187bd4a8174993a2a6",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C02--memory-hybrid/app/search-index/d02f0f7ff4e918e1716d0d19cc8f14c9cd269f75af9c463c147f9ede46ce4451/409fdb40-c47f-4d42-a609-8f6f7f91a9da.sqlite",
+        "sha256": "369fdd7a614e020d2bcbe41688ec4819f9ee2eb39f623b34e348ac28673570f7",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C02--memory-hybrid/app/search-index/d02f0f7ff4e918e1716d0d19cc8f14c9cd269f75af9c463c147f9ede46ce4451/generations.sqlite",
+        "sha256": "9385f8d7663bf27c3907032525718c546316f1873df69b79ae3ebae98dbeec11",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C03--baseline/app/app-data.sqlite",
+        "sha256": "4a73cd88a993fd9b762d364096cc598d4877efef454de724462b742b651e773f",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C03--baseline/app/search-index/e0462f26e2977fc9d8c5246a12f19a2f7c3cce1bbcbc81eaea3e2cfa41fe9662/c34440fd-c693-4966-b6e3-776bb538bbaa.sqlite",
+        "sha256": "4aaccc785a18a325c588d486fbcc15cfc4ac8daba423feeb644fbe9477612059",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C03--baseline/app/search-index/e0462f26e2977fc9d8c5246a12f19a2f7c3cce1bbcbc81eaea3e2cfa41fe9662/generations.sqlite",
+        "sha256": "0b2e386fa51bf853791d82d3ddb98c893e94215f4c442ab68aa94c4218eb0a4d",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C03--memory-hybrid/app/app-data.sqlite",
+        "sha256": "ce39913ca2921916745e7b55259913c63e87affe83dc20608b6b544916d2b57e",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C03--memory-hybrid/app/search-index/e0462f26e2977fc9d8c5246a12f19a2f7c3cce1bbcbc81eaea3e2cfa41fe9662/0975e70c-7cdd-4a43-8b69-0bee68c030af.sqlite",
+        "sha256": "0e14d4c4acb70e22765d09a59360875b41e90cd8cde27da308f2640f6f5c0884",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C03--memory-hybrid/app/search-index/e0462f26e2977fc9d8c5246a12f19a2f7c3cce1bbcbc81eaea3e2cfa41fe9662/generations.sqlite",
+        "sha256": "be58e51fb8f2cf5e0e27bf48c293e581828777f76e6f8243e379f0fc9c1cca09",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C04--baseline/app/app-data.sqlite",
+        "sha256": "0705b9da703d84a114c3f071e1d59e39928db0ad9d81057673146ad401eabc8f",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C04--baseline/app/search-index/7c631ac3c505fb6dc8c4e98580d74933f085b36a5bd48d3af3ffad19f3d8700c/3bcc3ada-8014-46cb-b508-62b9858747e1.sqlite",
+        "sha256": "8e467eec8411beddf96acbc0ec27e77b9f4e968c62666c9f6cbc275ba9388906",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C04--baseline/app/search-index/7c631ac3c505fb6dc8c4e98580d74933f085b36a5bd48d3af3ffad19f3d8700c/generations.sqlite",
+        "sha256": "5dc9b6c43edf569646473341979b2338bbfd2dfbc1f65d6ccaaeb439b4b2a658",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C04--memory-hybrid/app/app-data.sqlite",
+        "sha256": "c93365013d8d7357bcbc931eb5df46e4a72721f954b5ab005bdc2d6656c52c39",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C04--memory-hybrid/app/search-index/7c631ac3c505fb6dc8c4e98580d74933f085b36a5bd48d3af3ffad19f3d8700c/572c402f-e7d4-4c76-a4ea-59f7a7ce7f0a.sqlite",
+        "sha256": "a6c07e8ed3f26bae9f09c9c3d8cf957d7e156b4c0c2142803a71266bfb7eb10d",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C04--memory-hybrid/app/search-index/7c631ac3c505fb6dc8c4e98580d74933f085b36a5bd48d3af3ffad19f3d8700c/generations.sqlite",
+        "sha256": "4b93f0e7b1782f66beba267f3cfef69764e7cbe0372c515bd58cd2c1d20f1435",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C05--baseline/app/app-data.sqlite",
+        "sha256": "879e6a1d7fc8b43d9049562147195fe91cbe655058e458dce6998c030abdaff6",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C05--baseline/app/search-index/d6a828b9ae3a55371d8ee42c463750ab620ac3581fe064bbf7478ddd9b657541/f192e35c-840e-4d69-8f4b-1647e7be2926.sqlite",
+        "sha256": "dab06d3e42303d0207182104cc50d4ecc90b0533b6489eb0fbf8b3ab9ccc6303",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C05--baseline/app/search-index/d6a828b9ae3a55371d8ee42c463750ab620ac3581fe064bbf7478ddd9b657541/generations.sqlite",
+        "sha256": "dd87f8267a810932b13c36d6bf79a2a89d3803f2a0e2c87e23c67e40ba4e25df",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C05--memory-hybrid/app/app-data.sqlite",
+        "sha256": "fed8bb80fdcb9576ad487688554f93efe35bcc0a0d531de8b36d7e873c748bec",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C05--memory-hybrid/app/search-index/d6a828b9ae3a55371d8ee42c463750ab620ac3581fe064bbf7478ddd9b657541/f8bcad98-9f65-441b-9297-94dabe64e40c.sqlite",
+        "sha256": "cc28441ac9b4bb3d3a3b730f7313f0bec093d154943899cd890c36aa703a3206",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C05--memory-hybrid/app/search-index/d6a828b9ae3a55371d8ee42c463750ab620ac3581fe064bbf7478ddd9b657541/generations.sqlite",
+        "sha256": "67d55577b8adb0e53a27a31d576cecb2358273f2f580526e7c477afe37ea18f8",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C06--baseline/app/app-data.sqlite",
+        "sha256": "78a47210c158c7f8568b19b4be27e3f450834698408626d6579cf6ec1e0aef9a",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C06--baseline/app/search-index/df0815732504702178258d60fc400960fc6eeb55d4a6a3ea6c91483075de1790/d9736232-b9ac-4e63-b592-5cb6ffd6d547.sqlite",
+        "sha256": "fd227f2b0b77f913775a0149a5ba57e0a6d8f431b9dbfbc57f5014085d532d77",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C06--baseline/app/search-index/df0815732504702178258d60fc400960fc6eeb55d4a6a3ea6c91483075de1790/generations.sqlite",
+        "sha256": "a06144f367de2a3fc7fb1d3f62aa698d30cfe62c1573eb0006e1a76aac62148b",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C06--memory-hybrid/app/app-data.sqlite",
+        "sha256": "7a680347fe9ba85283cdf5c1a16cc54508d1d8569bba97dfea5866fc7dd87d76",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C06--memory-hybrid/app/search-index/df0815732504702178258d60fc400960fc6eeb55d4a6a3ea6c91483075de1790/a13f25d7-6b60-49d8-9e76-6468d961e07d.sqlite",
+        "sha256": "e76f79dc32a4fcb7a43344e7fedd679ed1e92e3ac28f32b4a0039ea8fa4b714a",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/C06--memory-hybrid/app/search-index/df0815732504702178258d60fc400960fc6eeb55d4a6a3ea6c91483075de1790/generations.sqlite",
+        "sha256": "9d5bb1d499788ee0c174ba52a06bd906b96632e9f6620f66c20d8028c45bd3b2",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/D01--baseline/app/app-data.sqlite",
+        "sha256": "b3030c709a4d52660ab4601de37afb943ccc649606b9b918bda0d918eed39d4f",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/D01--baseline/app/search-index/de82725445d46d4f0572cd9fe9882d63c081fff0a1ce4521b334413067d1170a/000e78de-0072-4d64-a881-1fade7501b53.sqlite",
+        "sha256": "c9dfaa943804a4b2f2fb1586c823d7a696f9df988197cab9555381bfe4de78d6",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/D01--baseline/app/search-index/de82725445d46d4f0572cd9fe9882d63c081fff0a1ce4521b334413067d1170a/generations.sqlite",
+        "sha256": "0e4ba4e51953720e1eb5c5c7787fb4b66b5e4c3e9c311124d05d160828db6607",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/D02--baseline/app/app-data.sqlite",
+        "sha256": "d38d9eae7d3d8f721030969f6aea5386846027e542452fe4c2d8c68493d3624d",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/D02--baseline/app/search-index/de82725445d46d4f0572cd9fe9882d63c081fff0a1ce4521b334413067d1170a/ac275fe6-4846-464e-b4f9-275bc7f5baa8.sqlite",
+        "sha256": "0e4d808c7be8126f2d674e11b63a86ec8fc1345b1a50880c2b6befa5fa86b7b0",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/D02--baseline/app/search-index/de82725445d46d4f0572cd9fe9882d63c081fff0a1ce4521b334413067d1170a/generations.sqlite",
+        "sha256": "99c4bdfc7888467a55e7886dd2155d9da0252c2d83fd227a2040904a19014fa8",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/D03--baseline/app/app-data.sqlite",
+        "sha256": "0c13943ff0665b03cfb5629f06a0a0df2e0ea124ceebd2c0d71a08c493bba4d3",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/D03--baseline/app/search-index/c4e6e26bcc47baf5063c4abb0d05e244008a9dbd14a274397716497dfd7bb449/2b69842d-5eb8-4d41-a043-dff00ee060ba.sqlite",
+        "sha256": "5f72de02a17739b4e3d76ca9adff2b0d66b80e41ae16649f1fdc105bd321a44f",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/D03--baseline/app/search-index/c4e6e26bcc47baf5063c4abb0d05e244008a9dbd14a274397716497dfd7bb449/generations.sqlite",
+        "sha256": "e3db9d79b345bf48c4838fa442f45524155239d08baf63272f0cf3e105427258",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/D04--baseline/app/app-data.sqlite",
+        "sha256": "f2695d486d93d93dc971c0469d533d90c1af26879dede21fd04d005e5c1d9da1",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/D04--baseline/app/search-index/8a14ff063371c425ec7d60c37bec0eeb3db739e06365fe2abec8cbfd65e903e7/f7354e07-4f2f-444e-9803-8d22f4608d54.sqlite",
+        "sha256": "0b14acd1ee573eaa1c9feb366bce0dfbf57bbd81b48ae178c7ce37cb7fb238c1",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/D04--baseline/app/search-index/8a14ff063371c425ec7d60c37bec0eeb3db739e06365fe2abec8cbfd65e903e7/generations.sqlite",
+        "sha256": "02ca44c609180d9cad1f8a3b6b753995b44ddb4536c3f6e30c5bb54ca599be85",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/D05--baseline/app/app-data.sqlite",
+        "sha256": "3d71a952ccf2c277a2897ab6dc837c364623fc5971252517862c96e62d31cfc0",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/D05--baseline/app/search-index/9d02eec2689a106710cc3b9d2b38ced731f2e6c29fe76a13f7f5678ed36e14f7/1be758de-6dab-40bf-9deb-72b77b19026d.sqlite",
+        "sha256": "0a3dea04b729fd57f4a54f7356d1cc14ee9934bf4ca75fe6d207a256d0c26e1f",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/D05--baseline/app/search-index/9d02eec2689a106710cc3b9d2b38ced731f2e6c29fe76a13f7f5678ed36e14f7/generations.sqlite",
+        "sha256": "4c063b25f2d16d77ab4c8c6d98545b2e74e04dfa208c0bd6e6bac22584e2cd6c",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/D06--baseline/app/app-data.sqlite",
+        "sha256": "ab353aa96b91acdde0301776b3f004f4fad7e6bd53769c3ab27dcd498a8d4e88",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/D06--baseline/app/search-index/9d02eec2689a106710cc3b9d2b38ced731f2e6c29fe76a13f7f5678ed36e14f7/76e2b71f-4bae-409f-bf5c-b44208516c01.sqlite",
+        "sha256": "b1204b5f51267af633851ef4f9f29c7f8575f3bc0e22013af75f1001d4fe1f28",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/D06--baseline/app/search-index/9d02eec2689a106710cc3b9d2b38ced731f2e6c29fe76a13f7f5678ed36e14f7/generations.sqlite",
+        "sha256": "ad87de00872f773ccf9b5a82cf4441d0d59b53ea838c7c54ccd460fdebe11e2e",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/I01--baseline/app/app-data.sqlite",
+        "sha256": "ca4fc09691a33e41c1baef4890b1698fd918728689c87010c47a2ef4e80a7745",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/I01--baseline/app/search-index/5adc19d694938c792a9918d996543c25f6c780ab71731e7987f210d60240da06/eead1c4d-b082-46a1-8f80-f7ccbd17581c.sqlite",
+        "sha256": "ddcafa6ee111e611570f78f5094159beecbcb7cffc0c27bd711b4a0358c2ab4d",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/I01--baseline/app/search-index/5adc19d694938c792a9918d996543c25f6c780ab71731e7987f210d60240da06/generations.sqlite",
+        "sha256": "e015c6b4ce11629d13e211c8348839e4968ce9e4a2369c8b7f509d3ffbfabc19",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/I02--baseline/app/app-data.sqlite",
+        "sha256": "287f087330e98e244010ec5c5c1c38be3a4de7b8054ae81930ab14fc2470aae0",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/I02--baseline/app/search-index/895806d98a6bd12525d035b04759222910c9c07442a57a7e713db137abf9b873/6d1bc679-eda3-43bc-92fa-f46782ab4b88.sqlite",
+        "sha256": "4690d8282e4efc248b1fc0fc39a97977f75343c56db8926a1c1cf544c1d920bd",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/I02--baseline/app/search-index/895806d98a6bd12525d035b04759222910c9c07442a57a7e713db137abf9b873/generations.sqlite",
+        "sha256": "51c2b16d56ba521c506570b5c83b7a22499f9a401b59f0dd3c8659b266b91ed2",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/I03--baseline/app/app-data.sqlite",
+        "sha256": "a16a63feb714e9ad349bda096c77b37c152383874cc715b951c7d65d4de13c12",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/I03--baseline/app/search-index/97d5843f853dfe4b214e695933044fe66764c22d29ec9c56f722dbbb086e3329/50da65d0-844d-4f2a-9ecb-28dfa90e668c.sqlite",
+        "sha256": "bc5381a90dc692cc5ccc3b5594769756045af88236fc3a786ba1fb0bfc654843",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/I03--baseline/app/search-index/97d5843f853dfe4b214e695933044fe66764c22d29ec9c56f722dbbb086e3329/generations.sqlite",
+        "sha256": "c7404d865febbbde907009d078dd798be6b5fdad4bc7e795de396775eab72211",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/I04--baseline/app/app-data.sqlite",
+        "sha256": "ed9326341439ed523b85633ccbf7fa1c6dce0462f2c5b29901a89521b602e6dc",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/I04--baseline/app/search-index/d5051d7096cbcf17a2130c87b3d70c42b5d348971ee77831608322206311b03f/ca6b3a85-08f7-4a7c-80bd-9a95bce2a5b6.sqlite",
+        "sha256": "7f911730fe83065469bc8b166c4c26e4ed91b7b69376e216e8cbbbbe745109d4",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/I04--baseline/app/search-index/d5051d7096cbcf17a2130c87b3d70c42b5d348971ee77831608322206311b03f/generations.sqlite",
+        "sha256": "dc132adf7d697ed9b8dd3f3cf1eae428c957b11f265e44dbfe2382dc14425a4f",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/I05--baseline/app/app-data.sqlite",
+        "sha256": "d4ba2f87dd6c866b3e18f2fa74d5970c2f37ae60fb8955bf991f08ffc29b904d",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/I05--baseline/app/search-index/074cc491e3f4412551f837f91323610e10c8a1f3286cb4d6570e44eb57264f2b/85e059a3-6f00-48ba-9698-cead275e7e9d.sqlite",
+        "sha256": "71c9d7078b1fe969ca87cdcf358ff2733193b2a4d1450bf494a2dda7f9c9953e",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/I05--baseline/app/search-index/074cc491e3f4412551f837f91323610e10c8a1f3286cb4d6570e44eb57264f2b/generations.sqlite",
+        "sha256": "d3427158cd8e33e0bfcb814e57f472f5890b676cb5f33ac0e1cbf29dbad06b83",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/I06--baseline/app/app-data.sqlite",
+        "sha256": "51b9d69d3ace97985fb8a45afdb15ec7a5affdb9199fa13fd3b81cdccc870a5d",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/I06--baseline/app/search-index/a85dfcd44d54bcf6c6d0d17ac8ff8e45df50125e20c873aea92c6aa5e64971c4/04718073-aae2-40de-91f0-3a74734570b8.sqlite",
+        "sha256": "9a0c4fe940b3b292b0f8f57f7cfebcdafd1d364fe201b4f53311d01d4e22d759",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/I06--baseline/app/search-index/a85dfcd44d54bcf6c6d0d17ac8ff8e45df50125e20c873aea92c6aa5e64971c4/generations.sqlite",
+        "sha256": "abbb7e4c0ee3833337f4fe1b9d555a4710141c1fd0578c812257eab43a0430af",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M01--baseline/app/app-data.sqlite",
+        "sha256": "ce5b28506d5f692cfaf63c8a22178e706e39e960b613c7a9dc7b67d852ea60d1",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M01--baseline/app/search-index/28b306448db8c8549ed04e9ce9cab0f316b43f1be6c60bc880f0bcb9881006a7/8d52d924-4de1-47a1-ad27-298438a21ae8.sqlite",
+        "sha256": "e8f79621155c7f0acc572885cbb101966651d3c285cb53438999462dcce86d70",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M01--baseline/app/search-index/28b306448db8c8549ed04e9ce9cab0f316b43f1be6c60bc880f0bcb9881006a7/generations.sqlite",
+        "sha256": "3179a5c29ac0dcbec95328c0fd3b9042185ab3ce1a910692a195d1c5458cde6f",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M01--decision/app/app-data.sqlite",
+        "sha256": "c66639d50084dda583de90290182e3f93c9f234983e561455df226ba2fc550af",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M01--decision/app/search-index/28b306448db8c8549ed04e9ce9cab0f316b43f1be6c60bc880f0bcb9881006a7/a8f0a15a-686f-40c8-8d71-56a3453419e1.sqlite",
+        "sha256": "c801f938b0a5c668327f853701581fc99e33c504f6b8081c5e49e175346ee88e",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M01--decision/app/search-index/28b306448db8c8549ed04e9ce9cab0f316b43f1be6c60bc880f0bcb9881006a7/generations.sqlite",
+        "sha256": "ba45f19fc3ee3f2c212b8b572e8abf25c7ec6a27c13f83e1bebf5afe3a05503b",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M01--memory-hybrid/app/app-data.sqlite",
+        "sha256": "e94fa959bbc8bfa0bfeee235a4fb2041ce59d34ab8ea9ad77bfaacf0172d4a06",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M01--memory-hybrid/app/search-index/28b306448db8c8549ed04e9ce9cab0f316b43f1be6c60bc880f0bcb9881006a7/42dcd620-3a51-4923-92b2-6590498a4b39.sqlite",
+        "sha256": "b2021f177b88edfbe73eec710fadba8b8bb240e6292f02e1dfb1f1500318b52f",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M01--memory-hybrid/app/search-index/28b306448db8c8549ed04e9ce9cab0f316b43f1be6c60bc880f0bcb9881006a7/generations.sqlite",
+        "sha256": "c5b869b1dfe3b9105f69104373248a101bd7c703e98b6952e474f90a1e11c527",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M01--worker/app/app-data.sqlite",
+        "sha256": "40e452bae8de9f25f55ea8f30dc648c32377265837eec27e9d59df5c27e21771",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M01--worker/app/search-index/28b306448db8c8549ed04e9ce9cab0f316b43f1be6c60bc880f0bcb9881006a7/700101b0-7d23-4dc4-a0af-2aee258d40ff.sqlite",
+        "sha256": "d266870af6bc5aababc397e47844f7e8d59541a4ef91c91b96f7a68ca924755e",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M01--worker/app/search-index/28b306448db8c8549ed04e9ce9cab0f316b43f1be6c60bc880f0bcb9881006a7/generations.sqlite",
+        "sha256": "f97fd6137fbbbd8ce9c864a3cd6f2888696caf0e4818d18688b731dbe2185cc8",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M02--baseline/app/app-data.sqlite",
+        "sha256": "75cf0b27d201f885857ec59ec27b0003f3bf7cc451c7a775ea98c76e1988409c",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M02--baseline/app/search-index/2b54e2386c8a706edd6ba01b7d4194fc913e0553d7c9144de1d180beb27cc762/fbae357d-6611-4458-b992-8343e7c05d29.sqlite",
+        "sha256": "c0c9a4fd866b1c00e7f0159f45f27dfd540009c5860218f91ef7d206677fafd4",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M02--baseline/app/search-index/2b54e2386c8a706edd6ba01b7d4194fc913e0553d7c9144de1d180beb27cc762/generations.sqlite",
+        "sha256": "1efbcdb3df33c268c4a24954b4b8c6358e634cfa94256985dd39e51618e13efd",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M02--memory-hybrid/app/app-data.sqlite",
+        "sha256": "5c4c84fc6cc3e016b219785c05f43096580af116e0fb9b04eb5b55dd9aa5042f",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M02--memory-hybrid/app/search-index/2b54e2386c8a706edd6ba01b7d4194fc913e0553d7c9144de1d180beb27cc762/9ad49a81-35b2-4554-8637-9e7e8b82d748.sqlite",
+        "sha256": "7860cae08a562191a2011f497477dc809ae6d2c7ec9ef3587022382cddfdf5d7",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M02--memory-hybrid/app/search-index/2b54e2386c8a706edd6ba01b7d4194fc913e0553d7c9144de1d180beb27cc762/generations.sqlite",
+        "sha256": "0445f74e4c687f76d28dad251138eb4d480d71ccd9b34c6a2094468cb280b34c",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M03--baseline/app/app-data.sqlite",
+        "sha256": "ffbe182e1c3250f57b87d478156c0778f5acf83ef216251e6758a01b95ff44f0",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M03--baseline/app/search-index/7ebfd477797885d3f1246b5eb70ee58b9ad8245153608d4c6a0684247a678dc5/b99f22e7-0677-4000-8bf8-b497da6aa07d.sqlite",
+        "sha256": "8355736f2f50debfddc68bf0f3a88f873d137841ee75b6d540f2b0c74524ffbc",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M03--baseline/app/search-index/7ebfd477797885d3f1246b5eb70ee58b9ad8245153608d4c6a0684247a678dc5/generations.sqlite",
+        "sha256": "5e750931258350844fc3969dcde4108c3977905185683bc22c43cc4ca3235101",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M03--memory-hybrid/app/app-data.sqlite",
+        "sha256": "97b3cb07aafb657427d246cd22f1694db36aa5a5da7fe4f585793a568328445e",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M03--memory-hybrid/app/search-index/7ebfd477797885d3f1246b5eb70ee58b9ad8245153608d4c6a0684247a678dc5/9b110169-3427-4101-9579-b71b5aa3ee69.sqlite",
+        "sha256": "e3d8c70ac1f3be66548e54bbe4d79fd3733f2c76bb526b8876c33a070e98b54b",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M03--memory-hybrid/app/search-index/7ebfd477797885d3f1246b5eb70ee58b9ad8245153608d4c6a0684247a678dc5/generations.sqlite",
+        "sha256": "f501a4edf877789cc5c3680f329c27d6a8afac458995b535f655819f31e8c202",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M04--baseline/app/app-data.sqlite",
+        "sha256": "578b6e33ef43fb001b75cb4838cf3f4c94fc8ddff14978961231a4ecb0a689f8",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M04--baseline/app/search-index/7311a4e6d721075c50c6e1d278614f0c80802f7999d023937e277491da493157/e0bd74c7-e546-4deb-8923-57296c98f09f.sqlite",
+        "sha256": "221198a8c64985563901eaa52987ebde9b64b68f467e6af7bdcfc182f2bdafa4",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M04--baseline/app/search-index/7311a4e6d721075c50c6e1d278614f0c80802f7999d023937e277491da493157/generations.sqlite",
+        "sha256": "e5e7582dcb8bf032901c12fc822afb2c4044c521fa25bf7c57a73457489b28e5",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M04--memory-hybrid/app/app-data.sqlite",
+        "sha256": "dbf07bddcbec9144296859d834129a4faadf847e6c43bee511e0b0994923e33d",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M04--memory-hybrid/app/search-index/7311a4e6d721075c50c6e1d278614f0c80802f7999d023937e277491da493157/e52b0056-e7c6-426d-a7f7-23748cca897f.sqlite",
+        "sha256": "b8d5bc5de53144e3589052daf0062652be7c0a55000f65cfab891c363e4c1087",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M04--memory-hybrid/app/search-index/7311a4e6d721075c50c6e1d278614f0c80802f7999d023937e277491da493157/generations.sqlite",
+        "sha256": "11303501e0c9fd0326c179d8b669ac6616a7da2594918519a72052aae621958b",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M05--baseline/app/app-data.sqlite",
+        "sha256": "7a877001fa59129e321e901b5c54e1b581ebb594c9e6e8a012a49823fd0c211b",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M05--baseline/app/search-index/cc3f69d00379635e84e18b8450156074465f35ede144fea38c9df2f8cca55b83/b8fd154f-c9bb-48a7-880b-a5b4b3e453d5.sqlite",
+        "sha256": "6d27c6d91794a95ec94817ce5674a086117c15504d30672e8cdbf8a79092dcb8",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M05--baseline/app/search-index/cc3f69d00379635e84e18b8450156074465f35ede144fea38c9df2f8cca55b83/generations.sqlite",
+        "sha256": "6bb84af7849fe0ae8b6e9b2a75e8eed3b8f1268b0499a967621793d36e7495a7",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M05--memory-hybrid/app/app-data.sqlite",
+        "sha256": "8d45f58c296428fe16ee0fe3b9b8e21604dbbd30b253af2037f20ae05e2b7fc6",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M05--memory-hybrid/app/search-index/cc3f69d00379635e84e18b8450156074465f35ede144fea38c9df2f8cca55b83/8dc09e5d-48bc-41c2-a397-cbf529c19964.sqlite",
+        "sha256": "227dbe174c7d581ecfa12c38dc8c9d96ecc905ab606ea4483d98164d8fa44e94",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M05--memory-hybrid/app/search-index/cc3f69d00379635e84e18b8450156074465f35ede144fea38c9df2f8cca55b83/generations.sqlite",
+        "sha256": "010fa3ee8dfa2a08bc4c1a286e1700ffc6ba3f5cda8af52042a9a1ee66f59b9b",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M06--baseline/app/app-data.sqlite",
+        "sha256": "55c37120928c3db59a4d2de96f405be2ae2059566713b19266d90c653b6d3280",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M06--baseline/app/search-index/874edc84bff0eba1c8e9f1a23f43443a7a6715079f4ba1ee149b1ca20ce73989/dc06c7aa-80ff-4086-bd2a-f5740a2803b1.sqlite",
+        "sha256": "fa2cb7ae12af0b6076ccea9309504df5379cc0130f5be70f786a28d9213d3522",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M06--baseline/app/search-index/874edc84bff0eba1c8e9f1a23f43443a7a6715079f4ba1ee149b1ca20ce73989/generations.sqlite",
+        "sha256": "d1e2d15fc7ff850e837b09ed8734a6de2019c5dd58ad90554eca2f2bc7850782",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M06--memory-hybrid/app/app-data.sqlite",
+        "sha256": "bf21a449c6c4ac7505b4928c91c284d937b81634b8a5607c50ca1b4bee879aec",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M06--memory-hybrid/app/search-index/874edc84bff0eba1c8e9f1a23f43443a7a6715079f4ba1ee149b1ca20ce73989/2594d7e9-d59c-4496-8d20-dbfaeeacda4b.sqlite",
+        "sha256": "431de01d8abbb2ac41a591bbe75bcf5099af699f132c1568d2425cce9d7e4748",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M06--memory-hybrid/app/search-index/874edc84bff0eba1c8e9f1a23f43443a7a6715079f4ba1ee149b1ca20ce73989/generations.sqlite",
+        "sha256": "b078141e7b2bb8be70f72c71b63980fcce91cd643712d8d15d273f23e4818ef0",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M07--baseline/app/app-data.sqlite",
+        "sha256": "41e8101e258258fd8a839111ecd8fa09cba724c9a721a83d92ea2799e2af4cb3",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M07--baseline/app/search-index/1fbb22db1de7141a53835ab443b9b0a617164c083ec2b87318a233d69d2454aa/6212f1b4-dfdd-4968-8c56-d3a8e7277dee.sqlite",
+        "sha256": "091a7bb849a105ad5832c7e4570408b02341434ea83b8d25c3752936e77e9447",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M07--baseline/app/search-index/1fbb22db1de7141a53835ab443b9b0a617164c083ec2b87318a233d69d2454aa/generations.sqlite",
+        "sha256": "b77a2389ff704917fff10dd126c4ee2abd12d61afef3b03013d94368f77f1ecf",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M07--memory-hybrid/app/app-data.sqlite",
+        "sha256": "9ddc425c6dd383a2a2ed859def7a83074318beebc0bf5ea26fd59b22b1d8d46e",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M07--memory-hybrid/app/search-index/1fbb22db1de7141a53835ab443b9b0a617164c083ec2b87318a233d69d2454aa/a236423b-37b4-474e-95ba-e8ec9e9c4343.sqlite",
+        "sha256": "a17c14ab4b64820a9cd76237591acce5389de55c576fd26bc75700fd549765a3",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M07--memory-hybrid/app/search-index/1fbb22db1de7141a53835ab443b9b0a617164c083ec2b87318a233d69d2454aa/generations.sqlite",
+        "sha256": "0063440068e8b1d7e96433d7ef6833b96b549489caf04809040d4d0212d56bde",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M08--baseline/app/app-data.sqlite",
+        "sha256": "6defb4756075f12b94fa20f2082e51b81fefbeb64e1b9684293a81c43136d662",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M08--baseline/app/search-index/6f96bb4aef85d3a01d432496f986e1e9bcd8e7d31b8d886216dd32d692f82149/2baa79bc-1739-428f-8fbd-9ef5f8a1278b.sqlite",
+        "sha256": "b4d283fb98146f4c9dac4b5f475eab6d1034a24170d363aa73ab0a20bd37b34c",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M08--baseline/app/search-index/6f96bb4aef85d3a01d432496f986e1e9bcd8e7d31b8d886216dd32d692f82149/generations.sqlite",
+        "sha256": "1e75e5dbd4eed84141c751f59aa0c9072e9d9746d65b1675a9f7a89fb42815f3",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M08--memory-hybrid/app/app-data.sqlite",
+        "sha256": "f888b803c814106ab23e0d98c25637833cc34657387320c944e136874dd9ea12",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M08--memory-hybrid/app/search-index/6f96bb4aef85d3a01d432496f986e1e9bcd8e7d31b8d886216dd32d692f82149/64670eda-0e00-40c4-990b-c5e8095193f1.sqlite",
+        "sha256": "d193ba62dce28c6dd9a32bd0ee953d393bb7dad5b5ce21620bc64c296e35c6ac",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M08--memory-hybrid/app/search-index/6f96bb4aef85d3a01d432496f986e1e9bcd8e7d31b8d886216dd32d692f82149/generations.sqlite",
+        "sha256": "cbdbaa31f73870bc5e3b6eb7410add17669ca04f7a2434cca7b504108bfefbe5",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M09--baseline/app/app-data.sqlite",
+        "sha256": "a44e46032e6bc8ad49a9d6ec7e990d6453e9de04cac007451bc111d5b6115f39",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M09--baseline/app/search-index/6cb4f39327dbf34f4a6f14eb328f687acf83ec1e9267cad39471caa92a7b898e/3b6217f8-0e19-40db-ba35-2ebd7e580eca.sqlite",
+        "sha256": "1b1446d1c7a09c8881eca207834079bfdda7f30e5203177226367f51b375970f",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M09--baseline/app/search-index/6cb4f39327dbf34f4a6f14eb328f687acf83ec1e9267cad39471caa92a7b898e/generations.sqlite",
+        "sha256": "f0fb13999664fdc2ce42d773fcdd7432a5fe28692230469574d8e2e6f532c371",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M09--memory-hybrid/app/app-data.sqlite",
+        "sha256": "94be27c6310cbbbe9beace015d6c9e50ba0755165f78a83bf3ee1538524a4455",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M09--memory-hybrid/app/search-index/6cb4f39327dbf34f4a6f14eb328f687acf83ec1e9267cad39471caa92a7b898e/d4f01b47-a037-43e4-9261-0c2453dda0d6.sqlite",
+        "sha256": "500978853d62a25128dd0d82487ca16d8ab1b885f8507a33cfbb4ed924c9fd69",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M09--memory-hybrid/app/search-index/6cb4f39327dbf34f4a6f14eb328f687acf83ec1e9267cad39471caa92a7b898e/generations.sqlite",
+        "sha256": "818fb510c8d488dc0bb321428d183c894b3243643a043fd2b05402fab8a5beaf",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M10--baseline/app/app-data.sqlite",
+        "sha256": "1ee04e4b529b29272b228509c2135f60da7e1f76c9ef08f7e812d86f15a19de1",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M10--baseline/app/search-index/0480cd3f7bc7a719f6c01f89cb610e2452e6461d817f632833027265989797f1/3882a7be-3057-4232-ba9a-c4eb926c32e7.sqlite",
+        "sha256": "2a54471c3d0fc77929919b42a0cb850b26da2d5c4e06ac6faf3dcfbbb28038d3",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M10--baseline/app/search-index/0480cd3f7bc7a719f6c01f89cb610e2452e6461d817f632833027265989797f1/generations.sqlite",
+        "sha256": "de8df247c17357ad8015e5879e024d941420008debb759ab917b1ac19debc428",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M10--memory-hybrid/app/app-data.sqlite",
+        "sha256": "5bc5eba4fc4f71ee73a6fa4c08add7c89708e131bc0ff2dbabf88a332ea5c0ba",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M10--memory-hybrid/app/search-index/0480cd3f7bc7a719f6c01f89cb610e2452e6461d817f632833027265989797f1/a700c92d-ed82-4dc9-b62c-bbcdb36a21a6.sqlite",
+        "sha256": "07d2a346b605bd5cc170971f54b28726bd804a6fdd3117fcab92d79c16453284",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M10--memory-hybrid/app/search-index/0480cd3f7bc7a719f6c01f89cb610e2452e6461d817f632833027265989797f1/generations.sqlite",
+        "sha256": "6d055d5385e21d17b9b385eb88239fe5b8604525cc999acb37da3cf874f14ae5",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M11--baseline/app/app-data.sqlite",
+        "sha256": "8e6aef6b87bf72bac8e48648576875927bce980f680150a267662ff12b198c47",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M11--baseline/app/search-index/45490c4349b796ed0f44423a9742ede44266d39c1553d920e1c4d653e43c418a/32b99394-1c8d-4c9d-8c21-9550711aaa5f.sqlite",
+        "sha256": "e767a81bfa900798c7c81aa1b68016a098d154782c73c3d75117a372a2627bd7",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M11--baseline/app/search-index/45490c4349b796ed0f44423a9742ede44266d39c1553d920e1c4d653e43c418a/generations.sqlite",
+        "sha256": "8f3c95e6b980bc306e7346bf93640cc25f443d257515e2c6fdc9be96bc8f2ca8",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M11--memory-hybrid/app/app-data.sqlite",
+        "sha256": "f28300f269bc547c85bb2642b342693a8cca1cb6322e61c66f035be0436ca05a",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M11--memory-hybrid/app/search-index/45490c4349b796ed0f44423a9742ede44266d39c1553d920e1c4d653e43c418a/cf3ba270-c4f7-4eb5-882e-fc77d602b452.sqlite",
+        "sha256": "3413a738a7563139fe699c555386edf36ee7e11f7cc568767860ac047ab8a174",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M11--memory-hybrid/app/search-index/45490c4349b796ed0f44423a9742ede44266d39c1553d920e1c4d653e43c418a/generations.sqlite",
+        "sha256": "ed811afa751c49ffd8bfe339c013046edb256d52a4a47e8c717a10c88c50d6ab",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M12--baseline/app/app-data.sqlite",
+        "sha256": "858c616a97e560cac767fa06b6641f74001d28363d67021669843b9db175a7b8",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M12--baseline/app/search-index/5fa722dd4d3bb854a0534ca8f12e48c791916dd7bead0d12134eeee193168e91/f227650e-cacd-4b06-8971-ec5c2a706fa8.sqlite",
+        "sha256": "58e9bb364859d8ad54d1a9b721cb8996704a50daddffa02fcc26567d6d47ca3a",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M12--baseline/app/search-index/5fa722dd4d3bb854a0534ca8f12e48c791916dd7bead0d12134eeee193168e91/generations.sqlite",
+        "sha256": "4cb482c1bf3398b7fd240492ece3467af5da56639dc88e83a6ca1e5b969c0dec",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M12--memory-hybrid/app/app-data.sqlite",
+        "sha256": "119d4c908b9670f210834a27b4f7ffeb99a8c2919a53c98d97983c94b8ebf821",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M12--memory-hybrid/app/search-index/5fa722dd4d3bb854a0534ca8f12e48c791916dd7bead0d12134eeee193168e91/f9fdce83-5f04-48bb-81a1-ee16a4aed6af.sqlite",
+        "sha256": "2dae414bbf1cecd8824a228bbcecb8890c356efed15984b07dfda3f7e5770755",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/M12--memory-hybrid/app/search-index/5fa722dd4d3bb854a0534ca8f12e48c791916dd7bead0d12134eeee193168e91/generations.sqlite",
+        "sha256": "c5ff1d479adfd2abed485225a4847092d8386693fa8cbea87ff51ab80a57e9d4",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-01--baseline/app/app-data.sqlite",
+        "sha256": "3c0a4db1ff8d29272c57e587e0e21ee6c57731af93e168275c487df5527cefe1",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-01--baseline/app/search-index/66cd5b63526030c5bbceae34b8c262cd3d57e97ba5ea61ec9d37746ed129b08d/320d8ab3-a5a9-4d69-925a-cf843c10e27a.sqlite",
+        "sha256": "41072fdcc6186db8d91b0f6ed32d4838bdd671168e0406f9c52d97d04e413cd5",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-01--baseline/app/search-index/66cd5b63526030c5bbceae34b8c262cd3d57e97ba5ea61ec9d37746ed129b08d/generations.sqlite",
+        "sha256": "2122afb2fb6ecdffa2ad5e06af228696fb6772bea4fa1cc9c5bff10d7e5291f5",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-01--continuation-auto/app/app-data.sqlite",
+        "sha256": "765edf7ab6d44423489524c60e0b23fd2d9aa7b68e110fd7948b593450934aa1",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-01--continuation-auto/app/search-index/66cd5b63526030c5bbceae34b8c262cd3d57e97ba5ea61ec9d37746ed129b08d/28348188-f355-42ca-a5f6-581c0c019146.sqlite",
+        "sha256": "1369640e63dca84410fbbd9ec82236820e86d0f79272b8dca9c56faeed1a29af",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-01--continuation-auto/app/search-index/66cd5b63526030c5bbceae34b8c262cd3d57e97ba5ea61ec9d37746ed129b08d/generations.sqlite",
+        "sha256": "e93d7a7c66b7c2eb477c73960f64c5229d69116afb3441f3c0fd5d71ac93e845",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-01--continuation-off/app/app-data.sqlite",
+        "sha256": "3530996fd431dd6892361b05d691a948eb13389ed546226bbe3a7063a94b5569",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-01--continuation-off/app/search-index/66cd5b63526030c5bbceae34b8c262cd3d57e97ba5ea61ec9d37746ed129b08d/2674011f-e3f1-41a6-b6ca-42f6c76c0708.sqlite",
+        "sha256": "12b40e4f93dfdd47625c60bd30e47cfdef3b3ac46f79a9c2b77801e84c206a3b",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-01--continuation-off/app/search-index/66cd5b63526030c5bbceae34b8c262cd3d57e97ba5ea61ec9d37746ed129b08d/generations.sqlite",
+        "sha256": "71fcb1853a6e0f3af72ef9fe8f23545766101ec660204c4f9184faa00f78e1ef",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-01--decision/app/app-data.sqlite",
+        "sha256": "60e12bc173f74d29296de4ba31d9361f269de62474840147e978cfdb97adcd59",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-01--decision/app/search-index/66cd5b63526030c5bbceae34b8c262cd3d57e97ba5ea61ec9d37746ed129b08d/6923f934-eb76-4546-82d1-69e717ed6b03.sqlite",
+        "sha256": "de622f9987dcb43a3081db07fd8eccf499ddaeaa4f7578ae471b260ab93ce6d6",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-01--decision/app/search-index/66cd5b63526030c5bbceae34b8c262cd3d57e97ba5ea61ec9d37746ed129b08d/generations.sqlite",
+        "sha256": "99d5dd37c75830222d558d69374c3b63ea8b008ffc68c0934d7271b5d60fd605",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-01--summary-off/app/app-data.sqlite",
+        "sha256": "50ee92cd10fc71418ba1e7516496198c50cf67b535ca91c43a9d757126e487cf",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-01--summary-off/app/search-index/66cd5b63526030c5bbceae34b8c262cd3d57e97ba5ea61ec9d37746ed129b08d/f7e723a3-5133-4bc5-a405-3c162eda534f.sqlite",
+        "sha256": "c9a9fcf1302528c5dca7c100ac5f92633d46099a0742cd2dc3f9f33150231f38",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-01--summary-off/app/search-index/66cd5b63526030c5bbceae34b8c262cd3d57e97ba5ea61ec9d37746ed129b08d/generations.sqlite",
+        "sha256": "662346f6cdfe2c0c1bf07b821a5269dbc17c7955cf442cce4def33e176eeda72",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-01--worker/app/app-data.sqlite",
+        "sha256": "7ea1ef6307a95f935c11f94131799ba234c899de28c3a62d8bce190f3905b462",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-01--worker/app/search-index/66cd5b63526030c5bbceae34b8c262cd3d57e97ba5ea61ec9d37746ed129b08d/0e660d43-bf62-4d71-9415-bd401f3a1e79.sqlite",
+        "sha256": "71729a0311795e4216c60d26ec97b0b51f0dbdd9242d893713d4af7442fce772",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-01--worker/app/search-index/66cd5b63526030c5bbceae34b8c262cd3d57e97ba5ea61ec9d37746ed129b08d/generations.sqlite",
+        "sha256": "19b3e3702df88f79b2b949851e4cc4c316736aa4ce1cfe3f2b182120879b96b9",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-02--baseline/app/app-data.sqlite",
+        "sha256": "1a0b9acbf3b23b4a929709a725c7b1f766d8f569314f61a3efec51e1e439490a",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-02--baseline/app/search-index/c33870b0799ec789e1515a618be9a997a0a48f49542ad910d38c20b57a7dba24/dc1cf627-b5ce-4569-ac3b-6eda1d9c6b7b.sqlite",
+        "sha256": "87adff11ada37cafee9447e7e7dc759c7aba311e311ca83c356d52bf9ca09407",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-02--baseline/app/search-index/c33870b0799ec789e1515a618be9a997a0a48f49542ad910d38c20b57a7dba24/generations.sqlite",
+        "sha256": "fe8afdaf03d897d75f779dc48a468f5fa3667e9241488b5c69d579da4534df3a",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-02--summary-off/app/app-data.sqlite",
+        "sha256": "a55f9bc3a50e69316380bc7f68e332ec4d4439335ca4bd18665c43caefc6ac54",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-02--summary-off/app/search-index/c33870b0799ec789e1515a618be9a997a0a48f49542ad910d38c20b57a7dba24/bb65e0cb-0d41-4f08-b954-87d5719f4c3e.sqlite",
+        "sha256": "aa81c019cfe9d96fa4aa79d6367267c7f9f57973665ba340b2d4ec5e055e109f",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-02--summary-off/app/search-index/c33870b0799ec789e1515a618be9a997a0a48f49542ad910d38c20b57a7dba24/generations.sqlite",
+        "sha256": "66bfeb1af02e6db5e815795c8fb26ecd3347942ad4e41cbd4a4155e1167166ab",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-03--baseline/app/app-data.sqlite",
+        "sha256": "e315be38780d5a4ae299accdd5da7e75e73dd1d4c4daf29e8605fca4b59ebc6a",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-03--baseline/app/search-index/56cc2c0a4200b2d501cab7253f5b3f982ed0ec655e3e4e63924e7e11c7eacd9c/3d614f2d-aa8a-4b3b-936f-fe0fa7b5e7f0.sqlite",
+        "sha256": "a9f2ab3dc32ea3821ef3583780773c923183d0088c0daa6735e7b3abbe455e8b",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-03--baseline/app/search-index/56cc2c0a4200b2d501cab7253f5b3f982ed0ec655e3e4e63924e7e11c7eacd9c/generations.sqlite",
+        "sha256": "c3b17dd238a977159f341c947a1dce73d7ffa734261f72c381e9321fccc49f53",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-03--summary-off/app/app-data.sqlite",
+        "sha256": "a0e7326e66eeb82ac2b8b63a11adf9a63baeb56e833c1a62972d34e3d742f1cc",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-03--summary-off/app/search-index/56cc2c0a4200b2d501cab7253f5b3f982ed0ec655e3e4e63924e7e11c7eacd9c/41ae9bc5-01ec-408c-8443-c34a0a880fc7.sqlite",
+        "sha256": "f881c4c1ea1513ab0f645645132dc08f07cd250cc04c69110353f0ea01736b78",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-03--summary-off/app/search-index/56cc2c0a4200b2d501cab7253f5b3f982ed0ec655e3e4e63924e7e11c7eacd9c/generations.sqlite",
+        "sha256": "f8e513b485f7cefd59ddcfd7b90d8ed7d7bb6ee287edc9da2aa7d62d6a2a5884",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-04--baseline/app/app-data.sqlite",
+        "sha256": "1237f36086dbf0c5009ac32dc8f99b5c476015881098ee562779c59a52739f8f",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-04--baseline/app/search-index/07c0bf64cdc03382452cc5215b9177dee76c3fedc2b7f0983f0c88b102dad80a/64b9e07d-744c-4912-9d05-e14a6b98ed15.sqlite",
+        "sha256": "3108b374f75431d1bb7e834798e5a8c4d1368bf7ae15bb12b20a534fbb907346",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-04--baseline/app/search-index/07c0bf64cdc03382452cc5215b9177dee76c3fedc2b7f0983f0c88b102dad80a/generations.sqlite",
+        "sha256": "ef67142a9504f065efbbe41c4ecdd6fe2b025ed2fd727e5436df4836d5337048",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-04--summary-off/app/app-data.sqlite",
+        "sha256": "2160620504f5547a413a8da774e5a8761ceddd9574094bc54723954e89998bce",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-04--summary-off/app/search-index/07c0bf64cdc03382452cc5215b9177dee76c3fedc2b7f0983f0c88b102dad80a/67a2681e-fa04-46a6-8882-a1215eacdc58.sqlite",
+        "sha256": "42ed39717bc7f145b859165520c46cba20933cd1ae24ec8d85ef6f039928fba3",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-04--summary-off/app/search-index/07c0bf64cdc03382452cc5215b9177dee76c3fedc2b7f0983f0c88b102dad80a/generations.sqlite",
+        "sha256": "c9166b2117cf2b484f6d67af320bba2372a81a4f430113cd16a3fd2db6fe9da1",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-05--baseline/app/app-data.sqlite",
+        "sha256": "f3250b989e211f6e911f06eecb31be574f99d1d71065041308baf5de53deb5a4",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-05--baseline/app/search-index/b41d53d8d03f2a7b0a0d03d7e6abdae737444885f31c72c47e52e028f15b975f/209580be-04d3-49dd-891b-b19b836162b3.sqlite",
+        "sha256": "aa07afc3e499144267b7e748f062a52317e0f933b5a0e3907353a59920f5a548",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-05--baseline/app/search-index/b41d53d8d03f2a7b0a0d03d7e6abdae737444885f31c72c47e52e028f15b975f/generations.sqlite",
+        "sha256": "2219b5ff3b6f47d194dfdd4c63155c7634ee154d515b404e217eb702527d3abe",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-05--summary-off/app/app-data.sqlite",
+        "sha256": "ae6299ebfeaec1682877b778f34bebb9eda89ccd39d687fd6e866c1349a4cf22",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-05--summary-off/app/search-index/b41d53d8d03f2a7b0a0d03d7e6abdae737444885f31c72c47e52e028f15b975f/3dafbb60-5e15-49d4-987d-9fa5e26cf40a.sqlite",
+        "sha256": "1ad06da9a80c25c7b060b272ce925ced537883dbe27ba516ccab57f45aae6a8f",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-05--summary-off/app/search-index/b41d53d8d03f2a7b0a0d03d7e6abdae737444885f31c72c47e52e028f15b975f/generations.sqlite",
+        "sha256": "cd9c4f0ca1d59418b8f14f35498ea2ddd38f80d98394f4bffdd3f18d367b7260",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-06--baseline/app/app-data.sqlite",
+        "sha256": "612ec1f1dc0b02c99d147297ee030650d56b2eee6527d98a9f17deabc5dc09d3",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-06--baseline/app/search-index/f2287e129d9a1edad28724e0b85388bfdb90b235270d4916bc6b51742a8d42b1/351a10a5-f3b2-45e4-b974-6061ffd94eb9.sqlite",
+        "sha256": "3d3778ae7005e6fe4fef609aeeec9c9905d9836d862318eb83d6552f4c73d4a5",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-06--baseline/app/search-index/f2287e129d9a1edad28724e0b85388bfdb90b235270d4916bc6b51742a8d42b1/generations.sqlite",
+        "sha256": "d3ff6041b94725cd4eb212605805ca2fe18f9f3a7e716712b601cfd70a6d91bd",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-06--summary-off/app/app-data.sqlite",
+        "sha256": "2acccc9b6e6203b5b558432509a8b8ef99fc7fee6e4f326fa743931517bd6c20",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-06--summary-off/app/search-index/f2287e129d9a1edad28724e0b85388bfdb90b235270d4916bc6b51742a8d42b1/cff1a148-b483-4a57-8f9a-e7958750b84e.sqlite",
+        "sha256": "7f5e7ff282f17871144d149c65f45d0ce4030c1e4ddc0d0cb2a8d4611d55f32b",
+        "integrity": "ok"
+      },
+      {
+        "path": "environments/summary-06--summary-off/app/search-index/f2287e129d9a1edad28724e0b85388bfdb90b235270d4916bc6b51742a8d42b1/generations.sqlite",
+        "sha256": "aefc8ba62f0e5812850c79e7d970fb490721de4b1e691ed16531166dd0c6cf66",
+        "integrity": "ok"
+      }
+    ],
+    "holds": {
+      "RELEASED": 80,
+      "CONSUMED": 18
+    },
+    "runs": {
+      "COMPLETED": 186
+    },
+    "generationReceiptsIncludingSnapshotProducers": 126,
+    "physicalCallsMatchedToOriginalDatabase": 192,
+    "summaryFixedInputPairs": [
+      {
+        "caseId": "S01-1",
+        "rawHistoryDigest": "71888450352b73d98745683e77f4702a792f05521c0324b43489ffc64b744cd6",
+        "independentEnvironments": true,
+        "fixedPrefix": true
+      },
+      {
+        "caseId": "S01-2",
+        "rawHistoryDigest": "0e68f20dfed064c8bb5c9307db4214ca6bb37cafd5e45158eabc5e766613ea3a",
+        "independentEnvironments": true,
+        "fixedPrefix": true
+      },
+      {
+        "caseId": "S01-3",
+        "rawHistoryDigest": "8bb527a2bd419e80b2df4bd42a268bc13fcaa7637c4b7de9c6752f51ec11664e",
+        "independentEnvironments": true,
+        "fixedPrefix": true
+      },
+      {
+        "caseId": "S02-1",
+        "rawHistoryDigest": "7af324943bc16c58e0896681c241afe7af42576472fb92adc2e68e33a817f8cb",
+        "independentEnvironments": true,
+        "fixedPrefix": true
+      },
+      {
+        "caseId": "S02-2",
+        "rawHistoryDigest": "fdeeba150b1d7ab699e5058ae811ed16b77343198b02d63403aa7cd1e33a44a3",
+        "independentEnvironments": true,
+        "fixedPrefix": true
+      },
+      {
+        "caseId": "S02-3",
+        "rawHistoryDigest": "ddc827e97df9a5dfa510bef75af875663941fdf14674d11587e36d48f589ee2b",
+        "independentEnvironments": true,
+        "fixedPrefix": true
+      },
+      {
+        "caseId": "S03-1",
+        "rawHistoryDigest": "1c84b2526b4d99e499404ec135b06e7f0709eb0b99e0d7031e6fe0b31989c3f1",
+        "independentEnvironments": true,
+        "fixedPrefix": true
+      },
+      {
+        "caseId": "S03-2",
+        "rawHistoryDigest": "e3fbb5cf0f9590c680f02d30193306a92ef22cec6c6214d4000854e56a124d58",
+        "independentEnvironments": true,
+        "fixedPrefix": true
+      },
+      {
+        "caseId": "S03-3",
+        "rawHistoryDigest": "bcb6b15275729cfa168eb7cfcb89efbf1ec4ac58bb527502f46e11dfb285f24a",
+        "independentEnvironments": true,
+        "fixedPrefix": true
+      },
+      {
+        "caseId": "S04-1",
+        "rawHistoryDigest": "4e4d8ce46668c782d9c828bdb77a5a8a51b744317f579839f3a81dae24f651de",
+        "independentEnvironments": true,
+        "fixedPrefix": true
+      },
+      {
+        "caseId": "S04-2",
+        "rawHistoryDigest": "0b079151ec824645cb7e44ac0af2e881f6ef893c1e39a38a6d6c282929a20923",
+        "independentEnvironments": true,
+        "fixedPrefix": true
+      },
+      {
+        "caseId": "S04-3",
+        "rawHistoryDigest": "c1da74b02ac0c02e89b66d51094145987c66117148fb4e50479b1f2ac25b71d2",
+        "independentEnvironments": true,
+        "fixedPrefix": true
+      },
+      {
+        "caseId": "S05-1",
+        "rawHistoryDigest": "47888a92a555966fcfd380140ae1702e29a628e399ff53eb0c54513c67d00034",
+        "independentEnvironments": true,
+        "fixedPrefix": true
+      },
+      {
+        "caseId": "S05-2",
+        "rawHistoryDigest": "7c1ed58dba9423c0e7d0411e906967c45823a9a0cc6d0a5d0eba8d53244a84a5",
+        "independentEnvironments": true,
+        "fixedPrefix": true
+      },
+      {
+        "caseId": "S05-3",
+        "rawHistoryDigest": "2c79961a76fa334a4a56e7067509eeda52778f9a2cb3b35fa82a528a3cb51167",
+        "independentEnvironments": true,
+        "fixedPrefix": true
+      },
+      {
+        "caseId": "S06-1",
+        "rawHistoryDigest": "6312df1f039ee191b3a23ac3e657e47a5ad46f7cc645df2efb85c3bda876e02f",
+        "independentEnvironments": true,
+        "fixedPrefix": true
+      },
+      {
+        "caseId": "S06-2",
+        "rawHistoryDigest": "f3fd71c5dd6fc7109fefc3da4f88a5faaf79c945359630acc5723fc9073554a2",
+        "independentEnvironments": true,
+        "fixedPrefix": true
+      },
+      {
+        "caseId": "S06-3",
+        "rawHistoryDigest": "a3e48d7db90f819fa3e1cdf92242659f4d8577f746eed62759ef7fd4e1aad2ea",
+        "independentEnvironments": true,
+        "fixedPrefix": true
+      }
+    ],
+    "secretScan": {
+      "files": 888,
+      "knownSecretValuesFound": 0,
+      "apiKeyPatternsFound": 0,
+      "accountAndSessionRows": 0
+    },
+    "externalApiCalls": 0
+  },
+  "validation": {
+    "at": "2026-12-02T02:46:11.184634+00:00",
+    "codeCommit": "87e16f394a20a54d53fd9af4070988ae2228a668",
+    "node": "v24.19.0",
+    "checks": [
+      {
+        "name": "npm-ci",
+        "command": [
+          "npm",
+          "ci"
+        ],
+        "startedAt": "2026-12-02T02:28:29.341194+00:00",
+        "completedAt": "2026-12-02T02:28:39.299998+00:00",
+        "seconds": 9.959,
+        "exitCode": 0,
+        "providerKeysRemoved": true,
+        "externalNetworkBlocked": false,
+        "logSha256": "ab599ba159b4e1be2f95cba2e4109e00bb38ccb102b1db6c226fb6d219ca4520"
+      },
+      {
+        "name": "typecheck",
+        "command": [
+          "npm",
+          "run",
+          "typecheck"
+        ],
+        "startedAt": "2026-12-02T02:28:39.300382+00:00",
+        "completedAt": "2026-12-02T02:28:53.097479+00:00",
+        "seconds": 13.797,
+        "exitCode": 0,
+        "providerKeysRemoved": true,
+        "externalNetworkBlocked": true,
+        "logSha256": "d3dc01c03f63f25b84b531da2f9a1d4aeabf5e57ae64997e76ac4972c330b9d3"
+      },
+      {
+        "name": "build",
+        "command": [
+          "npm",
+          "run",
+          "build"
+        ],
+        "startedAt": "2026-12-02T02:28:53.097974+00:00",
+        "completedAt": "2026-12-02T02:28:57.712430+00:00",
+        "seconds": 4.614,
+        "exitCode": 0,
+        "providerKeysRemoved": true,
+        "externalNetworkBlocked": true,
+        "logSha256": "764d3ff9f76cd16ad5413028989750f3d4e179325d5fa9ae5ad81d98b2eafc28"
+      },
+      {
+        "name": "mem3-tests",
+        "command": [
+          "npm",
+          "run",
+          "test:mem3-eval"
+        ],
+        "startedAt": "2026-12-02T02:28:57.712868+00:00",
+        "completedAt": "2026-12-02T02:29:52.059634+00:00",
+        "seconds": 54.347,
+        "exitCode": 0,
+        "providerKeysRemoved": true,
+        "externalNetworkBlocked": true,
+        "logSha256": "a9115c80ddaec764c3d9df192ab654878288dfb77fa16e2f5f96644119c0cecc"
+      },
+      {
+        "name": "full-tests",
+        "command": [
+          "npm",
+          "test"
+        ],
+        "startedAt": "2026-12-02T02:29:52.060137+00:00",
+        "completedAt": "2026-12-02T02:45:44.978424+00:00",
+        "seconds": 952.919,
+        "exitCode": 1,
+        "providerKeysRemoved": true,
+        "externalNetworkBlocked": true,
+        "logSha256": "d5b03242bb93bac578e139ef2c6807474846db1e1312a73b7e4dc03e987b5bd5"
+      }
+    ],
+    "initialNpmCiFailure": "Default cache /home/agent/.npm unavailable; retry with npm_config_cache=/workspace/work/npm-cache succeeded. Lockfile unchanged.",
+    "fullSuiteException": {
+      "test": "G1-08",
+      "reasonObserved": "80ms deadline expired before mock dispatch; providerCalls 0, state FAILED/DEADLINE_EXCEEDED, no answer. Test expects dispatch once then expiry during mock.",
+      "isolatedRerun": {
+        "pass": 1,
+        "fail": 0,
+        "logSha256": "68f395446fc961e4e21f5f91ea741f3f102398b8ee5dc5ffea87d6dbd2275393"
+      },
+      "interpretation": "Timing-sensitive test failure under suite load; original failure retained. No production timeout or test threshold changed."
+    },
+    "paidCalls": 0,
+    "noHeldoutInspection": true,
+    "generationAcceptanceChecksRequired": true
+  },
+  "restoredScoreReportCheck": {
+    "version": "mem3-restored-offline-check-v1",
+    "scoreMatches": 106,
+    "reportRowsMatch": 25,
+    "totalMatches": true,
+    "keysRemoved": true,
+    "networkBlocked": true,
+    "liveLedgerBefore": "3bd72115eba5e2c78c4f6c1c17babea7455ad72aee3f9320f5131615b9b73ce1",
+    "liveLedgerAfter": "3bd72115eba5e2c78c4f6c1c17babea7455ad72aee3f9320f5131615b9b73ce1",
+    "externalApiCalls": 0
+  }
+}
