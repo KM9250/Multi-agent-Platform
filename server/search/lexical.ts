@@ -1,7 +1,10 @@
 export const NORMALIZER_VERSION = "nfkc-lower-whitespace-v1";
 export const ANALYZER_VERSION = "trigram-shortpostings-id-v1";
+// Query-only policy: existing one/two-point postings remain compatible.
+export const QUERY_ANALYZER_VERSION = "trigram-bounded-han2-v1";
 export const MAX_QUERY_POINTS = 512;
 const MAX_PROBES = 32;
+export const MAX_HAN_PAIR_PROBES = 4;
 
 export function normalizeSearch(text: string): string {
   return text.normalize("NFKC").toLowerCase().replace(/\s+/gu, " ").trim();
@@ -48,13 +51,19 @@ export function analyzeQuery(raw: string) {
     for (let i = 0; i + 2 < points.length; i++)
       partial.add(points.slice(i, i + 3).join(""));
   }
-  const probes = [...new Set([...whole, ...sample([...partial], MAX_PROBES)])];
+  // Only complete Han runs of exactly two code points, never every bigram.
+  // First appearance wins, then deduplicate and cap independently of trigrams.
+  const hanPairs = [...new Set(normalized.match(/\p{Script=Han}+/gu) ?? [])]
+    .filter((term) => [...term].length === 2)
+    .slice(0, MAX_HAN_PAIR_PROBES);
+  const scoredHanPairs = hanPairs.filter((term) => !whole.includes(term));
+  const probes = [...new Set([...whole, ...sample([...partial], MAX_PROBES), ...hanPairs])];
   const short = probes.filter((term) => [...term].length < 3);
   const long = probes.filter((term) => [...term].length >= 3);
   const fts = long
     .map((term) => '"' + term.replaceAll('"', '""') + '"')
     .join(" OR ");
-  return { normalized, whole, short, fts, probes };
+  return { normalized, whole, short, fts, probes, hanPairs, scoredHanPairs };
 }
 
 export type AnalyzedQuery = ReturnType<typeof analyzeQuery>;
@@ -62,6 +71,10 @@ export type AnalyzedQuery = ReturnType<typeof analyzeQuery>;
 export function contentScore(text: string, query: AnalyzedQuery): number {
   let score = text.includes(query.normalized) ? 8 : 0;
   for (const t of query.whole) if (text.includes(t)) score += 2;
+  // Same weight as a standalone whole term; do not count it twice or alter
+  // trigram/phrase weights. This keeps generic phrase noise below multiple
+  // matching independent words, without promoting every short substring.
+  for (const t of query.scoredHanPairs) if (text.includes(t)) score += 2;
   for (const t of query.probes) if (text.includes(t)) score += 0.125;
   return score;
 }
