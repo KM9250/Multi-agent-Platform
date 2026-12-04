@@ -35,7 +35,7 @@ It is a prototype environment for testing how a network of AI agents can functio
 Requirements: Node.js 22.13+ and local, protected storage for the application DB
 and attachments. The MEM-1 Vault adapter uses Linux with procfs and a local filesystem.
 DATA-1 uses server sessions and server-side provider calls.
-A real Gemini key is needed only for explicitly enabled real-provider use.
+Supply a provider key only when enabling that provider on the host.
 
 ```bash
 npm ci
@@ -89,6 +89,39 @@ The browser suite uses installed Chromium (set `CHROMIUM_PATH` when necessary).
 Real-provider testing is a separately gated command, `npm run test:app-data-provider`;
 run it only during an authorized live-provider check. Initial production acceptance
 follows MEM-3 and includes verification on the chosen deployment.
+
+## Selecting providers for fixed serial workers
+
+Keep `MAP_PROVIDER=gemini` and `MAP_MODELS` for an existing Google deployment.
+For a Hydrogen Supervisor with a choice of OpenAI, Anthropic or Google workers,
+configure the application host as follows. Supply `GEMINI_API_KEY`, `OPENAI_API_KEY`
+and `ANTHROPIC_API_KEY` through the host process's secret environment.
+
+```bash
+export MAP_PROVIDER=multi
+unset MAP_MODELS
+export MAP_DEFAULT_PROVIDER=google
+export MAP_DEFAULT_MODEL=gemini-4-hydrogen
+export MAP_PROVIDER_MODELS_JSON='{"google":["gemini-4-hydrogen","gemini-3.1-flash-lite"],"openai":["gpt-6-luna","gpt-6.1-terra"],"anthropic":["claude-haiku-5-5"]}'
+export MAP_MODEL_PRICING_JSON="$(cat docs/multi-provider-pricing-2026-12-04.json)"
+```
+
+The allowlist and pricing map must cover the same models. To enable a subset,
+remove the other models from both maps. A key is required for each enabled
+provider. The example snapshot uses integer micro-USD per million tokens for
+standard text requests, including OpenAI's default 30-minute cache writes and
+Anthropic's separate cache reads and writes. Mixed mode admits text input up to
+a conservative bound of 16,384 tokens, including message framing. Image input
+and long-context price tiers are outside this mode. Check the rates when
+setting up the host. See the [model and pricing snapshot](docs/multi-provider-model-support.md).
+
+In mixed mode set the Persona's `provider` to `google` and its `model` to
+`gemini-4-hydrogen`. Use `subAgentPolicy.mode = "fixed_serial"` and set each
+enabled worker's `provider` and `model` explicitly. For example, select
+`openai` / `gpt-6-luna` for the first worker and `anthropic` /
+`claude-haiku-5-5` for the second. Provider-scoped grants apply to each physical
+call. The second worker can read the authorized first report. The public
+Supervisor answer uses its existing public context.
 
 ## Related repository
 

@@ -1,0 +1,25 @@
+{
+  "gemini-4-hydrogen": {
+    "currency": "USD", "version": "standard-text-2026-12-04/hydrogen",
+    "inputMicrosPerMillion": 1500000, "cachedInputMicrosPerMillion": 75000, "outputMicrosPerMillion": 7500000
+  },
+  "gemini-3.1-flash-lite": {
+    "currency": "USD", "version": "standard-text-2026-12-04/flash-lite",
+    "inputMicrosPerMillion": 250000, "cachedInputMicrosPerMillion": 25000, "outputMicrosPerMillion": 1500000
+  },
+  "gpt-6-luna": {
+    "currency": "USD", "version": "standard-text-2026-12-04/luna",
+    "inputMicrosPerMillion": 100000, "cachedInputMicrosPerMillion": 10000,
+    "cacheWriteMicrosPerMillion": 125000, "outputMicrosPerMillion": 500000
+  },
+  "gpt-6.1-terra": {
+    "currency": "USD", "version": "standard-text-2026-12-04/terra",
+    "inputMicrosPerMillion": 1000000, "cachedInputMicrosPerMillion": 50000,
+    "cacheWriteMicrosPerMillion": 1250000, "outputMicrosPerMillion": 5000000
+  },
+  "claude-haiku-5-5": {
+    "currency": "USD", "version": "standard-text-2026-12-04/haiku",
+    "inputMicrosPerMillion": 100000, "cachedInputMicrosPerMillion": 10000,
+    "cacheWriteMicrosPerMillion": 125000, "extendedCacheWriteMicrosPerMillion": 200000, "outputMicrosPerMillion": 500000
+  }
+}

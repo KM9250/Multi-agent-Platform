@@ -20,6 +20,27 @@ function fixture(body: unknown = response(), allowedModels = models, status = 20
   return { provider, calls };
 }
 
+test("Flash-Lite uses its four levels; a stored zero means MINIMAL and never reaches the wire as a budget", async () => {
+  const model = "gemini-3.1-flash-lite";
+  const f = fixture(response(), [model]);
+  const cap = getGeminiModelCapability(model)!;
+  assert.equal(cap.inputTokenLimit, 1_048_576);
+  assert.equal(cap.maxOutputTokens, 65_536);
+  assert.equal(cap.unifiedContext, false);
+  for (const thinkingLevel of ["minimal", "low", "medium", "high"] as const) {
+    await f.provider.generate(request(model, { thinkingLevel }));
+    assert.deepEqual(f.calls.at(-1)!.payload.generationConfig.thinkingConfig, { thinkingLevel: thinkingLevel.toUpperCase() });
+  }
+  for (const settings of [{}, { thinkingBudget: 0 }]) {
+    await f.provider.generate(request(model, settings));
+    assert.deepEqual(f.calls.at(-1)!.payload.generationConfig.thinkingConfig, { thinkingLevel: "MINIMAL" });
+  }
+  await assert.rejects(f.provider.generate(request(model, { thinkingBudget: 0, thinkingLevel: "minimal" })), { code: "THINKING_CONFIGURATION_CONFLICT" });
+  await assert.rejects(f.provider.generate(request(model, { thinkingLevel: "xhigh" })), { code: "THINKING_LEVEL_UNSUPPORTED" });
+  await assert.rejects(f.provider.generate(request(model, { maxOutputTokens: 65_537 })), { code: "MODEL_OUTPUT_LIMIT" });
+  assert.equal(f.calls.length, 6);
+});
+
 test("Gemini five explicit models send model-specific default levels with bounded single-hop payloads", async () => {
   const f = fixture();
   for (const [model, expectedLevel, limit] of [

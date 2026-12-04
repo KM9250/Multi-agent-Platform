@@ -4,6 +4,7 @@ import { summaryFixture } from "./summary-fixture.ts";
 import { ContextCompiler } from "../server/generation/context.ts";
 import { DEFAULT_GENERATION_LIMITS } from "../server/generation/types.ts";
 import { parseSummaryBody, validateSummaryOutput, SUMMARY_INSTRUCTION, SUMMARY_LIMITS } from "../server/generation/rolling-summary.ts";
+import { boundTextInputTokens } from "../server/generation/input-bound.ts";
 import { selectHistory } from "../server/generation/history-selection.ts";
 
 function compiler(f:ReturnType<typeof summaryFixture>) { return new ContextCompiler(f.app,f.repository,f.policy,DEFAULT_GENERATION_LIMITS); }
@@ -75,6 +76,23 @@ test("MEM-3B adoption counts envelope metadata and checks final serialized input
   assert.equal(validateSummaryOutput({...candidate,maxInputTokens:1},valid).reason,"SUMMARY_FINAL_CONTEXT_LIMIT");
   assert.equal(validateSummaryOutput(candidate,"not JSON").reason,"SUMMARY_INVALID_OUTPUT");
   assert.equal(SUMMARY_LIMITS.blocks,4);
+});
+
+test("mixed summary adoption uses the final dispatch bound for every answer and worker", async t => {
+  const f = summaryFixture({ messages: 20, messageLength: 350 });
+  t.after(f.close);
+  const input = { ...binding(f, f.accept().inputMessageId), multiProvider: true };
+  const { candidate } = await compiler(f).prepareSummary(f.actor, f.room.id, f.persona.id,
+    "synthetic", "synthetic", input, "auto");
+  assert(candidate);
+  const remaining = candidate.remainingContext;
+  const maxInputTokens = boundTextInputTokens(remaining.systemInstruction, remaining.contents) + 64;
+  const tight = { ...candidate, maxInputTokens };
+  assert(validateSummaryOutput(candidate, valid).bodyDigest);
+  assert.equal(validateSummaryOutput(tight, valid).reason, "SUMMARY_FINAL_CONTEXT_LIMIT");
+  assert(validateSummaryOutput({ ...tight, multiProvider: false }, valid).bodyDigest);
+  assert.equal(validateSummaryOutput({ ...tight, remainingContext: { systemInstruction: "", contents: [] },
+    remainingContexts: [remaining] }, valid).reason, "SUMMARY_FINAL_CONTEXT_LIMIT");
 });
 
 test("MEM-3B accepted public summary can be reused by a different answering model",async t=>{

@@ -1,0 +1,81 @@
+{
+  "base": "5195bcde62537cfe370350cc4eb1f006a8b5b478",
+  "tested_commit": "054056e4a75accc3f3b021e87985820311f47ac8",
+  "node": "v24.22.1",
+  "npm": "11.9.0",
+  "runs": {
+    "typecheck": {
+      "command": "node test/bench/offline.mjs npm run typecheck",
+      "exit_code": 0,
+      "log": "typecheck.log",
+      "sha256": "999292b516c6d331b39c1013ba84471f9d33aa17d2508627a0a5f805abb63f5e"
+    },
+    "build": {
+      "command": "node test/bench/offline.mjs npm run build",
+      "exit_code": 0,
+      "log": "build.log",
+      "sha256": "467b925fcc57775eb0af5dda93725ee52475639652981d0dcbae89791a855bab"
+    },
+    "neutral": {
+      "command": "node test/bench/offline.mjs npm run test:neutral-baseline",
+      "exit_code": 0,
+      "log": "neutral.log",
+      "sha256": "9b6538eac0d69be88f5ba8ad534a8c50371fa874cbfd217f87d967c989a16136",
+      "tests": 23,
+      "pass": 23,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "mem3": {
+      "command": "node test/bench/offline.mjs npm run test:mem3-eval",
+      "exit_code": 0,
+      "log": "mem3.log",
+      "sha256": "a342a10ffc246f8ac50f2c6cbb510dfea9cc4fe32e0e7ae6c380a7581b4d3794",
+      "tests": 122,
+      "pass": 122,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "issue53": {
+      "command": "node test/bench/offline.mjs node --experimental-transform-types --loader ./test/ts-loader.mjs --test --test-concurrency=2 test/multi-provider-adapters.test.ts test/multi-provider-generation.test.ts test/multi-provider-host.test.ts test/multi-provider-pricing.test.ts",
+      "exit_code": 0,
+      "log": "issue53.log",
+      "sha256": "d0c992b06a9576f203fc5ef69948bc3a37e9c2ad7eae6a55645923ab09fa1e10",
+      "tests": 46,
+      "pass": 46,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "full": {
+      "command": "node test/bench/offline.mjs npm test",
+      "exit_code": 0,
+      "log": "full.log",
+      "sha256": "663b53994f9037dde17be9b92c0435b1c24af5d4f5bbc678b5deb2fa1eb7e92a",
+      "tests": 2789,
+      "pass": 2789,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "coordinator_integration": {
+    "cases": 33,
+    "mock_posts": 26,
+    "durable_rows": 28,
+    "states": {
+      "COMPLETED": 14,
+      "REJECTED": 2,
+      "OUTCOME_UNKNOWN": 5,
+      "INVALID": 6,
+      "DISCARDED": 1
+    },
+    "live_provider_requests": 0
+  }
+}

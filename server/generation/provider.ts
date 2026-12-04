@@ -2,10 +2,11 @@ import {
   getGeminiModelCapability,
   validateGeminiThinking,
   type GeminiThinkingLevel,
+  type ModelEffort,
 } from "../../shared/model-capabilities";
 
 /** Server-only provider port. No SDK, scheduler or transparent HTTP retries. */
-export interface ProviderRequest {
+export interface ProviderRequest extends ProviderGenerationSettings {
   model: string;
   purpose: "decision" | "subagent" | "answer" | "memory" | "summary";
   systemInstruction: string;
@@ -15,9 +16,6 @@ export interface ProviderRequest {
       { text: string } | { inlineData: { mimeType: string; data: string } }
     >;
   }>;
-  maxOutputTokens: number;
-  thinkingBudget?: number;
-  thinkingLevel?: GeminiThinkingLevel;
   signal: AbortSignal;
   structured: boolean;
 }
@@ -26,6 +24,12 @@ export interface ProviderUsage {
   outputTokens?: number;
   thoughtsTokens?: number;
   cachedInputTokens?: number;
+  /** Cache writes, disjoint from cache reads; both are subsets of normalized inputTokens. */
+  cacheCreationInputTokens?: number;
+  /** One-hour Anthropic writes are a subset of all cache writes. */
+  cacheCreation1hInputTokens?: number;
+  /** OpenAI reasoning tokens are already included in outputTokens. Informational only. */
+  includedReasoningTokens?: number;
   totalTokens?: number;
   completeness: "COMPLETE" | "PARTIAL" | "UNKNOWN";
   semantics: string;
@@ -40,6 +44,7 @@ export interface ProviderResult {
   providerFinishReason?: string;
 }
 export interface ProviderGenerationSettings {
+  effort?: ModelEffort;
   thinkingBudget?: number;
   thinkingLevel?: GeminiThinkingLevel;
   maxOutputTokens: number;
@@ -48,6 +53,7 @@ export interface ProviderAdapter {
   readonly name: string;
   readonly available?: boolean;
   supports(model: string): boolean;
+  validateRequest?(request: Omit<ProviderRequest, "signal">): void;
   validateThinkingBudget?(model: string, budget: number | undefined): void;
   validateGenerationSettings?(model: string, settings: ProviderGenerationSettings): void;
   generate(request: ProviderRequest): Promise<ProviderResult>;
@@ -55,6 +61,35 @@ export interface ProviderAdapter {
 export class ProviderError extends Error {
   constructor(readonly code: string) {
     super(code);
+  }
+}
+/** Bound the streamed bytes before parsing JSON, even without a trustworthy Content-Length. */
+export async function readProviderJson(response: Response): Promise<any> {
+  const reader = response.body?.getReader();
+  if (!reader) throw new ProviderError("PROVIDER_OUTCOME_UNKNOWN");
+  let size = 0;
+  const chunks: Uint8Array[] = [];
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > 1_048_576) {
+        await reader.cancel();
+        throw new ProviderError("PROVIDER_RESPONSE_TOO_LARGE");
+      }
+      chunks.push(value);
+    }
+  } catch (error) {
+    if (error instanceof ProviderError) throw error;
+    throw new ProviderError("PROVIDER_OUTCOME_UNKNOWN");
+  } finally {
+    reader.releaseLock();
+  }
+  try {
+    return JSON.parse(Buffer.concat(chunks).toString("utf8"));
+  } catch {
+    throw new ProviderError("PROVIDER_INVALID_RESPONSE");
   }
 }
 function count(value: unknown): number | undefined {
@@ -88,7 +123,7 @@ export class GeminiProvider implements ProviderAdapter {
       !options.apiKey ||
       !options.allowedModels.length ||
       options.allowedModels.some(
-        (m) => !/^gemini-[a-zA-Z0-9._-]{1,100}$/.test(m),
+        (m) => !/^gemini-[a-zA-Z0-9._-]{1,100}$/.test(m) || /^gemini-decision-/.test(m),
       )
     )
       throw new ProviderError("PROVIDER_CONFIGURATION");
@@ -102,6 +137,7 @@ export class GeminiProvider implements ProviderAdapter {
     validateThinking(model, { thinkingBudget: budget });
   }
   validateGenerationSettings(model: string, settings: ProviderGenerationSettings): void {
+    if (settings.effort !== undefined) throw new ProviderError("EFFORT_UNSUPPORTED");
     validateThinking(model, settings);
     const capability = getGeminiModelCapability(model);
     if (capability && (!Number.isSafeInteger(settings.maxOutputTokens) ||
@@ -163,31 +199,7 @@ export class GeminiProvider implements ProviderAdapter {
         };
       throw new ProviderError("PROVIDER_OUTCOME_UNKNOWN");
     }
-    // Bounded body even when the server ignores Content-Length.
-    const reader = response.body?.getReader();
-    if (!reader) throw new ProviderError("PROVIDER_OUTCOME_UNKNOWN");
-    let size = 0;
-    const chunks: Uint8Array[] = [];
-    try {
-      for (;;) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        size += value.byteLength;
-        if (size > 1_048_576) {
-          await reader.cancel();
-          throw new ProviderError("PROVIDER_RESPONSE_TOO_LARGE");
-        }
-        chunks.push(value);
-      }
-    } finally {
-      reader.releaseLock();
-    }
-    let object: any;
-    try {
-      object = JSON.parse(Buffer.concat(chunks).toString("utf8"));
-    } catch {
-      throw new ProviderError("PROVIDER_INVALID_RESPONSE");
-    }
+    const object = await readProviderJson(response);
     const u = object?.usageMetadata ?? {};
     const usage: ProviderUsage = {
       inputTokens: count(u.promptTokenCount),
