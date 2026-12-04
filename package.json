@@ -49,7 +49,9 @@
     "bench:summary": "node --experimental-transform-types --loader ./test/ts-loader.mjs test/bench/rolling-summary.bench.ts",
     "bench:summary-lineage": "node --experimental-transform-types --loader ./test/ts-loader.mjs test/bench/summary-lineage.bench.ts",
     "eval:mem3": "node --experimental-transform-types --loader ./test/ts-loader.mjs test/eval/mem3/cli.ts",
-    "test:mem3-eval": "node --experimental-transform-types --loader ./test/ts-loader.mjs --test --test-concurrency=2 test/mem3-eval-*.test.ts"
+    "test:mem3-eval": "node --experimental-transform-types --loader ./test/ts-loader.mjs --test --test-concurrency=2 test/mem3-eval-*.test.ts",
+    "test:neutral-baseline": "node --experimental-transform-types --loader ./test/ts-loader.mjs --test test/neutral-baseline.test.ts",
+    "eval:neutral-baseline": "node --experimental-transform-types --loader ./test/ts-loader.mjs test/neutral-baseline/cli.ts"
   },
   "dependencies": {
     "@google/genai": "^1.30.0",
