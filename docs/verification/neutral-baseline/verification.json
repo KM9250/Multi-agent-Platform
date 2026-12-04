@@ -1,0 +1,134 @@
+{
+  "base_main": "19fb0e93631079999f67af6433d5e50da2671cc1",
+  "tested_commit": "c924639281dd273409c2618e217b382edd825c7d",
+  "node": "v24.22.1",
+  "npm": "11.9.0",
+  "observations_jsonl_sha256": "1dd6b5bd27ee32ac18c38a4a85c6dfa77efa1fbad132d6979808823d8132392f",
+  "runs": {
+    "typecheck": {
+      "command": [
+        "node",
+        "test/bench/offline.mjs",
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "start_utc": "2026-12-04T00:37:09.242489+00:00",
+      "code_sha": "c924639281dd273409c2618e217b382edd825c7d",
+      "working_tree_dirty": false,
+      "exit_code": 0,
+      "elapsed_s": 23.65,
+      "raw_log": "typecheck.log",
+      "log_sha256": "d3dc01c03f63f25b84b531da2f9a1d4aeabf5e57ae64997e76ac4972c330b9d3"
+    },
+    "neutral-baseline": {
+      "command": [
+        "node",
+        "test/bench/offline.mjs",
+        "npm",
+        "run",
+        "test:neutral-baseline"
+      ],
+      "start_utc": "2026-12-04T00:37:09.147221+00:00",
+      "code_sha": "c924639281dd273409c2618e217b382edd825c7d",
+      "working_tree_dirty": false,
+      "exit_code": 0,
+      "elapsed_s": 12.37,
+      "raw_log": "neutral-baseline.log",
+      "log_sha256": "394418b99c5be51edbfae803e9eafdf752e6da42b513290b71e6185282f71a13",
+      "tests": 23,
+      "pass": 23,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "subagent": {
+      "command": [
+        "node",
+        "test/bench/offline.mjs",
+        "node",
+        "--experimental-transform-types",
+        "--loader",
+        "./test/ts-loader.mjs",
+        "--test",
+        "--test-concurrency=2",
+        "test/subagent-foundation.test.ts",
+        "test/subagent-pipeline.test.ts"
+      ],
+      "start_utc": "2026-12-04T00:37:09.320348+00:00",
+      "code_sha": "c924639281dd273409c2618e217b382edd825c7d",
+      "working_tree_dirty": false,
+      "exit_code": 0,
+      "elapsed_s": 2.99,
+      "raw_log": "subagent.log",
+      "log_sha256": "11f0f3792364dfa4e1d6cfc75c7ab39901fd488c20cbf0c0e18ac09ce71e2c2c",
+      "tests": 21,
+      "pass": 21,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "mem3-eval": {
+      "command": [
+        "node",
+        "test/bench/offline.mjs",
+        "npm",
+        "run",
+        "test:mem3-eval"
+      ],
+      "start_utc": "2026-12-04T00:37:09.361395+00:00",
+      "code_sha": "c924639281dd273409c2618e217b382edd825c7d",
+      "working_tree_dirty": false,
+      "exit_code": 0,
+      "elapsed_s": 72.09,
+      "raw_log": "mem3-eval.log",
+      "log_sha256": "dd4de52f9b8fed76b0d245e90891eabe3f402ca68b1980ca48f6662e21fb639c",
+      "tests": 122,
+      "pass": 122,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "full": {
+      "command": [
+        "node",
+        "test/bench/offline.mjs",
+        "npm",
+        "test"
+      ],
+      "start_utc": "2026-12-04T00:37:09.290980+00:00",
+      "code_sha": "c924639281dd273409c2618e217b382edd825c7d",
+      "working_tree_dirty": false,
+      "exit_code": 0,
+      "elapsed_s": 888.54,
+      "raw_log": "full.log",
+      "log_sha256": "746e91be68ee8a6f538cfe081a091c60504d6579e1647c44f8084e9a8b3cdcf2",
+      "tests": 2740,
+      "pass": 2740,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "observations": {
+      "command": [
+        "node",
+        "test/bench/offline.mjs",
+        "npm",
+        "run",
+        "--silent",
+        "eval:neutral-baseline"
+      ],
+      "start_utc": "2026-12-04T00:37:09.283595+00:00",
+      "code_sha": "c924639281dd273409c2618e217b382edd825c7d",
+      "working_tree_dirty": false,
+      "exit_code": 0,
+      "elapsed_s": 11.83,
+      "raw_log": "observations.log",
+      "log_sha256": "b2240332e45b709f0cf891e4d7d43faa69c08196956f0f1f9393879963a75fea"
+    }
+  }
+}
