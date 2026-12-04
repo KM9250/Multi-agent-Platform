@@ -85,11 +85,17 @@ export interface Pricing {
   outputMicrosPerMillion: number;
   /** When absent, cached input is conservatively charged at the ordinary rate. */
   cachedInputMicrosPerMillion?: number;
+  /** Short-retention writes are disjoint from reads and ordinary input. */
+  cacheWriteMicrosPerMillion?: number;
+  /** Long-retention Anthropic writes, a subset of all writes. */
+  extendedCacheWriteMicrosPerMillion?: number;
   validFrom?: string;
   validUntil?: string;
 }
 export interface CoordinatorOptions {
   provider: ProviderAdapter;
+  /** Explicit physical destinations in multi-provider mode. */
+  providers?: ReadonlyMap<string, ProviderAdapter>;
   defaultModel: string;
   attachmentStore?: {
     read(

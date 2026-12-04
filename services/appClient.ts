@@ -1,9 +1,11 @@
+import type { ModelsByProvider } from "../shared/app-contracts";
 /** Browser-only BFF transport. Credentials and prompts never live in browser storage. */
 export interface SessionDTO {
   actorId: string;
   workspaceId: string;
   csrfToken: string;
   models: string[];
+  modelsByProvider?: ModelsByProvider;
   memoryLimits?: {
     maxCalls: number;
     maxHistory: number;

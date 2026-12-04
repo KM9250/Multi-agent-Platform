@@ -5,7 +5,17 @@
  * https://aistudio.google.com/docs/long-decode?generate-content=true
  * Keep this registry exact: a similar model name does not declare compatibility.
  */
-export type GeminiThinkingLevel = "low" | "medium" | "high" | "xhigh";
+export type GeminiThinkingLevel = "minimal" | "low" | "medium" | "high" | "xhigh";
+
+/** The subset supported by MAP's text-only, standard-tier Worker integrations. */
+export type ModelEffort = "low" | "medium" | "high";
+export const isModelEffort = (value: unknown): value is ModelEffort =>
+  value === "low" || value === "medium" || value === "high";
+
+export function isTextWorkerModel(provider: string, model: string): boolean {
+  return (provider === "openai" && (model === "gpt-6-luna" || model === "gpt-6.1-terra")) ||
+    (provider === "anthropic" && model === "claude-haiku-5-5");
+}
 
 export interface GeminiModelCapability {
   readonly thinkingLevels: readonly GeminiThinkingLevel[];
@@ -21,6 +31,7 @@ export interface GeminiModelCapability {
 const threeLevels = Object.freeze(["low", "medium", "high"] as const);
 const fourLevels = Object.freeze(["low", "medium", "high", "xhigh"] as const);
 export const GEMINI_MODEL_CAPABILITIES: Readonly<Record<string, GeminiModelCapability>> = Object.freeze({
+  "gemini-3.1-flash-lite": Object.freeze({ thinkingLevels: Object.freeze(["minimal", "low", "medium", "high"] as const), defaultThinkingLevel: "minimal", maxOutputTokens: 65_536, contextWindow: 1_048_576, inputTokenLimit: 1_048_576, unifiedContext: false }),
   "gemini-3.8-flash": Object.freeze({ thinkingLevels: threeLevels, defaultThinkingLevel: "medium", maxOutputTokens: 65_536, contextWindow: 1_048_576, inputTokenLimit: 1_048_576, unifiedContext: false }),
   "gemini-4-hydrogen": Object.freeze({ thinkingLevels: fourLevels, defaultThinkingLevel: "high", maxOutputTokens: 65_536, contextWindow: 1_048_576, inputTokenLimit: 1_048_576, unifiedContext: true }),
   "gemini-4-neon": Object.freeze({ thinkingLevels: fourLevels, defaultThinkingLevel: "high", maxOutputTokens: 65_536, contextWindow: 1_048_576, inputTokenLimit: 1_048_576, unifiedContext: true }),
@@ -30,6 +41,11 @@ export const GEMINI_MODEL_CAPABILITIES: Readonly<Record<string, GeminiModelCapab
 
 export function getGeminiModelCapability(model: string): GeminiModelCapability | undefined {
   return Object.hasOwn(GEMINI_MODEL_CAPABILITIES, model) ? GEMINI_MODEL_CAPABILITIES[model] : undefined;
+}
+
+/** Normalize this legacy numeric setting to Flash-Lite's minimum level, including on reads of old records. */
+export function usesFlashLiteMinimal(model: string, settings: { thinkingBudget?: number; thinkingLevel?: GeminiThinkingLevel }): boolean {
+  return model === "gemini-3.1-flash-lite" && settings.thinkingBudget === 0 && settings.thinkingLevel === undefined;
 }
 
 /** Stable error messages are safe to surface; no user content or secrets. */
@@ -43,7 +59,7 @@ export function validateGeminiThinking(
   const capability = getGeminiModelCapability(model);
   if (level !== undefined && (!capability || !capability.thinkingLevels.includes(level)))
     throw new Error("THINKING_LEVEL_UNSUPPORTED");
-  if (budget === undefined) return;
+  if (budget === undefined || usesFlashLiteMinimal(model, settings)) return;
   // The API may map a deprecated numeric budget to a nearby level. MAP rejects
   // that ambiguity, including zero: these models cannot promise thinking-off.
   if (capability || !Number.isSafeInteger(budget) || budget < 0)

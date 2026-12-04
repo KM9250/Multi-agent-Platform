@@ -1,5 +1,5 @@
 import type { ContextMode } from "./shared/context-contracts";
-import type { GeminiThinkingLevel } from "./shared/model-capabilities";
+import type { GeminiThinkingLevel, ModelEffort } from "./shared/model-capabilities";
 
 export enum ModelType {
   GEMINI_3_8_FLASH = "gemini-3.8-flash",
@@ -51,6 +51,7 @@ export interface SubAgentDefinition {
   isEnabled: boolean;
   thinkingBudget?: number;
   thinkingLevel?: GeminiThinkingLevel;
+  effort?: ModelEffort;
   maxOutputTokens?: number;
   maxCallsPerTurn?: number;
 }
@@ -89,6 +90,7 @@ export interface Agent {
   importedSystemInstruction?: string; // Content read from MD file
   importedSystemInstructionFileName?: string; // Filename for display
   additionalContextFiles?: AgentContextFile[];
+  provider?: string;
   model: string;
   framework: AgentFramework; // New: Selected reasoning framework
   color: string;

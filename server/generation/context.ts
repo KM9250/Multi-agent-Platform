@@ -1,8 +1,9 @@
-import { getGeminiModelCapability, validateGeminiThinking, type GeminiThinkingLevel } from "../../shared/model-capabilities.ts";
+import { getGeminiModelCapability, validateGeminiThinking, isModelEffort, isTextWorkerModel, usesFlashLiteMinimal, type ModelEffort, type GeminiThinkingLevel } from "../../shared/model-capabilities.ts";
 import type { SummarySource, SummaryRef, RollingSummaryPlan, SummaryGeneration, SummaryMode } from "../../shared/summary-contracts.ts";
 import { SUMMARY_POLICY_VERSION, SUMMARY_PROMPT_VERSION, SUMMARY_FORMAT_VERSION, SUMMARY_ESTIMATOR_VERSION } from "../../shared/summary-contracts.ts";
 import { SUMMARY_LIMITS, SUMMARY_INSTRUCTION, SUMMARY_CONTEXT_INSTRUCTION, summarySettingsDigest, sourceFromHistory, readSummarySources, summaryInput, rawSourceTokens, readSummary, savedSummarySources, summaryEnvelope, estimateSummaryTokens, type SummaryCandidate } from "./rolling-summary.ts";
 import { verifySummaryAncestors, assertSummaryAncestorsCurrent } from "../memory/summary-lineage.ts";
+import { boundTextInputTokens } from "./input-bound.ts";
 import { selectHistory, speakerOf } from "./history-selection.ts";
 import { createHash } from "node:crypto";
 import { securePolicy } from "../app-data/validation";
@@ -61,6 +62,7 @@ export interface ContextManifest {
   maxOutputTokens: number;
   thinkingBudget?: number;
   thinkingLevel?: GeminiThinkingLevel;
+  effort?: ModelEffort;
   retrieval?: ContextPlan;
   /** Digest of normalized provider input, not of a model-produced citation. */
   payloadDigest?: string;
@@ -73,6 +75,7 @@ export interface CompiledContext {
   fingerprint: string;
 }
 interface ContextBinding {
+  multiProvider?: boolean;
   messageId: string;
   revision: number;
   seq: number;
@@ -164,7 +167,8 @@ export class ContextCompiler {
     if(summarySettingsDigest(maxOutputTokens,provider,model)!==candidate.settingsDigest) throw new GenerationError("CONTEXT_CHANGED",409);
     const contents:ProviderRequest["contents"]=[{role:"user",parts:[{text:stable({type:"MAP_SUMMARY_INPUT",sources:summaryInput(this.app,actor,roomId,candidate.sources)})}]}];
     const systemInstruction=SUMMARY_INSTRUCTION;
-    const estimatedInputTokens=estimateSummaryTokens(systemInstruction+stable(contents));
+    const estimatedInputTokens = binding?.multiProvider ? boundTextInputTokens(systemInstruction, contents)
+      : estimateSummaryTokens(systemInstruction+stable(contents));
     if(estimatedInputTokens>Math.min(this.limits.maxInputTokens,SUMMARY_LIMITS.inputTokens)) throw new GenerationError("CONTEXT_LIMIT",413);
     const manifest:ContextManifest={contract:"MAP-MEM-3:ROLLING_SUMMARY:1",roomId,roomRevision:env.room.revision,personaId,personaRevision:env.revision,
       messages:candidate.sources.map(({id,revision,revisionId,segments,speaker})=>({id,revision,revisionId,segments:segments.map(({id,digest})=>({id,digest})),...(speaker?{speaker}:{} )})),
@@ -191,7 +195,11 @@ export class ContextCompiler {
     for(const message of chronological) {
       const source=protectedIds.has(message.message_id)?undefined:sourceFromHistory(this.app,actor,roomId,message);
       if(!source){flush();continue;}
-      const inputTokens=(sources:SummarySource[])=>estimateSummaryTokens(SUMMARY_INSTRUCTION+stable([{role:"user",parts:[{text:stable({type:"MAP_SUMMARY_INPUT",sources:summaryInput(this.app,actor,roomId,sources)})}]}]));
+      const inputTokens=(sources:SummarySource[])=>{
+        const contents: ProviderRequest["contents"] = [{role:"user",parts:[{text:stable({type:"MAP_SUMMARY_INPUT",sources:summaryInput(this.app,actor,roomId,sources)})}]}];
+        return binding?.multiProvider ? boundTextInputTokens(SUMMARY_INSTRUCTION, contents)
+          : estimateSummaryTokens(SUMMARY_INSTRUCTION+stable(contents));
+      };
       if(inputTokens([source])>Math.min(SUMMARY_LIMITS.inputTokens,this.limits.maxInputTokens)){flush();continue;}
       if(block.length>=SUMMARY_LIMITS.messages || inputTokens([...block,source])>Math.min(SUMMARY_LIMITS.inputTokens,this.limits.maxInputTokens))flush();
       block.push(source);eligible.set(source.id,source);
@@ -205,7 +213,7 @@ export class ContextCompiler {
     // Undecided workers are compiled only if their Persona later RESPONDs, using
     // this same frozen public Summary plan and the ordinary preflight limits.
     const workers=!binding?.requiresDecision && env.persona.subAgentPolicy?.mode==="fixed_serial"?(env.persona.subAgents??[]).filter((worker:any)=>worker.isEnabled!==false):[];
-    for(const worker of workers)await this.compile(actor,roomId,personaId,"subagent",provider,worker.model||model,worker,binding,omissions);
+    for(const worker of workers)await this.compile(actor,roomId,personaId,"subagent",binding?.multiProvider ? worker.provider : provider,worker.model||model,worker,binding,omissions);
     const settingsDigest=summarySettingsDigest(Math.min(this.limits.maxOutputTokens,SUMMARY_LIMITS.outputTokens),provider,model);
     const used=new Set<string>();
     const rows=this.app.db.prepare(`SELECT s.* FROM app_rolling_summaries s WHERE workspace_id=? AND room_id=? AND prompt_version=? AND policy_version=? AND format_version=? AND estimator_version=? AND state='AVAILABLE'
@@ -264,7 +272,7 @@ export class ContextCompiler {
       const remainingContexts:CompiledContext[]=[];
       const candidateOmissions={omit:new Set(sources.map(source=>source.id)),allowOverLimit:true};
       if(binding?.requiresDecision)remainingContexts.push(await this.compile(actor,roomId,personaId,"decision",provider,model,undefined,{...binding,summaryPlan:plan},candidateOmissions));
-      for(const worker of workers)remainingContexts.push(await this.compile(actor,roomId,personaId,"subagent",provider,worker.model||model,worker,{...binding,summaryPlan:plan},candidateOmissions));
+      for(const worker of workers)remainingContexts.push(await this.compile(actor,roomId,personaId,"subagent",binding?.multiProvider ? worker.provider : provider,worker.model||model,worker,{...binding,summaryPlan:plan},candidateOmissions));
       if(remainingContexts.some(context=>context.manifest.estimatedInputTokens>=this.limits.maxInputTokens))continue;
       const context=await this.compileSummaryCandidate(actor,roomId,personaId,provider,model,binding,partial);
       const candidate:SummaryCandidate={...partial,key:digest(stable({sourceDigest,settingsDigest})),rawTokens:rawSourceTokens(this.app,actor,roomId,sources),context,remainingContext,remainingContexts,maxInputTokens:this.limits.maxInputTokens};
@@ -373,7 +381,11 @@ export class ContextCompiler {
     // an undecided answer must not validate that Persona's unused settings.
     const thinkingOwner = purpose === "decision" || (purpose === "answer" && estimateAnswer)
       ? {} : purpose === "subagent" ? worker ?? {} : persona;
-    const thinkingBudget = thinkingOwner.thinkingBudget;
+    const thinkingBudget = usesFlashLiteMinimal(model, thinkingOwner) ? undefined : thinkingOwner.thinkingBudget;
+    const effort = isTextWorkerModel(provider, model) ? thinkingOwner.effort ?? "medium" : thinkingOwner.effort;
+    if (effort !== undefined && (purpose !== "subagent" || !isTextWorkerModel(provider, model) ||
+        !isModelEffort(effort) || thinkingBudget !== undefined || thinkingOwner.thinkingLevel !== undefined))
+      throw new GenerationError("EFFORT_UNSUPPORTED", 409);
     const thinkingLevel: GeminiThinkingLevel | undefined = capability
       ? purpose === "decision" ? "low" : thinkingOwner.thinkingLevel ?? capability.defaultThinkingLevel
       : thinkingOwner.thinkingLevel;
@@ -410,6 +422,7 @@ export class ContextCompiler {
       maxOutputTokens,
       ...(thinkingBudget !== undefined ? { thinkingBudget } : {}),
       ...(thinkingLevel !== undefined ? { thinkingLevel } : {}),
+      ...(effort !== undefined ? { effort } : {}),
     };
     // Preflight all selected sources before reading a single attachment body. The
     // metadata pass bounds aggregate allocation, including base64 expansion and
@@ -452,6 +465,8 @@ export class ContextCompiler {
         )
         .get(actor.workspaceId, roomId, attachmentId) as any;
       if (!metadata) throw new GenerationError("ATTACHMENT_NOT_AVAILABLE", 404);
+      if (binding?.multiProvider && String(metadata.mime_type).startsWith("image/"))
+        throw new GenerationError("TEXT_INPUT_REQUIRED", 409);
       const size = Number(metadata.size);
       if (!Number.isSafeInteger(size) || size < 0)
         throw new GenerationError("CONTEXT_LIMIT", 413);
@@ -768,9 +783,8 @@ export class ContextCompiler {
     }
     if (summaries.length) manifest.payloadDigest=digest(stable({systemInstruction,contents}));
     // No private source or private worker report is ever supplied to a room-audience call.
-    manifest.estimatedInputTokens = Math.ceil(
-      Buffer.byteLength(systemInstruction + stable(contents), "utf8") / 3,
-    );
+    manifest.estimatedInputTokens = binding?.multiProvider ? boundTextInputTokens(systemInstruction, contents)
+      : Math.ceil(Buffer.byteLength(systemInstruction + stable(contents), "utf8") / 3);
     if (!planning?.allowOverLimit && manifest.estimatedInputTokens > this.limits.maxInputTokens)
       throw new GenerationError("CONTEXT_LIMIT", 413);
     const fingerprint = digest(stable(manifest));

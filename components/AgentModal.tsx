@@ -27,6 +27,7 @@ import {
   normalizeContextFileOrder,
 } from "../utils/contextFiles";
 import type { ContextMode } from "../shared/context-contracts";
+import type { ModelsByProvider } from "../shared/app-contracts";
 import { ContextModeOptions } from "./ContextModeSelect";
 import SubAgentConfigPanel from "./SubAgentConfigPanel";
 
@@ -35,6 +36,7 @@ interface AgentModalProps {
   onClose: () => void;
   onSave: (agent: Agent) => void | boolean | Promise<void | boolean>;
   allowedModels?: string[];
+  modelsByProvider?: ModelsByProvider;
   savedContextAttachments?: { id: string; name: string; url: string }[];
   onRemoveSavedContext?: (id: string) => void;
   editingAgent?: Agent | null;
@@ -46,6 +48,7 @@ const AgentModal: React.FC<AgentModalProps> = ({
   onSave,
   editingAgent,
   allowedModels,
+  modelsByProvider,
   savedContextAttachments = [],
   onRemoveSavedContext,
 }) => {
@@ -54,6 +57,7 @@ const AgentModal: React.FC<AgentModalProps> = ({
   const [saveError, setSaveError] = useState(false);
   const [description, setDescription] = useState("");
   const [systemInstruction, setSystemInstruction] = useState("");
+  const [provider, setProvider] = useState<string>();
   const [model, setModel] = useState<string>(ModelType.GEMINI_3_8_FLASH);
   const [framework, setFramework] = useState<AgentFramework>("standard");
 
@@ -94,6 +98,7 @@ const AgentModal: React.FC<AgentModalProps> = ({
         normalizeContextFileOrder(editingAgent.additionalContextFiles || []),
       );
       setContextUploadErrors([]);
+      setProvider(editingAgent.provider);
       setModel(editingAgent.model);
       setFramework(editingAgent.framework || "standard");
       setColor(editingAgent.color);
@@ -127,6 +132,7 @@ const AgentModal: React.FC<AgentModalProps> = ({
     setDescription("");
     setSystemInstruction("You are a helpful AI assistant.");
     setAdditionalContextFiles([]);
+    setProvider(undefined);
     setContextUploadErrors([]);
     const selected = !allowedModels || allowedModels.includes(ModelType.GEMINI_3_8_FLASH)
       ? ModelType.GEMINI_3_8_FLASH : allowedModels[0] ?? "";
@@ -174,6 +180,7 @@ const AgentModal: React.FC<AgentModalProps> = ({
         additionalContextFiles: normalizeContextFileOrder(
           additionalContextFiles,
         ),
+        ...(provider ? { provider } : {}),
         model,
         framework,
         ...(contextMode ? { contextMode } : {}),
@@ -498,6 +505,16 @@ const AgentModal: React.FC<AgentModalProps> = ({
 
           {/* Model Config */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {modelsByProvider && (
+              <label className="text-sm text-zinc-300">
+                Supervisor provider
+                <select required className="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2"
+                  value={provider ?? ""} onChange={event => setProvider(event.target.value)}>
+                  <option value="">Select a provider</option>
+                  {modelsByProvider.google?.length ? <option value="google">Google</option> : null}
+                </select>
+              </label>
+            )}
             <div>
               <label className="block text-sm font-medium text-zinc-300 mb-1">
                 Model
@@ -726,6 +743,7 @@ const AgentModal: React.FC<AgentModalProps> = ({
 
           <SubAgentConfigPanel
             allowedModels={allowedModels}
+            modelsByProvider={modelsByProvider}
             policy={subAgentPolicy}
             workers={subAgents}
             onPolicyChange={setSubAgentPolicy}

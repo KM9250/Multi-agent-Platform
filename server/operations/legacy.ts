@@ -46,6 +46,8 @@ const forbidden = new Set([
   "sessionId",
   "sessionToken",
   "GEMINI_API_KEY",
+  "OPENAI_API_KEY",
+  "ANTHROPIC_API_KEY",
   "API_KEY",
 ]);
 function plain(value: unknown, depth = 0, budget = { nodes: 0 }): void {

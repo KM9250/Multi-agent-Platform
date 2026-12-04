@@ -1,4 +1,5 @@
-import { getGeminiModelCapability, type GeminiThinkingLevel } from "../shared/model-capabilities";
+import { getGeminiModelCapability, isTextWorkerModel, type GeminiThinkingLevel, type ModelEffort } from "../shared/model-capabilities";
+import type { ModelsByProvider } from "../shared/app-contracts";
 import React from "react";
 import type { SubAgentDefinition, SubAgentExecutionPolicy } from "../types";
 import {
@@ -12,29 +13,43 @@ import {
   getSubAgentProviderLabel,
 } from "../utils/subAgentConfigDisplay";
 
+const providerLabels = { google: "Google", openai: "OpenAI", anthropic: "Anthropic" } as const;
+function modelSettings(provider: string, model: string): Partial<SubAgentDefinition> {
+  const capability = getGeminiModelCapability(model);
+  const textWorker = isTextWorkerModel(provider, model);
+  return { provider, model, effort: textWorker ? "medium" : undefined,
+    thinkingLevel: capability?.defaultThinkingLevel,
+    thinkingBudget: capability || textWorker ? undefined : model === "gemini-2.5-pro" ? 128 : 0 };
+}
+
 export default function SubAgentConfigPanel({
   policy,
   workers,
   onPolicyChange,
   onWorkersChange,
   allowedModels,
+  modelsByProvider,
 }: {
   policy?: SubAgentExecutionPolicy;
   workers: SubAgentDefinition[];
   onPolicyChange: (value: SubAgentExecutionPolicy) => void;
   onWorkersChange: (value: SubAgentDefinition[]) => void;
   allowedModels?: string[];
+  modelsByProvider?: ModelsByProvider;
 }) {
+  const availableModels = (provider: string): readonly string[] => {
+    if (!modelsByProvider) return allowedModels ?? GOOGLE_SUBAGENT_MODELS;
+    return Object.hasOwn(modelsByProvider, provider) ? modelsByProvider[provider as keyof ModelsByProvider] ?? [] : [];
+  };
   const add = (worker: SubAgentDefinition) => {
     if (workers.length >= 4) return;
-    const model = !allowedModels || allowedModels.includes(worker.model) ? worker.model : allowedModels[0] ?? worker.model;
-    const capability = getGeminiModelCapability(model);
-    const { thinkingBudget: _budget, thinkingLevel: _level, ...rest } = worker;
-    onWorkersChange([...workers, { ...rest, model, ...(capability
-      ? { thinkingLevel: worker.thinkingLevel && capability.thinkingLevels.includes(worker.thinkingLevel) ? worker.thinkingLevel : capability.defaultThinkingLevel }
-      : { thinkingBudget: model === "gemini-2.5-pro" ? 128 : 0 }) }]);
+    const choices = availableModels(worker.provider);
+    const model = choices.includes(worker.model) ? worker.model : choices[0] ?? worker.model;
+    const settings = modelSettings(worker.provider, model);
+    if (worker.thinkingLevel && getGeminiModelCapability(model)?.thinkingLevels.includes(worker.thinkingLevel))
+      settings.thinkingLevel = worker.thinkingLevel;
+    onWorkersChange([...workers, { ...worker, ...settings }]);
   };
-  const modelChoices = allowedModels ?? GOOGLE_SUBAGENT_MODELS;
   const update = (index: number, patch: Partial<SubAgentDefinition>) =>
     onWorkersChange(
       workers.map((worker, i) =>
@@ -81,7 +96,11 @@ export default function SubAgentConfigPanel({
           + Blank worker
         </button>
       </div>
-      {workers.map((worker, index) => (
+      {workers.map((worker, index) => {
+        const modelChoices = availableModels(worker.provider);
+        const providers = modelsByProvider ? Object.keys(modelsByProvider) : ["google"];
+        const usesEffort = isTextWorkerModel(worker.provider, worker.model);
+        return (
         <div
           key={worker.id}
           className="border border-slate-700 rounded p-3 mb-3 space-y-2"
@@ -132,26 +151,26 @@ export default function SubAgentConfigPanel({
               <select
                 className="w-full bg-slate-800 p-2"
                 value={worker.provider}
-                onChange={(e) => update(index, { provider: e.target.value })}
+                onChange={(event) => {
+                  const provider = event.target.value;
+                  const model = availableModels(provider)[0];
+                  if (model) update(index, modelSettings(provider, model));
+                }}
               >
-                {worker.provider !== "google" && (
+                {!providers.includes(worker.provider) && (
                   <option value={worker.provider}>
                     {getSubAgentProviderLabel(worker.provider)}
                   </option>
                 )}
-                <option value="google">Google</option>
+                {providers.map(id => <option key={id} value={id}>{providerLabels[id as keyof ModelsByProvider]}</option>)}
               </select>
             </label>
             <label>
-              Gemini model
+              {modelsByProvider ? "Worker model" : "Gemini model"}
               <select
                 className="w-full bg-slate-800 p-2"
                 value={worker.model}
-                onChange={(e) => {
-                  const model = e.target.value, capability = getGeminiModelCapability(model);
-                  update(index, { model, thinkingBudget: capability ? undefined : model === "gemini-2.5-pro" ? 128 : 0,
-                    thinkingLevel: capability?.defaultThinkingLevel });
-                }}
+                onChange={(e) => update(index, modelSettings(worker.provider, e.target.value))}
               >
                 {!modelChoices.includes(worker.model) && (
                   <option value={worker.model}>
@@ -182,8 +201,13 @@ export default function SubAgentConfigPanel({
           />
           <div className="grid grid-cols-2 gap-2">
             <label>
-              {getGeminiModelCapability(worker.model) ? "Thinking level" : "Thinking budget"}
-              {getGeminiModelCapability(worker.model) ? (
+              {usesEffort ? "Effort" : getGeminiModelCapability(worker.model) ? "Thinking level" : "Thinking budget"}
+              {usesEffort ? (
+                <select aria-label={`Effort for ${worker.name}`} className="w-full bg-slate-800 p-2"
+                  value={worker.effort ?? "medium"} onChange={event => update(index, { effort: event.target.value as ModelEffort })}>
+                  {["low", "medium", "high"].map(value => <option key={value} value={value}>{value}</option>)}
+                </select>
+              ) : getGeminiModelCapability(worker.model) ? (
                 <select aria-label={`Thinking level for ${worker.name}`} className="w-full bg-slate-800 p-2"
                   value={worker.thinkingLevel ?? getGeminiModelCapability(worker.model)!.defaultThinkingLevel}
                   onChange={(e) => update(index, { thinkingLevel: e.target.value as GeminiThinkingLevel, thinkingBudget: undefined })}>
@@ -207,7 +231,7 @@ export default function SubAgentConfigPanel({
             </label>
           </div>
         </div>
-      ))}
+      ); })}
     </details>
   );
 }
