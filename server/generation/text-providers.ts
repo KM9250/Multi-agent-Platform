@@ -93,8 +93,12 @@ function openAIOutput(body: any): Output {
     if (reason === "content_filter") return { text: "", finish: "SAFETY", providerFinishReason: reason };
     return incomplete(reason === "max_output_tokens" ? reason : "incomplete");
   }
-  if (body?.object !== "response" || body.status !== "completed" || body.error != null ||
-      body.incomplete_details != null || !Array.isArray(body.output))
+  if (body?.object !== "response") return incomplete("INVALID_RESPONSE");
+  if (body.status !== "completed") {
+    const known = ["failed", "cancelled", "in_progress", "queued"];
+    return incomplete(known.includes(body.status) ? body.status : "INVALID_STATUS");
+  }
+  if (body.error != null || body.incomplete_details != null || !Array.isArray(body.output))
     return incomplete("INCOMPLETE_RESPONSE");
   let answer: string | undefined;
   for (const item of body.output) {
@@ -217,9 +221,10 @@ export class OpenAIProvider extends TextWorkerProvider {
   protected parse(body: any) {
     const usage = openAIUsage(body?.usage);
     // Native tools can incur separate charges. Only message and reasoning items were requested.
-    if (usage.completeness === "COMPLETE" && Array.isArray(body?.output) &&
-        body.output.some((item: any) => !["message", "reasoning"].includes(item?.type)))
-      usage.completeness = "PARTIAL";
+    const unpricedItem = Array.isArray(body?.output) &&
+      body.output.some((item: any) => !["message", "reasoning"].includes(item?.type));
+    const terminal = body?.object === "response" && ["completed", "incomplete", "failed", "cancelled"].includes(body.status);
+    if (usage.completeness === "COMPLETE" && (unpricedItem || !terminal)) usage.completeness = "PARTIAL";
     return { usage, output: openAIOutput(body),
       standardPricing: body?.service_tier == null || body.service_tier === "default" };
   }

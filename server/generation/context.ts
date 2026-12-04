@@ -275,7 +275,8 @@ export class ContextCompiler {
       for(const worker of workers)remainingContexts.push(await this.compile(actor,roomId,personaId,"subagent",binding?.multiProvider ? worker.provider : provider,worker.model||model,worker,{...binding,summaryPlan:plan},candidateOmissions));
       if(remainingContexts.some(context=>context.manifest.estimatedInputTokens>=this.limits.maxInputTokens))continue;
       const context=await this.compileSummaryCandidate(actor,roomId,personaId,provider,model,binding,partial);
-      const candidate:SummaryCandidate={...partial,key:digest(stable({sourceDigest,settingsDigest})),rawTokens:rawSourceTokens(this.app,actor,roomId,sources),context,remainingContext,remainingContexts,maxInputTokens:this.limits.maxInputTokens};
+      const candidate:SummaryCandidate={...partial,key:digest(stable({sourceDigest,settingsDigest})),rawTokens:rawSourceTokens(this.app,actor,roomId,sources),context,remainingContext,remainingContexts,maxInputTokens:this.limits.maxInputTokens,
+        multiProvider:!!binding?.multiProvider,hasPriorSummaries:plan.refs.length>0};
       return {plan:{...plan,reason:"SUMMARY_GENERATION_CANDIDATE"},candidate};
     }
     return {plan:{...plan,reason:plan.refs.length?"SUMMARY_REUSED":"SUMMARY_PREVIOUSLY_ATTEMPTED"}};

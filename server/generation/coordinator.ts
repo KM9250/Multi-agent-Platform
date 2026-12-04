@@ -1938,10 +1938,7 @@ export class GenerationCoordinator {
     // Collection capability belongs only to this started call; authorization is not needed to retain usage.
     let segments: any[] = [];
     let failure: string | undefined;
-    const version = result.modelVersion;
-    const versionMismatch = this.options.providers && result.finish !== "REJECTED" &&
-      (version !== model && !(provider.name === "google" && version?.startsWith(model + "-") &&
-        /^\d{3}$/.test(version.slice(model.length + 1))));
+    const versionMismatch = this.options.providers && result.finish !== "REJECTED" && result.modelVersion !== model;
     if (versionMismatch) {
       // A different (or absent) response version cannot be priced at this model's tariff.
       result = { ...result, text: "", finish: "INCOMPLETE",

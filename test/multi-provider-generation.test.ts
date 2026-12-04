@@ -3,6 +3,9 @@ import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test, { type TestContext } from "node:test";
 import { readContextManifest } from "../server/generation/context-manifest.ts";
+import { RETRIEVAL_INSTRUCTION } from "../server/generation/context-plan.ts";
+import { boundTextInputTokens } from "../server/generation/input-bound.ts";
+import { requestIndexUpdate, shutdownIndexWorkers } from "../server/search/index.ts";
 import { GenerationCoordinator } from "../server/generation/coordinator.ts";
 import { GeminiProvider, type ProviderAdapter } from "../server/generation/provider.ts";
 import { AnthropicProvider, OpenAIProvider } from "../server/generation/text-providers.ts";
@@ -19,7 +22,7 @@ const models = {
 } as const;
 type Model = keyof typeof models;
 type Post = { provider: string; model: string; url: string; payload: any };
-type WorkerFailure = "401" | "429" | "503" | "socket-close" | "incomplete" | "partial-usage" | "invalid-usage" | "version-mismatch";
+type WorkerFailure = "401" | "429" | "503" | "socket-close" | "incomplete" | "partial-usage" | "invalid-usage" | "version-mismatch" | "unverified-revision";
 const clockStart = Date.parse("2026-12-04T12:00:00Z");
 
 function makeTransport(posts: Post[], failure?: WorkerFailure): typeof fetch {
@@ -37,7 +40,8 @@ function makeTransport(posts: Post[], failure?: WorkerFailure): typeof fetch {
     const id = String(posts.length);
     const text = model === hydrogen ? "Fixture public answer" : `Private worker receipt ${id}`;
     if (google) return Response.json({
-      modelVersion: failure === "version-mismatch" && model === flash ? hydrogen : model, responseId: "google-" + id,
+      modelVersion: failure === "version-mismatch" && model === flash ? hydrogen :
+        failure === "unverified-revision" ? model + "-999" : model, responseId: "google-" + id,
       candidates: [{ finishReason: "STOP", content: { parts: [{ text }] } }],
       usageMetadata: { promptTokenCount: 10, candidatesTokenCount: 5, totalTokenCount: 15 },
     });
@@ -294,22 +298,24 @@ for (const mode of ["pre-binding-plan", "changed-host", "changed-persona"] as co
   });
 }
 
-test("Google Flash-Lite substitution preserves the actual model and leaves the price unconfirmed", async t => {
-  const f = fixture(t, [flash], "version-mismatch");
-  const generation = f.coordinator();
-  const run = generation.accept(f.actor, f.room.id, f.input);
-  await generation.execute(run.runId);
-  const [row] = f.rows();
-  assert.deepEqual(f.posts.map(p => p.model), [flash]);
-  assert.equal(row.state, "INVALID");
-  assert.equal(row.reason, "MODEL_VERSION_MISMATCH");
-  assert.equal(row.model, flash);
-  assert.equal(JSON.parse(String(row.usage_json)).modelProvenance.modelVersion, hydrogen);
-  assert.equal(row.actual_cost_micros, null);
-  assert.ok(Number(row.reserved_cost_micros) > 0);
-  assert.equal(row.message_id, null);
-  f.diagnose();
-});
+for (const [failure, observed] of [["version-mismatch", hydrogen], ["unverified-revision", flash + "-999"]] as const) {
+  test(`Google Flash-Lite ${failure} preserves the actual model and leaves the price unconfirmed`, async t => {
+    const f = fixture(t, [flash], failure);
+    const generation = f.coordinator();
+    const run = generation.accept(f.actor, f.room.id, f.input);
+    await generation.execute(run.runId);
+    const [row] = f.rows();
+    assert.deepEqual(f.posts.map(p => p.model), [flash]);
+    assert.equal(row.state, "INVALID");
+    assert.equal(row.reason, "MODEL_VERSION_MISMATCH");
+    assert.equal(row.model, flash);
+    assert.equal(JSON.parse(String(row.usage_json)).modelProvenance.modelVersion, observed);
+    assert.equal(row.actual_cost_micros, null);
+    assert.ok(Number(row.reserved_cost_micros) > 0);
+    assert.equal(row.message_id, null);
+    f.diagnose();
+  });
+}
 
 test("deleting the first provider's report invalidates the source for the second provider", async t => {
   const f = fixture(t, [luna, haiku]);
@@ -377,4 +383,37 @@ test("cancelling an in-flight worker aborts its single HTTP call and preserves t
   assert.equal(row.actual_cost_micros, null);
   assert.ok(Number(row.reserved_cost_micros) > 0);
   f.diagnose();
+});
+
+test("mixed retrieval fits optional excerpts into the complete request and retains the v1 snippet estimator", async t => {
+  const f = fixture(t, []);
+  const limit = 4_500;
+  const generation = f.coordinator({ limits: { maxInputTokens: limit } });
+  f.repository.updatePersona(f.actor, f.room.id, f.persona.id, {
+    expectedRevision: f.persona.revision, historyWindow: 1, pinFirstMessage: false,
+  });
+  for (let i = 0; i < 6; i++)
+    f.repository.appendMessage(f.actor, f.room.id, { role: "user", content: "cedar " + i + "資料".repeat(240) });
+  const run = generation.accept(f.actor, f.room.id, { ...f.input, content: "cedar", context: { mode: "archive" } });
+  try {
+    await requestIndexUpdate(f.app, f.policy, f.actor, f.room.id, { force: true });
+    await generation.execute(run.runId);
+    const receipt = generation.get(f.actor, f.room.id, run.runId);
+    assert.equal(receipt.status, "COMPLETED", receipt.errorCode);
+    assert.deepEqual(f.posts.map(p => p.model), [hydrogen]);
+    const payload = f.posts[0].payload;
+    const bound = boundTextInputTokens(payload.systemInstruction.parts[0].text, payload.contents);
+    const manifest = readContextManifest(String(f.rows()[0].manifest_json));
+    assert.equal(manifest.estimatedInputTokens, bound);
+    assert.ok(bound <= limit);
+    const plan = manifest.retrieval!;
+    assert.ok(plan.sources.length > 0);
+    assert.ok(plan.searches[0].reasons.some(r => r === "CONTEXT_CAPACITY" || r === "EXCERPT_TRUNCATED"));
+    const envelope = payload.contents.flatMap((turn: {parts: {text: string}[]}) => turn.parts)
+      .map((part: {text: string}) => part.text).find((text: string) => JSON.parse(text).type === "MAP_RETRIEVED_CONTEXT");
+    assert.ok(envelope);
+    assert.equal(plan.estimatorVersion, "utf8-bytes-div3-v1");
+    assert.equal(plan.estimatedTokens, Math.ceil(Buffer.byteLength(envelope + RETRIEVAL_INSTRUCTION) / 3));
+    f.diagnose();
+  } finally { await shutdownIndexWorkers(f.app); }
 });

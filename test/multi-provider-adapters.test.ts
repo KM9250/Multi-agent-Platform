@@ -133,6 +133,7 @@ test("Anthropic missing TTL splits, null subtotals and unexpected native-tool us
 test("incomplete, refused, unsupported output, model substitutions and nonstandard tiers suppress text", async () => {
   for (const [model, body, finish, complete] of [
     [luna, { ...openResponse(luna), status: "incomplete", incomplete_details: { reason: "max_output_tokens" } }, "INCOMPLETE", "COMPLETE"],
+    [luna, { ...openResponse(luna), status: "in_progress" }, "INCOMPLETE", "PARTIAL"],
     [luna, { ...openResponse(luna), output: [{ ...message, content: [{ type: "refusal", refusal: hidden }] }] }, "SAFETY", "COMPLETE"],
     [luna, { ...openResponse(luna), output: [{ ...message, status: "incomplete" }] }, "INCOMPLETE", "COMPLETE"],
     [luna, { ...openResponse(luna), id: hidden }, "INCOMPLETE", "COMPLETE"],

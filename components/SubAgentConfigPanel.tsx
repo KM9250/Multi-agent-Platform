@@ -37,6 +37,7 @@ export default function SubAgentConfigPanel({
   allowedModels?: string[];
   modelsByProvider?: ModelsByProvider;
 }) {
+  const providers = modelsByProvider ? Object.keys(modelsByProvider) : ["google"];
   const availableModels = (provider: string): readonly string[] => {
     if (!modelsByProvider) return allowedModels ?? GOOGLE_SUBAGENT_MODELS;
     return Object.hasOwn(modelsByProvider, provider) ? modelsByProvider[provider as keyof ModelsByProvider] ?? [] : [];
@@ -98,8 +99,8 @@ export default function SubAgentConfigPanel({
       </div>
       {workers.map((worker, index) => {
         const modelChoices = availableModels(worker.provider);
-        const providers = modelsByProvider ? Object.keys(modelsByProvider) : ["google"];
         const usesEffort = isTextWorkerModel(worker.provider, worker.model);
+        const capability = getGeminiModelCapability(worker.model);
         return (
         <div
           key={worker.id}
@@ -159,7 +160,7 @@ export default function SubAgentConfigPanel({
               >
                 {!providers.includes(worker.provider) && (
                   <option value={worker.provider}>
-                    {getSubAgentProviderLabel(worker.provider)}
+                    {modelsByProvider ? `${worker.provider} (unavailable)` : getSubAgentProviderLabel(worker.provider)}
                   </option>
                 )}
                 {providers.map(id => <option key={id} value={id}>{providerLabels[id as keyof ModelsByProvider]}</option>)}
@@ -174,7 +175,7 @@ export default function SubAgentConfigPanel({
               >
                 {!modelChoices.includes(worker.model) && (
                   <option value={worker.model}>
-                    {getSubAgentModelLabel(worker.model)}
+                    {modelsByProvider ? `${worker.model} (unavailable)` : getSubAgentModelLabel(worker.model)}
                   </option>
                 )}
                 {modelChoices.map((model) => (
@@ -201,17 +202,17 @@ export default function SubAgentConfigPanel({
           />
           <div className="grid grid-cols-2 gap-2">
             <label>
-              {usesEffort ? "Effort" : getGeminiModelCapability(worker.model) ? "Thinking level" : "Thinking budget"}
+              {usesEffort ? "Effort" : capability ? "Thinking level" : "Thinking budget"}
               {usesEffort ? (
                 <select aria-label={`Effort for ${worker.name}`} className="w-full bg-slate-800 p-2"
                   value={worker.effort ?? "medium"} onChange={event => update(index, { effort: event.target.value as ModelEffort })}>
                   {["low", "medium", "high"].map(value => <option key={value} value={value}>{value}</option>)}
                 </select>
-              ) : getGeminiModelCapability(worker.model) ? (
+              ) : capability ? (
                 <select aria-label={`Thinking level for ${worker.name}`} className="w-full bg-slate-800 p-2"
-                  value={worker.thinkingLevel ?? getGeminiModelCapability(worker.model)!.defaultThinkingLevel}
+                  value={worker.thinkingLevel ?? capability.defaultThinkingLevel}
                   onChange={(e) => update(index, { thinkingLevel: e.target.value as GeminiThinkingLevel, thinkingBudget: undefined })}>
-                  {getGeminiModelCapability(worker.model)!.thinkingLevels.map(level => <option key={level} value={level}>{level}</option>)}
+                  {capability.thinkingLevels.map(level => <option key={level} value={level}>{level}</option>)}
                 </select>
               ) : (
                 <input type="number" className="w-full bg-slate-800 p-2" value={worker.thinkingBudget ?? ""} placeholder="Provider default"
@@ -231,7 +232,8 @@ export default function SubAgentConfigPanel({
             </label>
           </div>
         </div>
-      ); })}
+        );
+      })}
     </details>
   );
 }

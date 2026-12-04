@@ -6,6 +6,7 @@ import type { Actor, AppDatabasePort, PolicyPort } from "./types.ts";
 import { GenerationError, stable } from "./types.ts";
 import { digest, type CompiledContext } from "./context.ts";
 import { speakerOf } from "./history-selection.ts";
+import { boundTextInputTokens } from "./input-bound.ts";
 import type { SummarySource, SummaryRef, RollingSummaryPlan } from "../../shared/summary-contracts.ts";
 import { SUMMARY_POLICY_VERSION, SUMMARY_PROMPT_VERSION, SUMMARY_FORMAT_VERSION, SUMMARY_ESTIMATOR_VERSION } from "../../shared/summary-contracts.ts";
 
@@ -22,6 +23,8 @@ export interface SummaryCandidate {
   remainingContext: Pick<CompiledContext, "systemInstruction" | "contents">;
   remainingContexts?: Array<Pick<CompiledContext, "systemInstruction" | "contents">>;
   maxInputTokens: number;
+  multiProvider: boolean;
+  hasPriorSummaries: boolean;
 }
 export interface SummaryBody { items: Array<{kind: "decision" | "constraint" | "open_issue" | "hypothesis" | "revision" | "context"; text: string; sourceAliases: string[]}> }
 export interface SummaryValidation { body?: SummaryBody; bodyJson?: string; bodyDigest?: string; reason?: string }
@@ -98,9 +101,11 @@ export function validateSummaryOutput(candidate:SummaryCandidate,text:string):Su
     const tokens=estimateSummaryTokens(stable({role:"user",parts:[{text:summaryEnvelope(ref,body)}]})+SUMMARY_CONTEXT_INSTRUCTION);
     if(tokens>Math.floor(candidate.rawTokens*0.75)) return {reason:"SUMMARY_COMPRESSION_INSUFFICIENT"};
     for(const remaining of [candidate.remainingContext,...(candidate.remainingContexts??[])]){
-      const systemInstruction=remaining.systemInstruction + (remaining.systemInstruction.includes(SUMMARY_CONTEXT_INSTRUCTION) ? "" : SUMMARY_CONTEXT_INSTRUCTION);
-      const contents=[...remaining.contents,{role:"user",parts:[{text:summaryEnvelope(ref,body)}]}];
-      if(estimateSummaryTokens(systemInstruction+stable(contents))>candidate.maxInputTokens) return {reason:"SUMMARY_FINAL_CONTEXT_LIMIT"};
+      const systemInstruction=remaining.systemInstruction + (candidate.hasPriorSummaries ? "" : SUMMARY_CONTEXT_INSTRUCTION);
+      const contents=[...remaining.contents,{role:"user" as const,parts:[{text:summaryEnvelope(ref,body)}]}];
+      const inputTokens = candidate.multiProvider ? boundTextInputTokens(systemInstruction, contents)
+        : estimateSummaryTokens(systemInstruction+stable(contents));
+      if(inputTokens>candidate.maxInputTokens) return {reason:"SUMMARY_FINAL_CONTEXT_LIMIT"};
     }
     return {body,bodyJson,bodyDigest};
   } catch { return {reason:"SUMMARY_INVALID_OUTPUT"}; }
