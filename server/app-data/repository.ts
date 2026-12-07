@@ -1,4 +1,4 @@
-import { getGeminiModelCapability, validateGeminiThinking } from "../../shared/model-capabilities.ts";
+import { getGeminiModelCapability, isModelEffort, isTextWorkerModel, usesFlashLiteMinimal, validateGeminiThinking } from "../../shared/model-capabilities.ts";
 import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 import {
   AppError,
@@ -45,6 +45,7 @@ const PERSONA_KEYS = [
   "name",
   "description",
   "systemInstruction",
+  "provider",
   "model",
   "framework",
   "color",
@@ -83,6 +84,29 @@ const VISIBILITIES = [
   "developer_only",
 ];
 type Row = Record<string, any>;
+
+function validateGenerationConfig(config: Row, worker: boolean) {
+  const { model, provider, effort } = config;
+  if (/^gemini-decision-/.test(model) || provider === "typesafe" || /^jev(?:-|$)/i.test(model))
+    throw new AppError("INVALID_INPUT");
+  if (provider === "openai" || provider === "anthropic" ||
+      isTextWorkerModel("openai", model) || isTextWorkerModel("anthropic", model)) {
+    if (!worker || !isTextWorkerModel(provider, model) ||
+        (effort !== undefined && !isModelEffort(effort)) ||
+        config.thinkingLevel !== undefined || config.thinkingBudget !== undefined)
+      throw new AppError("INVALID_INPUT");
+    return;
+  }
+  if (effort !== undefined) throw new AppError("INVALID_INPUT");
+  if (usesFlashLiteMinimal(model, config)) {
+    delete config.thinkingBudget;
+    config.thinkingLevel = "minimal";
+  }
+  if (getGeminiModelCapability(model) || config.thinkingLevel !== undefined) {
+    try { validateGeminiThinking(model, config); }
+    catch { throw new AppError("INVALID_INPUT"); }
+  }
+}
 export interface MessageInput {
   role: "user" | "model";
   personaId?: string;
@@ -444,6 +468,11 @@ export class ConversationRepository {
                 : 200,
           key === "name",
         );
+    if (x.provider === null) delete cfg.provider;
+    else if (x.provider !== undefined) {
+      if (!["google", "synthetic"].includes(x.provider)) throw new AppError("INVALID_INPUT");
+      cfg.provider = x.provider;
+    }
     if (x.contextMode === null) delete cfg.contextMode;
     else if (x.contextMode !== undefined) {
       if (!["auto", "none", "memory", "archive", "both"].includes(x.contextMode))
@@ -481,12 +510,9 @@ export class ConversationRepository {
     const capability = getGeminiModelCapability(cfg.model);
     if (!previous && capability) {
       if (x.thinkingBudget === undefined) delete cfg.thinkingBudget;
-      if (x.thinkingLevel === undefined) cfg.thinkingLevel = capability.defaultThinkingLevel;
+      if (x.thinkingLevel === undefined && x.thinkingBudget === undefined) cfg.thinkingLevel = capability.defaultThinkingLevel;
     } else if (!previous && x.thinkingBudget === undefined && x.thinkingLevel === undefined) cfg.thinkingBudget = 0;
-    if (capability || cfg.thinkingLevel !== undefined) {
-      try { validateGeminiThinking(cfg.model, cfg); }
-      catch { throw new AppError("INVALID_INPUT"); }
-    }
+    validateGenerationConfig(cfg, false);
     if (x.historyWindow !== undefined) cfg.historyWindow = integer(x.historyWindow, 0, 200);
     for (const key of ["groups", "contextAttachmentIds"])
       if (x[key] !== undefined) {
@@ -514,6 +540,7 @@ export class ConversationRepository {
           "isEnabled",
           "thinkingBudget",
           "thinkingLevel",
+          "effort",
           "maxOutputTokens",
           "maxCallsPerTurn",
           "capabilities",
@@ -538,10 +565,8 @@ export class ConversationRepository {
         else if (s.thinkingBudget !== undefined) integer(s.thinkingBudget, 0, 32768);
         if (s.thinkingLevel === null) delete s.thinkingLevel;
         else if (s.thinkingLevel !== undefined) string(s.thinkingLevel, 16);
-        if (getGeminiModelCapability(s.model) || s.thinkingLevel !== undefined) {
-          try { validateGeminiThinking(s.model, s); }
-          catch { throw new AppError("INVALID_INPUT"); }
-        }
+        if (s.effort === null) delete s.effort;
+        validateGenerationConfig(s, true);
         if (s.capabilities !== undefined) {
           if (!Array.isArray(s.capabilities) || s.capabilities.length > 8)
             throw new AppError("INVALID_INPUT");

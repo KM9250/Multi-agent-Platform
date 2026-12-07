@@ -75,6 +75,7 @@ function displayAgent(persona: PersonaDTO, roomId: string): Agent {
     name: persona.name,
     description: persona.description ?? "",
     systemInstruction: persona.systemInstruction ?? "",
+    provider: persona.provider,
     model: persona.model,
     framework: (persona.framework as Agent["framework"]) ?? "standard",
     color: typeof persona.color === "string" ? persona.color : "bg-blue-600",
@@ -1336,7 +1337,8 @@ export default function App() {
         onClose={() => setAgentEditor(undefined)}
         onSave={saveAgent}
         editingAgent={agentEditor}
-        allowedModels={session.models}
+        allowedModels={session.modelsByProvider?.google ?? session.models}
+        modelsByProvider={session.modelsByProvider}
         savedContextAttachments={savedContexts}
         onRemoveSavedContext={(id) =>
           setSavedContexts((items) => items.filter((item) => item.id !== id))

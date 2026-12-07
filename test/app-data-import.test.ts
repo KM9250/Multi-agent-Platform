@@ -334,6 +334,11 @@ test("RT-DATA-11 invalid legacy fields and incomplete raw output confer no autho
       () => f.service.dryRun(f.actor, secret),
       /IMPORT_UNTRUSTED_FIELD/,
     );
+    for (const field of ["OPENAI_API_KEY", "ANTHROPIC_API_KEY"]) {
+      const nested: any = legacy();
+      nested.rooms[0].decisionEvents[0].reaction = { [field]: "fixture-only" };
+      assert.throws(() => f.service.dryRun(f.actor, nested), /IMPORT_UNTRUSTED_FIELD/);
+    }
     const input: any = legacy();
     input.rooms[0].messages.push({
       id: "unfinished",

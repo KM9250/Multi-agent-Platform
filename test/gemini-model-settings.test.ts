@@ -22,6 +22,42 @@ const update = (f: ReturnType<typeof appFixture>, patch: Record<string, unknown>
   { expectedRevision: fresh(f).revision, ...patch });
 const close = async (f: ReturnType<typeof appFixture>) => { await f.generation.shutdown(); await shutdownIndexWorkers(f.app); f.dispose(); };
 
+test("provider changes are revisioned and legacy Personas remain unbound until explicitly edited", async t => {
+  const f = appFixture(); t.after(() => close(f));
+  const original = fresh(f);
+  const worker = { id: "w", name: "Check", systemInstruction: "Check the sources.", isEnabled: true };
+  assert.equal(Object.hasOwn(original, "provider"), false);
+  update(f, { provider: "google", model: hydrogen, thinkingBudget: null,
+    subAgents: [{ ...worker, provider: "openai", model: "gpt-6-luna", effort: "high" }] });
+  const bound = fresh(f);
+  assert.equal(bound.provider, "google");
+  assert.equal(bound.subAgents![0].effort, "high");
+  update(f, { subAgents: [{ ...worker, provider: "anthropic", model: "claude-haiku-5-5", effort: "low" }] });
+  const current = fresh(f);
+  assert.equal(current.provider, bound.provider);
+  assert.deepEqual(current.subAgents![0], { ...worker, provider: "anthropic", model: "claude-haiku-5-5", effort: "low" });
+  const saved = (revision: number) => JSON.parse(String(f.app.db.prepare(
+    "SELECT config_json FROM persona_revisions WHERE persona_id=? AND revision=?").get(current.id, revision)!.config_json));
+  assert.deepEqual(saved(bound.revision).subAgents, bound.subAgents);
+  assert.equal(Object.hasOwn(saved(original.revision), "provider"), false);
+  for (const patch of [
+    { provider: "openai", model: "gpt-6-luna" }, { model: "gemini-decision-1" },
+    ...[
+      { provider: "google", model: "gpt-6-luna" }, { provider: "openai", model: "gpt-6-luna-latest" },
+      { provider: "openai", model: "gpt-6-luna", thinkingBudget: 0 }, { provider: "openai", model: "gpt-6.1-terra", effort: "max" },
+      { provider: "anthropic", model: "claude-haiku-5-5", thinkingLevel: "low" }, { provider: "google", model: hydrogen, effort: "low" },
+      { provider: "google", model: "gemini-decision-1" },
+    ].map(settings => ({ subAgents: [{ ...worker, ...settings }] })),
+  ]) assert.throws(() => update(f, patch), /INVALID_INPUT/);
+  assert.deepEqual(fresh(f), current);
+  const lite = "gemini-3.1-flash-lite";
+  update(f, { model: lite, thinkingBudget: 0, thinkingLevel: null, subAgents: [{ ...worker, provider: "google", model: lite, thinkingBudget: 0 }] });
+  for (const settings of [fresh(f), fresh(f).subAgents![0]]) {
+    assert.equal(settings.thinkingBudget, undefined);
+    assert.equal(settings.thinkingLevel, "minimal");
+  }
+});
+
 test("Gemini settings preserve saved personas and explicitly clear inactive Thinking modes", async t => {
   const f = appFixture(); t.after(() => close(f));
   const original = fresh(f);

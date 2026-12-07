@@ -19,6 +19,7 @@ import type { EmbeddingProvider } from "../search/embedding.ts";
 import { isSourceBoundary, SearchSources } from "../search/sources.ts";
 import type { CompiledContext } from "./context.ts";
 import { excerptBoundary, partialQuoteRanges, type ExcerptRange } from "./context-excerpt.ts";
+import { boundTextInputTokens } from "./input-bound.ts";
 import { interpretContextDate, routeContext } from "./context-router.ts";
 import { GenerationError, stable, type Actor, type AppDatabasePort, type GenerationLimits, type PolicyPort } from "./types.ts";
 
@@ -284,7 +285,9 @@ export async function prepareContextPlan(
     });
     text = envelope(plan, resolved);
     const payload = applyContextEnvelope(options.baseline, text);
-    inputTokens = estimate(payload.systemInstruction + stable(payload.contents));
+    inputTokens = request.hostBinding?.multiProvider === true
+      ? boundTextInputTokens(payload.systemInstruction, payload.contents)
+      : estimate(payload.systemInstruction + stable(payload.contents));
     return tokens.memory <= limits.memory && tokens.archive <= limits.archive &&
       (!text || estimate(text + RETRIEVAL_INSTRUCTION) <= 6144) &&
       inputTokens <= options.limits.maxInputTokens;

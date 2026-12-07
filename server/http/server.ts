@@ -12,6 +12,7 @@ import {
   type Actor,
 } from "../auth/authorization.ts";
 import type { SessionService } from "../auth/sessions.ts";
+import type { ModelsByProvider } from "../../shared/app-contracts/index.ts";
 
 import { searchRoom } from "../search/service.ts";
 import { searchInput, citationInput } from "../search/input.ts";
@@ -34,6 +35,7 @@ export interface AppServerOptions {
   development: boolean;
   staticRoot?: string;
   allowedModels?: string[];
+  modelsByProvider?: ModelsByProvider;
   /** A loopback reverse proxy must strip untrusted forwarding headers. */
   trustedProxy?: boolean;
   onRequest?: (entry: {
@@ -413,6 +415,7 @@ export function createAppHandler(options: AppServerOptions) {
           csrfToken: result.csrfToken,
           expiresAt: result.expiresAt,
           models: options.allowedModels ?? [],
+          modelsByProvider: options.modelsByProvider,
           memoryLimits,
         });
         return;
@@ -434,6 +437,7 @@ export function createAppHandler(options: AppServerOptions) {
             csrfToken: session.csrfToken,
             expiresAt: session.expiresAt,
             models: options.allowedModels ?? [],
+            modelsByProvider: options.modelsByProvider,
             memoryLimits,
           });
           return;

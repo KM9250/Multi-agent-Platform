@@ -11,13 +11,9 @@ import { createAppHandler, createAppServer } from "./http/server.ts";
 import { protectedDataRoot } from "./http/config.ts";
 import { GenerationCoordinator } from "./generation/coordinator.ts";
 import { MAX_GENERATION_OUTPUT_TOKENS, DEFAULT_GENERATION_LIMITS, type Pricing } from "./generation/types.ts";
-import { validateGenerationPricing } from "./generation/pricing.ts";
+import { validateGenerationPricing, validateMultiProviderPricing } from "./generation/pricing.ts";
 import { getGeminiModelCapability } from "../shared/model-capabilities.ts";
-import {
-  GeminiProvider,
-  FakeProvider,
-  UnavailableProvider,
-} from "./generation/provider.ts";
+import { generationProviders, mixedModelCatalog } from "./generation/host-providers.ts";
 import { ImportService } from "./operations/import.ts";
 import { ExportService } from "./operations/export.ts";
 import { acquireHostLock, assertOperationalRoot } from "./operations/locks.ts";
@@ -54,11 +50,15 @@ export function hostConfiguration(env: NodeJS.ProcessEnv = process.env) {
   if (!development && !trustedProxy && (!env.MAP_TLS_CERT || !env.MAP_TLS_KEY))
     throw new AuthError("TLS_REQUIRED", 500);
   const providerMode = env.MAP_PROVIDER ?? "gemini";
-  if (!["gemini", "fake", "unavailable"].includes(providerMode))
+  if (!["gemini", "multi", "fake", "unavailable"].includes(providerMode))
     throw new AuthError("INVALID_CONFIGURATION", 500);
-  if (providerMode !== "gemini" && !development)
+  if ((providerMode === "fake" || providerMode === "unavailable") && !development)
     throw new AuthError("INVALID_CONFIGURATION", 500);
-  const allowedModels = (env.MAP_MODELS ?? "")
+  if (providerMode !== "multi" &&
+      (env.MAP_PROVIDER_MODELS_JSON !== undefined || env.MAP_DEFAULT_PROVIDER !== undefined))
+    throw new AuthError("INVALID_CONFIGURATION", 500);
+  const modelsByProvider = providerMode === "multi" ? mixedModelCatalog(env) : undefined;
+  const allowedModels = modelsByProvider ? Object.values(modelsByProvider).flat() : (env.MAP_MODELS ?? "")
     .split(",")
     .map((x) => x.trim())
     .filter(Boolean);
@@ -67,7 +67,7 @@ export function hostConfiguration(env: NodeJS.ProcessEnv = process.env) {
     (!env.GEMINI_API_KEY ||
       !allowedModels.length ||
       !env.MAP_DEFAULT_MODEL ||
-      !allowedModels.includes(env.MAP_DEFAULT_MODEL))
+      !allowedModels.includes(env.MAP_DEFAULT_MODEL) || allowedModels.includes("gemini-decision-1"))
   )
     throw new AuthError("PROVIDER_CONFIGURATION_REQUIRED", 500);
   const defaultModel =
@@ -77,6 +77,8 @@ export function hostConfiguration(env: NodeJS.ProcessEnv = process.env) {
         ? "unconfigured"
         : env.MAP_DEFAULT_MODEL!;
   let pricingByModel: Record<string, Pricing> | undefined;
+  if (providerMode === "multi" && env.MAP_MODEL_PRICING_JSON === undefined)
+    throw new AuthError("MODEL_PRICING_REQUIRED", 500);
   if (env.MAP_MODEL_PRICING_JSON !== undefined) {
     try {
       if (env.MAP_MODEL_PRICING_JSON.length > 32_768) throw new Error("too large");
@@ -86,12 +88,17 @@ export function hostConfiguration(env: NodeJS.ProcessEnv = process.env) {
       for (const [model, value] of Object.entries(parsed)) {
         if (!allowedModels.includes(model) || !value || Array.isArray(value) || typeof value !== "object" ||
             Object.keys(value).some(key => !["version", "currency", "inputMicrosPerMillion", "outputMicrosPerMillion",
-              "cachedInputMicrosPerMillion", "validFrom", "validUntil"].includes(key))) throw new Error("invalid model price");
+              "cachedInputMicrosPerMillion", ...(modelsByProvider ? ["cacheWriteMicrosPerMillion", "extendedCacheWriteMicrosPerMillion"] : []),
+              "validFrom", "validUntil"].includes(key))) throw new Error("invalid model price");
         validateGenerationPricing(value as Pricing);
       }
       if (allowedModels.some(model => !Object.hasOwn(parsed, model)) ||
           new Set(Object.values(parsed).map((value: any) => value.currency ?? "")).size !== 1)
         throw new Error("incomplete prices");
+      if (modelsByProvider) {
+        for (const [provider, models] of Object.entries(modelsByProvider))
+          for (const model of models) validateMultiProviderPricing(provider, model, parsed[model]);
+      }
       pricingByModel = parsed;
     } catch { throw new AuthError("INVALID_MODEL_PRICING", 500); }
   }
@@ -142,6 +149,7 @@ export function hostConfiguration(env: NodeJS.ProcessEnv = process.env) {
         : providerMode === "unavailable"
           ? []
           : allowedModels,
+    modelsByProvider,
     defaultModel,
     pricing,
     pricingByModel,
@@ -177,23 +185,14 @@ export async function startServer(env: NodeJS.ProcessEnv = process.env) {
       policy = new AuthorizationPolicy(app),
       repository = new ConversationRepository(app, policy),
       attachments = new AttachmentStore(app, policy);
-    const provider =
-      config.providerMode === "fake"
-        ? new FakeProvider()
-        : config.providerMode === "unavailable"
-          ? new UnavailableProvider()
-          : new GeminiProvider({
-              apiKey: env.GEMINI_API_KEY!,
-              allowedModels: config.allowedModels,
-            });
     const generation = new GenerationCoordinator(app, repository, policy, {
-      provider,
+      ...generationProviders(config, env),
       defaultModel: config.defaultModel,
       pricing: config.pricing,
       pricingByModel: config.pricingByModel,
       limits: { maxOutputTokens: config.maxOutputTokens },
       attachmentStore: attachments,
-    } as any);
+    });
     const imports = new ImportService(app, repository, attachments, policy),
       exports = new ExportService(app, repository, attachments, policy);
     const options = {
@@ -210,6 +209,7 @@ export async function startServer(env: NodeJS.ProcessEnv = process.env) {
       trustedProxy: config.trustedProxy,
       staticRoot: config.staticRoot,
       allowedModels: config.allowedModels,
+      modelsByProvider: config.modelsByProvider,
       onRequest: (entry: any) =>
         process.stdout.write(
           JSON.stringify({ event: "http_request", ...entry }) + "\n",
