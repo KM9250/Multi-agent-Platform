@@ -1,0 +1,87 @@
+{
+  "base_commit": "002ac2af48468d66119d613f2140468ab224e3cb",
+  "tested_commit": "1616cc3fe96bcf804b4088de80f61ba0f78da79f",
+  "node": "v24.22.1",
+  "npm": "11.9.0",
+  "environment": "Empty initial environment except PATH, LANG=C.UTF-8 and an isolated npm cache. test/bench/offline.mjs preloaded for every command.",
+  "real_provider_requests": 0,
+  "actual_cost_jpy": 0,
+  "runs": {
+    "typecheck": {
+      "command": "node test/bench/offline.mjs npm run typecheck",
+      "tested_commit": "1616cc3fe96bcf804b4088de80f61ba0f78da79f",
+      "exit_code": 0,
+      "log": "typecheck.log",
+      "sha256": "d3dc01c03f63f25b84b531da2f9a1d4aeabf5e57ae64997e76ac4972c330b9d3"
+    },
+    "build": {
+      "command": "node test/bench/offline.mjs npm run build",
+      "tested_commit": "1616cc3fe96bcf804b4088de80f61ba0f78da79f",
+      "exit_code": 0,
+      "log": "build.log",
+      "sha256": "d932301743e48e6ca70bf7e7e5912e19a95d6bf47f189b8c5e41490bfb2e88b5"
+    },
+    "decisions": {
+      "command": "node test/bench/offline.mjs npm run test:decision-providers",
+      "tested_commit": "1616cc3fe96bcf804b4088de80f61ba0f78da79f",
+      "exit_code": 0,
+      "log": "decisions.log",
+      "sha256": "db453cc9d3f72de706e2862f0c5c5eb92e754baee582fbd40e03aec7fdeff7ba",
+      "tests": 81,
+      "pass": 81,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "comparison": {
+      "command": "node test/bench/offline.mjs npm run --silent eval:decision-providers",
+      "tested_commit": "1616cc3fe96bcf804b4088de80f61ba0f78da79f",
+      "exit_code": 0,
+      "log": "comparison.log",
+      "sha256": "ee729d02c98c7d6ffb7d26c21419781a4528879960347b60dc8ef6fd478a11d6",
+      "cases": 4,
+      "mock_posts": 12,
+      "completed": 12
+    },
+    "neutral": {
+      "command": "node test/bench/offline.mjs npm run test:neutral-baseline",
+      "tested_commit": "1616cc3fe96bcf804b4088de80f61ba0f78da79f",
+      "exit_code": 0,
+      "log": "neutral.log",
+      "sha256": "30961151427ff406833b04e1b5af3fb3656b931301cb6eb6c3269c6b90a2533f",
+      "tests": 23,
+      "pass": 23,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "mem3": {
+      "command": "node test/bench/offline.mjs npm run test:mem3-eval",
+      "tested_commit": "1616cc3fe96bcf804b4088de80f61ba0f78da79f",
+      "exit_code": 0,
+      "log": "mem3.log",
+      "sha256": "0d792e37fd7ed1a09af0a8c17755ba1d32fc0ff30406f6870d2e108b27cd8499",
+      "tests": 122,
+      "pass": 122,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "full": {
+      "command": "node test/bench/offline.mjs npm test",
+      "tested_commit": "1616cc3fe96bcf804b4088de80f61ba0f78da79f",
+      "exit_code": 0,
+      "log": "full.log",
+      "sha256": "b049ee1e740fafbf28bae3df1fcf22a99b93ab93748990e48696e1f473eb932c",
+      "tests": 2870,
+      "pass": 2870,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  }
+}
