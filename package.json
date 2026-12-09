@@ -53,7 +53,9 @@
     "test:neutral-baseline": "node --experimental-transform-types --loader ./test/ts-loader.mjs --test test/neutral-baseline.test.ts",
     "eval:neutral-baseline": "node --experimental-transform-types --loader ./test/ts-loader.mjs test/neutral-baseline/cli.ts",
     "test:decision-providers": "node --experimental-transform-types --loader ./test/ts-loader.mjs --test --test-concurrency=2 test/decision-providers/*.test.ts",
-    "eval:decision-providers": "node --experimental-transform-types --loader ./test/ts-loader.mjs test/decision-providers/offline.ts"
+    "eval:decision-providers": "node --experimental-transform-types --loader ./test/ts-loader.mjs test/decision-providers/offline.ts",
+    "test:participation-shadow": "node --experimental-transform-types --loader ./test/ts-loader.mjs --test --test-concurrency=2 test/decision-providers/participation-*.test.ts",
+    "eval:participation-shadow": "node --experimental-transform-types --loader ./test/ts-loader.mjs test/decision-providers/participation-shadow.ts"
   },
   "dependencies": {
     "@google/genai": "^1.30.0",
