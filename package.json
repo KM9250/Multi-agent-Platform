@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --experimental-transform-types --loader ./test/ts-loader.mjs --test --test-concurrency=2 test/*.test.ts",
+    "test": "node --experimental-transform-types --loader ./test/ts-loader.mjs --test --test-concurrency=2 test/*.test.ts test/decision-providers/*.test.ts",
     "typecheck": "tsc --noEmit",
     "test:macp": "node --experimental-transform-types --loader ./test/ts-loader.mjs test/integration/coordination-macp.integration.ts",
     "test:durable": "node --experimental-transform-types --loader ./test/ts-loader.mjs --test test/coordination-durable-*.test.ts test/coordination-checkpoint.test.ts test/coordination-execution-*.test.ts",
@@ -51,7 +51,9 @@
     "eval:mem3": "node --experimental-transform-types --loader ./test/ts-loader.mjs test/eval/mem3/cli.ts",
     "test:mem3-eval": "node --experimental-transform-types --loader ./test/ts-loader.mjs --test --test-concurrency=2 test/mem3-eval-*.test.ts",
     "test:neutral-baseline": "node --experimental-transform-types --loader ./test/ts-loader.mjs --test test/neutral-baseline.test.ts",
-    "eval:neutral-baseline": "node --experimental-transform-types --loader ./test/ts-loader.mjs test/neutral-baseline/cli.ts"
+    "eval:neutral-baseline": "node --experimental-transform-types --loader ./test/ts-loader.mjs test/neutral-baseline/cli.ts",
+    "test:decision-providers": "node --experimental-transform-types --loader ./test/ts-loader.mjs --test --test-concurrency=2 test/decision-providers/*.test.ts",
+    "eval:decision-providers": "node --experimental-transform-types --loader ./test/ts-loader.mjs test/decision-providers/offline.ts"
   },
   "dependencies": {
     "@google/genai": "^1.30.0",
