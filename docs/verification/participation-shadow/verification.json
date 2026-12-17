@@ -1,0 +1,144 @@
+{
+  "baseSha": "3deb742b28762202e287fab3f1a23c1221012270",
+  "testedSha": "9586ec75016cd5a412d0df243576fe88a8598713",
+  "node": "v24.22.1",
+  "npm": "11.9.0",
+  "environment": "PATH, LANG=C.UTF-8, isolated npm cache; test/bench/offline.mjs for every command. CLI connect syscalls traced for both shadow runs.",
+  "runs": {
+    "typecheck": {
+      "command": "node test/bench/offline.mjs npm run typecheck",
+      "exitCode": 0,
+      "stdout": "typecheck.stdout",
+      "stderr": "typecheck.stderr",
+      "stdoutSha256": "d3dc01c03f63f25b84b531da2f9a1d4aeabf5e57ae64997e76ac4972c330b9d3",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build": {
+      "command": "node test/bench/offline.mjs npm run build",
+      "exitCode": 0,
+      "stdout": "build.stdout",
+      "stderr": "build.stderr",
+      "stdoutSha256": "a14679b7eca21b38883a8125b9944000d8be901e1c387cadf912439212f2bd2d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "participation-tests": {
+      "command": "node test/bench/offline.mjs npm run test:participation-shadow",
+      "exitCode": 0,
+      "stdout": "participation-tests.stdout",
+      "stderr": "participation-tests.stderr",
+      "stdoutSha256": "13df3a23609db0d7082a468be0a6a637445254876ed36d1e8dbafb3464853491",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "counts": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "participation-1": {
+      "command": "node test/bench/offline.mjs npm run --silent eval:participation-shadow",
+      "exitCode": 0,
+      "stdout": "participation-1.stdout",
+      "stderr": "participation-1.stderr",
+      "stdoutSha256": "adfe90d0bcda9f859226395e9706eeb1bece608f0bbd5f74707cafa848fb268a",
+      "stderrSha256": "23219747c18cc0848c8b0d31123f24a4b1abdc3c6a9244bf1ed8bab5e3f1c4a0",
+      "connectTrace": "participation-1.connect.log",
+      "inetConnectAttempts": 0,
+      "turns": 10,
+      "normalMockPosts": 36,
+      "faultScenarios": 5,
+      "faultMockPosts": 14
+    },
+    "participation-2": {
+      "command": "node test/bench/offline.mjs npm run --silent eval:participation-shadow",
+      "exitCode": 0,
+      "stdout": "participation-2.stdout",
+      "stderr": "participation-2.stderr",
+      "stdoutSha256": "adfe90d0bcda9f859226395e9706eeb1bece608f0bbd5f74707cafa848fb268a",
+      "stderrSha256": "3d48d3aa3b04239e058f361e6957e104ef9173316f5df0ac16f4034be242b0bd",
+      "connectTrace": "participation-2.connect.log",
+      "inetConnectAttempts": 0,
+      "turns": 10,
+      "normalMockPosts": 36,
+      "faultScenarios": 5,
+      "faultMockPosts": 14
+    },
+    "decision-tests": {
+      "command": "node test/bench/offline.mjs npm run test:decision-providers",
+      "exitCode": 0,
+      "stdout": "decision-tests.stdout",
+      "stderr": "decision-tests.stderr",
+      "stdoutSha256": "30a8609f261efd090675db63ac4bd589fc2c7d1ac029574dc521f9ff13e1476d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "counts": {
+        "tests": 88,
+        "pass": 88,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "decision-eval": {
+      "command": "node test/bench/offline.mjs npm run --silent eval:decision-providers",
+      "exitCode": 0,
+      "stdout": "decision-eval.stdout",
+      "stderr": "decision-eval.stderr",
+      "stdoutSha256": "f4d8822ae6bafc5c4385393e24b3412e7dd4120b36820b83e9cbdcfc7f5c5548",
+      "stderrSha256": "c1bdd7c81ed4ec6fa9019034fa128a2c3878a6d81e2db8e3688887ef67ceb2c5",
+      "cases": 4,
+      "mockPosts": 12,
+      "completed": 12
+    },
+    "neutral": {
+      "command": "node test/bench/offline.mjs npm run test:neutral-baseline",
+      "exitCode": 0,
+      "stdout": "neutral.stdout",
+      "stderr": "neutral.stderr",
+      "stdoutSha256": "ad09f270fe998831ecd547abecd283b8526bf81059d08f5b1deab187a528aef7",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "counts": {
+        "tests": 23,
+        "pass": 23,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "mem3": {
+      "command": "node test/bench/offline.mjs npm run test:mem3-eval",
+      "exitCode": 0,
+      "stdout": "mem3.stdout",
+      "stderr": "mem3.stderr",
+      "stdoutSha256": "1cc199069dc8cf6ecb9ef4ac9a8c5d60fd63086e74d52e67a618792e3b8f92de",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "counts": {
+        "tests": 122,
+        "pass": 122,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "full": {
+      "command": "node test/bench/offline.mjs npm test",
+      "exitCode": 0,
+      "stdout": "full.stdout",
+      "stderr": "full.stderr",
+      "stdoutSha256": "cb93dbec3627708f9d92f06ba918bb0d2143b8d81da1e96b5bdf5e47c37cd2e4",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "counts": {
+        "tests": 2877,
+        "pass": 2877,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    }
+  }
+}

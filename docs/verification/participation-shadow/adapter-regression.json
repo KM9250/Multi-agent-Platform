@@ -1,0 +1,1072 @@
+{
+  "mode": "offline-mock",
+  "purpose": "固定した日本語入力と模擬応答で、各社の判定契約を検証する。",
+  "externalProviderRequests": 0,
+  "actualCostJPY": 0,
+  "questions": [
+    {
+      "id": "asks_for_information",
+      "type": "boolean",
+      "instructions": "投稿者は資料受付の担当者に具体的な情報を求めていますか。"
+    },
+    {
+      "id": "response_kind",
+      "type": "choice",
+      "instructions": "資料受付の担当者として、この投稿に合う対応を一つ選んでください。",
+      "options": [
+        {
+          "id": "answer",
+          "description": "担当する内容に文章で回答する"
+        },
+        {
+          "id": "defer",
+          "description": "他の担当者に任せる"
+        },
+        {
+          "id": "acknowledge",
+          "description": "短いリアクションで受領を伝える"
+        },
+        {
+          "id": "clarify",
+          "description": "何についての投稿か聞き返す"
+        }
+      ]
+    },
+    {
+      "id": "specificity",
+      "type": "score",
+      "instructions": "投稿の中で依頼の対象がどの程度具体的に示されているか評価してください。",
+      "levels": [
+        "対象が不明",
+        "一部だけ具体的",
+        "対象が明確"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "submission-question",
+      "category": "回答すべき質問",
+      "input": "資料受付で提出資料の案内を担当しています。\n届いた投稿：「資料受付の方へ。製本した展示目録は、どの窓口に提出すればよいですか。」",
+      "runs": [
+        {
+          "mockPosts": 1,
+          "result": {
+            "status": "COMPLETED",
+            "provider": "openai",
+            "requestedModel": "gpt-6-luna",
+            "responseModel": "gpt-6-luna",
+            "usage": {
+              "provider": "openai",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 42,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": 0,
+              "totalTokens": 42,
+              "reasoningTokens": 0
+            },
+            "answers": [
+              {
+                "id": "asks_for_information",
+                "type": "boolean",
+                "probability": 0.94,
+                "confidence": null
+              },
+              {
+                "id": "response_kind",
+                "type": "choice",
+                "choice": "answer",
+                "confidence": 0.74,
+                "probabilities": [
+                  {
+                    "value": "answer",
+                    "probability": 0.85
+                  },
+                  {
+                    "value": "defer",
+                    "probability": 0.049999999999999996
+                  },
+                  {
+                    "value": "acknowledge",
+                    "probability": 0.049999999999999996
+                  },
+                  {
+                    "value": "clarify",
+                    "probability": 0.049999999999999996
+                  }
+                ]
+              },
+              {
+                "id": "specificity",
+                "type": "score",
+                "score": 0,
+                "confidence": 0.93,
+                "levels": [
+                  "対象が不明",
+                  "一部だけ具体的",
+                  "対象が明確"
+                ],
+                "probabilities": [
+                  {
+                    "value": "対象が不明",
+                    "ordinal": 0,
+                    "probability": 1
+                  },
+                  {
+                    "value": "一部だけ具体的",
+                    "ordinal": 1,
+                    "probability": 0
+                  },
+                  {
+                    "value": "対象が明確",
+                    "ordinal": 2,
+                    "probability": 0
+                  }
+                ]
+              }
+            ],
+            "answerIssues": [],
+            "reason": null,
+            "httpStatus": 200,
+            "provenance": "injected-transport"
+          }
+        },
+        {
+          "mockPosts": 1,
+          "result": {
+            "status": "COMPLETED",
+            "provider": "google",
+            "requestedModel": "gemini-decision-1",
+            "responseModel": null,
+            "usage": {
+              "provider": "google",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 100,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": null,
+              "totalTokens": 100,
+              "reasoningTokens": null
+            },
+            "answers": [
+              {
+                "id": "asks_for_information",
+                "type": "boolean",
+                "probability": 0.9,
+                "confidence": 0.9
+              },
+              {
+                "id": "response_kind",
+                "type": "choice",
+                "choice": "answer",
+                "probabilities": [
+                  {
+                    "value": "answer",
+                    "probability": 0.8
+                  },
+                  {
+                    "value": "defer",
+                    "probability": 0.06666666666666665
+                  },
+                  {
+                    "value": "acknowledge",
+                    "probability": 0.06666666666666665
+                  },
+                  {
+                    "value": "clarify",
+                    "probability": 0.06666666666666665
+                  }
+                ],
+                "confidence": 0.8
+              },
+              {
+                "id": "specificity",
+                "type": "score",
+                "score": 0.29999999999999993,
+                "confidence": 0.8,
+                "levels": [
+                  "対象が不明",
+                  "一部だけ具体的",
+                  "対象が明確"
+                ],
+                "probabilities": [
+                  {
+                    "value": "対象が不明",
+                    "probability": 0.8
+                  },
+                  {
+                    "value": "一部だけ具体的",
+                    "probability": 0.09999999999999998
+                  },
+                  {
+                    "value": "対象が明確",
+                    "probability": 0.09999999999999998
+                  }
+                ]
+              }
+            ],
+            "answerIssues": [],
+            "reason": "RESPONSE_MODEL_NOT_REPORTED",
+            "httpStatus": 200,
+            "provenance": "injected-transport"
+          }
+        },
+        {
+          "mockPosts": 1,
+          "result": {
+            "status": "COMPLETED",
+            "provider": "jev",
+            "requestedModel": "mock-jev",
+            "responseModel": "mock-jev",
+            "usage": {
+              "provider": "jev",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 120,
+              "outputTokens": 12,
+              "cachedReadTokens": null,
+              "cacheWriteTokens": null,
+              "totalTokens": null,
+              "reasoningTokens": null
+            },
+            "answers": [
+              {
+                "id": "asks_for_information",
+                "type": "boolean",
+                "probability": 0.94,
+                "confidence": null
+              },
+              {
+                "id": "response_kind",
+                "type": "choice",
+                "choice": "answer",
+                "probabilities": [
+                  {
+                    "value": "answer",
+                    "probability": 0.8
+                  },
+                  {
+                    "value": "defer",
+                    "probability": 0.06666666666666667
+                  },
+                  {
+                    "value": "acknowledge",
+                    "probability": 0.06666666666666667
+                  },
+                  {
+                    "value": "clarify",
+                    "probability": 0.06666666666666667
+                  }
+                ],
+                "confidence": 0.87
+              },
+              {
+                "id": "specificity",
+                "type": "score",
+                "score": 0.30000000000000004,
+                "levels": [
+                  "対象が不明",
+                  "一部だけ具体的",
+                  "対象が明確"
+                ],
+                "probabilities": [
+                  {
+                    "value": "対象が不明",
+                    "probability": 0.8
+                  },
+                  {
+                    "value": "一部だけ具体的",
+                    "probability": 0.1
+                  },
+                  {
+                    "value": "対象が明確",
+                    "probability": 0.1
+                  }
+                ],
+                "confidence": 0.73
+              }
+            ],
+            "answerIssues": [],
+            "reason": null,
+            "httpStatus": 200,
+            "provenance": "injected-transport"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lighting-desk",
+      "category": "担当外",
+      "input": "資料受付で提出資料の案内を担当しています。\n届いた投稿：「照明担当の方へ。展示室のスポットライトを一段暗くしてください。」",
+      "runs": [
+        {
+          "mockPosts": 1,
+          "result": {
+            "status": "COMPLETED",
+            "provider": "openai",
+            "requestedModel": "gpt-6-luna",
+            "responseModel": "gpt-6-luna",
+            "usage": {
+              "provider": "openai",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 42,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": 0,
+              "totalTokens": 42,
+              "reasoningTokens": 0
+            },
+            "answers": [
+              {
+                "id": "asks_for_information",
+                "type": "boolean",
+                "probability": 0.08,
+                "confidence": null
+              },
+              {
+                "id": "response_kind",
+                "type": "choice",
+                "choice": "defer",
+                "confidence": 0.74,
+                "probabilities": [
+                  {
+                    "value": "answer",
+                    "probability": 0.049999999999999996
+                  },
+                  {
+                    "value": "defer",
+                    "probability": 0.85
+                  },
+                  {
+                    "value": "acknowledge",
+                    "probability": 0.049999999999999996
+                  },
+                  {
+                    "value": "clarify",
+                    "probability": 0.049999999999999996
+                  }
+                ]
+              },
+              {
+                "id": "specificity",
+                "type": "score",
+                "score": 1,
+                "confidence": 0.93,
+                "levels": [
+                  "対象が不明",
+                  "一部だけ具体的",
+                  "対象が明確"
+                ],
+                "probabilities": [
+                  {
+                    "value": "対象が不明",
+                    "ordinal": 0,
+                    "probability": 0
+                  },
+                  {
+                    "value": "一部だけ具体的",
+                    "ordinal": 1,
+                    "probability": 1
+                  },
+                  {
+                    "value": "対象が明確",
+                    "ordinal": 2,
+                    "probability": 0
+                  }
+                ]
+              }
+            ],
+            "answerIssues": [],
+            "reason": null,
+            "httpStatus": 200,
+            "provenance": "injected-transport"
+          }
+        },
+        {
+          "mockPosts": 1,
+          "result": {
+            "status": "COMPLETED",
+            "provider": "google",
+            "requestedModel": "gemini-decision-1",
+            "responseModel": null,
+            "usage": {
+              "provider": "google",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 100,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": null,
+              "totalTokens": 100,
+              "reasoningTokens": null
+            },
+            "answers": [
+              {
+                "id": "asks_for_information",
+                "type": "boolean",
+                "probability": 0.1,
+                "confidence": 0.9
+              },
+              {
+                "id": "response_kind",
+                "type": "choice",
+                "choice": "defer",
+                "probabilities": [
+                  {
+                    "value": "answer",
+                    "probability": 0.06666666666666665
+                  },
+                  {
+                    "value": "defer",
+                    "probability": 0.8
+                  },
+                  {
+                    "value": "acknowledge",
+                    "probability": 0.06666666666666665
+                  },
+                  {
+                    "value": "clarify",
+                    "probability": 0.06666666666666665
+                  }
+                ],
+                "confidence": 0.8
+              },
+              {
+                "id": "specificity",
+                "type": "score",
+                "score": 1,
+                "confidence": 0.8,
+                "levels": [
+                  "対象が不明",
+                  "一部だけ具体的",
+                  "対象が明確"
+                ],
+                "probabilities": [
+                  {
+                    "value": "対象が不明",
+                    "probability": 0.09999999999999998
+                  },
+                  {
+                    "value": "一部だけ具体的",
+                    "probability": 0.8
+                  },
+                  {
+                    "value": "対象が明確",
+                    "probability": 0.09999999999999998
+                  }
+                ]
+              }
+            ],
+            "answerIssues": [],
+            "reason": "RESPONSE_MODEL_NOT_REPORTED",
+            "httpStatus": 200,
+            "provenance": "injected-transport"
+          }
+        },
+        {
+          "mockPosts": 1,
+          "result": {
+            "status": "COMPLETED",
+            "provider": "jev",
+            "requestedModel": "mock-jev",
+            "responseModel": "mock-jev",
+            "usage": {
+              "provider": "jev",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 120,
+              "outputTokens": 12,
+              "cachedReadTokens": null,
+              "cacheWriteTokens": null,
+              "totalTokens": null,
+              "reasoningTokens": null
+            },
+            "answers": [
+              {
+                "id": "asks_for_information",
+                "type": "boolean",
+                "probability": 0.08,
+                "confidence": null
+              },
+              {
+                "id": "response_kind",
+                "type": "choice",
+                "choice": "defer",
+                "probabilities": [
+                  {
+                    "value": "answer",
+                    "probability": 0.06666666666666667
+                  },
+                  {
+                    "value": "defer",
+                    "probability": 0.8
+                  },
+                  {
+                    "value": "acknowledge",
+                    "probability": 0.06666666666666667
+                  },
+                  {
+                    "value": "clarify",
+                    "probability": 0.06666666666666667
+                  }
+                ],
+                "confidence": 0.87
+              },
+              {
+                "id": "specificity",
+                "type": "score",
+                "score": 1,
+                "levels": [
+                  "対象が不明",
+                  "一部だけ具体的",
+                  "対象が明確"
+                ],
+                "probabilities": [
+                  {
+                    "value": "対象が不明",
+                    "probability": 0.1
+                  },
+                  {
+                    "value": "一部だけ具体的",
+                    "probability": 0.8
+                  },
+                  {
+                    "value": "対象が明確",
+                    "probability": 0.1
+                  }
+                ],
+                "confidence": 0.73
+              }
+            ],
+            "answerIssues": [],
+            "reason": null,
+            "httpStatus": 200,
+            "provenance": "injected-transport"
+          }
+        }
+      ]
+    },
+    {
+      "id": "receipt-thanks",
+      "category": "反応だけ",
+      "input": "資料受付で提出資料の案内を担当しています。\n届いた投稿：「資料受付の方へ。目録の受領連絡を確認しました。ありがとうございます！」",
+      "runs": [
+        {
+          "mockPosts": 1,
+          "result": {
+            "status": "COMPLETED",
+            "provider": "openai",
+            "requestedModel": "gpt-6-luna",
+            "responseModel": "gpt-6-luna",
+            "usage": {
+              "provider": "openai",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 42,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": 0,
+              "totalTokens": 42,
+              "reasoningTokens": 0
+            },
+            "answers": [
+              {
+                "id": "asks_for_information",
+                "type": "boolean",
+                "probability": 0.23,
+                "confidence": null
+              },
+              {
+                "id": "response_kind",
+                "type": "choice",
+                "choice": "acknowledge",
+                "confidence": 0.74,
+                "probabilities": [
+                  {
+                    "value": "answer",
+                    "probability": 0.049999999999999996
+                  },
+                  {
+                    "value": "defer",
+                    "probability": 0.049999999999999996
+                  },
+                  {
+                    "value": "acknowledge",
+                    "probability": 0.85
+                  },
+                  {
+                    "value": "clarify",
+                    "probability": 0.049999999999999996
+                  }
+                ]
+              },
+              {
+                "id": "specificity",
+                "type": "score",
+                "score": 2,
+                "confidence": 0.93,
+                "levels": [
+                  "対象が不明",
+                  "一部だけ具体的",
+                  "対象が明確"
+                ],
+                "probabilities": [
+                  {
+                    "value": "対象が不明",
+                    "ordinal": 0,
+                    "probability": 0
+                  },
+                  {
+                    "value": "一部だけ具体的",
+                    "ordinal": 1,
+                    "probability": 0
+                  },
+                  {
+                    "value": "対象が明確",
+                    "ordinal": 2,
+                    "probability": 1
+                  }
+                ]
+              }
+            ],
+            "answerIssues": [],
+            "reason": null,
+            "httpStatus": 200,
+            "provenance": "injected-transport"
+          }
+        },
+        {
+          "mockPosts": 1,
+          "result": {
+            "status": "COMPLETED",
+            "provider": "google",
+            "requestedModel": "gemini-decision-1",
+            "responseModel": null,
+            "usage": {
+              "provider": "google",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 100,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": null,
+              "totalTokens": 100,
+              "reasoningTokens": null
+            },
+            "answers": [
+              {
+                "id": "asks_for_information",
+                "type": "boolean",
+                "probability": 0.2,
+                "confidence": 0.8
+              },
+              {
+                "id": "response_kind",
+                "type": "choice",
+                "choice": "acknowledge",
+                "probabilities": [
+                  {
+                    "value": "answer",
+                    "probability": 0.06666666666666665
+                  },
+                  {
+                    "value": "defer",
+                    "probability": 0.06666666666666665
+                  },
+                  {
+                    "value": "acknowledge",
+                    "probability": 0.8
+                  },
+                  {
+                    "value": "clarify",
+                    "probability": 0.06666666666666665
+                  }
+                ],
+                "confidence": 0.8
+              },
+              {
+                "id": "specificity",
+                "type": "score",
+                "score": 1.7000000000000002,
+                "confidence": 0.8,
+                "levels": [
+                  "対象が不明",
+                  "一部だけ具体的",
+                  "対象が明確"
+                ],
+                "probabilities": [
+                  {
+                    "value": "対象が不明",
+                    "probability": 0.09999999999999998
+                  },
+                  {
+                    "value": "一部だけ具体的",
+                    "probability": 0.09999999999999998
+                  },
+                  {
+                    "value": "対象が明確",
+                    "probability": 0.8
+                  }
+                ]
+              }
+            ],
+            "answerIssues": [],
+            "reason": "RESPONSE_MODEL_NOT_REPORTED",
+            "httpStatus": 200,
+            "provenance": "injected-transport"
+          }
+        },
+        {
+          "mockPosts": 1,
+          "result": {
+            "status": "COMPLETED",
+            "provider": "jev",
+            "requestedModel": "mock-jev",
+            "responseModel": "mock-jev",
+            "usage": {
+              "provider": "jev",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 120,
+              "outputTokens": 12,
+              "cachedReadTokens": null,
+              "cacheWriteTokens": null,
+              "totalTokens": null,
+              "reasoningTokens": null
+            },
+            "answers": [
+              {
+                "id": "asks_for_information",
+                "type": "boolean",
+                "probability": 0.25,
+                "confidence": null
+              },
+              {
+                "id": "response_kind",
+                "type": "choice",
+                "choice": "acknowledge",
+                "probabilities": [
+                  {
+                    "value": "answer",
+                    "probability": 0.06666666666666667
+                  },
+                  {
+                    "value": "defer",
+                    "probability": 0.06666666666666667
+                  },
+                  {
+                    "value": "acknowledge",
+                    "probability": 0.8
+                  },
+                  {
+                    "value": "clarify",
+                    "probability": 0.06666666666666667
+                  }
+                ],
+                "confidence": 0.87
+              },
+              {
+                "id": "specificity",
+                "type": "score",
+                "score": 1.7000000000000002,
+                "levels": [
+                  "対象が不明",
+                  "一部だけ具体的",
+                  "対象が明確"
+                ],
+                "probabilities": [
+                  {
+                    "value": "対象が不明",
+                    "probability": 0.1
+                  },
+                  {
+                    "value": "一部だけ具体的",
+                    "probability": 0.1
+                  },
+                  {
+                    "value": "対象が明確",
+                    "probability": 0.8
+                  }
+                ],
+                "confidence": 0.73
+              }
+            ],
+            "answerIssues": [],
+            "reason": null,
+            "httpStatus": 200,
+            "provenance": "injected-transport"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unspecified-item",
+      "category": "曖昧",
+      "input": "資料受付で提出資料の案内を担当しています。\n届いた投稿：「資料受付の方へ。先ほどのあれ、どうでしょう。」",
+      "runs": [
+        {
+          "mockPosts": 1,
+          "result": {
+            "status": "COMPLETED",
+            "provider": "openai",
+            "requestedModel": "gpt-6-luna",
+            "responseModel": "gpt-6-luna",
+            "usage": {
+              "provider": "openai",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 42,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": 0,
+              "totalTokens": 42,
+              "reasoningTokens": 0
+            },
+            "answers": [
+              {
+                "id": "asks_for_information",
+                "type": "boolean",
+                "probability": 0.48,
+                "confidence": null
+              },
+              {
+                "id": "response_kind",
+                "type": "choice",
+                "choice": "clarify",
+                "confidence": 0.74,
+                "probabilities": [
+                  {
+                    "value": "answer",
+                    "probability": 0.049999999999999996
+                  },
+                  {
+                    "value": "defer",
+                    "probability": 0.049999999999999996
+                  },
+                  {
+                    "value": "acknowledge",
+                    "probability": 0.049999999999999996
+                  },
+                  {
+                    "value": "clarify",
+                    "probability": 0.85
+                  }
+                ]
+              },
+              {
+                "id": "specificity",
+                "type": "score",
+                "score": 0,
+                "confidence": 0.93,
+                "levels": [
+                  "対象が不明",
+                  "一部だけ具体的",
+                  "対象が明確"
+                ],
+                "probabilities": [
+                  {
+                    "value": "対象が不明",
+                    "ordinal": 0,
+                    "probability": 1
+                  },
+                  {
+                    "value": "一部だけ具体的",
+                    "ordinal": 1,
+                    "probability": 0
+                  },
+                  {
+                    "value": "対象が明確",
+                    "ordinal": 2,
+                    "probability": 0
+                  }
+                ]
+              }
+            ],
+            "answerIssues": [],
+            "reason": null,
+            "httpStatus": 200,
+            "provenance": "injected-transport"
+          }
+        },
+        {
+          "mockPosts": 1,
+          "result": {
+            "status": "COMPLETED",
+            "provider": "google",
+            "requestedModel": "gemini-decision-1",
+            "responseModel": null,
+            "usage": {
+              "provider": "google",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 100,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": null,
+              "totalTokens": 100,
+              "reasoningTokens": null
+            },
+            "answers": [
+              {
+                "id": "asks_for_information",
+                "type": "boolean",
+                "probability": 0.48,
+                "confidence": 0.52
+              },
+              {
+                "id": "response_kind",
+                "type": "choice",
+                "choice": "clarify",
+                "probabilities": [
+                  {
+                    "value": "answer",
+                    "probability": 0.06666666666666665
+                  },
+                  {
+                    "value": "defer",
+                    "probability": 0.06666666666666665
+                  },
+                  {
+                    "value": "acknowledge",
+                    "probability": 0.06666666666666665
+                  },
+                  {
+                    "value": "clarify",
+                    "probability": 0.8
+                  }
+                ],
+                "confidence": 0.8
+              },
+              {
+                "id": "specificity",
+                "type": "score",
+                "score": 0.29999999999999993,
+                "confidence": 0.8,
+                "levels": [
+                  "対象が不明",
+                  "一部だけ具体的",
+                  "対象が明確"
+                ],
+                "probabilities": [
+                  {
+                    "value": "対象が不明",
+                    "probability": 0.8
+                  },
+                  {
+                    "value": "一部だけ具体的",
+                    "probability": 0.09999999999999998
+                  },
+                  {
+                    "value": "対象が明確",
+                    "probability": 0.09999999999999998
+                  }
+                ]
+              }
+            ],
+            "answerIssues": [],
+            "reason": "RESPONSE_MODEL_NOT_REPORTED",
+            "httpStatus": 200,
+            "provenance": "injected-transport"
+          }
+        },
+        {
+          "mockPosts": 1,
+          "result": {
+            "status": "COMPLETED",
+            "provider": "jev",
+            "requestedModel": "mock-jev",
+            "responseModel": "mock-jev",
+            "usage": {
+              "provider": "jev",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 120,
+              "outputTokens": 12,
+              "cachedReadTokens": null,
+              "cacheWriteTokens": null,
+              "totalTokens": null,
+              "reasoningTokens": null
+            },
+            "answers": [
+              {
+                "id": "asks_for_information",
+                "type": "boolean",
+                "probability": 0.5,
+                "confidence": null
+              },
+              {
+                "id": "response_kind",
+                "type": "choice",
+                "choice": "clarify",
+                "probabilities": [
+                  {
+                    "value": "answer",
+                    "probability": 0.06666666666666667
+                  },
+                  {
+                    "value": "defer",
+                    "probability": 0.06666666666666667
+                  },
+                  {
+                    "value": "acknowledge",
+                    "probability": 0.06666666666666667
+                  },
+                  {
+                    "value": "clarify",
+                    "probability": 0.8
+                  }
+                ],
+                "confidence": 0.87
+              },
+              {
+                "id": "specificity",
+                "type": "score",
+                "score": 0.30000000000000004,
+                "levels": [
+                  "対象が不明",
+                  "一部だけ具体的",
+                  "対象が明確"
+                ],
+                "probabilities": [
+                  {
+                    "value": "対象が不明",
+                    "probability": 0.8
+                  },
+                  {
+                    "value": "一部だけ具体的",
+                    "probability": 0.1
+                  },
+                  {
+                    "value": "対象が明確",
+                    "probability": 0.1
+                  }
+                ],
+                "confidence": 0.73
+              }
+            ],
+            "answerIssues": [],
+            "reason": null,
+            "httpStatus": 200,
+            "provenance": "injected-transport"
+          }
+        }
+      ]
+    }
+  ]
+}

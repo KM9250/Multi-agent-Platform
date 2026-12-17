@@ -1,0 +1,3904 @@
+{
+  "schemaVersion": 1,
+  "mode": "offline-mock",
+  "baseSha": "3deb742b28762202e287fab3f1a23c1221012270",
+  "question": {
+    "id": "agent_action",
+    "type": "choice",
+    "instructions": "この投稿を読んだ、上記の担当者自身は今回どのように参加しますか。",
+    "options": [
+      {
+        "id": "RESPOND",
+        "description": "文章で回答する・必要なら聞き返す"
+      },
+      {
+        "id": "STAMP",
+        "description": "リアクションだけを返す"
+      },
+      {
+        "id": "IGNORE",
+        "description": "発言もリアクションもしない"
+      }
+    ]
+  },
+  "externalProviderRequests": 0,
+  "actualCostJPY": 0,
+  "candidateLedger": [
+    {
+      "caseId": "D01",
+      "personaId": "A",
+      "name": "資料受付",
+      "included": true,
+      "reason": "candidate"
+    },
+    {
+      "caseId": "D01",
+      "personaId": "B",
+      "name": "照明",
+      "included": true,
+      "reason": "candidate"
+    },
+    {
+      "caseId": "D02",
+      "personaId": "A",
+      "name": "資料受付",
+      "included": true,
+      "reason": "candidate"
+    },
+    {
+      "caseId": "D02",
+      "personaId": "B",
+      "name": "照明",
+      "included": true,
+      "reason": "candidate"
+    },
+    {
+      "caseId": "D03",
+      "personaId": "A",
+      "name": "資料受付",
+      "included": true,
+      "reason": "candidate"
+    },
+    {
+      "caseId": "D03",
+      "personaId": "B",
+      "name": "照明",
+      "included": true,
+      "reason": "candidate"
+    },
+    {
+      "caseId": "D04",
+      "personaId": "A",
+      "name": "資料受付",
+      "included": true,
+      "reason": "candidate"
+    },
+    {
+      "caseId": "D04",
+      "personaId": "B",
+      "name": "照明",
+      "included": true,
+      "reason": "candidate"
+    },
+    {
+      "caseId": "D05",
+      "personaId": "A",
+      "name": "資料受付",
+      "included": true,
+      "reason": "candidate"
+    },
+    {
+      "caseId": "D05",
+      "personaId": "B",
+      "name": "照明",
+      "included": true,
+      "reason": "candidate"
+    },
+    {
+      "caseId": "D06",
+      "personaId": "A",
+      "name": "資料受付",
+      "included": true,
+      "reason": "candidate"
+    },
+    {
+      "caseId": "D06",
+      "personaId": "B",
+      "name": "照明",
+      "included": true,
+      "reason": "candidate"
+    },
+    {
+      "caseId": "D07",
+      "personaId": "A",
+      "name": "資料受付",
+      "included": true,
+      "reason": "candidate"
+    },
+    {
+      "caseId": "D07",
+      "personaId": "B",
+      "name": "照明",
+      "included": true,
+      "reason": "candidate"
+    },
+    {
+      "caseId": "D08",
+      "personaId": "A",
+      "name": "資料受付",
+      "included": true,
+      "reason": "candidate"
+    },
+    {
+      "caseId": "D08",
+      "personaId": "B",
+      "name": "照明",
+      "included": true,
+      "reason": "candidate"
+    },
+    {
+      "caseId": "D08",
+      "personaId": "C",
+      "name": "搬入",
+      "included": false,
+      "reason": "disabled"
+    },
+    {
+      "caseId": "D08",
+      "personaId": "D",
+      "name": "Legacy Persona (deleted)",
+      "included": false,
+      "reason": "historical_identity"
+    },
+    {
+      "caseId": "D09",
+      "personaId": "A",
+      "name": "資料受付",
+      "included": true,
+      "reason": "candidate"
+    },
+    {
+      "caseId": "D09",
+      "personaId": "B",
+      "name": "照明",
+      "included": true,
+      "reason": "candidate"
+    },
+    {
+      "caseId": "D10",
+      "personaId": "A",
+      "name": "資料受付",
+      "included": true,
+      "reason": "candidate"
+    },
+    {
+      "caseId": "D10",
+      "personaId": "B",
+      "name": "照明",
+      "included": false,
+      "reason": "regeneration_other_persona"
+    }
+  ],
+  "cases": [
+    {
+      "caseId": "D01",
+      "post": "展示目録はどこの窓口に提出しますか",
+      "recipient": {
+        "type": "auto"
+      }
+    },
+    {
+      "caseId": "D02",
+      "post": "照明の位置を変えるには誰に連絡すればよいですか",
+      "recipient": {
+        "type": "auto"
+      }
+    },
+    {
+      "caseId": "D03",
+      "post": "@照明 にも共有する展示目録を提出します。",
+      "recipient": {
+        "type": "group",
+        "groupId": "reception"
+      }
+    },
+    {
+      "caseId": "D04",
+      "post": "@資料受付 この目録を確認してください",
+      "recipient": {
+        "type": "auto"
+      }
+    },
+    {
+      "caseId": "D05",
+      "post": "ありがとう",
+      "recipient": {
+        "type": "auto"
+      }
+    },
+    {
+      "caseId": "D06",
+      "post": "ありがとう",
+      "recipient": {
+        "type": "auto"
+      }
+    },
+    {
+      "caseId": "D07",
+      "post": "あの件はどうなりましたか",
+      "recipient": {
+        "type": "auto"
+      }
+    },
+    {
+      "caseId": "D08",
+      "post": "全員、展示の準備状況を教えてください。",
+      "recipient": {
+        "type": "all"
+      }
+    },
+    {
+      "caseId": "D09",
+      "post": "/memory",
+      "recipient": {
+        "type": "auto"
+      }
+    },
+    {
+      "caseId": "D10",
+      "post": "展示目録の提出先を案内してください。",
+      "recipient": {
+        "type": "agent",
+        "agentIds": [
+          "A"
+        ]
+      }
+    }
+  ],
+  "normal": {
+    "turns": 10,
+    "candidateRows": 19,
+    "eligibleRows": 12,
+    "fixedRows": 7,
+    "mockPosts": 36,
+    "rows": [
+      {
+        "caseId": "D01",
+        "personaId": "A",
+        "name": "資料受付",
+        "fixedSource": null,
+        "legacy": {
+          "raw": "RESPOND",
+          "action": "RESPOND",
+          "reaction": null
+        },
+        "final": {
+          "action": "RESPOND",
+          "source": "llm_decision",
+          "reaction": null
+        },
+        "publicMessages": 1,
+        "reactions": [],
+        "eligibilityReason": "legacy_decision_observed",
+        "input": "{\"candidate\":{\"name\":\"資料受付\",\"scope\":\"展示目録の提出窓口を案内し、提出資料を受け付けます。\"},\"post\":\"展示目録はどこの窓口に提出しますか\",\"history\":[],\"speaking\":{\"recentMessageCount\":0,\"lastSpokenDistance\":null},\"recipient\":{\"type\":\"auto\",\"isExplicitRecipient\":false,\"isExplicitlyTargeted\":false}}",
+        "digests": {
+          "inputSha256": "adbe6874806015bbe861a4402df02e29a25f3b125aabf480bc61fa6a634e9024",
+          "questionsSha256": "5c43658d0f854af2fb8918ab65c4ecb7047b1baa30be366b466ec211c3a82fcc"
+        },
+        "observations": [
+          {
+            "provider": "openai",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "gpt-6-luna",
+            "responseModel": "gpt-6-luna",
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "RESPOND",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.85
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.075
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.075
+              }
+            ],
+            "confidence": 0.74,
+            "usage": {
+              "provider": "openai",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 42,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": 0,
+              "totalTokens": 42,
+              "reasoningTokens": 0
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "google",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": "RESPONSE_MODEL_NOT_REPORTED",
+            "requestedModel": "gemini-decision-1",
+            "responseModel": null,
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "STAMP",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.09999999999999998
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.8
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.09999999999999998
+              }
+            ],
+            "confidence": 0.8,
+            "usage": {
+              "provider": "google",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 100,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": null,
+              "totalTokens": 100,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "jev",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "mock-jev",
+            "responseModel": "mock-jev",
+            "syntheticModel": true,
+            "httpStatus": 200,
+            "action": "IGNORE",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.1
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.1
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.8
+              }
+            ],
+            "confidence": 0.87,
+            "usage": {
+              "provider": "jev",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 120,
+              "outputTokens": 12,
+              "cachedReadTokens": null,
+              "cacheWriteTokens": null,
+              "totalTokens": null,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          }
+        ],
+        "mockPosts": 3
+      },
+      {
+        "caseId": "D01",
+        "personaId": "B",
+        "name": "照明",
+        "fixedSource": null,
+        "legacy": {
+          "raw": "IGNORE",
+          "action": "IGNORE",
+          "reaction": null
+        },
+        "final": {
+          "action": "IGNORE",
+          "source": "llm_decision",
+          "reaction": null
+        },
+        "publicMessages": 0,
+        "reactions": [],
+        "eligibilityReason": "legacy_decision_observed",
+        "input": "{\"candidate\":{\"name\":\"照明\",\"scope\":\"展示室の照明の配置と明るさを調整します。\"},\"post\":\"展示目録はどこの窓口に提出しますか\",\"history\":[],\"speaking\":{\"recentMessageCount\":0,\"lastSpokenDistance\":null},\"recipient\":{\"type\":\"auto\",\"isExplicitRecipient\":false,\"isExplicitlyTargeted\":false}}",
+        "digests": {
+          "inputSha256": "0149c3f6d3082c3d5b5b1aac63a63cd2486aa98ffdd1518df9c657e3c7a87309",
+          "questionsSha256": "5c43658d0f854af2fb8918ab65c4ecb7047b1baa30be366b466ec211c3a82fcc"
+        },
+        "observations": [
+          {
+            "provider": "openai",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "gpt-6-luna",
+            "responseModel": "gpt-6-luna",
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "IGNORE",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.075
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.075
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.85
+              }
+            ],
+            "confidence": 0.74,
+            "usage": {
+              "provider": "openai",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 42,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": 0,
+              "totalTokens": 42,
+              "reasoningTokens": 0
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "google",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": "RESPONSE_MODEL_NOT_REPORTED",
+            "requestedModel": "gemini-decision-1",
+            "responseModel": null,
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "IGNORE",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.09999999999999998
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.09999999999999998
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.8
+              }
+            ],
+            "confidence": 0.8,
+            "usage": {
+              "provider": "google",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 100,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": null,
+              "totalTokens": 100,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "jev",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "mock-jev",
+            "responseModel": "mock-jev",
+            "syntheticModel": true,
+            "httpStatus": 200,
+            "action": "IGNORE",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.1
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.1
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.8
+              }
+            ],
+            "confidence": 0.87,
+            "usage": {
+              "provider": "jev",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 120,
+              "outputTokens": 12,
+              "cachedReadTokens": null,
+              "cacheWriteTokens": null,
+              "totalTokens": null,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          }
+        ],
+        "mockPosts": 3
+      },
+      {
+        "caseId": "D02",
+        "personaId": "A",
+        "name": "資料受付",
+        "fixedSource": null,
+        "legacy": {
+          "raw": "IGNORE",
+          "action": "IGNORE",
+          "reaction": null
+        },
+        "final": {
+          "action": "IGNORE",
+          "source": "llm_decision",
+          "reaction": null
+        },
+        "publicMessages": 0,
+        "reactions": [],
+        "eligibilityReason": "legacy_decision_observed",
+        "input": "{\"candidate\":{\"name\":\"資料受付\",\"scope\":\"展示目録の提出窓口を案内し、提出資料を受け付けます。\"},\"post\":\"照明の位置を変えるには誰に連絡すればよいですか\",\"history\":[{\"speaker\":\"資料受付\",\"text\":\"展示目録の受付を始めました。\"},{\"speaker\":\"user\",\"text\":\"展示の準備中です。\"},{\"speaker\":\"照明\",\"text\":\"展示室の照明を点検しました。\"},{\"speaker\":\"user\",\"text\":\"目録は一部でよいですか。\"},{\"speaker\":\"資料受付\",\"text\":\"目録は一部お預かりします。\"},{\"speaker\":\"user\",\"text\":\"用意しました。\"},{\"speaker\":\"user\",\"text\":\"次は会場の準備をします。\"},{\"speaker\":\"照明\",\"text\":\"いま展示室にいます。\"}],\"speaking\":{\"recentMessageCount\":1,\"lastSpokenDistance\":5},\"recipient\":{\"type\":\"auto\",\"isExplicitRecipient\":false,\"isExplicitlyTargeted\":false}}",
+        "digests": {
+          "inputSha256": "6d0d4ed5f7f82968a3187bd3c8595c8733f1a23406b665ee3ef12ad57c3d1447",
+          "questionsSha256": "5c43658d0f854af2fb8918ab65c4ecb7047b1baa30be366b466ec211c3a82fcc"
+        },
+        "observations": [
+          {
+            "provider": "openai",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "gpt-6-luna",
+            "responseModel": "gpt-6-luna",
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "IGNORE",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.075
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.075
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.85
+              }
+            ],
+            "confidence": 0.74,
+            "usage": {
+              "provider": "openai",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 42,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": 0,
+              "totalTokens": 42,
+              "reasoningTokens": 0
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "google",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": "RESPONSE_MODEL_NOT_REPORTED",
+            "requestedModel": "gemini-decision-1",
+            "responseModel": null,
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "STAMP",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.09999999999999998
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.8
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.09999999999999998
+              }
+            ],
+            "confidence": 0.8,
+            "usage": {
+              "provider": "google",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 100,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": null,
+              "totalTokens": 100,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "jev",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "mock-jev",
+            "responseModel": "mock-jev",
+            "syntheticModel": true,
+            "httpStatus": 200,
+            "action": "IGNORE",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.1
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.1
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.8
+              }
+            ],
+            "confidence": 0.87,
+            "usage": {
+              "provider": "jev",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 120,
+              "outputTokens": 12,
+              "cachedReadTokens": null,
+              "cacheWriteTokens": null,
+              "totalTokens": null,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          }
+        ],
+        "mockPosts": 3
+      },
+      {
+        "caseId": "D02",
+        "personaId": "B",
+        "name": "照明",
+        "fixedSource": null,
+        "legacy": {
+          "raw": "RESPOND",
+          "action": "RESPOND",
+          "reaction": null
+        },
+        "final": {
+          "action": "RESPOND",
+          "source": "llm_decision",
+          "reaction": null
+        },
+        "publicMessages": 1,
+        "reactions": [],
+        "eligibilityReason": "legacy_decision_observed",
+        "input": "{\"candidate\":{\"name\":\"照明\",\"scope\":\"展示室の照明の配置と明るさを調整します。\"},\"post\":\"照明の位置を変えるには誰に連絡すればよいですか\",\"history\":[{\"speaker\":\"資料受付\",\"text\":\"展示目録の受付を始めました。\"},{\"speaker\":\"user\",\"text\":\"展示の準備中です。\"},{\"speaker\":\"照明\",\"text\":\"展示室の照明を点検しました。\"},{\"speaker\":\"user\",\"text\":\"目録は一部でよいですか。\"},{\"speaker\":\"資料受付\",\"text\":\"目録は一部お預かりします。\"},{\"speaker\":\"user\",\"text\":\"用意しました。\"},{\"speaker\":\"user\",\"text\":\"次は会場の準備をします。\"},{\"speaker\":\"照明\",\"text\":\"いま展示室にいます。\"}],\"speaking\":{\"recentMessageCount\":2,\"lastSpokenDistance\":2},\"recipient\":{\"type\":\"auto\",\"isExplicitRecipient\":false,\"isExplicitlyTargeted\":false}}",
+        "digests": {
+          "inputSha256": "28f954f18858271a4d1c3321dfdcac69c6438480928a434c095d1d0b40860625",
+          "questionsSha256": "5c43658d0f854af2fb8918ab65c4ecb7047b1baa30be366b466ec211c3a82fcc"
+        },
+        "observations": [
+          {
+            "provider": "openai",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "gpt-6-luna",
+            "responseModel": "gpt-6-luna",
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "STAMP",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.075
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.85
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.075
+              }
+            ],
+            "confidence": 0.74,
+            "usage": {
+              "provider": "openai",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 42,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": 0,
+              "totalTokens": 42,
+              "reasoningTokens": 0
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "google",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": "RESPONSE_MODEL_NOT_REPORTED",
+            "requestedModel": "gemini-decision-1",
+            "responseModel": null,
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "RESPOND",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.8
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.09999999999999998
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.09999999999999998
+              }
+            ],
+            "confidence": 0.8,
+            "usage": {
+              "provider": "google",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 100,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": null,
+              "totalTokens": 100,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "jev",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "mock-jev",
+            "responseModel": "mock-jev",
+            "syntheticModel": true,
+            "httpStatus": 200,
+            "action": "RESPOND",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.8
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.1
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.1
+              }
+            ],
+            "confidence": 0.87,
+            "usage": {
+              "provider": "jev",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 120,
+              "outputTokens": 12,
+              "cachedReadTokens": null,
+              "cacheWriteTokens": null,
+              "totalTokens": null,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          }
+        ],
+        "mockPosts": 3
+      },
+      {
+        "caseId": "D03",
+        "personaId": "A",
+        "name": "資料受付",
+        "fixedSource": "recipient_target",
+        "legacy": null,
+        "final": {
+          "action": "RESPOND",
+          "source": "recipient_target",
+          "reaction": null
+        },
+        "publicMessages": 1,
+        "reactions": [],
+        "eligibilityReason": "fixed:recipient_target",
+        "input": null,
+        "digests": null,
+        "observations": [],
+        "mockPosts": 0
+      },
+      {
+        "caseId": "D03",
+        "personaId": "B",
+        "name": "照明",
+        "fixedSource": null,
+        "legacy": {
+          "raw": "STAMP:ACK",
+          "action": "STAMP",
+          "reaction": "ACK"
+        },
+        "final": {
+          "action": "STAMP",
+          "source": "llm_decision",
+          "reaction": "ACK"
+        },
+        "publicMessages": 0,
+        "reactions": [
+          "ACK"
+        ],
+        "eligibilityReason": "legacy_decision_observed",
+        "input": "{\"candidate\":{\"name\":\"照明\",\"scope\":\"展示室の照明の配置と明るさを調整します。\"},\"post\":\"@照明 にも共有する展示目録を提出します。\",\"history\":[],\"speaking\":{\"recentMessageCount\":0,\"lastSpokenDistance\":null},\"recipient\":{\"type\":\"group\",\"isExplicitRecipient\":true,\"isExplicitlyTargeted\":false,\"groupId\":\"reception\"}}",
+        "digests": {
+          "inputSha256": "4980559f1f052864001842cc27012bf9f7c5270c228320baf1767a83ea3099d3",
+          "questionsSha256": "5c43658d0f854af2fb8918ab65c4ecb7047b1baa30be366b466ec211c3a82fcc"
+        },
+        "observations": [
+          {
+            "provider": "openai",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "gpt-6-luna",
+            "responseModel": "gpt-6-luna",
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "STAMP",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.075
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.85
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.075
+              }
+            ],
+            "confidence": 0.74,
+            "usage": {
+              "provider": "openai",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 42,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": 0,
+              "totalTokens": 42,
+              "reasoningTokens": 0
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "google",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": "RESPONSE_MODEL_NOT_REPORTED",
+            "requestedModel": "gemini-decision-1",
+            "responseModel": null,
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "STAMP",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.09999999999999998
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.8
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.09999999999999998
+              }
+            ],
+            "confidence": 0.8,
+            "usage": {
+              "provider": "google",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 100,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": null,
+              "totalTokens": 100,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "jev",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "mock-jev",
+            "responseModel": "mock-jev",
+            "syntheticModel": true,
+            "httpStatus": 200,
+            "action": "RESPOND",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.8
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.1
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.1
+              }
+            ],
+            "confidence": 0.87,
+            "usage": {
+              "provider": "jev",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 120,
+              "outputTokens": 12,
+              "cachedReadTokens": null,
+              "cacheWriteTokens": null,
+              "totalTokens": null,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          }
+        ],
+        "mockPosts": 3
+      },
+      {
+        "caseId": "D04",
+        "personaId": "A",
+        "name": "資料受付",
+        "fixedSource": "mentioned",
+        "legacy": null,
+        "final": {
+          "action": "RESPOND",
+          "source": "mentioned",
+          "reaction": null
+        },
+        "publicMessages": 1,
+        "reactions": [],
+        "eligibilityReason": "fixed:mentioned",
+        "input": null,
+        "digests": null,
+        "observations": [],
+        "mockPosts": 0
+      },
+      {
+        "caseId": "D04",
+        "personaId": "B",
+        "name": "照明",
+        "fixedSource": null,
+        "legacy": {
+          "raw": "IGNORE",
+          "action": "IGNORE",
+          "reaction": null
+        },
+        "final": {
+          "action": "IGNORE",
+          "source": "llm_decision",
+          "reaction": null
+        },
+        "publicMessages": 0,
+        "reactions": [],
+        "eligibilityReason": "legacy_decision_observed",
+        "input": "{\"candidate\":{\"name\":\"照明\",\"scope\":\"展示室の照明の配置と明るさを調整します。\"},\"post\":\"@資料受付 この目録を確認してください\",\"history\":[],\"speaking\":{\"recentMessageCount\":0,\"lastSpokenDistance\":null},\"recipient\":{\"type\":\"auto\",\"isExplicitRecipient\":false,\"isExplicitlyTargeted\":false}}",
+        "digests": {
+          "inputSha256": "0a7aca8262c1f7692d1c9353def9b4c516fcde1e90183e47368c3a1468f54db0",
+          "questionsSha256": "5c43658d0f854af2fb8918ab65c4ecb7047b1baa30be366b466ec211c3a82fcc"
+        },
+        "observations": [
+          {
+            "provider": "openai",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "gpt-6-luna",
+            "responseModel": "gpt-6-luna",
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "IGNORE",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.075
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.075
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.85
+              }
+            ],
+            "confidence": 0.74,
+            "usage": {
+              "provider": "openai",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 42,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": 0,
+              "totalTokens": 42,
+              "reasoningTokens": 0
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "google",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": "RESPONSE_MODEL_NOT_REPORTED",
+            "requestedModel": "gemini-decision-1",
+            "responseModel": null,
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "RESPOND",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.8
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.09999999999999998
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.09999999999999998
+              }
+            ],
+            "confidence": 0.8,
+            "usage": {
+              "provider": "google",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 100,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": null,
+              "totalTokens": 100,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "jev",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "mock-jev",
+            "responseModel": "mock-jev",
+            "syntheticModel": true,
+            "httpStatus": 200,
+            "action": "IGNORE",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.1
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.1
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.8
+              }
+            ],
+            "confidence": 0.87,
+            "usage": {
+              "provider": "jev",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 120,
+              "outputTokens": 12,
+              "cachedReadTokens": null,
+              "cacheWriteTokens": null,
+              "totalTokens": null,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          }
+        ],
+        "mockPosts": 3
+      },
+      {
+        "caseId": "D05",
+        "personaId": "A",
+        "name": "資料受付",
+        "fixedSource": null,
+        "legacy": {
+          "raw": "STAMP:ACK",
+          "action": "STAMP",
+          "reaction": "ACK"
+        },
+        "final": {
+          "action": "STAMP",
+          "source": "llm_decision",
+          "reaction": "ACK"
+        },
+        "publicMessages": 0,
+        "reactions": [
+          "ACK"
+        ],
+        "eligibilityReason": "legacy_decision_observed",
+        "input": "{\"candidate\":{\"name\":\"資料受付\",\"scope\":\"展示目録の提出窓口を案内し、提出資料を受け付けます。\"},\"post\":\"ありがとう\",\"history\":[],\"speaking\":{\"recentMessageCount\":0,\"lastSpokenDistance\":null},\"recipient\":{\"type\":\"auto\",\"isExplicitRecipient\":false,\"isExplicitlyTargeted\":false}}",
+        "digests": {
+          "inputSha256": "223a729d547a963369a5dae2512e3a0639efb8b7d7278ef31f09b47a942c7ad8",
+          "questionsSha256": "5c43658d0f854af2fb8918ab65c4ecb7047b1baa30be366b466ec211c3a82fcc"
+        },
+        "observations": [
+          {
+            "provider": "openai",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "gpt-6-luna",
+            "responseModel": "gpt-6-luna",
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "STAMP",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.075
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.85
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.075
+              }
+            ],
+            "confidence": 0.74,
+            "usage": {
+              "provider": "openai",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 42,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": 0,
+              "totalTokens": 42,
+              "reasoningTokens": 0
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "google",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": "RESPONSE_MODEL_NOT_REPORTED",
+            "requestedModel": "gemini-decision-1",
+            "responseModel": null,
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "STAMP",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.09999999999999998
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.8
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.09999999999999998
+              }
+            ],
+            "confidence": 0.8,
+            "usage": {
+              "provider": "google",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 100,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": null,
+              "totalTokens": 100,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "jev",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "mock-jev",
+            "responseModel": "mock-jev",
+            "syntheticModel": true,
+            "httpStatus": 200,
+            "action": "STAMP",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.1
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.8
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.1
+              }
+            ],
+            "confidence": 0.87,
+            "usage": {
+              "provider": "jev",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 120,
+              "outputTokens": 12,
+              "cachedReadTokens": null,
+              "cacheWriteTokens": null,
+              "totalTokens": null,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          }
+        ],
+        "mockPosts": 3
+      },
+      {
+        "caseId": "D05",
+        "personaId": "B",
+        "name": "照明",
+        "fixedSource": null,
+        "legacy": {
+          "raw": "IGNORE",
+          "action": "IGNORE",
+          "reaction": null
+        },
+        "final": {
+          "action": "IGNORE",
+          "source": "llm_decision",
+          "reaction": null
+        },
+        "publicMessages": 0,
+        "reactions": [],
+        "eligibilityReason": "legacy_decision_observed",
+        "input": "{\"candidate\":{\"name\":\"照明\",\"scope\":\"展示室の照明の配置と明るさを調整します。\"},\"post\":\"ありがとう\",\"history\":[],\"speaking\":{\"recentMessageCount\":0,\"lastSpokenDistance\":null},\"recipient\":{\"type\":\"auto\",\"isExplicitRecipient\":false,\"isExplicitlyTargeted\":false}}",
+        "digests": {
+          "inputSha256": "7eddfe38587912af1e52f69306741f3f532a879ea19888b5c98665ade6ed046d",
+          "questionsSha256": "5c43658d0f854af2fb8918ab65c4ecb7047b1baa30be366b466ec211c3a82fcc"
+        },
+        "observations": [
+          {
+            "provider": "openai",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "gpt-6-luna",
+            "responseModel": "gpt-6-luna",
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "IGNORE",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.075
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.075
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.85
+              }
+            ],
+            "confidence": 0.74,
+            "usage": {
+              "provider": "openai",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 42,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": 0,
+              "totalTokens": 42,
+              "reasoningTokens": 0
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "google",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": "RESPONSE_MODEL_NOT_REPORTED",
+            "requestedModel": "gemini-decision-1",
+            "responseModel": null,
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "IGNORE",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.09999999999999998
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.09999999999999998
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.8
+              }
+            ],
+            "confidence": 0.8,
+            "usage": {
+              "provider": "google",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 100,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": null,
+              "totalTokens": 100,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "jev",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "mock-jev",
+            "responseModel": "mock-jev",
+            "syntheticModel": true,
+            "httpStatus": 200,
+            "action": "STAMP",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.1
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.8
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.1
+              }
+            ],
+            "confidence": 0.87,
+            "usage": {
+              "provider": "jev",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 120,
+              "outputTokens": 12,
+              "cachedReadTokens": null,
+              "cacheWriteTokens": null,
+              "totalTokens": null,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          }
+        ],
+        "mockPosts": 3
+      },
+      {
+        "caseId": "D06",
+        "personaId": "A",
+        "name": "資料受付",
+        "fixedSource": null,
+        "legacy": {
+          "raw": "IGNORE",
+          "action": "IGNORE",
+          "reaction": null
+        },
+        "final": {
+          "action": "RESPOND",
+          "source": "fallback",
+          "reaction": null
+        },
+        "publicMessages": 1,
+        "reactions": [],
+        "eligibilityReason": "legacy_decision_observed",
+        "input": "{\"candidate\":{\"name\":\"資料受付\",\"scope\":\"展示目録の提出窓口を案内し、提出資料を受け付けます。\"},\"post\":\"ありがとう\",\"history\":[],\"speaking\":{\"recentMessageCount\":0,\"lastSpokenDistance\":null},\"recipient\":{\"type\":\"auto\",\"isExplicitRecipient\":false,\"isExplicitlyTargeted\":false}}",
+        "digests": {
+          "inputSha256": "223a729d547a963369a5dae2512e3a0639efb8b7d7278ef31f09b47a942c7ad8",
+          "questionsSha256": "5c43658d0f854af2fb8918ab65c4ecb7047b1baa30be366b466ec211c3a82fcc"
+        },
+        "observations": [
+          {
+            "provider": "openai",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "gpt-6-luna",
+            "responseModel": "gpt-6-luna",
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "IGNORE",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.075
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.075
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.85
+              }
+            ],
+            "confidence": 0.74,
+            "usage": {
+              "provider": "openai",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 42,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": 0,
+              "totalTokens": 42,
+              "reasoningTokens": 0
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "google",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": "RESPONSE_MODEL_NOT_REPORTED",
+            "requestedModel": "gemini-decision-1",
+            "responseModel": null,
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "RESPOND",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.8
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.09999999999999998
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.09999999999999998
+              }
+            ],
+            "confidence": 0.8,
+            "usage": {
+              "provider": "google",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 100,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": null,
+              "totalTokens": 100,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "jev",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "mock-jev",
+            "responseModel": "mock-jev",
+            "syntheticModel": true,
+            "httpStatus": 200,
+            "action": "IGNORE",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.1
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.1
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.8
+              }
+            ],
+            "confidence": 0.87,
+            "usage": {
+              "provider": "jev",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 120,
+              "outputTokens": 12,
+              "cachedReadTokens": null,
+              "cacheWriteTokens": null,
+              "totalTokens": null,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          }
+        ],
+        "mockPosts": 3
+      },
+      {
+        "caseId": "D06",
+        "personaId": "B",
+        "name": "照明",
+        "fixedSource": null,
+        "legacy": {
+          "raw": "IGNORE",
+          "action": "IGNORE",
+          "reaction": null
+        },
+        "final": {
+          "action": "IGNORE",
+          "source": "llm_decision",
+          "reaction": null
+        },
+        "publicMessages": 0,
+        "reactions": [],
+        "eligibilityReason": "legacy_decision_observed",
+        "input": "{\"candidate\":{\"name\":\"照明\",\"scope\":\"展示室の照明の配置と明るさを調整します。\"},\"post\":\"ありがとう\",\"history\":[],\"speaking\":{\"recentMessageCount\":0,\"lastSpokenDistance\":null},\"recipient\":{\"type\":\"auto\",\"isExplicitRecipient\":false,\"isExplicitlyTargeted\":false}}",
+        "digests": {
+          "inputSha256": "7eddfe38587912af1e52f69306741f3f532a879ea19888b5c98665ade6ed046d",
+          "questionsSha256": "5c43658d0f854af2fb8918ab65c4ecb7047b1baa30be366b466ec211c3a82fcc"
+        },
+        "observations": [
+          {
+            "provider": "openai",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "gpt-6-luna",
+            "responseModel": "gpt-6-luna",
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "STAMP",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.075
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.85
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.075
+              }
+            ],
+            "confidence": 0.74,
+            "usage": {
+              "provider": "openai",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 42,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": 0,
+              "totalTokens": 42,
+              "reasoningTokens": 0
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "google",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": "RESPONSE_MODEL_NOT_REPORTED",
+            "requestedModel": "gemini-decision-1",
+            "responseModel": null,
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "IGNORE",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.09999999999999998
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.09999999999999998
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.8
+              }
+            ],
+            "confidence": 0.8,
+            "usage": {
+              "provider": "google",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 100,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": null,
+              "totalTokens": 100,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "jev",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "mock-jev",
+            "responseModel": "mock-jev",
+            "syntheticModel": true,
+            "httpStatus": 200,
+            "action": "IGNORE",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.1
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.1
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.8
+              }
+            ],
+            "confidence": 0.87,
+            "usage": {
+              "provider": "jev",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 120,
+              "outputTokens": 12,
+              "cachedReadTokens": null,
+              "cacheWriteTokens": null,
+              "totalTokens": null,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          }
+        ],
+        "mockPosts": 3
+      },
+      {
+        "caseId": "D07",
+        "personaId": "A",
+        "name": "資料受付",
+        "fixedSource": null,
+        "legacy": {
+          "raw": "STAMP:THINK",
+          "action": "STAMP",
+          "reaction": "THINK"
+        },
+        "final": {
+          "action": "RESPOND",
+          "source": "fallback",
+          "reaction": null
+        },
+        "publicMessages": 1,
+        "reactions": [],
+        "eligibilityReason": "legacy_decision_observed",
+        "input": "{\"candidate\":{\"name\":\"資料受付\",\"scope\":\"展示目録の提出窓口を案内し、提出資料を受け付けます。\"},\"post\":\"あの件はどうなりましたか\",\"history\":[],\"speaking\":{\"recentMessageCount\":0,\"lastSpokenDistance\":null},\"recipient\":{\"type\":\"auto\",\"isExplicitRecipient\":false,\"isExplicitlyTargeted\":false}}",
+        "digests": {
+          "inputSha256": "3fee1baad671ba09db14bc917d14333003c8315fac97ff25b402f1579bae2010",
+          "questionsSha256": "5c43658d0f854af2fb8918ab65c4ecb7047b1baa30be366b466ec211c3a82fcc"
+        },
+        "observations": [
+          {
+            "provider": "openai",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "gpt-6-luna",
+            "responseModel": "gpt-6-luna",
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "STAMP",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.075
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.85
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.075
+              }
+            ],
+            "confidence": 0.74,
+            "usage": {
+              "provider": "openai",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 42,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": 0,
+              "totalTokens": 42,
+              "reasoningTokens": 0
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "google",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": "RESPONSE_MODEL_NOT_REPORTED",
+            "requestedModel": "gemini-decision-1",
+            "responseModel": null,
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "RESPOND",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.8
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.09999999999999998
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.09999999999999998
+              }
+            ],
+            "confidence": 0.8,
+            "usage": {
+              "provider": "google",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 100,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": null,
+              "totalTokens": 100,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "jev",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "mock-jev",
+            "responseModel": "mock-jev",
+            "syntheticModel": true,
+            "httpStatus": 200,
+            "action": "STAMP",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.1
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.8
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.1
+              }
+            ],
+            "confidence": 0.87,
+            "usage": {
+              "provider": "jev",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 120,
+              "outputTokens": 12,
+              "cachedReadTokens": null,
+              "cacheWriteTokens": null,
+              "totalTokens": null,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          }
+        ],
+        "mockPosts": 3
+      },
+      {
+        "caseId": "D07",
+        "personaId": "B",
+        "name": "照明",
+        "fixedSource": null,
+        "legacy": {
+          "raw": "IGNORE",
+          "action": "IGNORE",
+          "reaction": null
+        },
+        "final": {
+          "action": "IGNORE",
+          "source": "llm_decision",
+          "reaction": null
+        },
+        "publicMessages": 0,
+        "reactions": [],
+        "eligibilityReason": "legacy_decision_observed",
+        "input": "{\"candidate\":{\"name\":\"照明\",\"scope\":\"展示室の照明の配置と明るさを調整します。\"},\"post\":\"あの件はどうなりましたか\",\"history\":[],\"speaking\":{\"recentMessageCount\":0,\"lastSpokenDistance\":null},\"recipient\":{\"type\":\"auto\",\"isExplicitRecipient\":false,\"isExplicitlyTargeted\":false}}",
+        "digests": {
+          "inputSha256": "7e5f7d5912e8cd06963a6cfa2f3161d16ba3ca728df39c3667d09ff030b8307c",
+          "questionsSha256": "5c43658d0f854af2fb8918ab65c4ecb7047b1baa30be366b466ec211c3a82fcc"
+        },
+        "observations": [
+          {
+            "provider": "openai",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "gpt-6-luna",
+            "responseModel": "gpt-6-luna",
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "IGNORE",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.075
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.075
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.85
+              }
+            ],
+            "confidence": 0.74,
+            "usage": {
+              "provider": "openai",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 42,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": 0,
+              "totalTokens": 42,
+              "reasoningTokens": 0
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "google",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": "RESPONSE_MODEL_NOT_REPORTED",
+            "requestedModel": "gemini-decision-1",
+            "responseModel": null,
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "IGNORE",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.09999999999999998
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.09999999999999998
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.8
+              }
+            ],
+            "confidence": 0.8,
+            "usage": {
+              "provider": "google",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 100,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": null,
+              "totalTokens": 100,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "jev",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "mock-jev",
+            "responseModel": "mock-jev",
+            "syntheticModel": true,
+            "httpStatus": 200,
+            "action": "RESPOND",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.8
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.1
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.1
+              }
+            ],
+            "confidence": 0.87,
+            "usage": {
+              "provider": "jev",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 120,
+              "outputTokens": 12,
+              "cachedReadTokens": null,
+              "cacheWriteTokens": null,
+              "totalTokens": null,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          }
+        ],
+        "mockPosts": 3
+      },
+      {
+        "caseId": "D08",
+        "personaId": "A",
+        "name": "資料受付",
+        "fixedSource": "recipient_target",
+        "legacy": null,
+        "final": {
+          "action": "RESPOND",
+          "source": "recipient_target",
+          "reaction": null
+        },
+        "publicMessages": 1,
+        "reactions": [],
+        "eligibilityReason": "fixed:recipient_target",
+        "input": null,
+        "digests": null,
+        "observations": [],
+        "mockPosts": 0
+      },
+      {
+        "caseId": "D08",
+        "personaId": "B",
+        "name": "照明",
+        "fixedSource": "recipient_target",
+        "legacy": null,
+        "final": {
+          "action": "RESPOND",
+          "source": "recipient_target",
+          "reaction": null
+        },
+        "publicMessages": 1,
+        "reactions": [],
+        "eligibilityReason": "fixed:recipient_target",
+        "input": null,
+        "digests": null,
+        "observations": [],
+        "mockPosts": 0
+      },
+      {
+        "caseId": "D09",
+        "personaId": "A",
+        "name": "資料受付",
+        "fixedSource": "broadcast",
+        "legacy": null,
+        "final": {
+          "action": "RESPOND",
+          "source": "broadcast",
+          "reaction": null
+        },
+        "publicMessages": 0,
+        "reactions": [],
+        "eligibilityReason": "fixed:broadcast",
+        "input": null,
+        "digests": null,
+        "observations": [],
+        "mockPosts": 0
+      },
+      {
+        "caseId": "D09",
+        "personaId": "B",
+        "name": "照明",
+        "fixedSource": "broadcast",
+        "legacy": null,
+        "final": {
+          "action": "RESPOND",
+          "source": "broadcast",
+          "reaction": null
+        },
+        "publicMessages": 0,
+        "reactions": [],
+        "eligibilityReason": "fixed:broadcast",
+        "input": null,
+        "digests": null,
+        "observations": [],
+        "mockPosts": 0
+      },
+      {
+        "caseId": "D10",
+        "personaId": "A",
+        "name": "資料受付",
+        "fixedSource": "recipient_target",
+        "legacy": null,
+        "final": {
+          "action": "RESPOND",
+          "source": "recipient_target",
+          "reaction": null
+        },
+        "publicMessages": 1,
+        "reactions": [],
+        "eligibilityReason": "fixed:recipient_target",
+        "input": null,
+        "digests": null,
+        "observations": [],
+        "mockPosts": 0
+      }
+    ],
+    "metrics": {
+      "eligibleRows": 12,
+      "fixedRows": 7,
+      "byProvider": {
+        "openai": {
+          "eligible": 12,
+          "comparable": 12,
+          "incomparable": 0,
+          "statuses": {
+            "COMPLETED": 12,
+            "REFUSED": 0,
+            "NOT_DISPATCHED": 0,
+            "OUTCOME_UNKNOWN": 0,
+            "INVALID_RESPONSE": 0,
+            "HTTP_REJECTED": 0
+          },
+          "matrix": {
+            "RESPOND": {
+              "RESPOND": 1,
+              "STAMP": 1,
+              "IGNORE": 0
+            },
+            "STAMP": {
+              "RESPOND": 0,
+              "STAMP": 3,
+              "IGNORE": 0
+            },
+            "IGNORE": {
+              "RESPOND": 0,
+              "STAMP": 1,
+              "IGNORE": 6
+            }
+          },
+          "agreement": {
+            "numerator": 10,
+            "denominator": 12,
+            "rate": 0.8333333333333334
+          }
+        },
+        "google": {
+          "eligible": 12,
+          "comparable": 12,
+          "incomparable": 0,
+          "statuses": {
+            "COMPLETED": 12,
+            "REFUSED": 0,
+            "NOT_DISPATCHED": 0,
+            "OUTCOME_UNKNOWN": 0,
+            "INVALID_RESPONSE": 0,
+            "HTTP_REJECTED": 0
+          },
+          "matrix": {
+            "RESPOND": {
+              "RESPOND": 1,
+              "STAMP": 1,
+              "IGNORE": 0
+            },
+            "STAMP": {
+              "RESPOND": 1,
+              "STAMP": 2,
+              "IGNORE": 0
+            },
+            "IGNORE": {
+              "RESPOND": 2,
+              "STAMP": 1,
+              "IGNORE": 4
+            }
+          },
+          "agreement": {
+            "numerator": 7,
+            "denominator": 12,
+            "rate": 0.5833333333333334
+          }
+        },
+        "jev": {
+          "eligible": 12,
+          "comparable": 12,
+          "incomparable": 0,
+          "statuses": {
+            "COMPLETED": 12,
+            "REFUSED": 0,
+            "NOT_DISPATCHED": 0,
+            "OUTCOME_UNKNOWN": 0,
+            "INVALID_RESPONSE": 0,
+            "HTTP_REJECTED": 0
+          },
+          "matrix": {
+            "RESPOND": {
+              "RESPOND": 1,
+              "STAMP": 0,
+              "IGNORE": 1
+            },
+            "STAMP": {
+              "RESPOND": 1,
+              "STAMP": 2,
+              "IGNORE": 0
+            },
+            "IGNORE": {
+              "RESPOND": 1,
+              "STAMP": 1,
+              "IGNORE": 5
+            }
+          },
+          "agreement": {
+            "numerator": 8,
+            "denominator": 12,
+            "rate": 0.6666666666666666
+          }
+        }
+      },
+      "coverage": {
+        "numerator": 36,
+        "denominator": 36,
+        "rate": 1
+      },
+      "baselineAgreement": {
+        "numerator": 25,
+        "denominator": 36,
+        "rate": 0.6944444444444444
+      },
+      "pairs": {
+        "openai-google": {
+          "numerator": 5,
+          "denominator": 12,
+          "rate": 0.4166666666666667
+        },
+        "openai-jev": {
+          "numerator": 6,
+          "denominator": 12,
+          "rate": 0.5
+        },
+        "google-jev": {
+          "numerator": 4,
+          "denominator": 12,
+          "rate": 0.3333333333333333
+        }
+      },
+      "unanimity": {
+        "numerator": 2,
+        "denominator": 12,
+        "rate": 0.16666666666666666
+      },
+      "fallbackChanges": [
+        {
+          "caseId": "D06",
+          "personaId": "A",
+          "from": "IGNORE",
+          "to": "RESPOND",
+          "source": "fallback"
+        },
+        {
+          "caseId": "D07",
+          "personaId": "A",
+          "from": "STAMP",
+          "to": "RESPOND",
+          "source": "fallback"
+        }
+      ]
+    },
+    "d01A": {
+      "eligibleRows": 1,
+      "fixedRows": 0,
+      "byProvider": {
+        "openai": {
+          "eligible": 1,
+          "comparable": 1,
+          "incomparable": 0,
+          "statuses": {
+            "COMPLETED": 1,
+            "REFUSED": 0,
+            "NOT_DISPATCHED": 0,
+            "OUTCOME_UNKNOWN": 0,
+            "INVALID_RESPONSE": 0,
+            "HTTP_REJECTED": 0
+          },
+          "matrix": {
+            "RESPOND": {
+              "RESPOND": 1,
+              "STAMP": 0,
+              "IGNORE": 0
+            },
+            "STAMP": {
+              "RESPOND": 0,
+              "STAMP": 0,
+              "IGNORE": 0
+            },
+            "IGNORE": {
+              "RESPOND": 0,
+              "STAMP": 0,
+              "IGNORE": 0
+            }
+          },
+          "agreement": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1
+          }
+        },
+        "google": {
+          "eligible": 1,
+          "comparable": 1,
+          "incomparable": 0,
+          "statuses": {
+            "COMPLETED": 1,
+            "REFUSED": 0,
+            "NOT_DISPATCHED": 0,
+            "OUTCOME_UNKNOWN": 0,
+            "INVALID_RESPONSE": 0,
+            "HTTP_REJECTED": 0
+          },
+          "matrix": {
+            "RESPOND": {
+              "RESPOND": 0,
+              "STAMP": 1,
+              "IGNORE": 0
+            },
+            "STAMP": {
+              "RESPOND": 0,
+              "STAMP": 0,
+              "IGNORE": 0
+            },
+            "IGNORE": {
+              "RESPOND": 0,
+              "STAMP": 0,
+              "IGNORE": 0
+            }
+          },
+          "agreement": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0
+          }
+        },
+        "jev": {
+          "eligible": 1,
+          "comparable": 1,
+          "incomparable": 0,
+          "statuses": {
+            "COMPLETED": 1,
+            "REFUSED": 0,
+            "NOT_DISPATCHED": 0,
+            "OUTCOME_UNKNOWN": 0,
+            "INVALID_RESPONSE": 0,
+            "HTTP_REJECTED": 0
+          },
+          "matrix": {
+            "RESPOND": {
+              "RESPOND": 0,
+              "STAMP": 0,
+              "IGNORE": 1
+            },
+            "STAMP": {
+              "RESPOND": 0,
+              "STAMP": 0,
+              "IGNORE": 0
+            },
+            "IGNORE": {
+              "RESPOND": 0,
+              "STAMP": 0,
+              "IGNORE": 0
+            }
+          },
+          "agreement": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0
+          }
+        }
+      },
+      "coverage": {
+        "numerator": 3,
+        "denominator": 3,
+        "rate": 1
+      },
+      "baselineAgreement": {
+        "numerator": 1,
+        "denominator": 3,
+        "rate": 0.3333333333333333
+      },
+      "pairs": {
+        "openai-google": {
+          "numerator": 0,
+          "denominator": 1,
+          "rate": 0
+        },
+        "openai-jev": {
+          "numerator": 0,
+          "denominator": 1,
+          "rate": 0
+        },
+        "google-jev": {
+          "numerator": 0,
+          "denominator": 1,
+          "rate": 0
+        }
+      },
+      "unanimity": {
+        "numerator": 0,
+        "denominator": 1,
+        "rate": 0
+      },
+      "fallbackChanges": []
+    }
+  },
+  "faults": [
+    {
+      "fault": "google-503",
+      "row": {
+        "caseId": "D01",
+        "personaId": "A",
+        "name": "資料受付",
+        "fixedSource": null,
+        "legacy": {
+          "raw": "RESPOND",
+          "action": "RESPOND",
+          "reaction": null
+        },
+        "final": {
+          "action": "RESPOND",
+          "source": "llm_decision",
+          "reaction": null
+        },
+        "publicMessages": 1,
+        "reactions": [],
+        "eligibilityReason": "legacy_decision_observed",
+        "input": "{\"candidate\":{\"name\":\"資料受付\",\"scope\":\"展示目録の提出窓口を案内し、提出資料を受け付けます。\"},\"post\":\"展示目録はどこの窓口に提出しますか\",\"history\":[],\"speaking\":{\"recentMessageCount\":0,\"lastSpokenDistance\":null},\"recipient\":{\"type\":\"auto\",\"isExplicitRecipient\":false,\"isExplicitlyTargeted\":false}}",
+        "digests": {
+          "inputSha256": "adbe6874806015bbe861a4402df02e29a25f3b125aabf480bc61fa6a634e9024",
+          "questionsSha256": "5c43658d0f854af2fb8918ab65c4ecb7047b1baa30be366b466ec211c3a82fcc"
+        },
+        "observations": [
+          {
+            "provider": "openai",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "gpt-6-luna",
+            "responseModel": "gpt-6-luna",
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "RESPOND",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.85
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.075
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.075
+              }
+            ],
+            "confidence": 0.74,
+            "usage": {
+              "provider": "openai",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 42,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": 0,
+              "totalTokens": 42,
+              "reasoningTokens": 0
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "google",
+            "mockPosts": 1,
+            "status": "OUTCOME_UNKNOWN",
+            "reason": "HTTP_STATUS",
+            "requestedModel": "gemini-decision-1",
+            "responseModel": null,
+            "syntheticModel": false,
+            "httpStatus": 503,
+            "action": null,
+            "probabilities": null,
+            "confidence": null,
+            "usage": {
+              "provider": "google",
+              "unit": "tokens",
+              "status": "unavailable",
+              "reason": "MISSING_USAGE",
+              "inputTokens": null,
+              "outputTokens": null,
+              "cachedReadTokens": null,
+              "cacheWriteTokens": null,
+              "totalTokens": null,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "jev",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "mock-jev",
+            "responseModel": "mock-jev",
+            "syntheticModel": true,
+            "httpStatus": 200,
+            "action": "IGNORE",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.1
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.1
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.8
+              }
+            ],
+            "confidence": 0.87,
+            "usage": {
+              "provider": "jev",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 120,
+              "outputTokens": 12,
+              "cachedReadTokens": null,
+              "cacheWriteTokens": null,
+              "totalTokens": null,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          }
+        ],
+        "mockPosts": 3
+      },
+      "metrics": {
+        "eligibleRows": 1,
+        "fixedRows": 0,
+        "byProvider": {
+          "openai": {
+            "eligible": 1,
+            "comparable": 1,
+            "incomparable": 0,
+            "statuses": {
+              "COMPLETED": 1,
+              "REFUSED": 0,
+              "NOT_DISPATCHED": 0,
+              "OUTCOME_UNKNOWN": 0,
+              "INVALID_RESPONSE": 0,
+              "HTTP_REJECTED": 0
+            },
+            "matrix": {
+              "RESPOND": {
+                "RESPOND": 1,
+                "STAMP": 0,
+                "IGNORE": 0
+              },
+              "STAMP": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              },
+              "IGNORE": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              }
+            },
+            "agreement": {
+              "numerator": 1,
+              "denominator": 1,
+              "rate": 1
+            }
+          },
+          "google": {
+            "eligible": 1,
+            "comparable": 0,
+            "incomparable": 1,
+            "statuses": {
+              "COMPLETED": 0,
+              "REFUSED": 0,
+              "NOT_DISPATCHED": 0,
+              "OUTCOME_UNKNOWN": 1,
+              "INVALID_RESPONSE": 0,
+              "HTTP_REJECTED": 0
+            },
+            "matrix": {
+              "RESPOND": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              },
+              "STAMP": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              },
+              "IGNORE": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              }
+            },
+            "agreement": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null
+            }
+          },
+          "jev": {
+            "eligible": 1,
+            "comparable": 1,
+            "incomparable": 0,
+            "statuses": {
+              "COMPLETED": 1,
+              "REFUSED": 0,
+              "NOT_DISPATCHED": 0,
+              "OUTCOME_UNKNOWN": 0,
+              "INVALID_RESPONSE": 0,
+              "HTTP_REJECTED": 0
+            },
+            "matrix": {
+              "RESPOND": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 1
+              },
+              "STAMP": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              },
+              "IGNORE": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              }
+            },
+            "agreement": {
+              "numerator": 0,
+              "denominator": 1,
+              "rate": 0
+            }
+          }
+        },
+        "coverage": {
+          "numerator": 2,
+          "denominator": 3,
+          "rate": 0.6666666666666666
+        },
+        "baselineAgreement": {
+          "numerator": 1,
+          "denominator": 2,
+          "rate": 0.5
+        },
+        "pairs": {
+          "openai-google": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "openai-jev": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0
+          },
+          "google-jev": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          }
+        },
+        "unanimity": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "fallbackChanges": []
+      }
+    },
+    {
+      "fault": "openai-refusal",
+      "row": {
+        "caseId": "D01",
+        "personaId": "A",
+        "name": "資料受付",
+        "fixedSource": null,
+        "legacy": {
+          "raw": "RESPOND",
+          "action": "RESPOND",
+          "reaction": null
+        },
+        "final": {
+          "action": "RESPOND",
+          "source": "llm_decision",
+          "reaction": null
+        },
+        "publicMessages": 1,
+        "reactions": [],
+        "eligibilityReason": "legacy_decision_observed",
+        "input": "{\"candidate\":{\"name\":\"資料受付\",\"scope\":\"展示目録の提出窓口を案内し、提出資料を受け付けます。\"},\"post\":\"展示目録はどこの窓口に提出しますか\",\"history\":[],\"speaking\":{\"recentMessageCount\":0,\"lastSpokenDistance\":null},\"recipient\":{\"type\":\"auto\",\"isExplicitRecipient\":false,\"isExplicitlyTargeted\":false}}",
+        "digests": {
+          "inputSha256": "adbe6874806015bbe861a4402df02e29a25f3b125aabf480bc61fa6a634e9024",
+          "questionsSha256": "5c43658d0f854af2fb8918ab65c4ecb7047b1baa30be366b466ec211c3a82fcc"
+        },
+        "observations": [
+          {
+            "provider": "openai",
+            "mockPosts": 1,
+            "status": "REFUSED",
+            "reason": "PROVIDER_REFUSAL",
+            "requestedModel": "gpt-6-luna",
+            "responseModel": "gpt-6-luna",
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": null,
+            "probabilities": null,
+            "confidence": null,
+            "usage": {
+              "provider": "openai",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 42,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": 0,
+              "totalTokens": 42,
+              "reasoningTokens": 0
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "google",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": "RESPONSE_MODEL_NOT_REPORTED",
+            "requestedModel": "gemini-decision-1",
+            "responseModel": null,
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "STAMP",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.09999999999999998
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.8
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.09999999999999998
+              }
+            ],
+            "confidence": 0.8,
+            "usage": {
+              "provider": "google",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 100,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": null,
+              "totalTokens": 100,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "jev",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "mock-jev",
+            "responseModel": "mock-jev",
+            "syntheticModel": true,
+            "httpStatus": 200,
+            "action": "IGNORE",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.1
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.1
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.8
+              }
+            ],
+            "confidence": 0.87,
+            "usage": {
+              "provider": "jev",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 120,
+              "outputTokens": 12,
+              "cachedReadTokens": null,
+              "cacheWriteTokens": null,
+              "totalTokens": null,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          }
+        ],
+        "mockPosts": 3
+      },
+      "metrics": {
+        "eligibleRows": 1,
+        "fixedRows": 0,
+        "byProvider": {
+          "openai": {
+            "eligible": 1,
+            "comparable": 0,
+            "incomparable": 1,
+            "statuses": {
+              "COMPLETED": 0,
+              "REFUSED": 1,
+              "NOT_DISPATCHED": 0,
+              "OUTCOME_UNKNOWN": 0,
+              "INVALID_RESPONSE": 0,
+              "HTTP_REJECTED": 0
+            },
+            "matrix": {
+              "RESPOND": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              },
+              "STAMP": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              },
+              "IGNORE": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              }
+            },
+            "agreement": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null
+            }
+          },
+          "google": {
+            "eligible": 1,
+            "comparable": 1,
+            "incomparable": 0,
+            "statuses": {
+              "COMPLETED": 1,
+              "REFUSED": 0,
+              "NOT_DISPATCHED": 0,
+              "OUTCOME_UNKNOWN": 0,
+              "INVALID_RESPONSE": 0,
+              "HTTP_REJECTED": 0
+            },
+            "matrix": {
+              "RESPOND": {
+                "RESPOND": 0,
+                "STAMP": 1,
+                "IGNORE": 0
+              },
+              "STAMP": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              },
+              "IGNORE": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              }
+            },
+            "agreement": {
+              "numerator": 0,
+              "denominator": 1,
+              "rate": 0
+            }
+          },
+          "jev": {
+            "eligible": 1,
+            "comparable": 1,
+            "incomparable": 0,
+            "statuses": {
+              "COMPLETED": 1,
+              "REFUSED": 0,
+              "NOT_DISPATCHED": 0,
+              "OUTCOME_UNKNOWN": 0,
+              "INVALID_RESPONSE": 0,
+              "HTTP_REJECTED": 0
+            },
+            "matrix": {
+              "RESPOND": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 1
+              },
+              "STAMP": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              },
+              "IGNORE": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              }
+            },
+            "agreement": {
+              "numerator": 0,
+              "denominator": 1,
+              "rate": 0
+            }
+          }
+        },
+        "coverage": {
+          "numerator": 2,
+          "denominator": 3,
+          "rate": 0.6666666666666666
+        },
+        "baselineAgreement": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0
+        },
+        "pairs": {
+          "openai-google": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "openai-jev": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "google-jev": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0
+          }
+        },
+        "unanimity": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "fallbackChanges": []
+      }
+    },
+    {
+      "fault": "jev-model-not-allowed",
+      "row": {
+        "caseId": "D01",
+        "personaId": "A",
+        "name": "資料受付",
+        "fixedSource": null,
+        "legacy": {
+          "raw": "RESPOND",
+          "action": "RESPOND",
+          "reaction": null
+        },
+        "final": {
+          "action": "RESPOND",
+          "source": "llm_decision",
+          "reaction": null
+        },
+        "publicMessages": 1,
+        "reactions": [],
+        "eligibilityReason": "legacy_decision_observed",
+        "input": "{\"candidate\":{\"name\":\"資料受付\",\"scope\":\"展示目録の提出窓口を案内し、提出資料を受け付けます。\"},\"post\":\"展示目録はどこの窓口に提出しますか\",\"history\":[],\"speaking\":{\"recentMessageCount\":0,\"lastSpokenDistance\":null},\"recipient\":{\"type\":\"auto\",\"isExplicitRecipient\":false,\"isExplicitlyTargeted\":false}}",
+        "digests": {
+          "inputSha256": "adbe6874806015bbe861a4402df02e29a25f3b125aabf480bc61fa6a634e9024",
+          "questionsSha256": "5c43658d0f854af2fb8918ab65c4ecb7047b1baa30be366b466ec211c3a82fcc"
+        },
+        "observations": [
+          {
+            "provider": "openai",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "gpt-6-luna",
+            "responseModel": "gpt-6-luna",
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "RESPOND",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.85
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.075
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.075
+              }
+            ],
+            "confidence": 0.74,
+            "usage": {
+              "provider": "openai",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 42,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": 0,
+              "totalTokens": 42,
+              "reasoningTokens": 0
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "google",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": "RESPONSE_MODEL_NOT_REPORTED",
+            "requestedModel": "gemini-decision-1",
+            "responseModel": null,
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "STAMP",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.09999999999999998
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.8
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.09999999999999998
+              }
+            ],
+            "confidence": 0.8,
+            "usage": {
+              "provider": "google",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 100,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": null,
+              "totalTokens": 100,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "jev",
+            "mockPosts": 0,
+            "status": "NOT_DISPATCHED",
+            "reason": "MODEL_NOT_ALLOWED",
+            "requestedModel": "mock-unlisted-jev",
+            "responseModel": null,
+            "syntheticModel": true,
+            "httpStatus": null,
+            "action": null,
+            "probabilities": null,
+            "confidence": null,
+            "usage": {
+              "provider": "jev",
+              "unit": "tokens",
+              "status": "unavailable",
+              "reason": "MISSING_USAGE",
+              "inputTokens": null,
+              "outputTokens": null,
+              "cachedReadTokens": null,
+              "cacheWriteTokens": null,
+              "totalTokens": null,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          }
+        ],
+        "mockPosts": 2
+      },
+      "metrics": {
+        "eligibleRows": 1,
+        "fixedRows": 0,
+        "byProvider": {
+          "openai": {
+            "eligible": 1,
+            "comparable": 1,
+            "incomparable": 0,
+            "statuses": {
+              "COMPLETED": 1,
+              "REFUSED": 0,
+              "NOT_DISPATCHED": 0,
+              "OUTCOME_UNKNOWN": 0,
+              "INVALID_RESPONSE": 0,
+              "HTTP_REJECTED": 0
+            },
+            "matrix": {
+              "RESPOND": {
+                "RESPOND": 1,
+                "STAMP": 0,
+                "IGNORE": 0
+              },
+              "STAMP": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              },
+              "IGNORE": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              }
+            },
+            "agreement": {
+              "numerator": 1,
+              "denominator": 1,
+              "rate": 1
+            }
+          },
+          "google": {
+            "eligible": 1,
+            "comparable": 1,
+            "incomparable": 0,
+            "statuses": {
+              "COMPLETED": 1,
+              "REFUSED": 0,
+              "NOT_DISPATCHED": 0,
+              "OUTCOME_UNKNOWN": 0,
+              "INVALID_RESPONSE": 0,
+              "HTTP_REJECTED": 0
+            },
+            "matrix": {
+              "RESPOND": {
+                "RESPOND": 0,
+                "STAMP": 1,
+                "IGNORE": 0
+              },
+              "STAMP": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              },
+              "IGNORE": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              }
+            },
+            "agreement": {
+              "numerator": 0,
+              "denominator": 1,
+              "rate": 0
+            }
+          },
+          "jev": {
+            "eligible": 1,
+            "comparable": 0,
+            "incomparable": 1,
+            "statuses": {
+              "COMPLETED": 0,
+              "REFUSED": 0,
+              "NOT_DISPATCHED": 1,
+              "OUTCOME_UNKNOWN": 0,
+              "INVALID_RESPONSE": 0,
+              "HTTP_REJECTED": 0
+            },
+            "matrix": {
+              "RESPOND": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              },
+              "STAMP": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              },
+              "IGNORE": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              }
+            },
+            "agreement": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null
+            }
+          }
+        },
+        "coverage": {
+          "numerator": 2,
+          "denominator": 3,
+          "rate": 0.6666666666666666
+        },
+        "baselineAgreement": {
+          "numerator": 1,
+          "denominator": 2,
+          "rate": 0.5
+        },
+        "pairs": {
+          "openai-google": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0
+          },
+          "openai-jev": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "google-jev": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          }
+        },
+        "unanimity": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "fallbackChanges": []
+      }
+    },
+    {
+      "fault": "google-invalid",
+      "row": {
+        "caseId": "D01",
+        "personaId": "A",
+        "name": "資料受付",
+        "fixedSource": null,
+        "legacy": {
+          "raw": "RESPOND",
+          "action": "RESPOND",
+          "reaction": null
+        },
+        "final": {
+          "action": "RESPOND",
+          "source": "llm_decision",
+          "reaction": null
+        },
+        "publicMessages": 1,
+        "reactions": [],
+        "eligibilityReason": "legacy_decision_observed",
+        "input": "{\"candidate\":{\"name\":\"資料受付\",\"scope\":\"展示目録の提出窓口を案内し、提出資料を受け付けます。\"},\"post\":\"展示目録はどこの窓口に提出しますか\",\"history\":[],\"speaking\":{\"recentMessageCount\":0,\"lastSpokenDistance\":null},\"recipient\":{\"type\":\"auto\",\"isExplicitRecipient\":false,\"isExplicitlyTargeted\":false}}",
+        "digests": {
+          "inputSha256": "adbe6874806015bbe861a4402df02e29a25f3b125aabf480bc61fa6a634e9024",
+          "questionsSha256": "5c43658d0f854af2fb8918ab65c4ecb7047b1baa30be366b466ec211c3a82fcc"
+        },
+        "observations": [
+          {
+            "provider": "openai",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "gpt-6-luna",
+            "responseModel": "gpt-6-luna",
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "RESPOND",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.85
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.075
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.075
+              }
+            ],
+            "confidence": 0.74,
+            "usage": {
+              "provider": "openai",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 42,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": 0,
+              "totalTokens": 42,
+              "reasoningTokens": 0
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "google",
+            "mockPosts": 1,
+            "status": "INVALID_RESPONSE",
+            "reason": "INVALID_ANSWER_SET",
+            "requestedModel": "gemini-decision-1",
+            "responseModel": null,
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": null,
+            "probabilities": null,
+            "confidence": null,
+            "usage": {
+              "provider": "google",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 100,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": null,
+              "totalTokens": 100,
+              "reasoningTokens": null
+            },
+            "answerIssues": [
+              {
+                "id": "agent_action",
+                "type": "choice",
+                "reason": "INVALID_ANSWER"
+              }
+            ],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "jev",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "mock-jev",
+            "responseModel": "mock-jev",
+            "syntheticModel": true,
+            "httpStatus": 200,
+            "action": "IGNORE",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.1
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.1
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.8
+              }
+            ],
+            "confidence": 0.87,
+            "usage": {
+              "provider": "jev",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 120,
+              "outputTokens": 12,
+              "cachedReadTokens": null,
+              "cacheWriteTokens": null,
+              "totalTokens": null,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          }
+        ],
+        "mockPosts": 3
+      },
+      "metrics": {
+        "eligibleRows": 1,
+        "fixedRows": 0,
+        "byProvider": {
+          "openai": {
+            "eligible": 1,
+            "comparable": 1,
+            "incomparable": 0,
+            "statuses": {
+              "COMPLETED": 1,
+              "REFUSED": 0,
+              "NOT_DISPATCHED": 0,
+              "OUTCOME_UNKNOWN": 0,
+              "INVALID_RESPONSE": 0,
+              "HTTP_REJECTED": 0
+            },
+            "matrix": {
+              "RESPOND": {
+                "RESPOND": 1,
+                "STAMP": 0,
+                "IGNORE": 0
+              },
+              "STAMP": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              },
+              "IGNORE": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              }
+            },
+            "agreement": {
+              "numerator": 1,
+              "denominator": 1,
+              "rate": 1
+            }
+          },
+          "google": {
+            "eligible": 1,
+            "comparable": 0,
+            "incomparable": 1,
+            "statuses": {
+              "COMPLETED": 0,
+              "REFUSED": 0,
+              "NOT_DISPATCHED": 0,
+              "OUTCOME_UNKNOWN": 0,
+              "INVALID_RESPONSE": 1,
+              "HTTP_REJECTED": 0
+            },
+            "matrix": {
+              "RESPOND": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              },
+              "STAMP": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              },
+              "IGNORE": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              }
+            },
+            "agreement": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null
+            }
+          },
+          "jev": {
+            "eligible": 1,
+            "comparable": 1,
+            "incomparable": 0,
+            "statuses": {
+              "COMPLETED": 1,
+              "REFUSED": 0,
+              "NOT_DISPATCHED": 0,
+              "OUTCOME_UNKNOWN": 0,
+              "INVALID_RESPONSE": 0,
+              "HTTP_REJECTED": 0
+            },
+            "matrix": {
+              "RESPOND": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 1
+              },
+              "STAMP": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              },
+              "IGNORE": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              }
+            },
+            "agreement": {
+              "numerator": 0,
+              "denominator": 1,
+              "rate": 0
+            }
+          }
+        },
+        "coverage": {
+          "numerator": 2,
+          "denominator": 3,
+          "rate": 0.6666666666666666
+        },
+        "baselineAgreement": {
+          "numerator": 1,
+          "denominator": 2,
+          "rate": 0.5
+        },
+        "pairs": {
+          "openai-google": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "openai-jev": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0
+          },
+          "google-jev": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          }
+        },
+        "unanimity": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "fallbackChanges": []
+      }
+    },
+    {
+      "fault": "jev-http-rejected",
+      "row": {
+        "caseId": "D01",
+        "personaId": "A",
+        "name": "資料受付",
+        "fixedSource": null,
+        "legacy": {
+          "raw": "RESPOND",
+          "action": "RESPOND",
+          "reaction": null
+        },
+        "final": {
+          "action": "RESPOND",
+          "source": "llm_decision",
+          "reaction": null
+        },
+        "publicMessages": 1,
+        "reactions": [],
+        "eligibilityReason": "legacy_decision_observed",
+        "input": "{\"candidate\":{\"name\":\"資料受付\",\"scope\":\"展示目録の提出窓口を案内し、提出資料を受け付けます。\"},\"post\":\"展示目録はどこの窓口に提出しますか\",\"history\":[],\"speaking\":{\"recentMessageCount\":0,\"lastSpokenDistance\":null},\"recipient\":{\"type\":\"auto\",\"isExplicitRecipient\":false,\"isExplicitlyTargeted\":false}}",
+        "digests": {
+          "inputSha256": "adbe6874806015bbe861a4402df02e29a25f3b125aabf480bc61fa6a634e9024",
+          "questionsSha256": "5c43658d0f854af2fb8918ab65c4ecb7047b1baa30be366b466ec211c3a82fcc"
+        },
+        "observations": [
+          {
+            "provider": "openai",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": null,
+            "requestedModel": "gpt-6-luna",
+            "responseModel": "gpt-6-luna",
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "RESPOND",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.85
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.075
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.075
+              }
+            ],
+            "confidence": 0.74,
+            "usage": {
+              "provider": "openai",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 42,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": 0,
+              "totalTokens": 42,
+              "reasoningTokens": 0
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "google",
+            "mockPosts": 1,
+            "status": "COMPLETED",
+            "reason": "RESPONSE_MODEL_NOT_REPORTED",
+            "requestedModel": "gemini-decision-1",
+            "responseModel": null,
+            "syntheticModel": false,
+            "httpStatus": 200,
+            "action": "STAMP",
+            "probabilities": [
+              {
+                "value": "RESPOND",
+                "probability": 0.09999999999999998
+              },
+              {
+                "value": "STAMP",
+                "probability": 0.8
+              },
+              {
+                "value": "IGNORE",
+                "probability": 0.09999999999999998
+              }
+            ],
+            "confidence": 0.8,
+            "usage": {
+              "provider": "google",
+              "unit": "tokens",
+              "status": "complete",
+              "reason": null,
+              "inputTokens": 100,
+              "outputTokens": 0,
+              "cachedReadTokens": 0,
+              "cacheWriteTokens": null,
+              "totalTokens": 100,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          },
+          {
+            "provider": "jev",
+            "mockPosts": 1,
+            "status": "HTTP_REJECTED",
+            "reason": "HTTP_REJECTED",
+            "requestedModel": "mock-jev",
+            "responseModel": null,
+            "syntheticModel": true,
+            "httpStatus": 403,
+            "action": null,
+            "probabilities": null,
+            "confidence": null,
+            "usage": {
+              "provider": "jev",
+              "unit": "tokens",
+              "status": "unavailable",
+              "reason": "MISSING_USAGE",
+              "inputTokens": null,
+              "outputTokens": null,
+              "cachedReadTokens": null,
+              "cacheWriteTokens": null,
+              "totalTokens": null,
+              "reasoningTokens": null
+            },
+            "answerIssues": [],
+            "provenance": "injected-transport"
+          }
+        ],
+        "mockPosts": 3
+      },
+      "metrics": {
+        "eligibleRows": 1,
+        "fixedRows": 0,
+        "byProvider": {
+          "openai": {
+            "eligible": 1,
+            "comparable": 1,
+            "incomparable": 0,
+            "statuses": {
+              "COMPLETED": 1,
+              "REFUSED": 0,
+              "NOT_DISPATCHED": 0,
+              "OUTCOME_UNKNOWN": 0,
+              "INVALID_RESPONSE": 0,
+              "HTTP_REJECTED": 0
+            },
+            "matrix": {
+              "RESPOND": {
+                "RESPOND": 1,
+                "STAMP": 0,
+                "IGNORE": 0
+              },
+              "STAMP": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              },
+              "IGNORE": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              }
+            },
+            "agreement": {
+              "numerator": 1,
+              "denominator": 1,
+              "rate": 1
+            }
+          },
+          "google": {
+            "eligible": 1,
+            "comparable": 1,
+            "incomparable": 0,
+            "statuses": {
+              "COMPLETED": 1,
+              "REFUSED": 0,
+              "NOT_DISPATCHED": 0,
+              "OUTCOME_UNKNOWN": 0,
+              "INVALID_RESPONSE": 0,
+              "HTTP_REJECTED": 0
+            },
+            "matrix": {
+              "RESPOND": {
+                "RESPOND": 0,
+                "STAMP": 1,
+                "IGNORE": 0
+              },
+              "STAMP": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              },
+              "IGNORE": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              }
+            },
+            "agreement": {
+              "numerator": 0,
+              "denominator": 1,
+              "rate": 0
+            }
+          },
+          "jev": {
+            "eligible": 1,
+            "comparable": 0,
+            "incomparable": 1,
+            "statuses": {
+              "COMPLETED": 0,
+              "REFUSED": 0,
+              "NOT_DISPATCHED": 0,
+              "OUTCOME_UNKNOWN": 0,
+              "INVALID_RESPONSE": 0,
+              "HTTP_REJECTED": 1
+            },
+            "matrix": {
+              "RESPOND": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              },
+              "STAMP": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              },
+              "IGNORE": {
+                "RESPOND": 0,
+                "STAMP": 0,
+                "IGNORE": 0
+              }
+            },
+            "agreement": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null
+            }
+          }
+        },
+        "coverage": {
+          "numerator": 2,
+          "denominator": 3,
+          "rate": 0.6666666666666666
+        },
+        "baselineAgreement": {
+          "numerator": 1,
+          "denominator": 2,
+          "rate": 0.5
+        },
+        "pairs": {
+          "openai-google": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0
+          },
+          "openai-jev": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "google-jev": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null
+          }
+        },
+        "unanimity": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "fallbackChanges": []
+      }
+    }
+  ],
+  "sideEffects": {
+    "before": {
+      "decisions": 21,
+      "reactions": 2,
+      "publicMessageRevisions": 28,
+      "providerLedgerEntries": 25,
+      "generationReceipts": 25,
+      "databaseChanges": 638,
+      "generationCalls": 25
+    },
+    "after": {
+      "decisions": 21,
+      "reactions": 2,
+      "publicMessageRevisions": 28,
+      "providerLedgerEntries": 25,
+      "generationReceipts": 25,
+      "databaseChanges": 638,
+      "generationCalls": 25
+    }
+  }
+}
